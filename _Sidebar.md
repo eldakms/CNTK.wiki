@@ -5,9 +5,9 @@
 **Examples**
 
 * [[Examples overview]]
-* [[Simple2d]]
-* [[Speech]]
-* [[Image]]
-* [[Text]]
+* [Simple2d](Simple2d example)
+* [Speech](Speech example)
+* [Image](Image example)
+* [Text](Text example)
 
 
