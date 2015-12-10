@@ -1,9 +1,13 @@
 **Getting started**
 * [[Home]]
+* [[Setup CNTK on your machine]]
 
 **Examples**
 
-* [Overview](Examples)
+* [[Examples overview]]
 * [[Simple2d]]
+* [[Speech]]
+* [[Image]]
+* [[Text]]
 
 
