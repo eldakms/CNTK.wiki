@@ -1,4 +1,4 @@
-# Cloning the Source Code (Windows)
+## Cloning the Source Code (Windows)
 -------------------------------
 
 The CNTK project uses Git as the source version control system.
@@ -17,7 +17,7 @@ CodePlex page and clone the CNTK source code with the command
     git clone https://git01.codeplex.com/cntk
 
 
-# Cloning Source Code (Linux/Mac)
+## Cloning the Source Code (Linux/Mac)
 -------------------------------
 
 Linux users should clone from this URL: https://git.codeplex.com/cntk
@@ -28,7 +28,7 @@ More detail you can follow this thread:
 http://codeplex.codeplex.com/workitem/26133
 
 
-# Windows Visual Studio Setup (64-bit OS only)
+## Windows Visual Studio Setup (64-bit OS only)
 -------------------------------
 
 Install Visual Studio 2013. After installation make sure to
@@ -107,7 +107,7 @@ Please do *not* auto-format existing code (Edit -> Advanced ->
 Format Document/Ctrl+E,D).
 
 
-# Linux GCC Setup
+## Linux GCC Setup
 -------------------------------
 
 Install needed libraries as indicated in the Windows section above on
