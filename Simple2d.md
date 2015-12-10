@@ -69,6 +69,8 @@ training and test data as well as the plots that are provided in the folder.
 The data is synthetic 2d data representing two classes that are separated by a sinusoidal boundary. 
 SimpleDemoDataReference.png shows a plot of the training data.
 
+![training data plot](https://github.com/Microsoft/CNTK-Docu-Private/blob/master/Demos/Simple2d/AdditionalFiles/SimpleDemoDataReference.png)
+
 ## Using a trained model
 
 The Test (e.g. Simple_Demo_Test) and the Output (e.g. Simple_Demo_Output) commands 
