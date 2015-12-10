@@ -15,8 +15,8 @@
 * [[Network Defintion Language (NDL)]]
 * [[SGD block]]
 * [[Reader block]]
-* [[Test action)]]
-* [[Write action)]]
+* [[Test action]]
+* [[Write action]]
 
 **Data readers**
 * [[HTKMLF reader]]
