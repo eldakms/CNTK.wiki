@@ -24,8 +24,6 @@ Linux users should clone from this URL: https://git.codeplex.com/cntk
 
     git clone https://git.codeplex.com/cntk
 
-More detail you can follow this thread:
-http://codeplex.codeplex.com/workitem/26133
 
 
 ## Windows Visual Studio Setup (64-bit OS only)
