@@ -49,7 +49,7 @@ The output folder will be created inside Demos/Text/.
 
 ### Config files
 
-The config files define a `RootDir` variable and sevaral other variables for directories. 
+The config files define a `RootDir` variable and several other variables for directories. 
 The `ConfigDir` and `ModelDir` variables define the folders for additional config files and for model files. 
 These variables will be overwritten when running on the Philly cluster. 
 __It is therefore recommended to generally use `ConfigDir` and `ModelDir` in all config files.__ 
