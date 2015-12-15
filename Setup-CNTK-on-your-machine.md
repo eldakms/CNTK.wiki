@@ -28,6 +28,8 @@ install Update 5 or higher: Go to menu Tools -> Extensions and
 Updates -> Updates -> Product Updates -> Visual Studio 2013 Update 5
 (or higher if applicable)
 
+### CUDA
+
 Install CUDA 7.0 from
 
     https://developer.nvidia.com/cuda-toolkit-70
@@ -44,6 +46,22 @@ The easiest way to set a global environment variable is to press the windows
 key, and then in the search interface start typing: edit environment
 variables. Then close and reopen CMD shells and Visual Studio.
 
+### Boost
+
+We are using the BOOST library (http://www.boost.org/) for unit tests. We are probably going to incorporate the BOOST library into CNTK code in the future We are currently using BOOST 1.59. Download and install boost version 1.59 (you need msvc-12.0 binaries) from here: http://sourceforge.net/projects/boost/files/boost-binaries/1.59.0/boost_1_59_0-msvc-12.0-64.exe/download 
+
+Set the environment variable BOOST_INCLUDE PATH to your boost installation, e.g.:
+
+    BOOST_INCLUDE_PATH=c:\local\boost_1_59_0
+
+Set the environment variable BOOST_LIB_PATH to the boost libraries, e.g.:
+
+    BOOST_LIB_PATH=c:\local\boost_1_59_0\lib64-msvc-12.0
+
+To integrate BOOST into the Visual Studio test framework you can install a runner for BOOST tests in VS from here: https://visualstudiogallery.msdn.microsoft.com/5f4ae1bd-b769-410e-8238-fb30beda987f 
+
+### ACML
+
 Install ACML 5.3.1 or above (make sure to pick the ifort64_mp variant, e.g.,
 acml5.3.1-ifort64.exe) from
 
@@ -57,17 +75,22 @@ If you are running on an Intel processor with FMA3 support, we also
 advise to set ACML_FMA=0 in your environment to work around an issue in
 the ACML library.
 
-Alternatively if you have an MKL license, you can install Intel MKL
-library instead of ACML from
+### MKL
+
+An alternative to the ACML library are the Intel MKL libraries. 
 
     https://software.intel.com/en-us/intel-math-kernel-library-evaluation-options
 
-and define USE_MKL in the CNTKMath project. MKL is faster and more
-reliable on Intel chips if you have the license.
+To use MKL you have to define USE_MKL in the CNTKMath project. MKL is faster and more
+reliable on Intel chips, but it might requires a license.
+
+### MS-MPI
 
 Install the latest Microsoft MS-MPI SDK and runtime from
 
     https://msdn.microsoft.com/en-us/library/bb524831(v=vs.85).aspx
+
+### OpenCV
 
 If you want to use ImageReader, install OpenCV v3.0.0. Download and
 install OpenCV v3.0.0 for Windows from
