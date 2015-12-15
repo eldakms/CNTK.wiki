@@ -44,13 +44,12 @@ The easiest way to set a global environment variable is to press the windows
 key, and then in the search interface start typing: edit environment
 variables. Then close and reopen CMD shells and Visual Studio.
 
-Install ACML 5.3.1 or above (specifically the ifort64_mp variant, e.g.,
+Install ACML 5.3.1 or above (make sure to pick the ifort64_mp variant, e.g.,
 acml5.3.1-ifort64.exe) from
 
     http://developer.amd.com/tools/cpu-development/amd-core-math-library-acml/acml-downloads-resources/
 
-Before launching Visual Studio, set environment variable ACML_PATH, to
-the folder you installed the library to, e.g.
+Set the environment variable ACML_PATH, to the folder you installed the library to, e.g.
 
     ACML_PATH=C:\AMD\acml5.3.1\ifort64_mp
 
