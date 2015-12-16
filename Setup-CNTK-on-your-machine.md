@@ -42,9 +42,13 @@ by unzipping the archive and setting environment variable CUB_PATH to the locati
 
     CUB_PATH=c:\src\cub-1.4.1
 
-The easiest way to set a global environment variable is to press the windows
-key, and then in the search interface start typing: edit environment
-variables. Then close and reopen CMD shells and Visual Studio.
+Install cuDNN to enable fast convolutional networks (this is optional): 
+Download Windows version of cuDNN v4 from NVIDIA website: https://developer.nvidia.com/cudnn (the site requires registration which is free). Unzip the file to a folder, e.g. c:\NVIDIA\cudnn-4.0. Set environment variable CUDNN_PATH to the cuDNN cuda directory, for example:
+
+    CUDNN_PATH=C:\NVIDIA\cudnn-4.0\cuda 
+
+Restart Visual Studio and rebuild the CNTK solution. 
+
 
 ### Boost
 
@@ -123,43 +127,22 @@ Format Document/Ctrl+E,D).
 
 ## Linux GCC Setup
 -------------------------------
+* Get the ACML Math library from http://developer.amd.com/tools-and-sdks/cpu-development/amd-core-math-library-acml/acml-downloads-resources/. Choose the acml-5-3-1-ifort-64bit.tgz option. Untar: ```tar -xzvf ./acml-5-3-1-ifort-64bit.``` Install: ```sudo ./install-acml-5-3-1-ifort-64bit``` 
+* Set the environment variable ```ACML_FMA=0``` 
+* Install the GPU deployment kit from NVIDIA by going to https://developer.nvidia.com/gpu-deployment-kit. Download the ```.run``` file, make it executable and run it. 
+* Download and install the latest video driver for your CUDA-enabled GPU: http://www.nvidia.com/download/driverResults.aspx/84721/en-us 
+* Install cuDNN to enable fast convolutional networks (this is optional):
+  * Download Linux version of cuDNN v4 from NVIDIA website: http://developer.download.nvidia.com/compute/redist/cudnn/v4/cudnn-7.0-linux-x64-v4.0-rc.tgz
+  * Unpack the archive to a folder. We recommend using the following folder by default: ```/usr/local/cudnn-4.0```. Make sure the folder structure is preserved when unpacking the archive. 
+  * Run ```./configure``` script in CNTK source directory. Verify that cuDNN path was set correctly by the script by looking at Config.make file which should have ```CUDNN_PATH``` set to a proper directory. The script will look for ```/usr/local/cudnn-4.0``` by default. If you installed cuDNN to a different directory then run the script with --with-cudnn option: ```./configure --with-cudnn=<path_to_cudnn4>``` 
 
-Install needed libraries as indicated in the Windows section above on
-your Linux box. You need GCC 4.8.4 or above.
 
-Create a directory to build in and make a Config.make in the
-directory that provides:
+ * Permanently (like in .bashrc) do: ```export PATH=/usr/local/cuda-7.0/bin:$PATH``` and: ```export LD_LIBRARY_PATH=/usr/local/cuda-7.0/lib64:/opt/acml5.3.1/ifort64_mp/lib:/usr/local/cudnn-4.0:$LD_LIBRARY_PATH``` 
+ * Build CUDA tools: ```cd ~/NVIDIA_CUDA-7.0_Samples/``` and: ```make```. cd into the cntk directory created by your git clone command. 
+Configure your cntk build with ```./configure```. If using cuDNN, verify that cuDNN path was set correctly by the script by looking at ```Config.make``` file which should have CUDNN_PATH set to a proper directory. The script will look for /usr/local/cudnn-4.0 by default. If you installed cuDNN to a different directory then run the script with --with-cudnn option: ```./configure --with-cudnn=<path_to_cudnn4>``` 
 
-   * ACML_PATH= path to ACML library installation (only if MATHLIB=acml)
 
-   * MKL_PATH= to MKL library installation (only if MATHLIB=mkl)
+Build with the make command 
 
-   * GDK_PATH= path to cuda gdk installation, such that
-$(GDK_PATH)/include/nvidia/gdk/nvml.h exists (defaults to /usr)
-
-   * BUILDTYPE= release (default) or debug
-
-   * MATHLIB= acml (default) or mkl
-
-   * CUDA_PATH= path to CUDA (if not specified, GPU will not be
-enabled)
-
-  * CUB_PATH= path to NVidia CUB installation, such that the
-file $(CUB_PATH)/cub/cub.cuh exists (defaults to /usr/local/cub-1.4.1)
-
-  * KALDI_PATH= Path to Kaldi (if not specified, Kaldi plugins will
-not be built)
-
-  * OPENCV_PATH= path to OpenCV 3.0.0 installation, such that the
-directory $(OPENCV_PATH) exists (defaults to /usr/local/opencv-3.0.0)
-
-Build the clean version using the following commands from the cntk folder
-
-    mkdir -p build/release && cd build/release && ../../configure --with-buildtype=release
-
-then
-
-    make -j all
-
-Note: If you make modifications to the code, please first disable the
+You can build and run simple demo with the Script/build-and-test command. Note: If you make modifications to the code, please first disable the
 insertion of TAB characters in your editor.
