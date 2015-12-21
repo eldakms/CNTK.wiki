@@ -5,12 +5,11 @@ There are three main tasks (or actions) that are supported by CNTK:
 * **Deploy** - Use a trained model, e.g. in your own solution, to classify new instances
 
 A brief overview for each of these tasks is given below and pointers to a more detailed description are provided.
-In addition there other tasks that CNTK supports such as editing existing models and writing node outputs to a file. An overview for those is provided on the [Advanced topics](Advanced topics overview) wiki page.
+In addition there other tasks that CNTK supports such as **edit** existing models and **write** node outputs to a file. An overview for those is provided on the [Advanced topics](Advanced topics overview) wiki page.
 
 ## Training a model using CNTK
 
-To train a model using CNTK you need to provide a configuration file as the first argument when calling the CNTK executable (see also [examples](Simple2d example) for a detailed walk through)
-`cntk configFile=myConfigFile`
+To train a model using CNTK you need to provide a configuration file as the first argument when calling the CNTK executable `cntk configFile=myConfigFile` (see also [examples](Simple2d example) for a detailed walk through) 
 The following snippet provides an overview of the contents of a configuration file.
 
     ModelDir = "../Models"
@@ -37,4 +36,8 @@ Finally, the line `command = "TIMIT_TrainNDL"` specifies which of the defined ta
 
 ## Evaluating a trained model
 
+TODO
+
 ## Using a trained model in your own solution
+
+TODO
