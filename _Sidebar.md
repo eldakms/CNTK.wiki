@@ -17,10 +17,14 @@
 * [[SGD block]]
 * [[Reader block]]
 * [[Test action]]
-* [[Write action]]
 
 **Data readers**
 * [[HTKMLF reader]]
 * [[LU sequence reader]]
 * [[UCI reader]]
+
+**Advanced topics**
+* [[Advanced topics overview]]
+* [[Write action]]
+* [[Edit action]]
 
