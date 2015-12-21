@@ -39,16 +39,16 @@ by the SGD block is used to train the model, and the [[UCIFastReader]] is used t
 
 The most frequently used configuration blocks are:
 * Network Builders
-* * SimpleNetworkBuilder: creates one of the predefined networks with limited customization.
-* * NDLNetworkBuilder: creates a network defined using the network description language (NDL). It provides full flexibility in designing your own network operations and structure.
+  * SimpleNetworkBuilder: creates one of the predefined networks with limited customization.
+  * NDLNetworkBuilder: creates a network defined using the network description language (NDL). It provides full flexibility in designing your own network operations and structure.
 * Learners
-** SGD : uses the stochastic gradient descent algorithm to train the model. It is the desired trainer for most applications.
+  * SGD : uses the stochastic gradient descent algorithm to train the model. It is the desired trainer for most applications.
 * Data Readers
-* * UCIFastReader: reads the text-based UCI format, which contains labels and features combined in one file.
-* * HTKMLFReader: reads the HTK/MLF format files, often used in speech recognition applications.
-* * BinaryReader: reads files in a CNTK binary format. It is also used by UCIFastReader to cache the dataset in a binary format for faster processing.
-* * LMSequenceReader: reads text-based files that contain word sequences, for predicting word sequences. This is often used in language modeling.
-* * LUSequenceReader: reads text-based files that contain word sequences and their labels. This is often used for language understanding.
+  * UCIFastReader: reads the text-based UCI format, which contains labels and features combined in one file.
+  * HTKMLFReader: reads the HTK/MLF format files, often used in speech recognition applications.
+  * BinaryReader: reads files in a CNTK binary format. It is also used by UCIFastReader to cache the dataset in a binary format for faster processing.
+  * LMSequenceReader: reads text-based files that contain word sequences, for predicting word sequences. This is often used in language modeling.
+  * LUSequenceReader: reads text-based files that contain word sequences and their labels. This is often used for language understanding.
 
 In the following subsections, we will describe CNTK configuration and the above blocks in detail.
 
