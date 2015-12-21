@@ -9,7 +9,7 @@ In addition there other tasks that CNTK supports such as **edit** existing model
 
 ## Training a model using CNTK
 
-To train a model using CNTK you need to provide a configuration file as the first argument when calling the CNTK executable `cntk configFile=myConfigFile` (see also [examples](Simple2d example) for a detailed walk through) 
+To train a model using CNTK you need to provide a configuration file as the first argument when calling the CNTK executable `cntk configFile=yourExp.config` (see also [examples](Simple2d example) for a detailed walk through) 
 The following snippet provides an overview of the contents of a configuration file.
 
     ModelDir = "../Models"
