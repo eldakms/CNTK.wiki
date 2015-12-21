@@ -18,7 +18,7 @@ To run CNTK you use a command line similar to `cntk configFile=yourExp.config` w
             maxEpochs = 50
         ]
     
-            reader = [
+        reader = [
             readerType = "UCIFastReader"
             file = "Data/mnist_train.txt"
             features = [
@@ -34,22 +34,23 @@ To run CNTK you use a command line similar to `cntk configFile=yourExp.config` w
         ]
     ]
 
-In this example, you can notice that all configuration values are specified as a name-value pair. A value can be a numeric, a string, a list, or even a block of configurations. The top-level configuration parameter `command` determines what command blocks are to be executed and in what order they are executed if more than one command block is specified. In this example, the `mnistTrain` command block will be executed. This command block specifies the action to execute, which is train in this case. There are often three parameter blocks associated with the train action: a network builder block, which specifies how to build a network from scratch and how to load a model from an existing model file, a learner block, which specifies what training algorithm to use, and a reader block, which specifies where and how to load features and labels. In this specific example, the NDL (network definition language) network builder indicated by the [[NDLNetworkBuilder]] block is used to define the network, the stochastic gradient descent learning algorithm as indicated
-by the SGD block is used to train the model, and the [[UCIFastReader]] is used to load the feature and labels from file in UCI format. Note that readers are implemented as separate DLLs, and the name of the reader is also the name of the DLL file that will be loaded to read data.
+In this example, you can notice that all configuration values are specified as a name-value pair. A value can be a numeric, a string, a list, or even a block of configurations. The top-level configuration parameter `command` determines what command blocks are to be executed and in what order they are executed if more than one command block is specified. In this example, the `mnistTrain` command block will be executed. This command block specifies the action to execute, which is `train` in this case. There are often three parameter blocks associated with the train action: a network builder block, which specifies how to build a network from scratch and how to load a model from an existing model file, a learner block, which specifies what training algorithm to use, and a reader block, which specifies where and how to load features and labels. 
+
+In this specific example, the NDL (network definition language) network builder indicated by the [[NDLNetworkBuilder]] block is used to define the network, the stochastic gradient descent learning algorithm as indicated
+by the [[SGD block]] is used to train the model, and the [[UCIFastReader]] is used to load the features and labels from files in UCI format. Note that readers are implemented as separate DLLs, and the name of the reader is also the name of the DLL file that will be loaded to read data.
 
 The most frequently used configuration blocks are:
 * Network Builders
-  * SimpleNetworkBuilder: creates one of the predefined networks with limited customization.
-  * NDLNetworkBuilder: creates a network defined using the network description language (NDL). It provides full flexibility in designing your own network operations and structure.
+  * [SimpleNetworkBuilder](Simple Network Builder) - creates one of the predefined networks with limited customization.
+  * [NDLNetworkBuilder](Network Definition Language) - creates a network defined using the network description language (NDL). It provides full flexibility in designing your own network operations and structure.
 * Learners
-  * SGD : uses the stochastic gradient descent algorithm to train the model. It is the desired trainer for most applications.
+  * [SGD](SGD block) - uses the stochastic gradient descent algorithm to train the model. It is the desired trainer for most applications.
 * Data Readers
-  * UCIFastReader: reads the text-based UCI format, which contains labels and features combined in one file.
-  * HTKMLFReader: reads the HTK/MLF format files, often used in speech recognition applications.
-  * BinaryReader: reads files in a CNTK binary format. It is also used by UCIFastReader to cache the dataset in a binary format for faster processing.
-  * LMSequenceReader: reads text-based files that contain word sequences, for predicting word sequences. This is often used in language modeling.
-  * LUSequenceReader: reads text-based files that contain word sequences and their labels. This is often used for language understanding.
+  * [UCIFastReader](Reader block) - reads the text-based UCI format, which contains labels and features combined in one file.
+  * [HTKMLFReader](Reader block) - reads the HTK/MLF format files, often used in speech recognition applications.
+  * [BinaryReader](Reader block) - reads files in a CNTK binary format. It is also used by UCIFastReader to cache the dataset in a binary format for faster processing.
+  * [LMSequenceReader](Reader block) - reads text-based files that contain word sequences, for predicting word sequences. This is often used in language modeling.
+  * [LUSequenceReader](Reader block) - reads text-based files that contain word sequences and their labels. This is often used for language understanding.
 
-In the following subsections, we will describe CNTK configuration and the above blocks in detail.
+In the following subsections, we will describe CNTK configuration and the above blocks in detail. You can also jump to the individual blocks using the links in the text above.
 
-**TODO: add list of links to subpages**
