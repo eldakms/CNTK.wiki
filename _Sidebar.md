@@ -1,6 +1,7 @@
 **Getting started**
 * [[Home]]
 * [[Setup CNTK on your machine]]
+* [[CNTK usage overview]]
 
 **Examples**
 * [[Examples overview]]
