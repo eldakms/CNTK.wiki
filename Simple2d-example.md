@@ -1,5 +1,3 @@
-# CNTK example: Simple2d 
-
 ## Overview
 
 |Data     |Two dimensional synthetic data

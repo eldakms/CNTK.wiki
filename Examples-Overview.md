@@ -1,5 +1,3 @@
-# CNTK Examples
-
 The 'Examples' folder contains demos and examples to get started with CNTK.
 The examples are structured by topic into Image, Speech, Text and Other.
 The individual folders contain on the first level at least one self-contained example.

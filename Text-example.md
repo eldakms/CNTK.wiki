@@ -1,5 +1,3 @@
-# CNTK example: Text 
-
 ## License
 
 Note: The data is not checked into the repository currently since a license is required for the penn treebank data.

@@ -1,5 +1,3 @@
-# CNTK example: MNIST 
-
 ## Overview
 
 |Data:     |The MNIST database (http://yann.lecun.com/exdb/mnist/) of handwritten digits.

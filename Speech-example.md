@@ -1,5 +1,3 @@
-# CNTK example: Speech AN4
-
 ## License
 
 Contents of this directory is a modified version of AN4 dataset pre-processed and optimized for CNTK end-to-end testing. 
