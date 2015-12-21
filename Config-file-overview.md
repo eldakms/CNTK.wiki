@@ -1,4 +1,4 @@
-To run CNTK you use a command line similar to `cntk configFile=yourExp.config` where yourExp.config is a CNTK configuration file, which typically contains several command blocks. A command block is a top level block of the configuration. Each command block must specify what action to be carried out with related information. To illustrate configuration and command blocks, we use a simple example below (taken from the [MNIST example](Image)).
+To run CNTK you use a command line similar to `cntk configFile=yourExp.config` where yourExp.config is a CNTK configuration file, which typically contains several command blocks. A command block is a top level block of the configuration. Each command block must specify what action to be carried out with related information. To illustrate configuration and command blocks, we use a simple example below (taken from the [MNIST example](Image example)).
 
     RootDir = ".."
     
@@ -18,10 +18,10 @@ To run CNTK you use a command line similar to `cntk configFile=yourExp.config` w
     
         SGD = [
             modelPath = "$ModelDir$/01_OneHidden_Model.dnn"
-            learningRatesPerMB = 0.001
-            minibatchSize = 32
             epochSize = 60000
-            maxEpochs = 50
+            minibatchSize = 32
+            learningRatesPerMB = 0.1
+            maxEpochs = 30
         ]
     
         reader = [
