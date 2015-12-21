@@ -1,17 +1,23 @@
-To run CNTK you use a command line similar to `cntk configFile=yourExp.config` where yourExp.config is a CNTK configuration file, which typically contains several command blocks. A command block is a top level block of the configuration. Each command block must specify what action to be carried out with related information. To illustrate configuration and command blocks, we use a simple example below.
+To run CNTK you use a command line similar to `cntk configFile=yourExp.config` where yourExp.config is a CNTK configuration file, which typically contains several command blocks. A command block is a top level block of the configuration. Each command block must specify what action to be carried out with related information. To illustrate configuration and command blocks, we use a simple example below (taken from the [MNIST example](Image)).
 
+    RootDir = ".."
+    
+    ConfigDir = "$RootDir$/Config"
+    DataDir = "$RootDir$/Data"
+    OutputDir = "$RootDir$/Output"
+    ModelDir = "$OutputDir$/Models"
+    
     command = "mnistTrain"
     
     mnistTrain = [
         action = "train"
     
         NDLNetworkBuilder = [
-            networkDescription = "sample.ndl"
-            run = "ndlMacroUse"
+            networkDescription = "$ConfigDir$/01_OneHidden.ndl"
         ]
     
         SGD = [
-            modelPath = "Models/mnist.cn"
+            modelPath = "$ModelDir$/01_OneHidden_Model.dnn"
             learningRatesPerMB = 0.001
             minibatchSize = 32
             epochSize = 60000
@@ -20,7 +26,7 @@ To run CNTK you use a command line similar to `cntk configFile=yourExp.config` w
     
         reader = [
             readerType = "UCIFastReader"
-            file = "Data/mnist_train.txt"
+            file = "$DataDir$/mnist_train.txt"
             features = [
                 dim = 784
                 start = 1
@@ -29,12 +35,14 @@ To run CNTK you use a command line similar to `cntk configFile=yourExp.config` w
                 dim = 1
                 start = 0
                 labelDim = 10
-                labelMappingFile = "Data/mnistlabels.txt"
+                labelMappingFile = "$DataDir$/mnistlabels.txt"
             ]
         ]
     ]
 
-In this example, you can notice that all configuration values are specified as a name-value pair. A value can be a numeric, a string, a list, or even a block of configurations. The top-level configuration parameter `command` determines what command blocks are to be executed and in what order they are executed if more than one command block is specified. In this example, the `mnistTrain` command block will be executed. This command block specifies the action to execute, which is `train` in this case. There are often three parameter blocks associated with the train action: a network builder block, which specifies how to build a network from scratch and how to load a model from an existing model file, a learner block, which specifies what training algorithm to use, and a reader block, which specifies where and how to load features and labels. 
+In this example, you can notice that all configuration values are specified as a name-value pair. A value can be a numeric, a string, a list, or even a block of configurations. You can specify variables, such as `DataDir` in this example, and refer back to them later in the script by using the notation `$DataDir$`.
+
+The top-level configuration parameter `command` determines what command blocks are to be executed and in what order they are executed if more than one command block is specified. In this example, the `mnistTrain` command block will be executed. This command block specifies the action to execute, which is `train` in this case. There are often three parameter blocks associated with the train action: a network builder block, which specifies how to build a network from scratch and how to load a model from an existing model file, a learner block, which specifies what training algorithm to use, and a reader block, which specifies where and how to load features and labels. 
 
 In this specific example, the NDL (network definition language) network builder indicated by the [[NDLNetworkBuilder]] block is used to define the network, the stochastic gradient descent learning algorithm as indicated
 by the [[SGD block]] is used to train the model, and the [[UCIFastReader]] is used to load the features and labels from files in UCI format. Note that readers are implemented as separate DLLs, and the name of the reader is also the name of the DLL file that will be loaded to read data.
