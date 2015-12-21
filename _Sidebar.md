@@ -32,6 +32,8 @@
 
 **Advanced topics**
 * [[Advanced topics overview]]
-* [[Write action]]
-* [[Edit action]]
+* [[Top-level commands]]
+* [[Plot command]]
+* [[ConvertDBN command]]
+* [[Command line parsing rules]]
 
