@@ -2,19 +2,19 @@
 
 ## Overview
 
-|Title |Simple2d |
-|:--------|:---|
-Data     |Two dimensional synthetic data
-Purpose  |Showcase how to train a simple CNTK network (CPU and GPU) and how to use it for scoring (decoding)
-Network  |SimpleNetworkBuilder, 2 hidden layers with 50 sigmoid nodes each, cross entropy with softmax
-Training |Stochastic gradient descent with momentum
-Comments |There are two config files: Simple.config uses a single CPU or GPU, Multigpu.config uses data-parallel SGD for training on multiple GPUs
+|Data     |Two dimensional synthetic data
+|:--------|:---
+|Purpose  |Showcase how to train a simple CNTK network (CPU and GPU) and how to use it for scoring (decoding)
+|Network  |SimpleNetworkBuilder, 2 hidden layers with 50 sigmoid nodes each, cross entropy with softmax
+|Training |Stochastic gradient descent with momentum
+|Comments |There are two config files: Simple.config uses a single CPU or GPU, Multigpu.config uses data-parallel SGD for training on multiple GPUs
+|Folder   | Examples/Other/Simple2d
 
 ## Running the example
 
 ### Getting the data
 
-The data for this example is already contained in the folder Demos/Simple2d/Data/.
+The data for this example is already contained in the folder Simple2d/Data/.
 
 ### Setup
 
@@ -30,22 +30,22 @@ or prefix the call to the cntk executable with the corresponding folder.
 
 ### Run
 
-Run the example from the Demos/Simple2d/Data folder using:
+Run the example from the Simple2d/Data folder using:
 
 `cntk configFile=../Config/Simple.config`
 
 or run from any folder and specify the Data folder as the `currentDirectory`, 
-e.g. running from the Demos/Simple2d folder using:
+e.g. running from the Simple2d folder using:
 
 `cntk configFile=Config/Simple.config currentDirectory=Data`
 
-The output folder will be created inside Demos/Simple2d/.
+The output folder will be created inside Simple2d/.
 
 ## Details
 
 ### Config files
 
-The config files define a `RootDir` variable and several other variables for directories. 
+The config files define a `RootDir` variable and sevearal other variables for directories. 
 The `ConfigDir` and `ModelDir` variables define the folders for additional config files and for model files. 
 These variables will be overwritten when running on the Philly cluster. 
 __It is therefore recommended to generally use `ConfigDir` and `ModelDir` in all config files.__ 
@@ -69,14 +69,15 @@ training and test data as well as the plots that are provided in the folder.
 The data is synthetic 2d data representing two classes that are separated by a sinusoidal boundary. 
 SimpleDemoDataReference.png shows a plot of the training data.
 
-![training data plot](https://github.com/Microsoft/CNTK-Docu-Private/blob/master/Demos/Simple2d/AdditionalFiles/SimpleDemoDataReference.png)
-
 ## Using a trained model
 
-The Test (e.g. Simple_Demo_Test) and the Output (e.g. Simple_Demo_Output) commands 
-specified in the config files use the trained model to compute labels for data specified in the SimpleDataTest.txt file. 
-The Test command computes prediction error, cross entropy and perplexity for the test set and outputs them to the console. 
-The Output command writes for each test instance the likelihood per label to a file `outputPath = $OutputDir$/SimpleOutput`. 
-To use the Output command either set `command=Simple_Demo_Output` in the config file or add it to the command line.
-The model that is used to compute the labels in these commands is defined 
-in the modelPath variable at the beginning of the file `modelPath=$modelDir$/simple.dnn`.
+The Test (Simple_Demo_Test) and the Output (Simple_Demo_Output) commands 
+specified in the config files use the trained model to compute labels for data 
+specified in the SimpleDataTest.txt file. The Test command computes prediction 
+error, cross entropy and perplexity for the test set and outputs them to the 
+console. The Output command writes for each test instance the likelihood per 
+label to a file `outputPath = $OutputDir$/SimpleOutput`. 
+To use the Output command either set `command=Simple_Demo_Output` in the config 
+file or add it to the command line. The model that is used to compute the labels 
+in these commands is defined in the modelPath variable at the beginning of the 
+file `modelPath=$modelDir$/simple.dnn`.

@@ -6,19 +6,20 @@ Note: The data is not checked into the repository currently since a license is r
 
 ## Overview
 
-|Title |Text |
-|:--------|:---|
-Data:     |The Penn Treebank Project (https://www.cis.upenn.edu/~treebank/) annotates naturally-occurring text for linguistic structure .
-Purpose:  |Showcase how to train a recurrent network for text data.
-Network:  |SimpleNetworkBuilder for recurrent network with two hidden layers.
-Training: |Stochastic gradient descent with adjusted learning rate.
-Comments: |The provided configuration file performs class based RNN training.
+|Data      |The Penn Treebank Project (https://www.cis.upenn.edu/~treebank/) annotates naturally-occuring text for linguistic structure .
+|:---------|:---|
+|Purpose   |Showcase how to train a recurrent network for text data.
+|Network   |SimpleNetworkBuilder for recurrent network with two hidden layers.
+|Training  |Stochastic gradient descent with adjusted learning rate.
+|Comments  |The provided configuration file performs class based RNN training.
+|Folder    | Examples/Text/PennTreebank
 
 ## Running the example
 
 ### Getting the data
 
-Note: The data is not checked into the repository currently since a license is required for the penn treebank data.
+The data is not checked into the repository currently since a license is required for the penn treebank data.
+Please visit https://www.cis.upenn.edu/~treebank/
 
 ### Setup
 
@@ -34,22 +35,22 @@ or prefix the call to the cntk executable with the corresponding folder.
 
 ### Run
 
-Run the example from the Demos/Text/Data folder using:
+Run the example from the Text/Data folder using:
 
 `cntk configFile=../Config/rnn.config`
 
 or run from any folder and specify the Data folder as the `currentDirectory`, 
-e.g. running from the Demos/Text folder using:
+e.g. running from the Text folder using:
 
 `cntk configFile=Config/rnn.config currentDirectory=Data`
 
-The output folder will be created inside Demos/Text/.
+The output folder will be created inside Text/.
 
 ## Details
 
 ### Config files
 
-The config files define a `RootDir` variable and several other variables for directories. 
+The config files define a `RootDir` variable and sevearal other variables for directories. 
 The `ConfigDir` and `ModelDir` variables define the folders for additional config files and for model files. 
 These variables will be overwritten when running on the Philly cluster. 
 __It is therefore recommended to generally use `ConfigDir` and `ModelDir` in all config files.__ 
@@ -59,7 +60,7 @@ The configuration contains three commands.
 The first writes the word and class information as three separate files into the data directory.
 The training command uses the SimpleNetworkBuilder to build a recurrent network 
 using `rnnType = CLASSLSTM` and the LMSequenceReader.
-The test command evaluates the trained network against the specified `testFile`.
+The test command evalutes the trained network agains the specified `testFile`.
 
 The trained models for each epoch are stored in the output models folder. 
 
