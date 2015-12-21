@@ -10,7 +10,7 @@
 * [Image](Image example)
 * [Text](Text example)
 
-**Defining networks**
+**Configuring CNTK**
 * [[Config file overview]]
 * [[Simple Network Builder]]
 * [[NDL Network Builder]]
