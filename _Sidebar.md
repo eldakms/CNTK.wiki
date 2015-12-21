@@ -13,15 +13,22 @@
 **Defining networks**
 * [[Config file overview]]
 * [[Simple Network Builder]]
-* [[Network Defintion Language (NDL)]]
+* [[NDL Network Builder]]
 * [[SGD block]]
 * [[Reader block]]
-* [[Test action]]
+* [[Train, Test, Eval]]
+* [[Top-level configurations]]
+
+**Network Definition Language (NDL)**
+* [[Basic concepts]]
+* [[Macros]]
+* [[Model Editing Language (MEL)]]
 
 **Data readers**
-* [[HTKMLF reader]]
+* [[UCI Fast Reader]]
+* [[HTKMLF Reader]]
+* [[LM sequence reader]]
 * [[LU sequence reader]]
-* [[UCI reader]]
 
 **Advanced topics**
 * [[Advanced topics overview]]
