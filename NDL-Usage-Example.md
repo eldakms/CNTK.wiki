@@ -44,6 +44,12 @@ W0=Parameter(HDim, SDim)
 ```
 These lines setup the parameters that will be trained. ```W0``` is the weight matrix and ```B0``` is the bias matrix. Parameters are matrices, and have two dimension parameters. If only one dimension is given the other dimension is assumed to be a ‘1’. By default Parameters are initialized with uniform random numbers, but other options exist (see NDL Function definitions !!!)
 ### Inputs
+*Inputs* into the network are defined by the sample data and the labels associated with the samples:
+```
+features=Input(SDim)
+labels=Input(LDim)
+```
+The ```features``` input will have the dimensions of the sample data, and the ```labels``` input will have the dimensions of the labels. The variable names are chosen for convenience and generally could be any valid variable name.    
 ### Computation
 ### Top Layer
 ### Back Propagation
