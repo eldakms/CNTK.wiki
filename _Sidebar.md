@@ -21,6 +21,7 @@
 
 **Network Definition Language (NDL)**
 * [[Basic concepts]]
+* [[NDL Usage Example]]
 * [[Macros]]
 * [[Model Editing Language (MEL)]]
 
