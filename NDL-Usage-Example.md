@@ -1,6 +1,6 @@
 # Network Description Language (NDL) Usage Example
 This section provides an example showing how to use NDL.  
-See also [NDL Reference](https://github.com/Microsoft/CNTK-Docu-Private/wiki/NDL-Programming-Reference/)
+See also [NDL Reference](./NDL-Programming-Reference/)
 
 ## Example of Network Definition
 Below is a simple Neural Network that consist of two layers.
