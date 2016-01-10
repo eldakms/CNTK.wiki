@@ -34,8 +34,15 @@ SDim=784
 HDim=256  
 LDim=10  
 ```
-Here the variables are set to scalar numeric values and are used as [parameters](./NDL-Usage-Example#parameters) in the NDL Functions. These values are the dimensions of the data samples, hidden layers, and labels used in training. This particular setup is for the [MNIST dataset](http://yann.lecun.com/exdb/mnist/), which is a collection of images that contain 784 pixels each. Each image is a handwritten digit (0-9), so there are 10 possible labels that can be applied to each image. The hidden matrix dimension is determined by the user depending on his/her needs.
+Here the *variables* are set to scalar numeric values and are used as [parameters](./NDL-Usage-Example#parameters) in the NDL Functions. These values are the dimensions of the data samples, hidden layers, and labels used in training. This particular setup is for the [MNIST dataset](http://yann.lecun.com/exdb/mnist/), which is a collection of images that contain 784 pixels each. Each image is a handwritten digit (0-9), so there are 10 possible labels that can be applied to each image. The hidden matrix dimension is determined by the user depending on his/her needs.
+
 ### Parameters
+*Parameters* are matrices that constitute the learned model upon completion of training. The model parameter matrices are used to modify the sample data into the desired output data and are updated as a part of the learning process. The example network above contains the following parameters:
+```
+B0=Parameter(HDim)  
+W0=Parameter(HDim, SDim)
+```
+These lines setup the parameters that will be trained. ```W0``` is the weight matrix and ```B0``` is the bias matrix. Parameters are matrices, and have two dimension parameters. If only one dimension is given the other dimension is assumed to be a ‘1’. By default Parameters are initialized with uniform random numbers, but other options exist (see NDL Function definitions !!!)
 ### Inputs
 ### Computation
 ### Top Layer
