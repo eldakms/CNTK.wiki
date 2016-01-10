@@ -4,7 +4,7 @@ See also [NDL Reference](https://github.com/Microsoft/CNTK-Docu-Private/wiki/NDL
 
 ## Example of Network Definition
 Below is a simple Neural Network that consist of two layers.
-
+```
 SDim=784  
 HDim=256  
 LDim=10  
@@ -25,4 +25,13 @@ FeatureNodes=(features)
 LabelNodes=(labels)  
 CriteriaNodes=(CrossEntropy)  
 EvalNodes=(ErrPredict)  
-OutputNodes=(Plus2)  
+OutputNodes=(Plus2)
+```  
+### Variables
+Variable names can be any alphanumeric string (starting with a letter) and are case-insensitive. The network definition above starts from:
+```
+SDim=784  
+HDim=256  
+LDim=10  
+```
+Here the variables are set to scalar numeric values and are used as parameters in the NDL Functions. These values are the dimensions of the data samples, hidden layers, and labels used in training. This particular setup is for the MNIST dataset, which is a collection of images that contain 784 pixels each. Each image is a handwritten digit (0-9), so there are 10 possible labels that can be applied to each image. The hidden matrix dimension is determined by the user depending on his/her needs.
