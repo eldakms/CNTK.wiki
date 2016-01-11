@@ -1,0 +1,3 @@
+# Network Description Language (NDL) Macros
+
+You can create a network using the syntax shown in the [NDL Usage Example](./NDL-Usage-Example), it can get wordy when creating deep neural networks with many layers. To alleviate this problem, common definitions can be combined into Macros. Macros can be defined as nested calls on a single line, or can be in a more function like syntax as can be seen in the following examples:
