@@ -30,20 +30,15 @@ Updates -> Updates -> Product Updates -> Visual Studio 2013 Update 5
 
 ### CUDA
 
-Install CUDA 7.0 from
+Install CUDA 7.0 from the <a href="https://developer.nvidia.com/cuda-toolkit-70" target="_blank">Nvidia website</a>.
 
-    https://developer.nvidia.com/cuda-toolkit-70
-
-and NVidia CUB from
-
-    https://github.com/NVlabs/cub/archive/1.4.1.zip
-
+and NVidia CUB from <a href="https://github.com/NVlabs/cub/archive/1.4.1.zip" target="_blank">GitHub</a> 
 by unzipping the archive and setting environment variable CUB_PATH to the location, e.g.:
 
     CUB_PATH=c:\src\cub-1.4.1
 
 Install cuDNN to enable fast convolutional networks (this is optional): 
-Download Windows version of cuDNN v4 from NVIDIA website: https://developer.nvidia.com/cudnn (the site requires registration which is free). Unzip the file to a folder, e.g. c:\NVIDIA\cudnn-4.0. Set environment variable CUDNN_PATH to the cuDNN cuda directory, for example:
+Download Windows version of cuDNN v4 from the <a href="https://developer.nvidia.com/cudnn" target="_blank">NVIDIA website</a> (the site requires registration which is free). Unzip the file to a folder, e.g. c:\NVIDIA\cudnn-4.0. Set environment variable CUDNN_PATH to the cuDNN cuda directory, for example:
 
     CUDNN_PATH=C:\NVIDIA\cudnn-4.0\cuda 
 
@@ -52,7 +47,7 @@ Restart Visual Studio and rebuild the CNTK solution.
 
 ### Boost
 
-We are using the BOOST library (http://www.boost.org/) for unit tests. We are probably going to incorporate the BOOST library into CNTK code in the future We are currently using BOOST 1.59. Download and install boost version 1.59 (you need msvc-12.0 binaries) from here: http://sourceforge.net/projects/boost/files/boost-binaries/1.59.0/boost_1_59_0-msvc-12.0-64.exe/download 
+We are using the BOOST library (http://www.boost.org/) for unit tests. We are probably going to incorporate the BOOST library into CNTK code in the future We are currently using BOOST 1.59. Download and install boost version 1.59 (you need msvc-12.0 binaries) from <a href="http://sourceforge.net/projects/boost/files/boost-binaries/1.59.0/boost_1_59_0-msvc-12.0-64.exe/download" target="_blank">Sourceforge</a>.
 
 Set the environment variable BOOST_INCLUDE PATH to your boost installation, e.g.:
 
@@ -62,14 +57,12 @@ Set the environment variable BOOST_LIB_PATH to the boost libraries, e.g.:
 
     BOOST_LIB_PATH=c:\local\boost_1_59_0\lib64-msvc-12.0
 
-To integrate BOOST into the Visual Studio test framework you can install a runner for BOOST tests in VS from here: https://visualstudiogallery.msdn.microsoft.com/5f4ae1bd-b769-410e-8238-fb30beda987f 
+To integrate BOOST into the Visual Studio test framework you can install a runner for BOOST tests in VS from the <a href="https://visualstudiogallery.msdn.microsoft.com/5f4ae1bd-b769-410e-8238-fb30beda987f" target="_blank">VisualStudio Gallery</a>.
 
 ### ACML
 
 Install ACML 5.3.1 or above (make sure to pick the ifort64_mp variant, e.g.,
-acml5.3.1-ifort64.exe) from
-
-    http://developer.amd.com/tools/cpu-development/amd-core-math-library-acml/acml-downloads-resources/
+acml5.3.1-ifort64.exe) from the <a href="http://developer.amd.com/tools/cpu-development/amd-core-math-library-acml/acml-downloads-resources/" target="_blank">AMD website</a>.
 
 Set the environment variable ACML_PATH, to the folder you installed the library to, e.g.
 
@@ -81,25 +74,19 @@ the ACML library.
 
 ### MKL
 
-An alternative to the ACML library are the Intel MKL libraries. 
-
-    https://software.intel.com/en-us/intel-math-kernel-library-evaluation-options
+An alternative to the ACML library are the <a href="https://software.intel.com/en-us/intel-math-kernel-library-evaluation-options" target="_blank">Intel MKL libraries</a>.
 
 To use MKL you have to define USE_MKL in the CNTKMath project. MKL is faster and more
 reliable on Intel chips, but it might requires a license.
 
 ### MS-MPI
 
-Install the latest Microsoft MS-MPI SDK and runtime from
-
-    https://msdn.microsoft.com/en-us/library/bb524831(v=vs.85).aspx
+Install the latest Microsoft MS-MPI SDK and runtime from <a href="https://msdn.microsoft.com/en-us/library/bb524831(v=vs.85).aspx" target="_blank">Microsoft Developer Network</a>.
 
 ### OpenCV
 
 If you want to use ImageReader, install OpenCV v3.0.0. Download and
-install OpenCV v3.0.0 for Windows from
-
-    http://opencv.org/downloads.html
+install OpenCV v3.0.0 for Windows from <a href="http://opencv.org/downloads.html" target="_blank">OpenCV-Org</a>.
 
 Set environment variable OPENCV_PATH to the OpenCV build folder, e.g.
 
