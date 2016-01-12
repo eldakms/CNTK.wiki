@@ -67,9 +67,7 @@ To integrate BOOST into the Visual Studio test framework you can install a runne
 ### ACML
 
 Install ACML 5.3.1 or above (make sure to pick the ifort64_mp variant, e.g.,
-acml5.3.1-ifort64.exe) from
-
-    http://developer.amd.com/tools/cpu-development/amd-core-math-library-acml/acml-downloads-resources/
+acml5.3.1-ifort64.exe) from the [AMD website](http://developer.amd.com/tools/cpu-development/amd-core-math-library-acml/acml-downloads-resources/)
 
 Set the environment variable ACML_PATH, to the folder you installed the library to, e.g.
 
