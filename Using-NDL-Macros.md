@@ -54,3 +54,8 @@ SMBFF(x,r,c, labels)
 	SM = CrossEntropyWithSoftmax(labels, F)
 }
 ```
+
+## Using Macros
+The example below uses all the Macros defined in [Examples](./NDL-Macros#Examples) section. It performs a network definition equivalent to the network presented in [NDL Usage Example](./NDL-Usage-Example) but using macros.
+
+Note how to manage the access to Macro variables. ```ErrorPrediction()``` needs to access the result of the ```FeedForward``` result before the CrossEntropyWithSoftmax() is applied to it. However the needed variable is local to the macro, but can still be accessed via “dot” syntax. The return value of the macro was CE, so to access the local F variable defined in the macro itself, CE.F can be used.  In the single line version of macros, there are no user defined variable names, so this feature cannot be used.
