@@ -30,14 +30,9 @@ Updates -> Updates -> Product Updates -> Visual Studio 2013 Update 5
 
 ### CUDA
 
-Install CUDA 7.0 from
+Install CUDA 7.0 from the <a href="https://developer.nvidia.com/cuda-toolkit-70" target="_blank">Nvidia website</a>.
 
-    https://developer.nvidia.com/cuda-toolkit-70
-
-and NVidia CUB from
-
-    https://github.com/NVlabs/cub/archive/1.4.1.zip
-
+and NVidia CUB from <a href="https://github.com/NVlabs/cub/archive/1.4.1.zip" target="_blank">GitHub</a> 
 by unzipping the archive and setting environment variable CUB_PATH to the location, e.g.:
 
     CUB_PATH=c:\src\cub-1.4.1
@@ -52,7 +47,7 @@ Restart Visual Studio and rebuild the CNTK solution.
 
 ### Boost
 
-We are using the BOOST library (http://www.boost.org/) for unit tests. We are probably going to incorporate the BOOST library into CNTK code in the future We are currently using BOOST 1.59. Download and install boost version 1.59 (you need msvc-12.0 binaries) from here: http://sourceforge.net/projects/boost/files/boost-binaries/1.59.0/boost_1_59_0-msvc-12.0-64.exe/download 
+We are using the BOOST library (http://www.boost.org/) for unit tests. We are probably going to incorporate the BOOST library into CNTK code in the future We are currently using BOOST 1.59. Download and install boost version 1.59 (you need msvc-12.0 binaries) from here <a href="http://sourceforge.net/projects/boost/files/boost-binaries/1.59.0/boost_1_59_0-msvc-12.0-64.exe/download" target="_blank">Sourceforge</a>.
 
 Set the environment variable BOOST_INCLUDE PATH to your boost installation, e.g.:
 
@@ -79,7 +74,7 @@ the ACML library.
 
 ### MKL
 
-An alternative to the ACML library are the Intel [MKL libraries](https://software.intel.com/en-us/intel-math-kernel-library-evaluation-options).
+An alternative to the ACML library are the <a href="https://software.intel.com/en-us/intel-math-kernel-library-evaluation-options" target="_blank">Intel MKL libraries</a>.
 
 To use MKL you have to define USE_MKL in the CNTKMath project. MKL is faster and more
 reliable on Intel chips, but it might requires a license.
