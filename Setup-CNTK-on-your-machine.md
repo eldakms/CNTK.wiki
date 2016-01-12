@@ -79,25 +79,19 @@ the ACML library.
 
 ### MKL
 
-An alternative to the ACML library are the Intel MKL libraries. 
-
-    https://software.intel.com/en-us/intel-math-kernel-library-evaluation-options
+An alternative to the ACML library are the Intel [MKL libraries](https://software.intel.com/en-us/intel-math-kernel-library-evaluation-options).
 
 To use MKL you have to define USE_MKL in the CNTKMath project. MKL is faster and more
 reliable on Intel chips, but it might requires a license.
 
 ### MS-MPI
 
-Install the latest Microsoft MS-MPI SDK and runtime from
-
-    https://msdn.microsoft.com/en-us/library/bb524831(v=vs.85).aspx
+Install the latest Microsoft MS-MPI SDK and runtime from [MSDN](https://msdn.microsoft.com/en-us/library/bb524831(v=vs.85).aspx).
 
 ### OpenCV
 
 If you want to use ImageReader, install OpenCV v3.0.0. Download and
-install OpenCV v3.0.0 for Windows from
-
-    http://opencv.org/downloads.html
+install OpenCV v3.0.0 for Windows from [OpenCV-Org](http://opencv.org/downloads.html).
 
 Set environment variable OPENCV_PATH to the OpenCV build folder, e.g.
 
