@@ -21,9 +21,15 @@
 
 **Network Definition Language (NDL)**
 * [[NDL Basic concepts]]
-* [[NDL Usage Example]]
-* [[NDL Macros]]
+  * [[NDL Usage Example]]
 * [[NDL Programming Reference]]
+  * [[NDL Variables]]
+  * [[NDL Functions]]
+    * [[NDL Functions Reference]]
+  * [[NDL Macros]]
+    * [[Using NDL Macros]]
+  * [[NDL Optional Parameters]]
+  * [[NDL Special Nodes]]
 * [[Model Editing Language (MEL)]]
 
 **Data readers**
@@ -38,4 +44,3 @@
 * [[Plot command]]
 * [[ConvertDBN command]]
 * [[Command line parsing rules]]
-
