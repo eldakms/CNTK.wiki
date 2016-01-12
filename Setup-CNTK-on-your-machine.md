@@ -43,7 +43,7 @@ by unzipping the archive and setting environment variable CUB_PATH to the locati
     CUB_PATH=c:\src\cub-1.4.1
 
 Install cuDNN to enable fast convolutional networks (this is optional): 
-Download Windows version of cuDNN v4 from NVIDIA website: https://developer.nvidia.com/cudnn (the site requires registration which is free). Unzip the file to a folder, e.g. c:\NVIDIA\cudnn-4.0. Set environment variable CUDNN_PATH to the cuDNN cuda directory, for example:
+Download Windows version of cuDNN v4 from the [NVIDIA website](https://developer.nvidia.com/cudnn){:target="_blank"} (the site requires registration which is free). Unzip the file to a folder, e.g. c:\NVIDIA\cudnn-4.0. Set environment variable CUDNN_PATH to the cuDNN cuda directory, for example:
 
     CUDNN_PATH=C:\NVIDIA\cudnn-4.0\cuda 
 
