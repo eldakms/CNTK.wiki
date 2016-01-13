@@ -18,7 +18,7 @@ FF(X1, W1, B1)
     FF=Plus(T, B1);
 }
 ```
-In this case intermediate variables, which are local to the Macro, can be accessed from the outside using the [dot syntax for variables](./NDL-Variables.md#variable-names-with-dots). 
+In this case intermediate variables, which are local to the Macro, can be accessed from the outside using the [dot syntax for variables](./NDL-Variables#variable-names-with-dots). 
 
 ----------
 See additional information about Macros and their usage in  
