@@ -47,3 +47,4 @@
 
 **Licenses**
 * [[CNTK-License]]
+* [CNTK 1bit-SGD License](https://github.com/Microsoft/CNTK-1bit-SGD/blob/master/LICENSE.md)
