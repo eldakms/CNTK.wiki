@@ -46,5 +46,5 @@
 * [[Command line parsing rules]]
 
 **Licenses**
-* [[CNTK-License]]
+* [CNTK License](../blob/master/LICENSE.md)
 * [CNTK 1bit-SGD License](https://github.com/Microsoft/CNTK-1bit-SGD/blob/master/LICENSE.md)
