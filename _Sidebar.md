@@ -44,3 +44,6 @@
 * [[Plot command]]
 * [[ConvertDBN command]]
 * [[Command line parsing rules]]
+
+**Licenses**
+* [[CNTK-License]]
