@@ -1,6 +1,7 @@
 **Getting started**
 * [[Home]]
 * [[Setup CNTK on your machine]]
+  * [[Enabling 1bit SGD]]
 * [[CNTK usage overview]]
 
 **Examples**
