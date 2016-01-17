@@ -17,4 +17,4 @@ Please follow the procedure below to enable 1bit-SGD on your system:
 
 ### Making aware of Licensing Differences
 
-Please ensure you understand that 1bit-SGD is licensed under a different license than the rest of CNTK (see [License difference between CNTK and 1bit-SGD](./Enabling-1bit-SGD#License difference-between-CNTK-and-1bit-SGD))
+Please ensure you understand that 1bit-SGD is licensed under a different license than the rest of CNTK (see [License difference between CNTK and 1bit-SGD](./Enabling-1bit-SGD#License-difference-between-CNTK-and-1bit-SGD))
