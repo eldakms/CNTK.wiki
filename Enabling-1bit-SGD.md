@@ -17,4 +17,36 @@ Please follow the procedure below to enable 1bit-SGD on your system:
 
 ### Making aware of Licensing Differences
 
-Please ensure you understand that 1bit-SGD is licensed under a different license than the rest of CNTK (see [License difference between CNTK and 1bit-SGD](./Enabling-1bit-SGD#license-difference-between-cntk-and-1bit-sgd))
+Please ensure you understand that 1bit-SGD is licensed under a different license than the rest of CNTK (see [License difference between CNTK and 1bit-SGD](./Enabling-1bit-SGD#license-difference-between-cntk-and-1bit-sgd)).
+
+### Set up prerequisites
+
+Ensure you set up all required software prerequisites as described in the [main installation section](./Setup-CNTK-on-your-machine). You may skip the part of getting the CNTK code - this will be covered in the next section.
+
+### Getting 1bit-SGD source code (together with or in addition to the main CNTK code)
+
+1bit-SGD source code is stored in a separate GitHub.com repository which is set as a submodule to the main CNTK repository. To get compelete CNTK source code with 1bit-SGD on your machine you need to clone CNTK repository using *git recursive clone*:
+```
+git clone --recursive https://github.com/Microsoft/CNTK/
+```
+
+You will find 1bit-SGD code in ```Source/1BitSGD``` directory of the CNTK repository.
+
+Alternately if you already have a working copy of CNTK repository and would like to expand it with 1bit-SGD perform the following set of commands:
+
+* CD to to the root of CNTK repository on your machine, e.g. ```cd /usr/cntk-user/git/repos/CNTK``` or ```cd c:\code\git\repos\CNTK```
+* Execute ```git submodule update --init --recursive```
+
+### Building CNTK binaries with 1bit-SGD functionality
+
+Having 1bit-SGD code on your machine does not automatically mean you have 1bit-SGD functionality in your binaries. To invoke the build with 1bit-SGD perform the following:
+
+#### Windows
+
+Add the Environment Variable ```CNTK_ENABLE_1BitSGD``` and set its value to ```true```.
+
+#### Linux
+
+Pass the option ```--1bitsgd=yes``` to the ```configure``` command
+
+Then perform the build as usual.
