@@ -29,13 +29,9 @@ Download NVidia CUB from <a href="https://github.com/NVlabs/cub/archive/1.4.1.zi
 
     CUB_PATH=c:\src\cub-1.4.1
 
-Install cuDNN to enable fast convolutional networks (this is optional): 
-Download Windows version of cuDNN v4 from the <a href="https://developer.nvidia.com/cudnn" target="_blank">NVIDIA website</a> (the site requires registration which is free). Unzip the file to a folder, e.g. c:\NVIDIA\cudnn-4.0. Set environment variable CUDNN_PATH to the cuDNN cuda directory, for example:
+Install cuDNN by downloading the Windows version of cuDNN v4 from the <a href="https://developer.nvidia.com/cudnn" target="_blank">NVIDIA website</a> (the site requires a free registration). Unzip the file to a folder, e.g. c:\NVIDIA\cudnn-4.0 and set environment variable CUDNN_PATH to the cuDNN cuda directory, for example:
 
-    CUDNN_PATH=C:\NVIDIA\cudnn-4.0\cuda 
-
-Restart Visual Studio and rebuild the CNTK solution. 
-
+    CUDNN_PATH=C:\NVIDIA\cudnn-4.0\cuda
 
 ### Boost
 
