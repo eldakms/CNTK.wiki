@@ -69,7 +69,7 @@ reliable on Intel chips, but it might requires a license.
 
 ### MS-MPI
 
-Install the latest Microsoft MS-MPI SDK and runtime from <a href="https://msdn.microsoft.com/en-us/library/bb524831(v=vs.85).aspx" target="_blank">Microsoft Developer Network</a>.
+Install the latest Microsoft MS-MPI SDK (version 7 or later) and runtime from <a href="https://msdn.microsoft.com/en-us/library/bb524831(v=vs.85).aspx" target="_blank">Microsoft Developer Network</a>.
 
 ### OpenCV
 
