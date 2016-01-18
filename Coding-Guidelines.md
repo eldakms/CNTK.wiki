@@ -52,9 +52,7 @@ Member initializer lists and base class lists that contain more than one class s
 line. This makes it very easy to spot errors.
 
 ```
-namespace Microsoft {
-namespace MSR {
-namespace CNTK {
+namespace Microsoft { namespace MSR { namespace CNTK {
 
 Matrix ImplodeSelf(int x);
 int ConfuseUs(float y);
