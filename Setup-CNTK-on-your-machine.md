@@ -21,9 +21,12 @@ Install CUDA 7.0 from the <a href="https://developer.nvidia.com/cuda-toolkit-70"
 
     https://developer.nvidia.com/cuda-toolkit-70
 
-Download NVidia CUB from <a href="https://github.com/NVlabs/cub/archive/1.4.1.zip" target="_blank">GitHub</a> and unzip the archive in a directory on your local disk, set the environment variable CUB_PATH to the location.
+Download NVidia CUB from <a href="https://github.com/NVlabs/cub/archive/1.4.1.zip" target="_blank">GitHub</a> ...
 
     https://github.com/NVlabs/cub/archive/1.4.1.zip
+
+... and unzip the archive into a directory on your local disk, set the environment variable CUB_PATH to that location:
+
     CUB_PATH=c:\src\cub-1.4.1
 
 Install cuDNN to enable fast convolutional networks (this is optional): 
