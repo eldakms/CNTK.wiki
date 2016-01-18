@@ -3,21 +3,11 @@
 
 The CNTK project uses Git as the source version control system.
 
-If you have Visual Studio 2013 installed, Git is already
-available. This [blog post](http://blogs.msdn.com/b/visualstudioalm/archive/2013/02/06/set-up-connect-and-publish-using-visual-studio-with-git.aspx) about "Microsoft Application Lifestyle Management" gives a good overview about Git support in Visual Studio. You can follow the [Clone a remote Git repository to your dev machine] (http://blogs.msdn.com/b/visualstudioalm/archive/2013/02/06/set-up-connect-and-publish-using-visual-studio-with-git.aspx#clone) and connect to "https://git01.codeplex.com/cntk" to clone the source code.
+If you have Visual Studio 2013 installed, Git is already available. This [blog post](http://blogs.msdn.com/b/visualstudioalm/archive/2013/02/06/set-up-connect-and-publish-using-visual-studio-with-git.aspx) about "Microsoft Application Lifestyle Management" gives a good overview about Git support in Visual Studio. You can follow the [Clone a remote Git repository to your dev machine] (http://blogs.msdn.com/b/visualstudioalm/archive/2013/02/06/set-up-connect-and-publish-using-visual-studio-with-git.aspx#clone) and connect to "https://github.com/Microsoft/CNTK" to clone the source code.
 
 Otherwise you can install Git for your OS from the Using Git with CodePlex page and clone the CNTK source code with the command
 
-    git clone https://git01.codeplex.com/cntk
-
-
-## Cloning the Source Code (Linux/Mac)
--------------------------------
-
-Linux users should clone from this URL: https://git.codeplex.com/cntk
-
-    git clone https://git.codeplex.com/cntk
-
+    git clone -recursive https://github.com/Microsoft/CNTK
 
 
 ## Windows Visual Studio Setup (64-bit OS only)
