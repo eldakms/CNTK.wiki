@@ -19,10 +19,12 @@ Updates -> Updates -> Product Updates -> Visual Studio 2013 Update 5
 
 Install CUDA 7.0 from the <a href="https://developer.nvidia.com/cuda-toolkit-70" target="_blank">Nvidia website</a>.
 
-and NVidia CUB from <a href="https://github.com/NVlabs/cub/archive/1.4.1.zip" target="_blank">GitHub</a> 
-by unzipping the archive and setting environment variable CUB_PATH to the location, e.g.:
+    https://developer.nvidia.com/cuda-toolkit-70
 
-    CUB_PATH=c:\src\cub-1.4.1
+Download NVidia CUB from <a href="https://github.com/NVlabs/cub/archive/1.4.1.zip" target="_blank">GitHub</a> and unzip the archive in a directory on your local disk, set the environment variable CUB_PATH to the location.
+
+   https://github.com/NVlabs/cub/archive/1.4.1.zip
+   CUB_PATH=c:\src\cub-1.4.1
 
 Install cuDNN to enable fast convolutional networks (this is optional): 
 Download Windows version of cuDNN v4 from the <a href="https://developer.nvidia.com/cudnn" target="_blank">NVIDIA website</a> (the site requires registration which is free). Unzip the file to a folder, e.g. c:\NVIDIA\cudnn-4.0. Set environment variable CUDNN_PATH to the cuDNN cuda directory, for example:
