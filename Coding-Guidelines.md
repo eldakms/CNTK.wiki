@@ -31,12 +31,7 @@ parenthesis of the associated function statement.
 
 Code is written using [Allman or BSD Unix style braces](https://en.wikipedia.org/wiki/Indent_style#Allman_style). This style puts the brace associated with a 
 control statement on the next line, indented to the same level as the control statement. 
-Statements within the braces are indented to the next level.
-
-
-
-
-Braces are mandatory and must not be omitted even when the body of the block has only a single line.
+Statements within the braces are indented to the next level, it is recommended to never omit braces, even for small blocks.
 
 Spaces are present in the following places:
 * Around all binary operators, including assignments
