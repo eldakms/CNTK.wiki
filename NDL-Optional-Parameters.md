@@ -51,14 +51,4 @@ OutputNodes=(CE.F)
 ```
 This approach avoids adding elements to the node arrays. Instead it sets the ```tag``` optional parameter on the functions or macros that return the value that fits into the specified category. In this case, since the output node is actually computed inside a macro, we must specify it explicitly.
 
-
- 
-
-
-
-
-
-Many [[NDL Functions]] have optional parameters that change the behavior of the function. For example:
-```
-B0=Parameter(HDim, init=zero)
-```
+You will find additional information on *Tags* in the [Special Nodes](./NDL-Special-Nodes) 
