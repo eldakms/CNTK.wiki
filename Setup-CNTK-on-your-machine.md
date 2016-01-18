@@ -35,7 +35,7 @@ Install cuDNN by downloading the Windows version of cuDNN v4 from the <a href="h
 
 ### Boost
 
-We are using the BOOST library (http://www.boost.org/) for unit tests. We are probably going to incorporate the BOOST library into CNTK code in the future We are currently using BOOST 1.59. Download and install boost version 1.59 (you need msvc-12.0 binaries) from <a href="http://sourceforge.net/projects/boost/files/boost-binaries/1.59.0/boost_1_59_0-msvc-12.0-64.exe/download" target="_blank">Sourceforge</a>.
+We are using the BOOST library (http://www.boost.org/) for unit tests. We are probably going to incorporate the BOOST library into CNTK code in the future. Download and install boost version 1.59 (you need msvc-12.0 binaries) from <a href="http://sourceforge.net/projects/boost/files/boost-binaries/1.59.0/boost_1_59_0-msvc-12.0-64.exe/download" target="_blank">Sourceforge</a>.
 
 Set the environment variable BOOST_INCLUDE PATH to your boost installation, e.g.:
 
@@ -45,7 +45,7 @@ Set the environment variable BOOST_LIB_PATH to the boost libraries, e.g.:
 
     BOOST_LIB_PATH=c:\local\boost_1_59_0\lib64-msvc-12.0
 
-To integrate BOOST into the Visual Studio test framework you can install a runner for BOOST tests in VS from the <a href="https://visualstudiogallery.msdn.microsoft.com/5f4ae1bd-b769-410e-8238-fb30beda987f" target="_blank">VisualStudio Gallery</a>.
+To integrate BOOST into the Visual Studio Test Framework you can install a runner for BOOST tests in VS from the <a href="https://visualstudiogallery.msdn.microsoft.com/5f4ae1bd-b769-410e-8238-fb30beda987f" target="_blank">VisualStudio Gallery</a>.
 
 ### ACML
 
