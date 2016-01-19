@@ -1,6 +1,6 @@
 ## Unit tests
 
-The unit tests and end-to-end tests provided in the 'Tests' folder are run as part 
+The unit tests and end-to-end tests provided in the <CNTK Repo root>\Tests folder are run as part 
 of the check-in workflow on the build server. You can run all tests locally 
 to verify that your code changes didn't break any test.
 
@@ -39,7 +39,7 @@ the Test Explorer. You can run and debug using the context menu.
 ## End-to-end tests
 
 The CNTK end-to-end tests can be run on Linux and Windows using the python 
-script "TestDriver.py" located in <CNTK Repo root>\Tests\EndToEndTests. 
+script 'TestDriver.py' located in <CNTK Repo root>\Tests\EndToEndTests. 
 Alternatively they can be run and debugged from Visual Studio. In the following 
 we detail:
 * How to use the TestDriver.py script.
@@ -48,8 +48,8 @@ we detail:
 
 ### How to use the TestDriver.py script.
 
-Start a CygWin shell and change directory to the Tests\EndToEndTests folder of 
-your local CNTK repository (note: c:\src\cnkt in CygWin is /cygdrive/c/src/cntk/).
+Start a shell (CygWin shell under Windows) and change directory to the Tests\EndToEndTests folder of 
+your local CNTK repository (note: c:\src\CNTK in CygWin is /cygdrive/c/src/CNTK/).
 Start with one of the following commands to learn the usage and options of the 
 TestDriver:
 
@@ -75,14 +75,14 @@ To run all tests from the nightly builds execute
 
 ### Prerequisites to use TestDriver.py on Windows.
 
-1) Install the latest version of Python 2.7 (NOT 3.5!) from 
+1. Install the latest version of Python 2.7 (NOT 3.5!) from 
 https://www.python.org/downloads/windows/ Accept default installation options.
-2) Install CygWin from http://cygwin.com/install.html During installation select 
+2. Install CygWin from http://cygwin.com/install.html During installation select 
 "Install from Internet" (default selection).
 IMPORTANT: At Select Packages screen type "yaml" in the search field and expand 
 the Python section. Select "python-yaml: Python Lib YAML bindings" 
 (NOT "python3-yaml"). Then finish installation.
-3) Make sure you have Microsoft MPI installed (there should be an environment 
+3. Make sure you have Microsoft MPI installed (there should be an environment 
 variable named MSMPI_BIN)
 
 Note: Some tests require an environment variable named 
