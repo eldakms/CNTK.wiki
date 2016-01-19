@@ -102,6 +102,7 @@ Format Document/Ctrl+E,D).
 
 ## Linux GCC Setup
 -------------------------------
+* Ensure your installation has a C++ compiler. Many distribution do not include it by default. Refer to your platform documentation on how to check and obtain C++ compiler
 * Get the ACML Math library from http://developer.amd.com/tools-and-sdks/cpu-development/amd-core-math-library-acml/acml-downloads-resources/. Choose the acml-5-3-1-ifort-64bit.tgz option. Untar: ```tar -xzvf ./acml-5-3-1-ifort-64bit.tgz``` Install: ```sudo ./install-acml-5-3-1-ifort-64bit.sh``` 
 * Set the environment variable ```ACML_FMA=0``` 
 * Install the GPU deployment kit from NVIDIA by going to https://developer.nvidia.com/gpu-deployment-kit. Download the ```.run``` file, make it executable and run it. 
