@@ -1,5 +1,3 @@
-# How to test
-
 ## Unit tests
 
 The unit tests and end-to-end tests provided in the 'Tests' folder are run as part 
