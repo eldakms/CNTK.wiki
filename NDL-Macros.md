@@ -12,6 +12,7 @@ RFFResult=RFF(x1, w1, b1)
 ```
 
 **Programming block Macros**
+
 Another method of defining Macros uses a “programming block” style:
 ```
 FF(X1, W1, B1)
