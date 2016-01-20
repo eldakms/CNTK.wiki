@@ -17,16 +17,16 @@
 
 **Network Definition Language (NDL)**
 * [[NDL Basic concepts]]
-  * [[NDL Usage Example]]
 * [[NDL Programming Reference]]
   * [[NDL Variables]]
   * [[NDL Functions]]
-    * [[NDL Functions Reference]]
   * [[NDL Macros]]
-    * [[Using NDL Macros]]
   * [[NDL Optional Parameters]]
   * [[NDL Special Nodes]]
+  * [[Full NDL Function Reference]]
 * [[Model Editing Language (MEL)]]
+  * [[Basic MEL Features]]
+  * [[Full MEL Command Reference]]
 
 **Data readers**
 * [[UCI Fast Reader]]
