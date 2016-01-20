@@ -44,8 +44,8 @@ In this example, you can notice that all configuration values are specified as a
 
 The top-level configuration parameter `command` determines what command blocks are to be executed and in what order they are executed if more than one command block is specified. In this example, the `mnistTrain` command block will be executed. This command block specifies the action to execute, which is `train` in this case. There are often three parameter blocks associated with the train action: a network builder block, which specifies how to build a network from scratch and how to load a model from an existing model file, a learner block, which specifies what training algorithm to use, and a reader block, which specifies where and how to load features and labels. 
 
-In this specific example, the NDL (network definition language) network builder indicated by the [[NDLNetworkBuilder]] block is used to define the network, the stochastic gradient descent learning algorithm as indicated
-by the [[SGD block]] is used to train the model, and the [[UCIFastReader]] is used to load the features and labels from files in UCI format. Note that readers are implemented as separate DLLs, and the name of the reader is also the name of the DLL file that will be loaded to read data.
+In this specific example, the NDL (network definition language) network builder indicated by the [NDLNetworkBuilder](NDL Network Builder) block is used to define the network, the stochastic gradient descent learning algorithm as indicated
+by the [[SGD block]] is used to train the model, and the [UCIFastReader](UCI Fast Reader) is used to load the features and labels from files in UCI format. Note that readers are implemented as separate DLLs, and the name of the reader is also the name of the DLL file that will be loaded to read data.
 
 The most frequently used configuration blocks are:
 * Network Builders
