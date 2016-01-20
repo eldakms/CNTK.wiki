@@ -18,13 +18,13 @@ This command asks CNTK to train a model. The related parameters are:
 
 ## Test or Eval Command
 These commands evaluate/test a model for accuracy, usually with a test dataset. The related parameters are:
-* `reader` – the reader configuration block to read the test data.
+* `reader` – the reader configuration block to read the test data. For details see [[Reader block]].
 
 * `modelPath` – the path to the model to be evaluated.
 
 * `minibatchSize` – the minibatch size to use when reading and processing the dataset.
 
-* `epochSize` – the size of dataset. Default is 0. The entire dataset will be evaluated if it’s set to 0.
+* `epochSize` – the size of dataset. Default is `0`. The entire dataset will be evaluated if it’s set to `0`.
 
 * `numMBsToShowResult` – indicates after how many minibatches the intermediate results should be shown.
 
