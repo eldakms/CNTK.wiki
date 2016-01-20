@@ -338,7 +338,17 @@ sudo cp cuda /usr/local/cudnn-4.0
 ```
 
 ----------
+This completes GPU Specific section
+----------
 
+### OPTIONAL. OpenCV
+TBD
+
+### Getting Source code
+TBD
+
+### Building CNTK
+TBD
 
 * Add the following environment variable to your current session and your ```.bashrc``` profile:
 ```
