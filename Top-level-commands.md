@@ -88,27 +88,17 @@ a four column vocabulary file and a word-to-id mapping file to be used by the LM
 * `cutoff`: the cutoff count. When a word’s count is below or equal to this value the word will be treated as <unk>. Default is 2. Note that this parameter is used only if the desired vocabulary size is larger than the actual number of words exist in the training set.
 
 ## CreateLabelMap Command
-Often it is easy to manually craft the label mapping file. Sometimes, however, you
-would prefer to have the label mapping file generated automatically which is the
-purpose of the CreateLabelMap command. Currently UCIFastReader is the only
-reader that supports this action. The related parameters are
- section – the parameter block name (usually a train block) which has the
-reader sub-block that will be used to generate the label mapping file. The
-generated label mapping file will be saved to the labelMappingFile specified
-in the reader sub-block of this parameter block.
- minibatchSize – the minibatch size to use when creating the label mapping
-file.
+Often it is easy to manually craft the label mapping file. Sometimes, however, you would prefer to have the label mapping file generated automatically which is the purpose of the CreateLabelMap command. Currently UCIFastReader is the only reader that supports this action. The related parameters are 
+* `section`: the parameter block name (usually a train block) which has the reader sub-block that will be used to generate the label mapping file. The generated label mapping file will be saved to the labelMappingFile specified in the reader sub-block of this parameter block.
 
-DoEncoderDecoder Command
-Neural networks can be used to form a chain of networks. The first several networks
-can work as encoders and the following networks can serve as decoders. A
-special node, PairNetworkNode, is used in each network to serve a socket to be
-connected by other networks. The related parameters are
- section – the encoderReader and decoderReader are the readers for encoder
-and decoder. Similary for encoderCVReader and decoderCVReader for validation
-set.
- encoderNetworkBuilder and decoderNetworkBuilder: These specify the simple
-network builder to used.
+* `minibatchSize`: the minibatch size to use when creating the label mapping file.
+
+## DoEncoderDecoder Command
+Neural networks can be used to form a chain of networks. The first several networks can work as encoders and the following networks can serve as decoders. A special node, PairNetworkNode, is used in each network to serve a socket to be
+connected by other networks. The related parameters are 
+* `section`: the encoderReader and decoderReader are the readers for encoder and decoder. Similary for encoderCVReader and decoderCVReader for validation set.
+
+* `encoderNetworkBuilder` and `decoderNetworkBuilder`: These specify the simple network builder to used.
 
 
 
