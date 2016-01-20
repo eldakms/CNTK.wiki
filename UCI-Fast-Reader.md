@@ -1,22 +1,22 @@
-UCIFastReader reads text-based UCI format data, in which each data record is a line of space-delimited floating point feature and label values. The label information is either at the beginning or the end of each line, if label information is provided. To use the UCIFastReader you set the readerType to UCIFastReader as in
+UCIFastReader reads text-based UCI format data, in which each data record is a line of space-delimited floating point feature and label values. The label information is either at the beginning or the end of each line, if label information is provided. To use the UCIFastReader you set the `readerType` to `UCIFastReader` as in
 
-    reader=[
-        readerType="UCIFastReader"
-        file="c:\cntk\data\mnist\mnist_train.txt"
-        features=[
-            dim=784
-            start=1
+    reader = [
+        readerType = "UCIFastReader"
+        file = "c:\cntk\data\mnist\mnist_train.txt"
+        features = [
+            dim = 784
+            start = 1
         ]
-        labels=[
-            dim=1
-            start=0
-            labelDim=10
-            labelMappingFile="c:\cntk\data\mnist\mnistlabels.txt"
+        labels = [
+            dim = 1
+            start = 0
+            labelDim = 10
+            labelMappingFile = "c:\cntk\data\mnist\mnistlabels.txt"
         ]
     ]
 
-In this example you can also notice two sub-blocks named features and labels. These names are used by the data readers to match the computation node in your network and the data loaded from the files. If simple network builders are used to create your network, features and labels are the standard names of the feature and label nodes, respectively. If you defined your network using the NDL network builder you need to make sure these names matches the corresponding nodes in your network. The UCIFastReader has following parameters:
-* `file`: the file that contains the dataset. This parameter has  been moved up from the features and labels sub-blocks, because UCIFastReader requires the file be the same, and moving up a level is an excellent way to make sure this restriction is met.
+In this example you can also notice two sub-blocks named `features` and `labels`. These names are used by the data readers to match the computation node in your network and the data loaded from the files. If simple network builders are used to create your network, `features` and `labels` are the standard names of the feature and label nodes, respectively. If you defined your network using the NDL network builder you need to make sure these names matches the corresponding nodes in your network. The UCIFastReader has following parameters:
+* `file`: the file that contains the dataset. This parameter has been moved up from the features and labels sub-blocks, because UCIFastReader requires the file be the same, and moving up a level makes sure this restriction is met.
 
 * `dim`: the dimension of the input value. Note that each column in the UCI data file represents one dimension of the input data.
 
