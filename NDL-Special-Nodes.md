@@ -17,8 +17,8 @@ EvalNodes=(ErrPredictOutputNodes=(Plus2)
 
 You can use a special *Optional Parameter* named ```tag``` to easily  identify special values in the network. For example:
 ```
-    F1=Input(SDim, tag=feature)
-    L1=Input(LDim, tag=label)
+F1=Input(SDim, tag=feature)
+L1=Input(LDim, tag=label)
 ```
 
 The table below contains acceptable tag names and their correspondence to the respective node types:
