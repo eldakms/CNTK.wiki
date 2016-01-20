@@ -50,7 +50,7 @@ by the [[SGD block]] is used to train the model, and the [UCIFastReader](UCI Fas
 The most frequently used configuration blocks are:
 * Network Builders
   * [SimpleNetworkBuilder](Simple Network Builder) - creates one of the predefined networks with limited customization.
-  * [NDLNetworkBuilder](Network Definition Language) - creates a network defined using the network description language (NDL). It provides full flexibility in designing your own network operations and structure.
+  * [NDLNetworkBuilder](NDL Network Builder) - creates a network defined using the network description language ([NDL](NDL Basic concepts)). It provides full flexibility in designing your own network operations and structure.
 * Learners
   * [SGD](SGD block) - uses the stochastic gradient descent algorithm to train the model. It is the desired trainer for most applications.
 * Data Readers
