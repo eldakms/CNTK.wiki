@@ -50,3 +50,8 @@ Add the Environment Variable ```CNTK_ENABLE_1BitSGD``` and set its value to ```t
 Pass the option ```--1bitsgd=yes``` to the ```configure``` command
 
 Then perform the build as usual.
+
+**Next steps**
+* [[CNTK usage overview]]
+* [[Examples]]
+* [[Config file overview]]
