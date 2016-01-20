@@ -1,0 +1,31 @@
+Here we describe the main top-level commands `train` and `test`/`eval` and their corresponding parameters. For additional top-level commands see the [corresponding wiki page](Top-level commands). 
+
+## Train Command
+This command asks CNTK to train a model. The related parameters are:
+* `reader` – the reader configuration block used to determine how to load input data. For details see [[Reader block]].
+
+* `SGD` – the SGD training setup. For details see [[SGD block]].
+
+* `NDLNetworkBuilder` – the NDL network builder configuration block. For details see [[NDL Network Builder]].
+
+* `simpleNetworkBuilder` – the simple network builder configuration block. For details see [[Simple Network Builder]].
+
+* `cvReader` – (optional) the reader configuration block for cross-validation data.
+
+* `makeMode` – if set to `true` (default) the training will continue from whatever epoch interrupted. If set to `false` the training will restart from scratch.
+
+* `numMBsToShowResult` – indicates after how many minibatches the intermediate results should be shown.
+
+## Test or Eval Command
+These commands evaluate/test a model for accuracy, usually with a test dataset. The related parameters are:
+* `reader` – the reader configuration block to read the test data.
+
+* `modelPath` – the path to the model to be evaluated.
+
+* `minibatchSize` – the minibatch size to use when reading and processing the dataset.
+
+* `epochSize` – the size of dataset. Default is 0. The entire dataset will be evaluated if it’s set to 0.
+
+* `numMBsToShowResult` – indicates after how many minibatches the intermediate results should be shown.
+
+* `evalNodeNames` – an array of one or more node names to evaluate.
