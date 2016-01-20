@@ -29,31 +29,37 @@ Note the following about Macros:
 - Return Value of a Macro is returned via the local Macro variable that has the same name as the Macro. If no such variable found, the last variable in the Macro will be returned
 - Parameters can be declared within Macros
 - A Macro can call another Macro, but the recursion is nor supported
-- ```#``` declares a comment line
+- `#` declares a comment line
 
 ## Examples
 
-This Macro is equivalent to the [Computation section in NDL Usage Example](./NDL-Usage-Example#computation), but fits in one line.
+This Macro 
 ```
-RFF(x1, w1, b1)=RectifiedLinear(Plus(Times(w1,x1),b1))
+RFF(x1, w1, b1) = RectifiedLinear(Plus(Times(w1,x1),b1))
+```
+is equivalent to the following three lines
+```
+Times1=Times(W0, features)    
+Plus1=Plus(Times1, B0)    
+RFF = RectifiedLinear(Plus1)
 ```
 ----------
 This Macro is a feed forward computation without the energy function. It shows the alternative format of Macros. Semicolons are optional. As specified above the Return Value of a Macro is returned via the local Macro variable that has the same name as the Macro. In this case the `FF()` Macro return value will be stored in `FF` local variable.
 ```
 FF(X1, W1, B1)
 {
-	T=Times(W1,X1);
+    T=Times(W1,X1);
     FF=Plus(T, B1);
 }
 ```
 ----------
-This Macro shows how parameters can be declared within a Macro. It also shows that ```#``` as the first character in line specifies a Comment Line. Finally this example shows that a Macro may call another Macro (note, that the recursion is not supported).
+This Macro shows how parameters can be declared within a Macro. It also shows that `#` as the first character in line specifies a comment line. Finally this example shows that a Macro may call another Macro (note that recursion is not supported).
 ```
-#Base Feed Forward network, includes Bias and weight parameters
+# Base Feed Forward network, includes Bias and weight parameters
 BFF(in, rows, cols)
 {
-	B=Parameter(rows)
-	W=Parameter(rows, cols)
+    B=Parameter(rows)
+    W=Parameter(rows, cols)
     BFF = FF(in, w, b)
 }
 ```
@@ -62,8 +68,8 @@ This Macro calls the previous Macro adding the ```RectifiedLinear()``` energy fu
 ```
 RBFF(input,rowCount,colCount)
 {
-	F = BFF(input, rowCount, colCount);
-	RBFF = RectifiedLinear(F);
+    F = BFF(input, rowCount, colCount);
+    RBFF = RectifiedLinear(F);
 }
 ```
 ----------
@@ -71,12 +77,12 @@ This Macro defines a full Top layer, also using the ```BFF``` as the other full 
 ```
 SMBFF(x,r,c, labels)
 {
-	F = BFF(x,r,c);  
-	SM = CrossEntropyWithSoftmax(labels, F)
+    F = BFF(x,r,c);  
+    SM = CrossEntropyWithSoftmax(labels, F)
 }
 ```
 ----------
-The example below uses all the Macros defined in above. It performs a network definition equivalent to the network presented in [NDL Usage Example](./NDL-Usage-Example) but using Macros.
+The example below uses all the Macros defined in above. The network definition is equivalent to the network presented in [[NDL Basic concepts]] but using Macros.
 
 Note how to manage access to Macro variables. `ErrorPrediction()` needs accessing the result of the `FeedForward` result before the `CrossEntropyWithSoftmax()` is applied to it. However the needed variable is local to the Macro, but can still be accessed via “dot” syntax. The return value of the Macro is `CE` variable, so to access the local `F` variable defined in the Macro itself `CE.F` syntax can be used.  Note, that in the single line version of Macros this syntax can not be used, because single line Macros do not support user defined variable names.
 ```
