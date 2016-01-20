@@ -89,7 +89,10 @@ Open the CNTKSolution and build the CNTK project.
 
 If you plan modifications to the code you should read the information on [[Developing and Testing]] in this Wiki.
 
-## Linux GCC Setup
+## Linux Setup
+
+### 64-bit OS
+You need 64-bit Linux installation to use CNTK.
 
 ### C++ Compiler
 Ensure your installation has a C++ compiler. Many distributions do not include it by default. Refer to your platform documentation on how to check and obtain C++ compiler.
@@ -113,7 +116,7 @@ Install Git on your system as described [here](https://git-scm.com/download/linu
 
 Install AMD Core Math Library (ACML):
 * Get the file ```acml-5-3-1-ifort-64bit.tgz``` from   http://developer.amd.com/tools-and-sdks/archive/amd-core-math-library-acml/acml-downloads-resources/
-* Install it with the following commands:
+* Install ACML with the following commands:
 ```
 tar -xzvf ./acml-5-3-1-ifort-64bit.tgz
 sudo ./install-acml-5-3-1-ifort-64bit.sh
@@ -143,6 +146,34 @@ make install
 ```
 export PATH=$HOME/mpi/bin:$PATH
 ```
+----------
+If you do NOT intent to use GPU with CNTK and will rely on CPU only, you may skip directly to !!! Otherwise proceed further.
+
+### GPU Specific Packages
+This section outlines the packages you need to setup to use GPU with CNTK.
+
+#### Checking your GPU compatibility and getting the latest driver
+You need a [CUDA](https://developer.nvidia.com/cuda-zone)-compatible graphic card available to use CNTK GPU capabilities. You can check whether your card is CUDA-compatible [here](https://developer.nvidia.com/cuda-gpus) and [here (for older cards)](https://developer.nvidia.com/cuda-legacy-gpus).
+
+If you have the required card, install the latest driver:
+* Select your card and download the driver pack from [here](http://www.nvidia.com/Download/index.aspx?lang=en-us) (usually available as ```.run``` file)
+* If your X Windows manager is running driver installation will likely fail. Open remote terminal session to your machine and stop X Windows manager. Refer to your platform documentation for exact commands.
+
+Example: for Ubuntu use the following command:
+```
+sudo stop lightdm
+```
+
+* Install the driver like in the example below (note, that file name may be different for your system):
+```
+sudo chmod +x ./NVIDIA-Linux-x86_64-352.63.run
+./NVIDIA-Linux-x86_64-352.63.run
+```
+We suggest accepting default installation options
+
+* If stopped during steps above, start X Windows manager. Refer to your platform documentation for exact commands.
+
+Example: for Ubuntu use the following command:
 
 * 
 * Get the ACML Math library from http://developer.amd.com/tools-and-sdks/cpu-development/amd-core-math-library-acml/acml-downloads-resources/. Choose the acml-5-3-1-ifort-64bit.tgz option. Untar: ```tar -xzvf ./acml-5-3-1-ifort-64bit.tgz``` Install: ```sudo ./install-acml-5-3-1-ifort-64bit.sh``` 
