@@ -56,7 +56,6 @@ The most frequently used configuration blocks are:
 * Data Readers
   * [UCIFastReader](Reader block) - reads the text-based UCI format, which contains labels and features combined in one file.
   * [HTKMLFReader](Reader block) - reads the HTK/MLF format files, often used in speech recognition applications.
-  * [BinaryReader](Reader block) - reads files in a CNTK binary format. It is also used by UCIFastReader to cache the dataset in a binary format for faster processing.
   * [LMSequenceReader](Reader block) - reads text-based files that contain word sequences, for predicting word sequences. This is often used in language modeling.
   * [LUSequenceReader](Reader block) - reads text-based files that contain word sequences and their labels. This is often used for language understanding.
 
