@@ -90,8 +90,61 @@ Open the CNTKSolution and build the CNTK project.
 If you plan modifications to the code you should read the information on [[Developing and Testing]] in this Wiki.
 
 ## Linux GCC Setup
--------------------------------
-* Ensure your installation has a C++ compiler. Many distribution do not include it by default. Refer to your platform documentation on how to check and obtain C++ compiler
+
+### C++ Compiler
+Ensure your installation has a C++ compiler. Many distributions do not include it by default. Refer to your platform documentation on how to check and obtain C++ compiler.
+
+Example: for Ubuntu run the following command:
+```
+dpkg --list | grep compiler
+```
+if in the output you do not see something like
+ ```g++-4.8 4.8.4-2ubuntu1~14.04 amd64 GNU C++ compiler```
+then C++ compiler is not installed. Install it with
+```
+sudo apt-get install g++
+```
+
+### Git
+
+Install Git on your system as described [here](https://git-scm.com/download/linux)
+
+### AMD Core Math Library (ACML)
+
+Install AMD Core Math Library (ACML):
+* Get the file ```acml-5-3-1-ifort-64bit.tgz``` from   http://developer.amd.com/tools-and-sdks/archive/amd-core-math-library-acml/acml-downloads-resources/
+* Install it with the following commands:
+```
+tar -xzvf ./acml-5-3-1-ifort-64bit.tgz
+sudo ./install-acml-5-3-1-ifort-64bit.sh
+```
+accept default installation path
+* Add the following environment variable to your current session and your ```.bashrc``` profile:
+```
+export ACML_FMA=0
+```
+
+### Open Message Passing Interface Library (Open MPI)
+
+Install [Open Message Passing Interface Library (Open MPI)](http://www.open-mpi.org/):
+* Get installation sources:
+```
+wget http://www.open-mpi.org/software/ompi/v1.10/downloads/openmpi-1.10.1.tar.gz 
+```
+* Unpack, build and install Open MPI to ```$HOME/mpi```:
+```
+tar -xzvf ./openmpi-1.10.1.tar.gz
+cd openmpi-1.10.1
+./configure --prefix=$HOME/mpi
+make -j all
+make install
+```
+* Add the following environment variable to your current session and your ```.bashrc``` profile:
+```
+export PATH=$HOME/mpi/bin:$PATH
+```
+
+* 
 * Get the ACML Math library from http://developer.amd.com/tools-and-sdks/cpu-development/amd-core-math-library-acml/acml-downloads-resources/. Choose the acml-5-3-1-ifort-64bit.tgz option. Untar: ```tar -xzvf ./acml-5-3-1-ifort-64bit.tgz``` Install: ```sudo ./install-acml-5-3-1-ifort-64bit.sh``` 
 * Set the environment variable ```ACML_FMA=0``` 
 * Install the GPU deployment kit from NVIDIA by going to https://developer.nvidia.com/gpu-deployment-kit. Download the ```.run``` file, make it executable and run it. 
