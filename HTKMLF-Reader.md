@@ -61,13 +61,17 @@ The SCP files processed by the HTKMLFReader can be one of two varieties: either 
 Here are example snippets of SCP and MLF files for the TIMIT corpus for appropriate for a network with 2 feature inputs (in this case, MFCC and PLP features) and 1 output corresponding to phoneme states. The SCP file for the MFCC features contains entries such as these.
 
 `train-dr1-fcjf0-si1027.mfc=//hostname/data/TIMIT/mfc/train/dr1/fcjf0/train-dr1-fcjf0-si1027.mfc[0,306]`
+
 `train-dr1-fcjf0-si1657.mfc=//hostname/data/TIMIT/mfc/train/dr1/fcjf0/train-dr1-fcjf0-si1657.mfc[0,281]`
+
 `train-dr1-fcjf0-si648.mfc=//hostname/data/TIMIT/mfc/train/dr1/fcjf0/train-dr1-fcjf0-si648.mfc[0,359]`
 
 The SCP file for the PLP features is be similar but point to different physical files. Note that the logical root name in both SCP files is the same.
 
 `train-dr1-fcjf0-si1027.plp=//hostname/data/TIMIT/plp/train/dr1/fcjf0/train􀀀dr1􀀀fcjf0􀀀si1027. plp[0,306]`
+
 `train-dr1-fcjf0-si1657.plp=//hostname/data/TIMIT/plp/train/dr1/fcjf0/train􀀀dr1􀀀fcjf0􀀀si1657. plp[0,281]`
+
 `train-dr1-fcjf0-si648.plp=//hostname/data/TIMIT/plp/train/dr1/fcjf0/train􀀀dr1􀀀fcjf0􀀀si648.plp [0,359]`
 
 The MLF file also shares the logical name with both SCP files. In this
