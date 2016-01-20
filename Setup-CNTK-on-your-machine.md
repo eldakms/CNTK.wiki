@@ -222,7 +222,7 @@ sudo start lightdm
 export PATH=/usr/local/cuda-7.0/bin:$PATH
 export LD_LIBRARY_PATH=/usr/local/cuda-7.0/lib64:$LD_LIBRARY_PATH
 ```
-Next step is optional. You may skip further !!!
+Next step is optional. You may skip further to the [next section](./Setup-CNTK-on-your-machine#gpu-deployment-kit).
 
 ##### OPTIONAL. Verifying CUDA 7.0 installation
 
@@ -306,6 +306,44 @@ We recommend accepting default values during installation.
 Example: for Ubuntu use the following command:
 ```
 sudo start lightdm
+```
+
+#### CUB
+
+Get and install [NVIDIA CUB](https://github.com/NVlabs/cub).
+
+**IMPORTANT!** Install exactly the NVIDIA CUB version specified below to the specified path because it is being expected by CNTK build configuration program.
+
+Use the following commands:
+```
+wget https://github.com/NVlabs/cub/archive/1.4.1.zip
+unzip ./1.4.1.zip
+sudo cp cub-1.4.1 /usr/local
+```
+
+Next step is optional. You may skip further to the [next section](./Setup-CNTK-on-your-machine#gpu-deployment-kit).
+
+#### OPTIONAL. cuDNN
+
+If you would like to use CNTK together with the [NVIDIA CUDA Deep Neural Network library (cuDNN)](https://developer.nvidia.com/cuDNN) get and install cuDNN library during this step.
+
+**IMPORTANT!** Install exactly the cuDNN version specified below to the specified path because it is being expected by CNTK build configuration program.
+
+* Use the following commands:
+```
+wget http://developer.download.nvidia.com/compute/redist/cudnn/v4/cudnn-7.0-linux-x64-v4.0-rc.tgz
+tar -xzvf ./cudnn-7.0-linux-x64-v4.0-rc.tgz
+sudo mkdir /usr/local/cudnn-4.0
+sudo cp cuda /usr/local/cudnn-4.0
+```
+
+----------
+
+
+* Add the following environment variable to your current session and your ```.bashrc``` profile:
+```
+export PATH=/usr/local/cuda-7.0/bin:$PATH
+export LD_LIBRARY_PATH=/usr/local/cudnn-4.0/cuda/lib64:$LD_LIBRARY_PATH
 ```
 
 * 
