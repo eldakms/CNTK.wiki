@@ -5,7 +5,7 @@ There are three main tasks (or actions) that are supported by CNTK:
 * **Deploy** - Use a trained model, e.g. in your own solution, to classify new instances
 
 A brief overview for each of these tasks is given below and pointers to a more detailed description are provided.
-In addition there other tasks that CNTK supports such as **edit** existing models and **write** node outputs to a file. An overview for those is provided on the [Advanced topics](Advanced topics overview) wiki page.
+In addition there other tasks that CNTK supports such as **edit** existing models and **write** node outputs to a file. A description of these is provided in the Advanced Topics section on the [[Top-level commands]] page.
 
 ## Training a model using CNTK
 
