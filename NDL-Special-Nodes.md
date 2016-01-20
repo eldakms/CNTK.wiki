@@ -24,7 +24,7 @@ L1=Input(LDim, tag=label)
 The table below contains acceptable tag names and their correspondence to the respective node types:
 
 |Tag name   |Meaning
-|:----------|:-------:
+|:----------|:-------|
 |feature    |feature input
 |label      |label input
 |criteria   |criteria node, top level node
