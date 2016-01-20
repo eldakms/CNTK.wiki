@@ -4,13 +4,7 @@
   * [[Enabling 1bit SGD]]
   * [[Developing and Testing]]
 * [[CNTK usage overview]]
-
-**Examples**
-* [[Examples overview]]
-* [Simple2d](Simple2d example)
-* [Speech](Speech example)
-* [Image](Image example)
-* [Text](Text example)
+* [[Examples]]
 
 **Configuring CNTK**
 * [[Config file overview]]
