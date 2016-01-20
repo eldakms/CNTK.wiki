@@ -106,8 +106,12 @@ If you plan modifications to the code you should read the information on [[Devel
  * Build CUDA tools: ```cd ~/NVIDIA_CUDA-7.0_Samples/``` and: ```make```. cd into the cntk directory created by your git clone command. 
 Configure your cntk build with ```./configure```. If using cuDNN, verify that cuDNN path was set correctly by the script by looking at ```Config.make``` file which should have CUDNN_PATH set to a proper directory. The script will look for /usr/local/cudnn-4.0 by default. If you installed cuDNN to a different directory then run the script with --with-cudnn option: ```./configure --with-cudnn=<path_to_cudnn4>``` 
 
-
 Build with the make command 
 
 You can build and run simple demo with the Script/build-and-test command. Note: If you make modifications to the code, please first disable the
 insertion of TAB characters in your editor.
+
+**Next steps**
+* [[Enabling 1bit SGD]]
+* [[CNTK usage overview]]
+* [[Examples]]
