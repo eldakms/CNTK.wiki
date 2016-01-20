@@ -8,4 +8,5 @@ A few pages to get started:
 * [[Examples]]
 * [[CNTK usage overview]]
 
+For a general introduction to computational networks as well as details on how to extend CNTK please refer to ["An Introduction to Computational Networks and the Computational Network Toolkit"](http://research.microsoft.com/apps/pubs/?id=226641). The document is also contained in the CNTK repository under /Documentation/CNTK-TechReport.
 
