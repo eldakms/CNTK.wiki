@@ -1,40 +1,21 @@
-Here we describe CNTK command line parsing rules. As described above, CNTK
-consists of a number of components to complete a task. Most of these components
-need some configuration information available in order to function, and these configuration
-parameters are provided through configuration files in CNTK.
-Configuration files are collections of name-value pairs. The configuration data
-can be one of the following types:
- Simple: a single value is assigned to the configuration parameter. For example,
-deviceId=auto.
- Array: a configuration parameter is assigned an array of values which need
-not be of a uniform type. ’:’ is the default separator for arrays. The separator
-may be changed by enclosing the array values in parenthesis and placing the
-new separator character immediately following the open parenthesis. The
-’*’ character allows a particular value to be repeated multiple times in the
-array. For example, minibatchSize=256:512:512:512:1024 equals to minibatchSize=
-256:512*3:1024.
-Set: parameter sets contain sets of configuration parameters of any type.
-Parameter sets can be nested. The default separator for parameter sets is
-’;’ if multiple items are included on one line. Line separators also serve as
-separators for items. For example,
-block1=[id=1;size=256]
-block2=[
-subblock=[string="hi";num=5]
-value=1e-10
-array=10:"this is a test":1.25
-]
-In CNTK, configuration files are organized in a hierarchical fashion. The actual
-data values are not evaluated until a CNTK component requests the value. When a
-value is requested by a component, CNTK will search inside the component block
-first. If the value is not found, it will continue looking in the parent and grandparent
-parameter set until the parameter is found, or the top level of the configuration
-hierarchy is reached without a match. This allows the share of the same parameter
-values easier across different blocks.
-As we mentioned earlier, to run CNTK you need to specify the configuration
-file in the command line as
-cntk configFile=yourExp.config
-This will load the requested configuration file, and execute any command block
-listed in the command parameters in the configuration file.
+Below we describe the CNTK command line parsing rules. CNTK consists of a number of components to complete a task. Most of these components need some configuration information available in order to function, and these configuration parameters are provided through configuration files in CNTK. 
+
+Configuration files are collections of name-value pairs. The configuration data can be one of the following types:
+* Simple: a single value is assigned to the configuration parameter. For example, `deviceId = "Auto"`.
+* Array: a configuration parameter is assigned an array of values which need not be of a uniform type. `:` is the default separator for arrays. The separator may be changed by enclosing the array values in parenthesis and placing the new separator character immediately following the open parenthesis. The `*` character allows a particular value to be repeated multiple times in the array. For example, `minibatchSize = 256:512:512:512:1024` equals to `minibatchSize = 
+256:512*3:1024`.
+* Set: parameter sets contain sets of configuration parameters of any type. Parameter sets can be nested. The default separator for parameter sets is `;` if multiple items are included on one line. Line separators also serve as separators for items. For example:
+
+    block1 = [id=1;size=256]
+    
+    block2 = [
+        subblock = [string="hi";num=5]
+        value = 1e-10
+        array = 10:"this is a test":1.25
+    ]
+
+In CNTK, configuration files are organized in a hierarchical fashion. The actual data values are not evaluated until a CNTK component requests the value. When a value is requested by a component, CNTK will search inside the component block
+first. If the value is not found, it will continue looking in the parent and grandparent parameter set until the parameter is found, or the top level of the configuration hierarchy is reached without a match. This allows the share of the same parameter values easier across different blocks. As we discussed previously, to run CNTK you need to specify the configuration file in the command line as `cntk configFile=yourExp.config` This will load the requested configuration file, and execute any command block listed in the command parameters in the configuration file.
 
 ## Commands and Actions
 There must be a top-level command parameter, which defines the commands (separated
