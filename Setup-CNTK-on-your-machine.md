@@ -125,6 +125,7 @@ accept default installation path
 * Add the following environment variable to your current session and your ```.bashrc``` profile:
 ```
 export ACML_FMA=0
+export LD_LIBRARY_PATH=/opt/acml5.3.1/ifort64/lib:$LD_LIBRARY_PATH
 ```
 
 ### Open Message Passing Interface Library (Open MPI)
@@ -174,6 +175,112 @@ We suggest accepting default installation options
 * If stopped during steps above, start X Windows manager. Refer to your platform documentation for exact commands.
 
 Example: for Ubuntu use the following command:
+```
+sudo start lightdm
+```
+
+#### CUDA 7.0
+
+Download and install NVIDIA CUDA 7.0 Toolkit:
+* Find the ```.run``` file for your platform [here](https://developer.nvidia.com/cuda-toolkit-70) and download it either with the browser or copy the link to the required file and use ```wget`` command like in example below (note that the file name may be different for your system):
+```
+wget http://developer.download.nvidia.com/compute/cuda/7_0/Prod/local_installers/cuda_7.0.28_linux.run
+```
+* If your X Windows manager is running driver installation will likely fail. Open remote terminal session to your machine and stop X Windows manager. Refer to your platform documentation for exact commands.
+
+Example: for Ubuntu use the following command:
+```
+sudo stop lightdm
+```
+* Install CUDA 7.0 Toolkit (note that the ```.run``` file name may be different for your system):
+```
+sudo chmod +x ./cuda_7.0.28_linux.run
+sudo ./cuda_7.0.28_linux.run
+```
+**IMPORTANT!** When being asked by the installer:
+```
+Install NVIDIA Accelerated Graphics Driver for Linux-x86_64 346.46? ((y)es/(n)o/(q)uit):
+```
+select ```no``` - if you have already installed the latest driver by performing the steps in the [previous section](./Setup-CNTK-on-your-machine#checking-your-gpu-compatibility-and-getting-the-latest-driver). If you have not done it, select ```yes```, but we **strongly recommend** to update to the latest driver after installing CUDA toolkit.
+
+If you declined driver installation from CUDA 7.0 package as described in the previous package, you will get the following warning at the end of the installation:
+```
+***WARNING: Incomplete installation! This installation did not install the CUDA Driver. A driver of version at least 346.00 is required for CUDA 7.0 functionality to work.
+To install the driver using this installer, run the following command, replacing <CudaInstaller> with the name of this run file:
+    sudo <CudaInstaller>.run -silent -driver
+```
+Ignore it
+
+* If stopped during steps above, start X Windows manager. Refer to your platform documentation for exact commands.
+
+Example: for Ubuntu use the following command:
+```
+sudo start lightdm
+```
+* Add the following environment variable to your current session and your ```.bashrc``` profile (if you modified default paths during CUDA installation, change the values below accordingly):
+```
+export PATH=/usr/local/cuda-7.0/bin:$PATH
+export LD_LIBRARY_PATH=/usr/local/cuda-7.0/lib64:$LD_LIBRARY_PATH
+```
+Next step is optional. You may skip further !!!
+
+##### OPTIONAL. Verifying CUDA 7.0 installation
+
+You may verify your CUDA installation by compiling CUDA samples (we assume default paths were used during CUDA installation). Note that building all samples is a lengthy operations:
+```
+cd ~/NVIDIA_CUDA-7.0_Samples/
+make
+```
+
+After the successful build invoke ```deviceQuery``` utility:
+```
+~/NVIDIA_CUDA-7.0_Samples/1_Utilities/deviceQuery/deviceQuery
+```
+
+If everything works well, you should get the output similar to below:
+```
+/home/alexey/NVIDIA_CUDA-7.0_Samples/1_Utilities/deviceQuery/deviceQuery Starting...
+
+ CUDA Device Query (Runtime API) version (CUDART static linking)
+
+Detected 1 CUDA Capable device(s)
+
+Device 0: "Quadro 600"
+  CUDA Driver Version / Runtime Version          7.5 / 7.0
+  CUDA Capability Major/Minor version number:    2.1
+  Total amount of global memory:                 1016 MBytes (1065734144 bytes)
+  ( 2) Multiprocessors, ( 48) CUDA Cores/MP:     96 CUDA Cores
+  GPU Max Clock rate:                            1280 MHz (1.28 GHz)
+  Memory Clock rate:                             800 Mhz
+  Memory Bus Width:                              128-bit
+  L2 Cache Size:                                 131072 bytes
+  Maximum Texture Dimension Size (x,y,z)         1D=(65536), 2D=(65536, 65535), 3D=(2048, 2048, 2048)
+  Maximum Layered 1D Texture Size, (num) layers  1D=(16384), 2048 layers
+  Maximum Layered 2D Texture Size, (num) layers  2D=(16384, 16384), 2048 layers
+  Total amount of constant memory:               65536 bytes
+  Total amount of shared memory per block:       49152 bytes
+  Total number of registers available per block: 32768
+  Warp size:                                     32
+  Maximum number of threads per multiprocessor:  1536
+  Maximum number of threads per block:           1024
+  Max dimension size of a thread block (x,y,z): (1024, 1024, 64)
+  Max dimension size of a grid size    (x,y,z): (65535, 65535, 65535)
+  Maximum memory pitch:                          2147483647 bytes
+  Texture alignment:                             512 bytes
+  Concurrent copy and kernel execution:          Yes with 1 copy engine(s)
+  Run time limit on kernels:                     Yes
+  Integrated GPU sharing Host Memory:            No
+  Support host page-locked memory mapping:       Yes
+  Alignment requirement for Surfaces:            Yes
+  Device has ECC support:                        Disabled
+  Device supports Unified Addressing (UVA):      Yes
+  Device PCI Domain ID / Bus ID / location ID:   0 / 2 / 0
+  Compute Mode:
+     < Default (multiple host threads can use ::cudaSetDevice() with device simultaneously) >
+
+deviceQuery, CUDA Driver = CUDART, CUDA Driver Version = 7.5, CUDA Runtime Version = 7.0, NumDevs = 1, Device0 = Quadro 600
+Result = PASS
+```
 
 * 
 * Get the ACML Math library from http://developer.amd.com/tools-and-sdks/cpu-development/amd-core-math-library-acml/acml-downloads-resources/. Choose the acml-5-3-1-ifort-64bit.tgz option. Untar: ```tar -xzvf ./acml-5-3-1-ifort-64bit.tgz``` Install: ```sudo ./install-acml-5-3-1-ifort-64bit.sh``` 
