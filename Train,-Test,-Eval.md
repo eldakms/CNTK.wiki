@@ -1,7 +1,7 @@
 Here we describe the main top-level commands `train` and `test`/`eval` and their corresponding parameters. For additional top-level commands see the [corresponding wiki page](Top-level commands). 
 
 ## Train Command
-This command asks CNTK to train a model. The related parameters are:
+This command asks CNTK to train a model. An example for a `train` command section is provided on the [[Config file overview]] page. The related parameters are:
 * `reader` – the reader configuration block used to determine how to load input data. For details see [[Reader block]].
 
 * `SGD` – the SGD training setup. For details see [[SGD block]].
@@ -29,3 +29,26 @@ These commands evaluate/test a model for accuracy, usually with a test dataset. 
 * `numMBsToShowResult` – indicates after how many minibatches the intermediate results should be shown.
 
 * `evalNodeNames` – an array of one or more node names to evaluate.
+
+The following example is taken form the [Simple2d example](Examples). In that example the `modelPath` is defined on the top level and picked up automatically by both the `train` and `test` command.
+
+    Simple_Demo_Test = [
+        action = "test"
+
+        # Parameter values for the reader
+        reader = [
+            readerType = "UCIFastReader"
+            file = "$DataDir$/SimpleDataTest.txt"
+            randomize = "none"
+            features = [
+                dim = 2
+                start = 0
+            ]
+            labels = [
+                start = 2
+                dim = 1
+                labelDim = 2
+                labelMappingFile = "$DataDir$/SimpleMapping.txt"
+            ]
+        ]
+    ]
