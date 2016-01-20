@@ -78,66 +78,41 @@ would be equivalent to running
 where in this latter case, `yourExp2.config` doesn’t contain the include statement. Note that these include statements can appear anywhere inside a configuration file; wherever the include statement appears, that is where the specified configuration file will be included. Including a configuration file is equivalent to pasting the contents of that file at the location of the include statement. Include statements are resolved recursively (using a depth-first search), meaning that if `yourExpA.config` includes `yourExpB.config`, and `yourExpB.config` includes `yourExpC.config`, then the full chain will be resolved, and `yourExpC.config` will effectively be included in `yourExpA.config`. If a configuration file is included multiple times (eg, ’A’ includes ’B’ and ’C’, and ’B’ also includes ’C’), then it will effectively only be included the first time it is encountered.
 
 ## Stringize Variables
-While layered configuration files allow users to reuse configuration files across
-experiments, this can still be a cumbersome process. For each experiment, a user
-might have to override several parameters, some of which might be long file paths
-(eg, ’stderr’, ’modelPath’, ’file’, etc). The "stringize" functionality can make this
-process much easier. It allows a user to specify configuration like the following:
-command=SpeechTrain
-stderr="$Root$\$RunName$.log"
-speechTrain=[
-modelPath="$Root$\$RunName$.cn"
-SGD=[
-reader=[
-features=[
-type="real"
-dim="$DataSet1_Dim$"
-file="$DataSet1_Features$"
-]
-]
-]
-]
-Here, "Root","RunName", "DataSet1_Dim", and "DataSet1_Features" are variables
-specified elsewhere in the configuration (at a scope visible from the point at
-which they are used). When interpreting this configuration file, the parser would
-replace every string of the form "$VarName$" with the string "VarValue", where
-"VarValue" represents the value of the variable called "VarName". The variable resolution
-process is recursive; for example, if A=$B$, B=$C$, and C=HelloWorld.txt,
-then A would be resolved as "HelloWorld.txt". Please make sure there is no reference
-loop in your configuration file. Otherwise the parser will go into infinite loop
-at this moment.
-Notice that because it is equivalent for a user to specify the value of a variable
-in a configuration file vs. at the command line, the values for these variables
-can be specified in either location. Recall that the value of a variable is
-determined by the last time it is assigned, whether that happens to be in a configuration
-file, or on the command line. Thus, if "Root" is defined in config1.txt,
-but overridden at the command-line, then the value specified at the command-line
-would be the one used to resolve instances of $Root$ in configFile1.txt. One useful
-feature is that if ’stderr’ or ’modelPath’ point to directories which do not exist,
-these directories will be created by CNTK; this allows you to specify something
-like: "stderr=$Root$\$RunName$\$RunName$.log", even if the directory
-"$Root$\$RunName$" doesn’t exist.
+While layered configuration files allow users to reuse configuration files across experiments, this can still be a cumbersome process. For each experiment, a user might have to override several parameters, some of which might be long file paths (eg, `stderr`, `modelPath`, `file`, etc). The "stringize" functionality can make this process much easier. It allows a user to specify configuration like the following:
+
+    command = SpeechTrain
+    stderr = "$Root$\$RunName$.log"
+    speechTrain = [
+        modelPath = "$Root$\$RunName$.cn"
+        SGD = [
+            reader = [
+                features = [
+                    type = "real"
+                    dim = "$DataSet1_Dim$"
+                    file = "$DataSet1_Features$"
+                ]
+            ]
+        ]
+    ]
+
+Here, `Root`,`RunName`, `DataSet1_Dim`, and `DataSet1_Features` are variables specified elsewhere in the configuration (at a scope visible from the point at which they are used). When interpreting this configuration file, the parser would replace every string of the form `$VarName$` with the string `VarValue`, where `VarValue` represents the value of the variable called `VarName`. The variable resolution process is recursive; for example, if A=$B$, B=$C$, and C=HelloWorld.txt, then A would be resolved as "HelloWorld.txt". Please make sure there is no reference loop in your configuration file. Otherwise the parser will go into infinite loop at this moment.
+
+Notice that because it is equivalent for a user to specify the value of a variable in a configuration file vs. at the command line, the values for these variables can be specified in either location. Recall that the value of a variable is determined by the last time it is assigned, whether that happens to be in a configuration file, or on the command line. Thus, if `Root` is defined in config1.txt, but overridden at the command-line, then the value specified at the command-line would be the one used to resolve instances of `$Root$` in configFile1.txt. One useful feature is that if `stderr` or `modelPath` point to directories which do not exist, these directories will be created by CNTK; this allows you to specify something like `stderr = $Root$\$RunName$\$RunName$.log`, even if the directory `$Root$\$RunName$` doesn’t exist.
 
 ## Default, Repeated Values, and Comments
-Most parameters in configuration files have a default value which will be used if
-no configuration value is specified. If there is no default value and the value cannot
-be found in a search, an exception will be displayed and the program will exit.
-If a parameter name is specified more than once, the last value set to that value
-is the one that will be maintained. The only exception to this is in parameter sets,
-which are surrounded by ’[’ square braces ’]’, in these cases the values inside the
-braces are considered to be a parameter set, and will be added to the currently
-existing parameter set. For example:
-params=[a=1;b=2;c=3]
-params=[c=5;d=6;e=7]
+Most parameters in configuration files have a default value which will be used if no configuration value is specified. If there is no default value and the value cannot be found in a search, an exception will be displayed and the program will exit. If a parameter name is specified more than once, the last value set to that value is the one that will be maintained. The only exception to this is in parameter sets, which are surrounded by `[` square braces `]`, in these cases the values inside the braces are considered to be a parameter set, and will be added to the currently existing parameter set. For example:
+
+    params=[a=1;b=2;c=3]
+    params=[c=5;d=6;e=7]
+
 is effectively equal to:
-params=[a=1;b=2;c=5;d=6;e=7]
-Note that this append processing is NOT used for array elements, and the entire
-array will be replaced if it is set multiple times.
-The ’#’ character signifies the beginning of a comment, everything that occurs
-after the ’#’ is ignored. The ’#’ must be preceded by whitespace or be at the beginning
-of the line to be interpreted as a comment. The following is valid comment
-stderr="c:\cntk\log\cntk" # "_mnistTrain_mnistTest.log"
-The following is an example of a value that will not be interpreted as a comment.
-It sets a parameter “var” to infinity as the ’#’ in ’1#INF’ is not a comment
-marker
-var=1#INF
+
+    params=[a=1;b=2;c=5;d=6;e=7]
+
+Note that this append processing is NOT used for array elements, and the entire array will be replaced if it is set multiple times. The `#` character signifies the beginning of a comment, everything that occurs after the `#` is ignored. The `#` must be preceded by whitespace or be at the beginning of the line to be interpreted as a comment. The following is valid comment
+
+`stderr="c:\cntk\log\cntk" # "_mnistTrain_mnistTest.log"`
+
+The following is an example of a value that will not be interpreted as a comment. It sets a parameter `var` to infinity as the `#` in `1#INF` is not a comment marker
+
+`var=1#INF`
