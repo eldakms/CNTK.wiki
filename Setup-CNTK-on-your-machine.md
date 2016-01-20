@@ -87,18 +87,7 @@ Make sure the following CUDA environment variables are set to the correct path
 
 Open the CNTKSolution and build the CNTK project.
 
-Note: If you make modifications to the code, please first disable the
-insertion of TAB characters. If you use Visual Studio as your editor,
-goto Tools|Options|Text Editor|C/C++|Tabs and make sure it is set to
-Smart Indenting Tab, Indent Size set to 4, and "Insert Spaces" option
-selected. You can also load the CppCntk.vssettings file (in the CNTK
-home directory) which contains settings for C++ editor. To
-import/export the settings, use Tools -> Import and Export
-Settings... Visual Studio menu option.
-
-Please do *not* auto-format existing code (Edit -> Advanced ->
-Format Document/Ctrl+E,D).
-
+If you plan modifications to the code you should read the information on [[Developing and Testing]] in this Wiki.
 
 ## Linux GCC Setup
 -------------------------------
