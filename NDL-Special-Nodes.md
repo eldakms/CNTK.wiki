@@ -9,7 +9,7 @@ CNTK supports multiple nodes for each type, so the values in types are arrays. H
 ```
 FeatureNodes=(features)
 LabelNodes=(labels)
-CriteriaNodes=(CrossEntropy)
+CriterionNodes=(CrossEntropy)
 EvalNodes=(ErrPredictOutputNodes=(Plus2)
 ```
 
@@ -27,7 +27,7 @@ The table below contains acceptable tag names and their correspondence to the re
 |:----------|:-------|
 |feature    |feature input
 |label      |label input
-|criteria   |criteria node, top level node
+|criterion  |criterion node, top level node
 |eval       |evaluation node
 |Output     |output node
 
