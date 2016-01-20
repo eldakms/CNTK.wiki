@@ -7,7 +7,7 @@ Besides commands, there are several top-level configurations that you can set. T
     OutputDir = "$RootDir$/Output"
     ModelDir = "$OutputDir$/Models"
     
-    # deviceId=-1 for CPU, >=0 for GPU devices, "auto" chooses the best GPU, or CPU if no usable GPU is available
+    # deviceId=-1 for CPU, >=0 for GPU devices, "auto" chooses the best available device
     deviceId = -1
     
     command = Simple_Demo_Train:Simple_Demo_Test
