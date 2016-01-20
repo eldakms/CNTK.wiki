@@ -148,10 +148,10 @@ make install
 export PATH=$HOME/mpi/bin:$PATH
 ```
 ----------
-If you do NOT intent to use GPU with CNTK and will rely on CPU only, you may skip directly to !!! Otherwise proceed further.
-
 ### GPU Specific Packages
 This section outlines the packages you need to setup to use GPU with CNTK.
+
+If you do NOT intent to use GPU with CNTK and will rely on CPU only, you may skip directly to !!! Otherwise proceed further.
 
 #### Checking your GPU compatibility and getting the latest driver
 You need a [CUDA](https://developer.nvidia.com/cuda-zone)-compatible graphic card available to use CNTK GPU capabilities. You can check whether your card is CUDA-compatible [here](https://developer.nvidia.com/cuda-gpus) and [here (for older cards)](https://developer.nvidia.com/cuda-legacy-gpus).
@@ -172,7 +172,7 @@ sudo chmod +x ./NVIDIA-Linux-x86_64-352.63.run
 ```
 We suggest accepting default installation options
 
-* If stopped during steps above, start X Windows manager. Refer to your platform documentation for exact commands.
+* If stopped during the steps above, start X Windows manager. Refer to your platform documentation for exact commands.
 
 Example: for Ubuntu use the following command:
 ```
@@ -186,7 +186,7 @@ Download and install NVIDIA CUDA 7.0 Toolkit:
 ```
 wget http://developer.download.nvidia.com/compute/cuda/7_0/Prod/local_installers/cuda_7.0.28_linux.run
 ```
-* If your X Windows manager is running driver installation will likely fail. Open remote terminal session to your machine and stop X Windows manager. Refer to your platform documentation for exact commands.
+* If your X Windows manager is running installation will likely fail. Open remote terminal session to your machine and stop X Windows manager. Refer to your platform documentation for exact commands.
 
 Example: for Ubuntu use the following command:
 ```
@@ -201,7 +201,7 @@ sudo ./cuda_7.0.28_linux.run
 ```
 Install NVIDIA Accelerated Graphics Driver for Linux-x86_64 346.46? ((y)es/(n)o/(q)uit):
 ```
-select ```no``` - if you have already installed the latest driver by performing the steps in the [previous section](./Setup-CNTK-on-your-machine#checking-your-gpu-compatibility-and-getting-the-latest-driver). If you have not done it, select ```yes```, but we **strongly recommend** to update to the latest driver after installing CUDA toolkit.
+select ```no``` if you have already installed the latest driver by performing the steps in the [previous section](./Setup-CNTK-on-your-machine#checking-your-gpu-compatibility-and-getting-the-latest-driver). If you have not done it, select ```yes```, but we **strongly recommend** to update to the latest driver after installing CUDA toolkit.
 
 If you declined driver installation from CUDA 7.0 package as described in the previous package, you will get the following warning at the end of the installation:
 ```
@@ -211,7 +211,7 @@ To install the driver using this installer, run the following command, replacing
 ```
 Ignore it
 
-* If stopped during steps above, start X Windows manager. Refer to your platform documentation for exact commands.
+* If stopped during the steps above, start X Windows manager. Refer to your platform documentation for exact commands.
 
 Example: for Ubuntu use the following command:
 ```
@@ -226,7 +226,7 @@ Next step is optional. You may skip further !!!
 
 ##### OPTIONAL. Verifying CUDA 7.0 installation
 
-You may verify your CUDA installation by compiling CUDA samples (we assume default paths were used during CUDA installation). Note that building all samples is a lengthy operations:
+You may verify your CUDA installation by compiling CUDA samples (we assume default paths were used during CUDA installation). Note that building all samples is a lengthy operation:
 ```
 cd ~/NVIDIA_CUDA-7.0_Samples/
 make
@@ -280,6 +280,32 @@ Device 0: "Quadro 600"
 
 deviceQuery, CUDA Driver = CUDART, CUDA Driver Version = 7.5, CUDA Runtime Version = 7.0, NumDevs = 1, Device0 = Quadro 600
 Result = PASS
+```
+#### GPU Deployment kit
+
+Get and install the latest version of NVIDIA GDU Deployment kit:
+* Find the ```.run``` file for your platform [here](https://developer.nvidia.com/gpu-deployment-kit). Select the latest version. Download the file either with the browser or copy the link to the required file and use ```wget`` command like in example below (note that the file name may be different for your system):
+```
+wget http://developer.download.nvidia.com/compute/cuda/7.5/Prod/gdk/gdk_linux_amd64_352_55_release.run
+```
+* If your X Windows manager is running installation will likely fail. Open remote terminal session to your machine and stop X Windows manager. Refer to your platform documentation for exact commands.
+
+Example: for Ubuntu use the following command:
+```
+sudo stop lightdm
+```
+* Install GPU Deployment kit (note that the ```.run``` file name may be different for your system):
+```
+sudo chmod +x ./gdk_linux_amd64_352_55_release.run
+sudo ./gdk_linux_amd64_352_55_release.run
+```
+We recommend accepting default values during installation.
+
+* If stopped during the steps above, start X Windows manager. Refer to your platform documentation for exact commands.
+
+Example: for Ubuntu use the following command:
+```
+sudo start lightdm
 ```
 
 * 
