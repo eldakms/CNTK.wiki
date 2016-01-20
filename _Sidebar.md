@@ -15,16 +15,16 @@
 * [[Train, Test, Eval]]
 * [[Top-level configurations]]
 
-**Network Definition Language (NDL)**
-* [[NDL Basic concepts]]
-* [[NDL Programming Reference]]
+**NDL and MEL**
+* [[Network Description Language]]
+  * [[NDL Basic concepts]]
   * [[NDL Variables]]
   * [[NDL Functions]]
   * [[NDL Macros]]
   * [[NDL Optional Parameters]]
   * [[NDL Special Nodes]]
   * [[Full NDL Function Reference]]
-* [[Model Editing Language (MEL)]]
+* [[Model Editing Language]]
   * [[Basic MEL Features]]
   * [[Full MEL Command Reference]]
 
