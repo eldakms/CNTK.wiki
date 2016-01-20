@@ -34,64 +34,60 @@ This command executes a model editing language (MEL) script. We will describe ME
 
 * `ndlMacros`: the path to the NDL macros file that will be loaded and used in the MEL script.
 
-SVD Command
+## SVD Command
 This command conducts SVD decomposition for learnable parameters. For example:
-svd=[
-action="SVD"
-modelPath="train\lstm.model.67"
-outputModelPath="train\lstm.model.svd"
-SVDConfig="nodeConfigs"
-]
 
-Here we list the associated parameter blocks.
- modelPath – specifies where to load the initial model
- outputModelPath – specifies where to save the revised model
- SVDConfig – a config file which specifies how the SVD is performed for
-different groups of nodes. This config is in a two-column format:
-<NodeNameRegex> <float>
-The first column is a regular expression which will match the node name in
-one group. The second column is a float indicating what percentage of SVDenergy
-will be kept after SVD, where SVD-energy is defined as the sum of
-singular values. For example, the config
-LSTMoutput[1-3].Wx[ifco] 0.4
-LSTMoutput[1-3].Wh[ifco] 0.6
-will cause a more aggressive SVD (0.4) decomposition for the non-recurrent
-connections (from x to i,f,c,o gates) in LSTM and less aggressive SVD decomposition
-for recurrent connections (from h to i,f,c,o gates), where the
-parameter names are defined in the NDL.
+    svd = [
+        action = "SVD"
+        modelPath = "train\lstm.model.67"
+        outputModelPath = "train\lstm.model.svd"
+        SVDConfig = "nodeConfigs"
+    ]
 
-Dumpnode Command
-This command dumps the information of node(s) to an output file, which can also
-be accomplished in MEL with greater control. The related parameters are:
- modelPath – the path to the model file containing the nodes to dump.
- nodeName – the name of the node to be written to a file. If not specified all
-nodes will be dumped.
- outputFile – the path to the output file. If not specified a file name will be
-automatically generated based on the modelPath.
- printValues – determines whether to print the values associated with a node
-if the node’s values are persisted in the model. Default is true.
+The associated parameter blocks are:
+* `modelPath`: specifies where to load the initial model.
 
-WriteWordAndClass Command
-This command reads the text training data, counts the number of occurrences of
-each each word in the training set, sorts the words in the descending order of the
-counts, gives each word a unique id, assign each word to a class, and generates
-a four column vocabulary file and a word-to-id mapping file to be used by the
-LMSequenceReader to train class-based language models. The related parameters
-are:
- inputFile – the path to the text training file.
- outputVocabFile – the name of the generated four-column vocabulary file.
-The first column is the word id, the second column is the count of the word,
-the third column is the word, and the fourth column is the class id.
- outputWord2Cls – the path to the generated word-to-class mapping file.
- outputCls2Index – the path to the generated class-to-wordId mapping file.
- vocabSize – the desired vocabulary size.
- nbrClass – the desired number of classes .
- cutoff – the cutoff count. When a word’s count is below or equal to this value
-the word will be treated as <unk>. Default is 2. Note that this parameter is
-used only if the desired vocabulary size is larger than the actual number of
-words exist in the training set.
+* `outputModelPath`: specifies where to save the revised model.
 
-CreateLabelMap Command
+* `SVDConfig`: a config file which specifies how the SVD is performed for different groups of nodes. This config is in a two-column format: 
+
+    `<NodeNameRegex> <float>`
+
+The first column is a regular expression which will match the node name in one group. The second column is a float indicating what percentage of SVDenergy will be kept after SVD, where SVD-energy is defined as the sum of singular values. For example, the config
+
+    `LSTMoutput[1-3].Wx[ifco] 0.4`
+    `LSTMoutput[1-3].Wh[ifco] 0.6`
+
+will cause a more aggressive SVD (0.4) decomposition for the non-recurrent connections (from x to i,f,c,o gates) in LSTM and less aggressive SVD decomposition for recurrent connections (from h to i,f,c,o gates), where the parameter names are defined in the NDL.
+
+## Dumpnode Command
+This command dumps the information of node(s) to an output file, which can also be accomplished in MEL with greater control. The related parameters are:
+* `modelPath`: the path to the model file containing the nodes to dump.
+
+* `nodeName`: the name of the node to be written to a file. If not specified all nodes will be dumped.
+
+* `outputFile`: the path to the output file. If not specified a file name will be automatically generated based on the modelPath.
+
+* `printValues`: determines whether to print the values associated with a node if the node’s values are persisted in the model. Default is true.
+
+## WriteWordAndClass Command
+This command reads the text training data, counts the number of occurrences of each each word in the training set, sorts the words in the descending order of the counts, gives each word a unique id, assign each word to a class, and generates
+a four column vocabulary file and a word-to-id mapping file to be used by the LMSequenceReader to train class-based language models. The related parameters are:
+* `inputFile`: the path to the text training file.
+
+* `outputVocabFile`: the name of the generated four-column vocabulary file. The first column is the word id, the second column is the count of the word, the third column is the word, and the fourth column is the class id.
+
+* `outputWord2Cls`: the path to the generated word-to-class mapping file.
+
+* `outputCls2Index`: the path to the generated class-to-wordId mapping file.
+
+* `vocabSize`: the desired vocabulary size.
+
+* `nbrClass`: the desired number of classes.
+
+* `cutoff`: the cutoff count. When a word’s count is below or equal to this value the word will be treated as <unk>. Default is 2. Note that this parameter is used only if the desired vocabulary size is larger than the actual number of words exist in the training set.
+
+## CreateLabelMap Command
 Often it is easy to manually craft the label mapping file. Sometimes, however, you
 would prefer to have the label mapping file generated automatically which is the
 purpose of the CreateLabelMap command. Currently UCIFastReader is the only
