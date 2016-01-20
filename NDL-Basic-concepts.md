@@ -2,7 +2,7 @@ The Network Description Language (NDL) of the Computational Network ToolKit (CNT
 
 We start with an example showing how to use NDL below. See further NDL wiki pages for more details.
 
-## Example of Network Definition
+### Example Network Definition
 Below is a simple Neural Network that consist of two layers.
 ```
 SDim=784  
