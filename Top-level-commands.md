@@ -6,39 +6,33 @@ This command adapts an already trained model using KL divergence regularization.
 
 * `refNodeName`: the name of the node in the computational network which will be used for KL divergence regularization.
 
-CV
-This command evaluates a series of models from different epochs on a development
-(or cross validation) set and displays the information of the best model. Besides
-the parameters used for the test command, this command also use the parameters
- crossValidationInterval – the array of 3 integers identifying the starting epoch,
-epoch increment and final epoch to evaluate. For example, 3:2:9 means the
-models 3,5,7, and 9 will be evaluated.
- sleepTimeBetweenRuns – how many seconds to wait between runs. This is
-needed only if your GPU is too hot.
+## CV
+This command evaluates a series of models from different epochs on a development (or cross validation) set and displays the information of the best model. Besides the parameters used for the test command, this command also use the parameters
+* `crossValidationInterval`: the array of 3 integers identifying the starting epoch, epoch increment and final epoch to evaluate. For example, 3:2:9 means the models 3,5,7, and 9 will be evaluated.
 
-Write Command
-This command writes the value of an output node to a file. The related parameters
-are
- reader – the reader configuration block to read the input data.
- writer – the writer configuration block to determine how to write the output
-data. If this value is not specified the outputPath parameter will be used.
- minibatchSize – the minibatch size to use when reading and processing the
-dataset.
- epochSize – the size of dataset. Default is 0. The entire dataset will be
-evaluated if it’s set to 0.
- modelPath – the path to the model to be used to compute the output.
- outputPath – the path to the file to write the output in a text format. If the
-writer block exists this parameter will be ignored. Either outputPath or writer
-must exist.
- outputNodeNames – an array of one or more output node names to be written
-to a file.
+* `sleepTimeBetweenRuns`: how many seconds to wait between runs. This is needed only if your GPU is too hot.
 
-Edit Command
-This command executes a model editing language (MEL) script. We will describe
-MEL in detail in Chapter 4. Here we list the associated parameter blocks.
- editPath – the path to the MEL script to be executed.
- ndlMacros – the path to the NDL macros file that will be loaded and used in
-the MEL script.
+## Write Command
+This command writes the value of an output node to a file. The related parameters are
+* `reader`: the reader configuration block to read the input data.
+
+* `writer`: the writer configuration block to determine how to write the output data. If this value is not specified the outputPath parameter will be used.
+
+* `minibatchSize`: the minibatch size to use when reading and processing the dataset.
+
+* `epochSize`: the size of dataset. Default is 0. The entire dataset will be evaluated if it’s set to 0.
+
+* `modelPath`: the path to the model to be used to compute the output.
+
+* `outputPath`: the path to the file to write the output in a text format. If the writer block exists this parameter will be ignored. Either outputPath or writer must exist.
+
+* `outputNodeNames`: an array of one or more output node names to be written to a file.
+
+## Edit Command
+This command executes a model editing language (MEL) script. We will describe MEL in detail in Chapter 4. Here we list the associated parameter blocks. 
+* `editPath`: the path to the MEL script to be executed.
+
+* `ndlMacros`: the path to the NDL macros file that will be loaded and used in the MEL script.
 
 SVD Command
 This command conducts SVD decomposition for learnable parameters. For example:
