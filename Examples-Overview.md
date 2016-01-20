@@ -8,12 +8,11 @@ How to run the examples on Philly (https://philly) is explained in the Philly po
 (Philly is an internal GPU cluster for Microsoft production runs).
 
 The examples shown in the table below provide a good introduction to CNTK.
-Please refer to the subpages in this wiki or the Readme file in the corresponding 
-repository folder for further details.
+Please refer to the Readme file in the corresponding repository folder for further details (you can use the links in the table below to get to the corresponding Readme).
 
 |Folder                   | Domain                                           | Network types   |
 |:------------------------|:-------------------------------------------------|:----------------|
-|[Other/Simple2d](Simple2d example) | Synthetic 2d data | FF (CPU and GPU)
-|[Speech/AN4](Speech example) | Speech data (CMU AN4) | FF and LSTM
-|[Image/MNIST](Image example) | Image data (MNIST handwritten digit recognition) | CNN 
-|[Text/PennTreebank](Text example) | Text data (penn treebank) | RNN
+|[Other/Simple2d](https://github.com/Microsoft/CNTK/blob/master/Examples/Other/Simple2d/README.md) | Synthetic 2d data | FF (CPU and GPU)
+|[Speech/AN4](https://github.com/Microsoft/CNTK/blob/master/Examples/Speech/AN4/README.md) | Speech data (CMU AN4) | FF and LSTM
+|[Image/MNIST](https://github.com/Microsoft/CNTK/blob/master/Examples/Image/MNIST/README.md) | Image data (MNIST handwritten digit recognition) | CNN 
+|[Text/PennTreebank](https://github.com/Microsoft/CNTK/blob/master/Examples/Text/PennTreebank/README.md) | Text data (penn treebank) | RNN
