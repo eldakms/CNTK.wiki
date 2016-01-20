@@ -1,6 +1,6 @@
 Macros are a combination of multiple Functions combined in a block. They can be defined in two ways:
 
-**Single line nested Macros**
+### Single line nested Macros
 
 Macros defined in a single-line nested fashion look like this:
 ```
@@ -11,7 +11,7 @@ Functions will be called and evaluated from the innermost to the outermost. That
 RFFResult=RFF(x1, w1, b1)
 ```
 
-**Programming block Macros**
+### Programming block Macros
 
 Another method of defining Macros uses a “programming block” style:
 ```
@@ -31,7 +31,7 @@ Note the following about Macros:
 - A Macro can call another Macro, but the recursion is nor supported
 - `#` declares a comment line
 
-## Examples
+### Examples
 
 This Macro 
 ```
