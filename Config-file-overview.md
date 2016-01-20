@@ -61,3 +61,5 @@ The most frequently used configuration blocks are:
 
 In the following subsections, we will describe CNTK configuration and the above blocks in detail. You can also jump to the individual blocks using the links in the text above.
 
+**See also**
+* [[Command line parsing rules]]
