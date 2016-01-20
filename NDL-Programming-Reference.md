@@ -1,12 +1,11 @@
-# Network Description Language (NDL) Programming Reference
+The Network Description Language (NDL) of the Computational Network ToolKit (CNTK) provides a simple way to define a network in a code-like fashion. It contains variables, and Macros, and other well understood concepts. It looks similar to a scripting language in syntax, however it is not a programming “language”, but rather simple way to define a network.
 
-This section provides reference material about NDL variables, functions, macros, optional parameters and special nodes.
+**In This Section**
 
-## In This Section
-
+* [[NDL Basic concepts]]
 * [[NDL Variables]]
 * [[NDL Functions]]
-  * together with [Complete Reference of existing NDL Functions](./NDL-Functions-Reference)
 * [[NDL Macros]]
 * [[NDL Optional Parameters]]
 * [[NDL Special Nodes]]
+* [[Full NDL Function Reference]]
