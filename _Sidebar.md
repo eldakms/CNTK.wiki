@@ -35,7 +35,6 @@
 * [[LU sequence reader]]
 
 **Advanced topics**
-* [[Advanced topics overview]]
 * [[Top-level commands]]
 * [[Plot command]]
 * [[ConvertDBN command]]
