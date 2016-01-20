@@ -6,8 +6,8 @@ Configuration files are collections of name-value pairs. The configuration data 
 256:512*3:1024`.
 * Set: parameter sets contain sets of configuration parameters of any type. Parameter sets can be nested. The default separator for parameter sets is `;` if multiple items are included on one line. Line separators also serve as separators for items. For example:
 
-    block1 = [id=1;size=256]
-    
+`block1 = [id=1;size=256]`
+
     block2 = [
         subblock = [string="hi";num=5]
         value = 1e-10
@@ -18,79 +18,64 @@ In CNTK, configuration files are organized in a hierarchical fashion. The actual
 first. If the value is not found, it will continue looking in the parent and grandparent parameter set until the parameter is found, or the top level of the configuration hierarchy is reached without a match. This allows the share of the same parameter values easier across different blocks. As we discussed previously, to run CNTK you need to specify the configuration file in the command line as `cntk configFile=yourExp.config` This will load the requested configuration file, and execute any command block listed in the command parameters in the configuration file.
 
 ## Commands and Actions
-There must be a top-level command parameter, which defines the commands (separated
-with ’:’) that will be executed in the configuration file. Each command
-references a command block in the file, which must contain an action parameter
-defining the operation that block will perform. For example the following command
-will execute the mnistTrain block, which executes the train action, followed
-by the mnistTest block, which evaluates the model.
-command=mnistTrain:mnistTest
-mnistTrain=[
-action="train"
-...
-]
-mnistTest=[
-action="eval"
-...
-]
+There must be a top-level command parameter, which defines the commands (separated with `:`) that will be executed in the configuration file. Each command references a command block in the file, which must contain an action parameter defining the operation that block will perform. For example the following command will execute the `mnistTrain` block, which executes the train action, followed by the `mnistTest` block, which evaluates the model.
+
+    command = mnistTrain:mnistTest
+    
+    mnistTrain = [
+        action = "train"
+        ...
+    ]
+    
+    mnistTest = [
+        action = "eval"
+        ...
+    ]
 
 ## Configuration Overloads In the Command Line
-It is common to have a configuration that can be used as a base configuration, and
-modify only a few parameters for each experimental run. This can be done in a
-few different ways, one of which is to override settings on the command line. For
-example, to override the model file path, one can simply modify the command line
-as follows:
-cntk configFile=yourExp.config stderr="c:\temp\newpath"
-This will override the current setting for stderr, which is defined at the root
-level of the configuration file, with the new value. If a parameter inside a command
-block needs to be modified, the block also needs to be specified. For example, I
-can change the minibatchSize for an experiment in the command line as
-cntk configFile=yourExp.config mnistTrain=[minibatchSize
-=256]
+It is common to have a configuration that can be used as a base configuration, and modify only a few parameters for each experimental run. This can be done in a few different ways, one of which is to override settings on the command line. For
+example, to override the model file path, one can simply modify the command line as follows:
+
+`cntk configFile=yourExp.config stderr="c:\temp\newpath"`
+
+This will override the current setting for `stderr`, which is defined at the root level of the configuration file, with the new value. If a parameter inside a command block needs to be modified, the block also needs to be specified. For example, one can change the `minibatchSize` for an experiment in the command line as
+
+`cntk configFile=yourExp.config mnistTrain=[minibatchSize=256]`
+
 or modify the data file used for an experiment as
-cntk configFile=yourExp.config mnistTrain=[reader=[file="
-mynewfile.txt"]]
+
+`cntk configFile=yourExp.config mnistTrain=[reader=[file="mynewfile.txt"]]`
 
 ## Layered Configuration Files
-Instead of overriding some parts of a configuration file using command line parameters,
-one can also specify multiple configuration files, where the latter files
-override the earlier ones. This allows a user to have a master configuration file,
-and then specify, in a separate configuration file, which parameters of the master
-they would like to override for a given run of CNTK. This can be accomplished by
-either specifying a ’+’ separated list of configuration files, or by using the "config-
-File=" tag multiple times. The following are equivalent.
-cntk configFile=yourExp1.config+yourExp2.config
-cntk configFile=yourExp1.config configFile=yourExp2.config
-If yourExp2.config only contains the string "mnistTrain=[reader=[file=mynewfile.txt]]",
-then both of these commands would be equivalent to:
-cntk configFile=yourExp1.config mnistTrain=[reader=[file="
-mynewfile.txt"]]
-Note that the value of a variable is always determined by the last time it is
-assigned. It is also possible to mix command-line parameters, and layered configuration
-files, in arbitrary combinations. For example,
-cntk configFile=yourExp1.config+yourExp2.config var1=value
-configFile=yourExp3.config
-would process these configuration parameters in the order they appear on the command
-line and whatever value assigned last is the value used.
-In addition being able to specify multiple configuration files at the command
-line, a user can include one configuration file within another. For example, if the
-first line of yourExp2.config was
-include=yourExp1.config
-then simply running
-cntk configFile=yourExp2.config
+Instead of overriding some parts of a configuration file using command line parameters, one can also specify multiple configuration files, where the latter files override the earlier ones. This allows a user to have a master configuration file, and then specify, in a separate configuration file, which parameters of the master they would like to override for a given run of CNTK. This can be accomplished by either specifying a ’+’ separated list of configuration files, or by using the `configFile=` tag multiple times. The following are equivalent.
+
+`cntk configFile=yourExp1.config+yourExp2.config`
+
+`cntk configFile=yourExp1.config configFile=yourExp2.config`
+
+If `yourExp2.config` only contains the string `mnistTrain=[reader=[file=mynewfile.txt]]`, then both of these commands would be equivalent to:
+
+`cntk configFile=yourExp1.config mnistTrain=[reader=[file="mynewfile.txt"]]`
+
+Note that the value of a variable is always determined by the last time it is assigned. It is also possible to mix command-line parameters, and layered configuration files, in arbitrary combinations. For example,
+
+`cntk configFile=yourExp1.config+yourExp2.config var1=value configFile=yourExp3.config`
+
+would process these configuration parameters in the order they appear on the command line and whatever value assigned last is the value used. 
+
+In addition being able to specify multiple configuration files at the command line, a user can include one configuration file within another. For example, if the first line of `yourExp2.config` was
+
+`include=yourExp1.config`
+
+then simply running 
+
+`cntk configFile=yourExp2.config` 
+
 would be equivalent to running
-cntk configFile=yourExp1.config+yourExp2.config
-where in this latter case, yourExp2.config doesn’t contain the include statement.
-Note that these include statements can appear anywhere inside a configuration file;
-wherever the include statement appears, that is where the specified configuration
-file will be included. Including a configuration file is equivalent to pasting the
-contents of that file at the location of the include statement. Include statements are
-resolved recursively (using a depth-first search), meaning that if yourExpA.config
-includes yourExpB.config, and yourExpB.config includes yourExpC.config, then
-the full chain will be resolved, and yourExpC.config will effectively be included in
-yourExpA.config. If a configuration file is included multiple times (eg, ’A’ includes
-’B’ and ’C’, and ’B’ also includes ’C’), then it will effectively only be included the
-first time it is encountered.
+
+`cntk configFile=yourExp1.config+yourExp2.config`
+
+where in this latter case, `yourExp2.config` doesn’t contain the include statement. Note that these include statements can appear anywhere inside a configuration file; wherever the include statement appears, that is where the specified configuration file will be included. Including a configuration file is equivalent to pasting the contents of that file at the location of the include statement. Include statements are resolved recursively (using a depth-first search), meaning that if `yourExpA.config` includes `yourExpB.config`, and `yourExpB.config` includes `yourExpC.config`, then the full chain will be resolved, and `yourExpC.config` will effectively be included in `yourExpA.config`. If a configuration file is included multiple times (eg, ’A’ includes ’B’ and ’C’, and ’B’ also includes ’C’), then it will effectively only be included the first time it is encountered.
 
 ## Stringize Variables
 While layered configuration files allow users to reuse configuration files across
