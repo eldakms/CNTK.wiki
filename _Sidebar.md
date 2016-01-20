@@ -35,10 +35,10 @@
 * [[LU sequence reader]]
 
 **Advanced topics**
+* [[Command line parsing rules]]
 * [[Top-level commands]]
 * [[Plot command]]
 * [[ConvertDBN command]]
-* [[Command line parsing rules]]
 
 **Licenses**
 * [CNTK License](../blob/master/LICENSE.md)
