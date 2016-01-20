@@ -15,25 +15,13 @@ LMSequenceReader is a reader that reads text string. It is mostly often used for
     ]
 
 In this example, the LMSequenceReader has following parameters:
-* randomize: it is either None or Auto. This specifies the mode of whether
-doing sentence randomization of the whole corpus.
+* `randomize`: it is either None or Auto. This specifies the mode of whether doing sentence randomization of the whole corpus.
 
-* nbruttsineachrecurrentiter : this specifies the limit of the number of sentences
-in a minibatch. The reader arranges same-length input sentences, up
-to the specified limit, into each minibatch. For recurrent networks, trainer
-resets hidden layer activities only at the begining of sentences. Activities of
-hidden layers are carried over to the next minibatch if an end of sentence is
-not reached. Using multiple sentences in a minibatch can speed up training
-processes.
+* `nbruttsineachrecurrentiter`: this specifies the limit of the number of sentences in a minibatch. The reader arranges same-length input sentences, up to the specified limit, into each minibatch. For recurrent networks, trainer resets hidden layer activities only at the begining of sentences. Activities of hidden layers are carried over to the next minibatch if an end of sentence is not reached. Using multiple sentences in a minibatch can speed up training processes.
 
-* unk : this specifies the symbol to represent unseen input symbols. Usually,
-this symbol is “<unk>”. Unseen words will be mapped to the symbol.
+* `unk`: this specifies the symbol to represent unseen input symbols. Usually, this symbol is “<unk>”. Unseen words will be mapped to the symbol.
 
-* wordclass : this specifies the word class information. This is used for classbased
-language modeling. An example of the class information is below.
-The first column is the word index. The second column is the number of
-occurances, the third column is the word, and the last column is the class id
-of the word.
+* `wordclass`: this specifies the word class information. This is used for class based language modeling. An example of the class information is below. The first column is the word index. The second column is the number of occurrences, the third column is the word, and the last column is the class id of the word.
 
     0 42068 </s> 0
     1 50770 the 0
@@ -45,12 +33,12 @@ of the word.
     7 18000 in 1
     8 17474 and 1
 
-* file : the file contains text strings. An example is below. In this example you can also notice one sub-blocks named labelIn.
+* `file`: the file contains text strings. An example is below. In this example you can also notice one sub-blocks named labelIn.
 
     </s> pierre <unk> N years old will join the board as a nonexecutive director nov. N </s>
     </s> mr. <unk> is chairman of <unk> n.v. the dutch publishing group </s>
 
-* labelIn: the section for input label. It contains the following setups
-  * beginSequence – the sentence beginning symbol
-  * endSequence – the sentence ending symbol
-  * labelDim – the dimension of labels. This usually means the vocabulary size.
+* `labelIn`: the section for input label. It contains the following setups
+  * `beginSequence` – the sentence beginning symbol
+  * `endSequence` – the sentence ending symbol
+  * `labelDim` – the dimension of labels. This usually means the vocabulary size.
