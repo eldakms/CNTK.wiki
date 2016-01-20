@@ -321,7 +321,7 @@ unzip ./1.4.1.zip
 sudo cp cub-1.4.1 /usr/local
 ```
 
-Next step is optional. You may skip further to the [next section](./Setup-CNTK-on-your-machine#gpu-deployment-kit).
+Next step is optional. You may skip further to the [next section](./Setup-CNTK-on-your-machine#optional-opencv).
 
 #### OPTIONAL. cuDNN
 
@@ -337,8 +337,14 @@ sudo mkdir /usr/local/cudnn-4.0
 sudo cp cuda /usr/local/cudnn-4.0
 ```
 
+* Add the following environment variable to your current session and your ```.bashrc``` profile:
+```
+export LD_LIBRARY_PATH=/usr/local/cudnn-4.0/cuda/lib64:$LD_LIBRARY_PATH
+```
 ----------
+
 This completes GPU Specific section
+
 ----------
 
 ### OPTIONAL. OpenCV
@@ -350,11 +356,7 @@ TBD
 ### Building CNTK
 TBD
 
-* Add the following environment variable to your current session and your ```.bashrc``` profile:
-```
-export PATH=/usr/local/cuda-7.0/bin:$PATH
-export LD_LIBRARY_PATH=/usr/local/cudnn-4.0/cuda/lib64:$LD_LIBRARY_PATH
-```
+
 
 * 
 * Get the ACML Math library from http://developer.amd.com/tools-and-sdks/cpu-development/amd-core-math-library-acml/acml-downloads-resources/. Choose the acml-5-3-1-ifort-64bit.tgz option. Untar: ```tar -xzvf ./acml-5-3-1-ifort-64bit.tgz``` Install: ```sudo ./install-acml-5-3-1-ifort-64bit.sh``` 
