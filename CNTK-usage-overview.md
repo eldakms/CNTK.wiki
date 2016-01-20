@@ -41,3 +41,7 @@ TODO
 ## Using a trained model in your own solution
 
 TODO
+
+**Next steps**
+* [[Examples]]
+* [[Config file overview]]
