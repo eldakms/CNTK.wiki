@@ -15,18 +15,18 @@
 * [[Train, Test, Eval]]
 * [[Top-level configurations]]
 
-**NDL and MEL**
-* [[Network Description Language]]
-  * [[NDL Basic concepts]]
-  * [[NDL Variables]]
-  * [[NDL Functions]]
-  * [[NDL Macros]]
-  * [[NDL Optional Parameters]]
-  * [[NDL Special Nodes]]
-  * [[Full NDL Function Reference]]
-* [[Model Editing Language]]
-  * [[Basic MEL Features]]
-  * [[Full MEL Command Reference]]
+**Network Description Language (NDL)**
+* [[NDL Basic concepts]]
+* [[NDL Variables]]
+* [[NDL Functions]]
+* [[NDL Macros]]
+* [[NDL Optional Parameters]]
+* [[NDL Special Nodes]]
+* [[Full NDL Function Reference]]
+
+**Model Editing Language (MEL)**
+* [[Basic MEL Features]]
+* [[Full MEL Command Reference]]
 
 **Data readers**
 * [[UCI Fast Reader]]
