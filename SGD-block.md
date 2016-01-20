@@ -61,3 +61,40 @@ dataset size is used.
     * `autoAdjustMinibatch`: enable or disable whether minibatch size is adaptively adjusted. Default value is `false`. Adapative minibatch sizing will begin on epochs starting after user minbatch sizes expcitily specified are complete. For example if the user specifed minibatchSize=256:1024, then 256 and 1024 are used in the first 2 Epochs and adaptive minibatch sizing is used afterwards.
     * `minibatchSizeTuningFrequency`: The number of epochs to skip, on a periodic basis, before dynamically adjusting the minibatch size. Default value is `1`.
     * `minibatchSizeTuningMax`: The maximum size allowed for an adaptively adjusted minibatch size. Default value is `1048576`.
+
+## Gradient control
+
+* `gradientClippingWithTruncation`: whether to use the truncation based gradient clipping to control gradient explosion. Valid values are `true` (default) and `false`. If it is false the norm based clipping will be used instead which is more expensive.
+
+* `clippingThresholdPerSample`: the clipping thread for each sample. Default value is `1#INF` which means infinity (i.e., clipping is turned off).
+
+* `L2RegWeight`: the L2 regularization weight. Default is `0`.
+
+* `L1RegWeight`: the L1 regularization weight. Default is `0`.
+
+* `gradUpdateType`: gradient update type. Valid values are `None` (default, no special treatment to the gradient), `AdaGrad`, and `RmsProp`. 
+  * When `gradUpdateType` equals to `AdaGrad` or `RmsProp`, you can control the behavior of the gradient update using following parameters:
+    * `normWithAveMultiplier`: normalize the gradient with the average multipliers applied to the gradients by the AdaGrad/RmsProp algorithm. Default is `true` (default). 
+  * When `gradUpdateType` equals to `RmsProp`, you can control the behavior of the gradient update using following parameters:
+    * `rms_wgt_inc`: multiplicative increment of the learning rate scale. Default is `1.2`.
+    * `rms_wgt_dec`: multiplicative decrement of the learning rate scale. Default is `0.75`.
+    * `rms_wgt_max`: maximum learning rate scale allowed. A value closer to 1 makes the learning rate adjustment more stable but slower. Default is `10`.
+    * `rms_wgt_min`: minimum learning rate scale allowed. A value closer to 1 makes the learning rate adjustment more stable but slower. Default is `0.1`.
+    * `rms_gamma`: smoothing factor used to estimate the moving average of the variance. The smaller the value, the quicker it forgets the past information. Default is `0.99`.
+
+* `gaussianNoiseInjectStd`: the standard deviation of the Gaussian noise added when using the `AdaGrad` approach. Default is `0`.
+
+## Adaptation
+Only KL divergence regularization is directly supported. Other adaptation techniques can be easily implemented by adding computation nodes to the network using the model editing language (MEL). 
+* `adaptationRegType`: adaptation regularization type. Valid values are `None` (default) and `KL` (for KL divergence based regularization).
+
+* `adaptationRegWeight`: adaptation regularization weight. Default value is `0`.
+
+## Information display
+* `traceLevel`: trace level to decide what information to print out in the stderr. Valid values are `0` (default) and `1`.
+
+* `numMBsToShowResult`: display training statistics after how many minibatches. Default is `10`.
+
+## Gradient Check
+* `gradientCheck`: determines whether to use the gradient checker. The default value is `false`. When using the gradient checker you need to use a minibatch size that is larger than the sequence length for RNNs due to the truncated backpropagation through time (BPTT) algorithm used to train RNNs, and a smaller learning rate to prevent numerical issues caused by divergence. In addition, precision should be set to double.
+
