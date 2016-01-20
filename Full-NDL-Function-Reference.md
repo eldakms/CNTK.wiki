@@ -1,5 +1,3 @@
-# Network Description Language (NDL) Programming Reference. Complete Reference of NDL Functions
-
 This section provides information on NDL Functions implemented by today.
 
 The following functions are presented in the section:
