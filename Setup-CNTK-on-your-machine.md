@@ -462,5 +462,6 @@ Note that GPU id may be different. ```deviceId``` parameter defines what process
 
 **Next steps**
 * [[Enabling 1bit SGD]]
+* [[Developing and Testing]]
 * [[CNTK usage overview]]
 * [[Examples]]
