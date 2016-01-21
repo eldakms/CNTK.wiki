@@ -3,7 +3,7 @@
 
 The CNTK project uses Git as the source version control system. After installing Git for your OS you can clone the CNTK source code with the command
 
-    git clone -recursive https://github.com/Microsoft/CNTK
+    git clone --recursive https://github.com/Microsoft/CNTK
 
 If you have Visual Studio 2013 installed, Git is already available. This <a href="http://blogs.msdn.com/b/visualstudioalm/archive/2013/02/06/set-up-connect-and-publish-using-visual-studio-with-git.aspx" target="_blank">blog post</a> about "Microsoft Application Lifestyle Management" gives a good overview about Git support in Visual Studio. Once you have cloned the CNTK repository to your local machine you can use Git from inside Visual Studio for your day-to-day work.
 
@@ -35,7 +35,7 @@ Install cuDNN by downloading the Windows version of cuDNN v4 from the <a href="h
 
 ### Boost
 
-We are using the BOOST library (http://www.boost.org/) for unit tests. We are probably going to incorporate the BOOST library into CNTK code in the future. Download and install boost version 1.59 (you need msvc-12.0 binaries) from <a href="http://sourceforge.net/projects/boost/files/boost-binaries/1.59.0/boost_1_59_0-msvc-12.0-64.exe/download" target="_blank">Sourceforge</a>.
+We are using the Boost library (http://www.boost.org/) for unit tests. We are probably going to incorporate the Boost library into CNTK code in the future. Download and install boost version 1.59 (you need msvc-12.0 binaries) from <a href="http://sourceforge.net/projects/boost/files/boost-binaries/1.59.0/boost_1_59_0-msvc-12.0-64.exe/download" target="_blank">Sourceforge</a>.
 
 Set the environment variable BOOST_INCLUDE PATH to your boost installation, e.g.:
 
@@ -45,7 +45,7 @@ Set the environment variable BOOST_LIB_PATH to the boost libraries, e.g.:
 
     BOOST_LIB_PATH=c:\local\boost_1_59_0\lib64-msvc-12.0
 
-To integrate BOOST into the Visual Studio Test Framework you can install a runner for BOOST tests in VS from the <a href="https://visualstudiogallery.msdn.microsoft.com/5f4ae1bd-b769-410e-8238-fb30beda987f" target="_blank">VisualStudio Gallery</a>.
+To integrate Boost into the Visual Studio Test Framework you can install a runner for Boost tests in VS from the <a href="https://visualstudiogallery.msdn.microsoft.com/5f4ae1bd-b769-410e-8238-fb30beda987f" target="_blank">VisualStudio Gallery</a>.
 
 ### ACML
 

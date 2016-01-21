@@ -153,7 +153,7 @@ Use it only when it is unavoidable, for instance when an optional dependency is 
 A special case is using conditional compilation to exclude an entire file based on the platform, which is allowed.
 
 In preference to conditionally compiled, platform-specific code, you should aim to write portable code 
-which works the same regardless of platform. Using the BOOST libraries can help a lot in this respect. 
+which works the same regardless of platform. Using the Boost libraries can help a lot in this respect. 
 If you must use different code depending on the platform, try to encapsulate it in helper functions, 
 so that the amount of code that differs between platforms is kept to a minimum.
 

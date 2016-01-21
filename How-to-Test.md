@@ -12,9 +12,9 @@ How to run and debug end-to-end tests is described further below.
 
 ### Boost Unit tests
 
-We are using the BOOST library (http://www.boost.org/) for unit tests. We are 
-probably going to incorporate the BOOST library into CNTK code in the future. 
-We are currently using BOOST 1.59. Download and install boost version 1.59 
+We are using the Boost library (http://www.boost.org/) for unit tests. We are 
+probably going to incorporate the Boost library into CNTK code in the future. 
+We are currently using Boost 1.59. Download and install boost version 1.59 
 (you need msvc-12.0 binaries) from here: 
 http://sourceforge.net/projects/boost/files/boost-binaries/1.59.0/boost_1_59_0-msvc-12.0-64.exe/download 
 
@@ -26,8 +26,8 @@ Set the environment variable BOOST_LIB_PATH to the boost libraries, e.g.:
 
     BOOST_LIB_PATH=c:\local\boost_1_59_0\lib64-msvc-12.0
 
-To integrate BOOST into the Visual Studio test framework you can install a 
-runner for BOOST tests in VS from here: 
+To integrate Boost into the Visual Studio test framework you can install a 
+runner for Boost tests in VS from here: 
 https://visualstudiogallery.msdn.microsoft.com/5f4ae1bd-b769-410e-8238-fb30beda987f 
 
 Restart Visual Studio and goto to the 'Test --> Test Settings' menu. There set 
