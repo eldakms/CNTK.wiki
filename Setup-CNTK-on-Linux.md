@@ -291,7 +291,7 @@ Note that in the instructions above we suggest using "plain" ```make``` rather t
 
 ### Getting CNTK Source code
 
-Use [Git](./Setup-CNTK-on-Linu#cuda-70) to clone CNTK Repository and access the source code:
+Use  <a href="https://git-scm.com/download/linux" target="_blank">Git</a> to clone CNTK Repository and access the source code:
 ```
 git clone https://github.com/Microsoft/CNTK
 ```
@@ -368,6 +368,7 @@ Note that GPU id may be different. ```deviceId``` parameter defines what process
 * ```deviceId=X``` where X is an integer >=0 means use GPU X, i.e. ```deviceId=0``` means GPU 0, etc.
 * ```deviceId=auto`` means use GPU, select GPU automatically
 
+If you plan modifications to the code you should read the information on [[Developing and Testing]] in this Wiki.
 
 **Next steps**
 * [[Enabling 1bit SGD]]
