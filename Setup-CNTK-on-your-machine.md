@@ -10,7 +10,5 @@ If you want to take a look at the CNTK codebase, compile CNTK yourself, make cha
 
 If you want to learn more about CNTK usage and how to execute the provided samples, you find more information on the following pages
 
-* [[Enabling 1bit SGD]]
-* [[Developing and Testing]]
 * [[CNTK usage overview]]
 * [[Examples]]
