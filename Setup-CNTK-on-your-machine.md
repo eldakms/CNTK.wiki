@@ -386,7 +386,7 @@ Use [Git](./Setup-CNTK-on-your-machine#cuda-70) to clone CNTK Repository and acc
 ```
 git clone https://github.com/Microsoft/CNTK
 ```
-**IMPORTANT!** The command above does not provide you the access to 1-bit Stochastic Gradient Descent (1bit-SGD) component. If you want to build CNTK with 1bit-SGD functionality enabled, read instructions on [this page](./Enabling-1bit-SGD) and then proceed with installation.
+**IMPORTANT!** The command above does not provide you the access to 1-bit Stochastic Gradient Descent (1bit-SGD) component. If you want to build CNTK with 1bit-SGD functionality enabled, read the instructions on [this page](./Enabling-1bit-SGD) and then proceed with installation.
 
 ### Building CNTK
 
@@ -406,7 +406,17 @@ This should produce a release build of CNTK. In case you would like to get a deb
 ../../configure --with-buildtype=debug
 ```
 
+### Quick test of CNTK build functionality
 
+To ensure CNTK correctly works with your system you can quickly run [Simple2d example](../Examples/Other/Simple2d/README.md) from [CNTK Examples set](./Examples). It trains a simple network and can be directed to use CPU or GPU, which helps quickly ensure CNTK correct functioning.
+
+Below we assume that CNTK repository is cloned to ```~/Repos/cntk``` and ```build/release``` was used as a sub-directory for the build.
+
+* Provide path for CNTK binaries and cd to Simple2d directory:
+```
+export $PATH=$HOME:/Repos/cntk/build/release/bin:$PATH
+cd ~/Repos/cntk/Examples/Other/Simple2d/Data
+```
 
 * 
 * Get the ACML Math library from http://developer.amd.com/tools-and-sdks/cpu-development/amd-core-math-library-acml/acml-downloads-resources/. Choose the acml-5-3-1-ifort-64bit.tgz option. Untar: ```tar -xzvf ./acml-5-3-1-ifort-64bit.tgz``` Install: ```sudo ./install-acml-5-3-1-ifort-64bit.sh``` 
