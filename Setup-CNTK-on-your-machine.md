@@ -112,7 +112,7 @@ sudo apt-get install g++
 
 Install Git on your system as described [here](https://git-scm.com/download/linux)
 
-### AMD Core Math Library (ACML)
+### ACML
 
 Install AMD Core Math Library (ACML):
 * Get the file ```acml-5-3-1-ifort-64bit.tgz``` from   http://developer.amd.com/tools-and-sdks/archive/amd-core-math-library-acml/acml-downloads-resources/
@@ -128,7 +128,7 @@ export ACML_FMA=0
 export LD_LIBRARY_PATH=/opt/acml5.3.1/ifort64/lib:$LD_LIBRARY_PATH
 ```
 
-### Open Message Passing Interface Library (Open MPI)
+### Open MPI
 
 Install [Open Message Passing Interface Library (Open MPI)](http://www.open-mpi.org/):
 * Get installation sources:
@@ -151,7 +151,7 @@ export PATH=$HOME/mpi/bin:$PATH
 ### GPU Specific Packages
 This section outlines the packages you need to setup to use GPU with CNTK.
 
-If you do NOT intent to use GPU with CNTK and will rely on CPU only, you may skip directly to !!! Otherwise proceed further.
+If you do NOT intent to use GPU with CNTK and will rely on CPU only, you may skip directly to the [next general section](./Setup-CNTK-on-your-machine#optional-opencv). Otherwise proceed further.
 
 #### Checking your GPU compatibility and getting the latest driver
 You need a [CUDA](https://developer.nvidia.com/cuda-zone)-compatible graphic card available to use CNTK GPU capabilities. You can check whether your card is CUDA-compatible [here](https://developer.nvidia.com/cuda-gpus) and [here (for older cards)](https://developer.nvidia.com/cuda-legacy-gpus).
@@ -318,7 +318,7 @@ Use the following commands:
 ```
 wget https://github.com/NVlabs/cub/archive/1.4.1.zip
 unzip ./1.4.1.zip
-sudo cp cub-1.4.1 /usr/local
+sudo cp -r cub-1.4.1 /usr/local
 ```
 
 Next step is optional. You may skip further to the [next section](./Setup-CNTK-on-your-machine#optional-opencv).
@@ -334,7 +334,7 @@ If you would like to use CNTK together with the [NVIDIA CUDA Deep Neural Network
 wget http://developer.download.nvidia.com/compute/redist/cudnn/v4/cudnn-7.0-linux-x64-v4.0-rc.tgz
 tar -xzvf ./cudnn-7.0-linux-x64-v4.0-rc.tgz
 sudo mkdir /usr/local/cudnn-4.0
-sudo cp cuda /usr/local/cudnn-4.0
+sudo cp -r cuda /usr/local/cudnn-4.0
 ```
 
 * Add the following environment variable to your current session and your ```.bashrc``` profile:
