@@ -1,0 +1,376 @@
+## Linux Setup
+
+### 64-bit OS
+You need 64-bit Linux installation to use CNTK.
+
+### C++ Compiler
+Ensure your installation has a C++ compiler. Many distributions do not include it by default. Refer to your platform documentation on how to check and obtain C++ compiler.
+
+Example: for Ubuntu run the following command:
+```
+dpkg --list | grep compiler
+```
+if in the output you do not see something like
+ ```g++-4.8 4.8.4-2ubuntu1~14.04 amd64 GNU C++ compiler```
+then C++ compiler is not installed. Install it with
+```
+sudo apt-get install g++
+```
+
+### Git
+
+Install Git on your system as described [here](https://git-scm.com/download/linux)
+
+### ACML
+
+Install AMD Core Math Library (ACML):
+* Get the file ```acml-5-3-1-ifort-64bit.tgz``` from   http://developer.amd.com/tools-and-sdks/archive/amd-core-math-library-acml/acml-downloads-resources/
+* Install ACML with the following commands:
+```
+tar -xzvf ./acml-5-3-1-ifort-64bit.tgz
+sudo ./install-acml-5-3-1-ifort-64bit.sh
+```
+accept default installation path
+* Add the following environment variable to your current session and your ```.bashrc``` profile:
+```
+export ACML_FMA=0
+export LD_LIBRARY_PATH=/opt/acml5.3.1/ifort64/lib:$LD_LIBRARY_PATH
+```
+
+### Open MPI
+
+Install [Open Message Passing Interface Library (Open MPI)](http://www.open-mpi.org/):
+* Get installation sources:
+```
+wget http://www.open-mpi.org/software/ompi/v1.10/downloads/openmpi-1.10.1.tar.gz 
+```
+* Unpack, build and install Open MPI to ```$HOME/mpi```:
+```
+tar -xzvf ./openmpi-1.10.1.tar.gz
+cd openmpi-1.10.1
+./configure --prefix=$HOME/mpi
+make -j all
+make install
+```
+* Add the following environment variable to your current session and your ```.bashrc``` profile:
+```
+export PATH=$HOME/mpi/bin:$PATH
+```
+----------
+### GPU Specific Packages
+This section outlines the packages you need to setup to use GPU with CNTK.
+
+If you do NOT intent to use GPU with CNTK and will rely on CPU only, you may skip directly to the [next general section](./Setup-CNTK-on-your-machine#optional-opencv). Otherwise proceed further.
+
+#### Checking your GPU compatibility and getting the latest driver
+You need a [CUDA](https://developer.nvidia.com/cuda-zone)-compatible graphic card available to use CNTK GPU capabilities. You can check whether your card is CUDA-compatible [here](https://developer.nvidia.com/cuda-gpus) and [here (for older cards)](https://developer.nvidia.com/cuda-legacy-gpus).
+
+If you have the required card, install the latest driver:
+* Select your card and download the driver pack from [here](http://www.nvidia.com/Download/index.aspx?lang=en-us) (usually available as ```.run``` file)
+* If your X Windows manager is running driver installation will likely fail. Open remote terminal session to your machine and stop X Windows manager. Refer to your platform documentation for exact commands.
+
+Example: for Ubuntu use the following command:
+```
+sudo stop lightdm
+```
+
+* Install the driver like in the example below (note, that file name may be different for your system):
+```
+sudo chmod +x ./NVIDIA-Linux-x86_64-352.63.run
+./NVIDIA-Linux-x86_64-352.63.run
+```
+We suggest accepting default installation options
+
+* If stopped during the steps above, start X Windows manager. Refer to your platform documentation for exact commands.
+
+Example: for Ubuntu use the following command:
+```
+sudo start lightdm
+```
+
+#### CUDA 7.0
+
+Download and install NVIDIA CUDA 7.0 Toolkit:
+* Find the ```.run``` file for your platform [here](https://developer.nvidia.com/cuda-toolkit-70) and download it either with the browser or copy the link to the required file and use ```wget`` command like in example below (note that the file name may be different for your system):
+```
+wget http://developer.download.nvidia.com/compute/cuda/7_0/Prod/local_installers/cuda_7.0.28_linux.run
+```
+* If your X Windows manager is running installation will likely fail. Open remote terminal session to your machine and stop X Windows manager. Refer to your platform documentation for exact commands.
+
+Example: for Ubuntu use the following command:
+```
+sudo stop lightdm
+```
+* Install CUDA 7.0 Toolkit (note that the ```.run``` file name may be different for your system):
+```
+sudo chmod +x ./cuda_7.0.28_linux.run
+sudo ./cuda_7.0.28_linux.run
+```
+**IMPORTANT!** When being asked by the installer:
+```
+Install NVIDIA Accelerated Graphics Driver for Linux-x86_64 346.46? ((y)es/(n)o/(q)uit):
+```
+select ```no``` if you have already installed the latest driver by performing the steps in the [previous section](./Setup-CNTK-on-your-machine#checking-your-gpu-compatibility-and-getting-the-latest-driver). If you have not done it, select ```yes```, but we **strongly recommend** to update to the latest driver after installing CUDA toolkit.
+
+If you declined driver installation from CUDA 7.0 package as described in the previous package, you will get the following warning at the end of the installation:
+```
+***WARNING: Incomplete installation! This installation did not install the CUDA Driver. A driver of version at least 346.00 is required for CUDA 7.0 functionality to work.
+To install the driver using this installer, run the following command, replacing <CudaInstaller> with the name of this run file:
+    sudo <CudaInstaller>.run -silent -driver
+```
+Ignore it
+
+* If stopped during the steps above, start X Windows manager. Refer to your platform documentation for exact commands.
+
+Example: for Ubuntu use the following command:
+```
+sudo start lightdm
+```
+* Add the following environment variable to your current session and your ```.bashrc``` profile (if you modified default paths during CUDA installation, change the values below accordingly):
+```
+export PATH=/usr/local/cuda-7.0/bin:$PATH
+export LD_LIBRARY_PATH=/usr/local/cuda-7.0/lib64:$LD_LIBRARY_PATH
+```
+Next step is optional. You may skip further to the [next section](./Setup-CNTK-on-your-machine#gpu-deployment-kit).
+
+##### OPTIONAL. Verifying CUDA 7.0 installation
+
+You may verify your CUDA installation by compiling CUDA samples (we assume default paths were used during CUDA installation). Note that building all samples is a lengthy operation:
+```
+cd ~/NVIDIA_CUDA-7.0_Samples/
+make
+```
+
+After the successful build invoke ```deviceQuery``` utility:
+```
+~/NVIDIA_CUDA-7.0_Samples/1_Utilities/deviceQuery/deviceQuery
+```
+
+If everything works well, you should get the output similar to below:
+```
+/home/alexey/NVIDIA_CUDA-7.0_Samples/1_Utilities/deviceQuery/deviceQuery Starting...
+
+ CUDA Device Query (Runtime API) version (CUDART static linking)
+
+Detected 1 CUDA Capable device(s)
+
+Device 0: "Quadro 600"
+  CUDA Driver Version / Runtime Version          7.5 / 7.0
+  CUDA Capability Major/Minor version number:    2.1
+  Total amount of global memory:                 1016 MBytes (1065734144 bytes)
+  ( 2) Multiprocessors, ( 48) CUDA Cores/MP:     96 CUDA Cores
+  GPU Max Clock rate:                            1280 MHz (1.28 GHz)
+  Memory Clock rate:                             800 Mhz
+  Memory Bus Width:                              128-bit
+  L2 Cache Size:                                 131072 bytes
+  Maximum Texture Dimension Size (x,y,z)         1D=(65536), 2D=(65536, 65535), 3D=(2048, 2048, 2048)
+  Maximum Layered 1D Texture Size, (num) layers  1D=(16384), 2048 layers
+  Maximum Layered 2D Texture Size, (num) layers  2D=(16384, 16384), 2048 layers
+  Total amount of constant memory:               65536 bytes
+  Total amount of shared memory per block:       49152 bytes
+  Total number of registers available per block: 32768
+  Warp size:                                     32
+  Maximum number of threads per multiprocessor:  1536
+  Maximum number of threads per block:           1024
+  Max dimension size of a thread block (x,y,z): (1024, 1024, 64)
+  Max dimension size of a grid size    (x,y,z): (65535, 65535, 65535)
+  Maximum memory pitch:                          2147483647 bytes
+  Texture alignment:                             512 bytes
+  Concurrent copy and kernel execution:          Yes with 1 copy engine(s)
+  Run time limit on kernels:                     Yes
+  Integrated GPU sharing Host Memory:            No
+  Support host page-locked memory mapping:       Yes
+  Alignment requirement for Surfaces:            Yes
+  Device has ECC support:                        Disabled
+  Device supports Unified Addressing (UVA):      Yes
+  Device PCI Domain ID / Bus ID / location ID:   0 / 2 / 0
+  Compute Mode:
+     < Default (multiple host threads can use ::cudaSetDevice() with device simultaneously) >
+
+deviceQuery, CUDA Driver = CUDART, CUDA Driver Version = 7.5, CUDA Runtime Version = 7.0, NumDevs = 1, Device0 = Quadro 600
+Result = PASS
+```
+#### GPU Deployment kit
+
+Get and install the latest version of NVIDIA GDU Deployment kit:
+* Find the ```.run``` file for your platform [here](https://developer.nvidia.com/gpu-deployment-kit). Select the latest version. Download the file either with the browser or copy the link to the required file and use ```wget`` command like in example below (note that the file name may be different for your system):
+```
+wget http://developer.download.nvidia.com/compute/cuda/7.5/Prod/gdk/gdk_linux_amd64_352_55_release.run
+```
+* If your X Windows manager is running installation will likely fail. Open remote terminal session to your machine and stop X Windows manager. Refer to your platform documentation for exact commands.
+
+Example: for Ubuntu use the following command:
+```
+sudo stop lightdm
+```
+* Install GPU Deployment kit (note that the ```.run``` file name may be different for your system):
+```
+sudo chmod +x ./gdk_linux_amd64_352_55_release.run
+sudo ./gdk_linux_amd64_352_55_release.run
+```
+We recommend accepting default values during installation.
+
+* If stopped during the steps above, start X Windows manager. Refer to your platform documentation for exact commands.
+
+Example: for Ubuntu use the following command:
+```
+sudo start lightdm
+```
+
+#### CUB
+
+Get and install [NVIDIA CUB](https://github.com/NVlabs/cub).
+
+**IMPORTANT!** Install exactly the NVIDIA CUB version specified below to the specified path because it is being expected by CNTK build configuration program.
+
+Use the following commands:
+```
+wget https://github.com/NVlabs/cub/archive/1.4.1.zip
+unzip ./1.4.1.zip
+sudo cp -r cub-1.4.1 /usr/local
+```
+
+Next step is optional. You may skip further to the [next section](./Setup-CNTK-on-your-machine#optional-opencv).
+
+#### OPTIONAL. cuDNN
+
+If you would like to use CNTK together with the [NVIDIA CUDA Deep Neural Network library (cuDNN)](https://developer.nvidia.com/cuDNN) get and install cuDNN library during this step.
+
+**IMPORTANT!** Install exactly the cuDNN version specified below to the specified path because it is being expected by CNTK build configuration program.
+
+* Use the following commands:
+```
+wget http://developer.download.nvidia.com/compute/redist/cudnn/v4/cudnn-7.0-linux-x64-v4.0-rc.tgz
+tar -xzvf ./cudnn-7.0-linux-x64-v4.0-rc.tgz
+sudo mkdir /usr/local/cudnn-4.0
+sudo cp -r cuda /usr/local/cudnn-4.0
+```
+
+* Add the following environment variable to your current session and your ```.bashrc``` profile:
+```
+export LD_LIBRARY_PATH=/usr/local/cudnn-4.0/cuda/lib64:$LD_LIBRARY_PATH
+```
+----------
+
+This completes GPU Specific section
+
+----------
+
+### OPTIONAL. OpenCV
+
+If you want to build **CNTK Image Reader**, you need to install [Open Source Computer Vision (OpenCV)](http://opencv.org/).
+
+Some aspects to consider:
+* OpenCV requires at least 5.5 GB of free disk space
+* Building OpenCV is a lengthy process and can take a couple of hours
+* If you plan to use both CUDA and OpenCV, [install CUDA first](./Setup-CNTK-on-your-machine#cuda-70)
+
+OpenCV can have many interfaces and options. In this section we cover only parts necessary to build CNTK. Read more about OpenCV installation [here](http://docs.opencv.org/2.4/doc/tutorials/introduction/linux_install/linux_install.html#linux-installation) and more generally [here](http://docs.opencv.org/2.4/doc/tutorials/introduction/table_of_content_introduction/table_of_content_introduction.html).
+
+**IMPORTANT!** Install exactly the OpenCV version specified below to the specified path because it is being expected by CNTK build configuration program.
+
+* Install OpenCV prerequisites. See [OpenCV installation instructions](http://docs.opencv.org/2.4/doc/tutorials/introduction/linux_install/linux_install.html#linux-installation) for the full package list and explanations. See your platform documentation on how to install the packages. 
+
+Example: for Ubuntu use the following command:
+```
+sudo apt-get install cmake libgtk2.0-dev pkg-config libavcodec-dev libavformat-dev libswscale-dev
+```
+* Get OpenCV and install it. Use the following commands:
+```
+wget https://github.com/Itseez/opencv/archive/3.0.0.zip
+unzip 3.0.0.zip
+cd opencv-3.0.0
+mkdir release
+cd release
+cmake -D CMAKE_BUILD_TYPE=RELEASE -D CMAKE_INSTALL_PREFIX=/usr/local/opencv-3.0.0 ..
+make all
+sudo make install
+```
+Note that in the instructions above we suggest using "plain" ```make``` rather than ```make -j```. We found that using ```make -j``` with OpenCV results in unstable system behavior and may result in build failure and system crash.
+
+
+### Getting CNTK Source code
+
+Use [Git](./Setup-CNTK-on-your-machine#cuda-70) to clone CNTK Repository and access the source code:
+```
+git clone https://github.com/Microsoft/CNTK
+```
+**IMPORTANT!** The command above does not provide you the access to 1-bit Stochastic Gradient Descent (1bit-SGD) component. If you want to build CNTK with 1bit-SGD functionality enabled, read the instructions on [this page](./Enabling-1bit-SGD) and then proceed with installation.
+
+### Building CNTK
+
+To build CNTK use the following commands (we assume that CNTK repository was cloned to ```~/Repos/cntk```):
+```
+cd ~/Repos/cntk
+mkdir build/release
+cd build/release
+../../configure
+```
+Ensure that the ```configure``` output corresponds to the packages you installed in the previous sections. I.e. ensure that ```configure``` finds CUDA if installed, etc.
+```
+make -j all
+```
+This should produce a release build of CNTK. In case you would like to get a debug build use the following parameter when invoking ```configure```:
+```
+../../configure --with-buildtype=debug
+```
+
+### Quick test of CNTK build functionality
+
+To ensure CNTK correctly works with your system you can quickly run [Simple2d example](../Examples/Other/Simple2d/README.md) from [CNTK Examples set](./Examples). It trains a simple network and can be directed to use CPU or GPU, which helps quickly ensure CNTK correct functioning.
+
+Below we assume that CNTK repository is cloned to ```~/Repos/cntk``` and ```build/release``` was used as a sub-directory for the build.
+
+* Provide path for CNTK binaries and cd to Simple2d directory:
+```
+export PATH=$HOME/Repos/cntk/build/release/bin:$PATH
+cd ~/Repos/cntk/Examples/Other/Simple2d/Data
+```
+First try the example:
+```
+cntk configFile=../Config/Simple.config
+``` 
+if the sample runs, i.e. if there are no error messages you will get very excessive output related first to reading configuration and then to actual network training. If after that you will run the command above again, CNTK will report that the model already trained. To do the training again remove existing models by using:
+```
+rm ../Output/Models/*
+```
+#### Trying CNTK with CPU
+
+Like you have seen above Simple2d example produces quite extensive output. Among this output there is information about what processor is used for Network Builder.
+If you perform the following set of commands:
+```
+cntk configFile=../Config/Simple.config &> out
+cat out | grep Builder
+```
+you should get the following output
+```
+    SimpleNetworkBuilder = [
+    SimpleNetworkBuilder = [
+SimpleNetworkBuilder Using CPU
+```
+The last string is the informative one for our purposes. It tells us that CNTK was indeed using CPU.
+
+#### Trying CNTK with GPU
+
+If you build CNTK for GPU usage, try using GPU by executing the following commands:
+```
+cntk configFile=../Config/Simple.config deviceId=auto &> out
+cat out | grep Builder
+```
+Expected output in this case is:
+```
+    SimpleNetworkBuilder = [
+    SimpleNetworkBuilder = [
+SimpleNetworkBuilder Using GPU 0
+```
+Note that GPU id may be different. ```deviceId``` parameter defines what processor to use for Network Builder:
+* ```deviceId=-1``` means use CPU. Default value
+* ```deviceId=X``` where X is an integer >=0 means use GPU X, i.e. ```deviceId=0``` means GPU 0, etc.
+* ```deviceId=auto`` means use GPU, select GPU automatically
+
+
+**Next steps**
+* [[Enabling 1bit SGD]]
+* [[Developing and Testing]]
+* [[CNTK usage overview]]
+* [[Examples]]
