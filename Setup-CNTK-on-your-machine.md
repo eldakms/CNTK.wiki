@@ -349,7 +349,7 @@ This completes GPU Specific section
 
 ### OPTIONAL. OpenCV
 
-If you want to build CNTK Image Reader, you need to install [Open Source Computer Vision (OpenCV)](http://opencv.org/).
+If you want to build **CNTK Image Reader**, you need to install [Open Source Computer Vision (OpenCV)](http://opencv.org/).
 
 Some aspects to consider:
 * OpenCV requires at least 5.5 GB of free disk space
@@ -376,16 +376,35 @@ cd release
 cmake -D CMAKE_BUILD_TYPE=RELEASE -D CMAKE_INSTALL_PREFIX=/usr/local/opencv-3.0.0 ..
 make all
 sudo make install
-
 ```
 Note that in the instructions above we suggest using "plain" ```make``` rather than ```make -j```. We found that using ```make -j``` with OpenCV results in unstable system behavior and may result in build failure and system crash.
 
 
-### Getting Source code
-TBD
+### Getting CNTK Source code
+
+Use [Git](./Setup-CNTK-on-your-machine#cuda-70) to clone CNTK Repository and access the source code:
+```
+git clone https://github.com/Microsoft/CNTK
+```
+**IMPORTANT!** The command above does not provide you the access to 1-bit Stochastic Gradient Descent (1bit-SGD) component. If you want to build CNTK with 1bit-SGD functionality enabled, read instructions on [this page](./Enabling-1bit-SGD) and then proceed with installation.
 
 ### Building CNTK
-TBD
+
+To build CNTK use the following commands (we assume that CNTK repository was cloned to ```~/Repos/cntk```):
+```
+cd ~/Repos/cntk
+mkdir build/release
+cd build/release
+../../configure
+```
+Ensure that the ```configure``` output corresponds to the packages you installed in the previous sections. I.e. ensure that ```configure``` finds CUDA if installed, etc.
+```
+make -j all
+```
+This should produce a release build of CNTK. In case you would like to get a debug build use the following parameter when invoking ```configure```:
+```
+../../configure --with-buildtype=debug
+```
 
 
 
