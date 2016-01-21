@@ -360,7 +360,7 @@ OpenCV can have many interfaces and options. In this section we cover only parts
 
 **IMPORTANT!** Install exactly the OpenCV version specified below to the specified path because it is being expected by CNTK build configuration program.
 
-* Install OpenCV prerequisites. See [OpenCV installation instructions](http://docs.opencv.org/2.4/doc/tutorials/introduction/linux_install/linux_install.html#linux-installation)) for the full package list and explanations. See your platform documentation on how to install the packages. 
+* Install OpenCV prerequisites. See [OpenCV installation instructions](http://docs.opencv.org/2.4/doc/tutorials/introduction/linux_install/linux_install.html#linux-installation) for the full package list and explanations. See your platform documentation on how to install the packages. 
 
 Example: for Ubuntu use the following command:
 ```
