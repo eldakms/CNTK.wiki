@@ -19,7 +19,7 @@ sudo apt-get install g++
 
 ### Git
 
-Install Git on your system as described [here](https://git-scm.com/download/linux)
+Install Git on your system as described <a href="https://git-scm.com/download/linux" target="_blank">here</a>.
 
 ### ACML
 
@@ -60,7 +60,7 @@ export PATH=$HOME/mpi/bin:$PATH
 ### GPU Specific Packages
 This section outlines the packages you need to setup to use GPU with CNTK.
 
-If you do NOT intent to use GPU with CNTK and will rely on CPU only, you may skip directly to the [next general section](./Setup-CNTK-on-your-machine#optional-opencv). Otherwise proceed further.
+If you do NOT intent to use GPU with CNTK and will rely on CPU only, you may skip directly to the [next general section](./Setup-CNTK-on-Linux#optional-opencv). Otherwise proceed further.
 
 #### Checking your GPU compatibility and getting the latest driver
 You need a [CUDA](https://developer.nvidia.com/cuda-zone)-compatible graphic card available to use CNTK GPU capabilities. You can check whether your card is CUDA-compatible [here](https://developer.nvidia.com/cuda-gpus) and [here (for older cards)](https://developer.nvidia.com/cuda-legacy-gpus).
@@ -110,7 +110,7 @@ sudo ./cuda_7.0.28_linux.run
 ```
 Install NVIDIA Accelerated Graphics Driver for Linux-x86_64 346.46? ((y)es/(n)o/(q)uit):
 ```
-select ```no``` if you have already installed the latest driver by performing the steps in the [previous section](./Setup-CNTK-on-your-machine#checking-your-gpu-compatibility-and-getting-the-latest-driver). If you have not done it, select ```yes```, but we **strongly recommend** to update to the latest driver after installing CUDA toolkit.
+select ```no``` if you have already installed the latest driver by performing the steps in the [previous section](./Setup-CNTK-on-Linu#checking-your-gpu-compatibility-and-getting-the-latest-driver). If you have not done it, select ```yes```, but we **strongly recommend** to update to the latest driver after installing CUDA toolkit.
 
 If you declined driver installation from CUDA 7.0 package as described in the previous package, you will get the following warning at the end of the installation:
 ```
@@ -131,7 +131,7 @@ sudo start lightdm
 export PATH=/usr/local/cuda-7.0/bin:$PATH
 export LD_LIBRARY_PATH=/usr/local/cuda-7.0/lib64:$LD_LIBRARY_PATH
 ```
-Next step is optional. You may skip further to the [next section](./Setup-CNTK-on-your-machine#gpu-deployment-kit).
+The next step is optional. You may skip further to the [next section](./Setup-CNTK-on-Linu#gpu-deployment-kit).
 
 ##### OPTIONAL. Verifying CUDA 7.0 installation
 
@@ -263,7 +263,7 @@ If you want to build **CNTK Image Reader**, you need to install [Open Source Com
 Some aspects to consider:
 * OpenCV requires at least 5.5 GB of free disk space
 * Building OpenCV is a lengthy process and can take a couple of hours
-* If you plan to use both CUDA and OpenCV, [install CUDA first](./Setup-CNTK-on-your-machine#cuda-70)
+* If you plan to use both CUDA and OpenCV, [install CUDA first](./Setup-CNTK-on-Linu#cuda-70)
 
 OpenCV can have many interfaces and options. In this section we cover only parts necessary to build CNTK. Read more about OpenCV installation [here](http://docs.opencv.org/2.4/doc/tutorials/introduction/linux_install/linux_install.html#linux-installation) and more generally [here](http://docs.opencv.org/2.4/doc/tutorials/introduction/table_of_content_introduction/table_of_content_introduction.html).
 
@@ -291,7 +291,7 @@ Note that in the instructions above we suggest using "plain" ```make``` rather t
 
 ### Getting CNTK Source code
 
-Use [Git](./Setup-CNTK-on-your-machine#cuda-70) to clone CNTK Repository and access the source code:
+Use [Git](./Setup-CNTK-on-Linu#cuda-70) to clone CNTK Repository and access the source code:
 ```
 git clone https://github.com/Microsoft/CNTK
 ```
