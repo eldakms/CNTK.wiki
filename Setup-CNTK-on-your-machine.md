@@ -414,29 +414,51 @@ Below we assume that CNTK repository is cloned to ```~/Repos/cntk``` and ```buil
 
 * Provide path for CNTK binaries and cd to Simple2d directory:
 ```
-export $PATH=$HOME:/Repos/cntk/build/release/bin:$PATH
+export PATH=$HOME/Repos/cntk/build/release/bin:$PATH
 cd ~/Repos/cntk/Examples/Other/Simple2d/Data
 ```
+First try the example:
+```
+cntk configFile=../Config/Simple.config
+``` 
+if the sample runs, i.e. if there are no error messages you will get very excessive output related first to reading configuration and then to actual network training. If after that you will run the command above again, CNTK will report that the model already trained. To do the training again remove existing models by using:
+```
+rm ../Output/Models/*
+```
+#### Trying CNTK with CPU
 
-* 
-* Get the ACML Math library from http://developer.amd.com/tools-and-sdks/cpu-development/amd-core-math-library-acml/acml-downloads-resources/. Choose the acml-5-3-1-ifort-64bit.tgz option. Untar: ```tar -xzvf ./acml-5-3-1-ifort-64bit.tgz``` Install: ```sudo ./install-acml-5-3-1-ifort-64bit.sh``` 
-* Set the environment variable ```ACML_FMA=0``` 
-* Install the GPU deployment kit from NVIDIA by going to https://developer.nvidia.com/gpu-deployment-kit. Download the ```.run``` file, make it executable and run it. 
-* Download and install the latest video driver for your CUDA-enabled GPU: http://www.nvidia.com/download/driverResults.aspx/84721/en-us 
-* Install cuDNN to enable fast convolutional networks (this is optional):
-  * Download Linux version of cuDNN v4 from NVIDIA website: http://developer.download.nvidia.com/compute/redist/cudnn/v4/cudnn-7.0-linux-x64-v4.0-rc.tgz
-  * Unpack the archive to a folder. We recommend using the following folder by default: ```/usr/local/cudnn-4.0```. Make sure the folder structure is preserved when unpacking the archive. 
-  * Run ```./configure``` script in CNTK source directory. Verify that cuDNN path was set correctly by the script by looking at Config.make file which should have ```CUDNN_PATH``` set to a proper directory. The script will look for ```/usr/local/cudnn-4.0``` by default. If you installed cuDNN to a different directory then run the script with --with-cudnn option: ```./configure --with-cudnn=<path_to_cudnn4>``` 
+Like you have seen above Simple2d example produces quite extensive output. Among this output there is information about what processor is used for Network Builder.
+If you perform the following set of commands:
+```
+cntk configFile=../Config/Simple.config &> out
+cat out | grep Builder
+```
+you should get the following output
+```
+    SimpleNetworkBuilder = [
+    SimpleNetworkBuilder = [
+SimpleNetworkBuilder Using CPU
+```
+The last string is the informative one for our purposes. It tells us that CNTK was indeed using CPU.
 
+#### Trying CNTK with GPU
 
- * Permanently (like in .bashrc) do: ```export PATH=/usr/local/cuda-7.0/bin:$PATH``` and: ```export LD_LIBRARY_PATH=/usr/local/cuda-7.0/lib64:/opt/acml5.3.1/ifort64_mp/lib:/usr/local/cudnn-4.0:$LD_LIBRARY_PATH``` 
- * Build CUDA tools: ```cd ~/NVIDIA_CUDA-7.0_Samples/``` and: ```make```. cd into the cntk directory created by your git clone command. 
-Configure your cntk build with ```./configure```. If using cuDNN, verify that cuDNN path was set correctly by the script by looking at ```Config.make``` file which should have CUDNN_PATH set to a proper directory. The script will look for /usr/local/cudnn-4.0 by default. If you installed cuDNN to a different directory then run the script with --with-cudnn option: ```./configure --with-cudnn=<path_to_cudnn4>``` 
+If you build CNTK for GPU usage, try using GPU by executing the following commands:
+```
+cntk configFile=../Config/Simple.config deviceId=auto &> out
+cat out | grep Builder
+```
+Expected output in this case is:
+```
+    SimpleNetworkBuilder = [
+    SimpleNetworkBuilder = [
+SimpleNetworkBuilder Using GPU 0
+```
+Note that GPU id may be different. ```deviceId``` parameter defines what processor to use for Network Builder:
+* ```deviceId=-1``` means use CPU. Default value
+* ```deviceId=X``` where X is an integer >=0 means use GPU X, i.e. ```deviceId=0``` means GPU 0, etc.
+* ```deviceId=auto`` means use GPU, select GPU automatically
 
-Build with the make command 
-
-You can build and run simple demo with the Script/build-and-test command. Note: If you make modifications to the code, please first disable the
-insertion of TAB characters in your editor.
 
 **Next steps**
 * [[Enabling 1bit SGD]]
