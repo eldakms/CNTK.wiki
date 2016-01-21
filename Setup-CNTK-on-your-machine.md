@@ -348,7 +348,38 @@ This completes GPU Specific section
 ----------
 
 ### OPTIONAL. OpenCV
-TBD
+
+If you want to build CNTK Image Reader, you need to install [Open Source Computer Vision (OpenCV)](http://opencv.org/).
+
+Some aspects to consider:
+* OpenCV requires at least 5.5 GB of free disk space
+* Building OpenCV is a lengthy process and can take a couple of hours
+* If you plan to use both CUDA and OpenCV, [install CUDA first](./Setup-CNTK-on-your-machine#cuda-70)
+
+OpenCV can have many interfaces and options. In this section we cover only parts necessary to build CNTK. Read more about OpenCV installation [here](http://docs.opencv.org/2.4/doc/tutorials/introduction/linux_install/linux_install.html#linux-installation) and more generally [here](http://docs.opencv.org/2.4/doc/tutorials/introduction/table_of_content_introduction/table_of_content_introduction.html).
+
+**IMPORTANT!** Install exactly the OpenCV version specified below to the specified path because it is being expected by CNTK build configuration program.
+
+* Install OpenCV prerequisites. See [OpenCV installation instructions](http://docs.opencv.org/2.4/doc/tutorials/introduction/linux_install/linux_install.html#linux-installation)) for the full package list and explanations. See your platform documentation on how to install the packages. 
+
+Example: for Ubuntu use the following command:
+```
+sudo apt-get install cmake libgtk2.0-dev pkg-config libavcodec-dev libavformat-dev libswscale-dev
+```
+* Get OpenCV and install it. Use the following commands:
+```
+wget https://github.com/Itseez/opencv/archive/3.0.0.zip
+unzip 3.0.0.zip
+cd opencv-3.0.0
+mkdir release
+cd release
+cmake -D CMAKE_BUILD_TYPE=RELEASE -D CMAKE_INSTALL_PREFIX=/usr/local/opencv-3.0.0 ..
+make all
+sudo make install
+
+```
+Note that in the instructions above we suggest using "plain" ```make``` rather than ```make -j```. We found that using ```make -j``` with OpenCV results in unstable system behavior and may result in build failure and system crash.
+
 
 ### Getting Source code
 TBD
