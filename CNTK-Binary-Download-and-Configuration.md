@@ -51,3 +51,7 @@ For CPU-only machine
 2. Set the environment variable ACML_FMA=0
 
 You are ready to run CNTK (bin/cntk)
+
+### Downloads location
+
+To download the binaries, go to [Releases page](../Releases).
