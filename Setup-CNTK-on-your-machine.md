@@ -1,12 +1,24 @@
 ## CNTK Setup
 -------------------------------
 
+You can install the complete source code of CNTK and build the binaries on your machine, but we also provide regular binary drops of the CNTK executables, including sample data and sample models. 
+
+#### Binary Installation of CNTK
+
+If you just want to download the latest precompiled binaries to your machine, follow the instructions here:
+
+* [[CNTK Download and Configuration]]
+
+#### Installation of the CNTK codebase
+
 If you want to take a look at the CNTK codebase, compile CNTK yourself, make changes to the CNTK codebase and contribute these changes back to the community, these are the pages for you:
 
 * [[Setup CNTK on Windows]]
 * [[Setup CNTK on Linux]]
 * [[Enabling 1bit SGD]]
 * [[Developing and Testing]]
+
+#### Usage and Samples
 
 If you want to learn more about CNTK usage and how to execute the provided samples, you find more information on the following pages
 
