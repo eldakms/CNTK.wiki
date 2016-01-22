@@ -9,7 +9,7 @@ Compiled with Microsoft Visual Studio 2013, ACML 5.3.1, and gpu versions with CU
 
 ##### For GPU machine: 
 
-1. Download and unzip --LINK TO DOWNLOAD-- to the folder where you want to install CNTK.
+1. Download and unzip from the [release page](../releases) to the folder where you want to install CNTK.
 2. If Visual C++ Redistributable for Visual Studio 2013 is not installed on your computer, 
 install it from http://www.microsoft.com/en-us/download/details.aspx?id=40784.
 3. For the GPU built version, ensure the latest NVIDIA driver is installed for your 
@@ -22,7 +22,7 @@ https://msdn.microsoft.com/en-us/library/bb524831(v=vs.85).aspx
 
 ##### For CPU-only machine
 
-1. Download and unzip --LINK TO DOWNLOAD-- 
+1. Download and unzip from the [release page](../releases)
 2. Set the environment variable ACML_FMA=0
 
 You are ready to run CNTK (cntk.exe) 
@@ -31,7 +31,7 @@ You are ready to run CNTK (cntk.exe)
 ### Linux Version:
 
 ##### For GPU machine
-1. Download and unzip --LINK TO DOWNLOAD-- 
+1. Download and unzip from the [release page](../releases)
 2. Download and install CUDA for your Linux distro 
 https://developer.nvidia.com/cuda-downloads?sid=742762
 3. Install the GPU deployment kit from NVIDIA by going to 
