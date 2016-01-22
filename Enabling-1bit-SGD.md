@@ -4,7 +4,7 @@
 
 ## License difference between CNTK and 1bit-SGD
 
-1bit-SDK is distributed under a different license than the rest of CNTK. Before considering usage of 1bit-SGD with CNTK please get yourself familiar with both licenses (see links below). Note, that you may find 1bit-SGD license more restrictive than CNTK license:
+1bit-SGD is distributed under a different license than the rest of CNTK. Before considering usage of 1bit-SGD with CNTK please get yourself familiar with both licenses (see links below). Note, that you may find 1bit-SGD license more restrictive than CNTK license:
 
 * [CNTK License](https://github.com/Microsoft/CNTK/blob/master/LICENSE.md)
 * [CNTK 1bit-SGD License](https://github.com/Microsoft/CNTK-1bit-SGD/blob/master/LICENSE.md)
@@ -44,7 +44,7 @@ You will find 1bit-SGD code in ```Source/1BitSGD``` directory of the CNTK reposi
 
 If you already have a working clone of CNTK repository and would like to expand it with 1bit-SGD perform the following set of commands:
 
-* CD to to the root of CNTK repository on your machine, e.g. ```cd /usr/cntk-user/git/repos/CNTK``` or ```cd c:\code\git\repos\CNTK```
+* Change directory to the root of CNTK repository on your machine, e.g. ```cd /usr/cntk-user/git/repos/CNTK``` or ```cd c:\code\git\repos\CNTK```
 * Execute ```git submodule update --init --recursive```
 
 You will find 1bit-SGD code in ```Source/1BitSGD``` directory of the CNTK repository.
@@ -59,7 +59,7 @@ Add the Environment Variable ```CNTK_ENABLE_1BitSGD``` and set its value to ```t
 
 #### Linux
 
-Pass the option ```--1bitsgd=yes``` to the ```configure``` command
+Pass the option ```--1bitsgd=yes``` to the ```configure``` command.
 
 Then perform the build as usual.
 
