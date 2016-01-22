@@ -54,4 +54,4 @@ You are ready to run CNTK (bin/cntk)
 
 ### Downloads location
 
-To download the binaries, go to [Releases page](../Releases).
+To download the binaries, go to [Releases page](../releases).
