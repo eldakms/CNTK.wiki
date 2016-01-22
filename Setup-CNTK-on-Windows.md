@@ -1,11 +1,16 @@
 ## Cloning the Source Code
 -------------------------------
 
+Before proceeding further, please note, that if you plan modifications to the CNTK code you should read the information on [[Developing and Testing]] in this Wiki.
+
 The CNTK project uses Git as the source version control system. After installing Git for your OS you can clone the CNTK source code with the command
 
-    git clone --recursive https://github.com/Microsoft/CNTK
+    git clone https://github.com/Microsoft/CNTK
 
 If you have Visual Studio 2013 installed, Git is already available. This <a href="http://blogs.msdn.com/b/visualstudioalm/archive/2013/02/06/set-up-connect-and-publish-using-visual-studio-with-git.aspx" target="_blank">blog post</a> about "Microsoft Application Lifestyle Management" gives a good overview about Git support in Visual Studio. Once you have cloned the CNTK repository to your local machine you can use Git from inside Visual Studio for your day-to-day work.
+
+**IMPORTANT!** The procedure above does not provide you the access to 1-bit Stochastic Gradient Descent (1bit-SGD) component. If you want to build CNTK with 1bit-SGD functionality enabled, read the instructions on [this page](./Enabling-1bit-SGD) and then proceed with installation.
+
 
 ## Windows Visual Studio Setup (64-bit OS only)
 -------------------------------
