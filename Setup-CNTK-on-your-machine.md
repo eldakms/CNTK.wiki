@@ -7,7 +7,7 @@ You can install the complete source code of CNTK and build the binaries on your 
 
 If you just want to download the latest precompiled binaries to your machine, follow the instructions here:
 
-* [[CNTK Download and Configuration]]
+* [[CNTK Binary Download and Configuration]]
 
 #### Installation of the CNTK codebase
 
