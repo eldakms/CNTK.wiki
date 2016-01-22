@@ -230,9 +230,7 @@ unzip ./1.4.1.zip
 sudo cp -r cub-1.4.1 /usr/local
 ```
 
-Next step is optional. You may skip further to the [next section](./Setup-CNTK-on-your-machine#optional-opencv).
-
-#### OPTIONAL. cuDNN
+#### cuDNN
 
 If you would like to use CNTK together with the [NVIDIA CUDA Deep Neural Network library (cuDNN)](https://developer.nvidia.com/cuDNN) get and install cuDNN library during this step.
 
@@ -291,7 +289,9 @@ Note that in the instructions above we suggest using "plain" ```make``` rather t
 
 ### Getting CNTK Source code
 
-Use  <a href="https://git-scm.com/download/linux" target="_blank">Git</a> to clone CNTK Repository and access the source code:
+Before proceeding further, please note, that if you plan modifications to the CNTK code you should read the information on [[Developing and Testing]] in this Wiki.
+
+Use [Git](./Setup-CNTK-on-Linu#git) to clone CNTK Repository and access the source code:
 ```
 git clone https://github.com/Microsoft/CNTK
 ```
@@ -367,8 +367,6 @@ Note that GPU id may be different. ```deviceId``` parameter defines what process
 * ```deviceId=-1``` means use CPU. Default value
 * ```deviceId=X``` where X is an integer >=0 means use GPU X, i.e. ```deviceId=0``` means GPU 0, etc.
 * ```deviceId=auto`` means use GPU, select GPU automatically
-
-If you plan modifications to the code you should read the information on [[Developing and Testing]] in this Wiki.
 
 **Next steps**
 * [[Enabling 1bit SGD]]
