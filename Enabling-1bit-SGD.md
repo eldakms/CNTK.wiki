@@ -21,7 +21,7 @@ Please ensure you understand that 1bit-SGD is licensed under a different license
 
 ### Set up prerequisites
 
-Ensure you set up all required software prerequisites as described in the [main installation section](./Setup-CNTK-on-your-machine). You may skip the part of getting the CNTK code - this will be covered in the next section.
+Ensure you set up all required software prerequisites for your platform as described in the [main installation section](./Setup-CNTK-on-your-machine). You may skip the part of getting the CNTK code - this will be covered in the next section.
 
 ### Getting 1bit-SGD source code (together with or in addition to the main CNTK code)
 
