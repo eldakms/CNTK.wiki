@@ -75,15 +75,15 @@ To run all tests from the nightly builds execute
 
 ### Prerequisites to use TestDriver.py on Windows.
 
-1. Install the latest version of Python 2.7 (NOT 3.5!) from 
-https://www.python.org/downloads/windows/ Accept default installation options.
+1. Install Anaconda Python 2.7 (not 3.5) from here: https://www.continuum.io/downloads which contains the most of the popular Python packages. Alternatively install Python 2.7 https://www.python.org/downloads/ and install required additional packages as prompted.
+
 2. Install CygWin from http://cygwin.com/install.html During installation select 
 "Install from Internet" (default selection).
 IMPORTANT: At Select Packages screen type "yaml" in the search field and expand 
 the Python section. Select "python-yaml: Python Lib YAML bindings" 
 (NOT "python3-yaml"). Then finish installation.
 3. Make sure you have Microsoft MPI installed (there should be an environment 
-variable named MSMPI_INC)
+variable named MSMPI_BIN. For this you need to download and run the exe and not the msi)
 
 Note: Some tests require an environment variable named 
 CNTK_EXTERNAL_TESTDATA_SOURCE_DIRECTORY pointing to where the data resides. 
