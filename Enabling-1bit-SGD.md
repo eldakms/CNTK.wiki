@@ -47,6 +47,8 @@ If you already have a working clone of CNTK repository and would like to expand 
 * CD to to the root of CNTK repository on your machine, e.g. ```cd /usr/cntk-user/git/repos/CNTK``` or ```cd c:\code\git\repos\CNTK```
 * Execute ```git submodule update --init --recursive```
 
+You will find 1bit-SGD code in ```Source/1BitSGD``` directory of the CNTK repository.
+
 ### Building CNTK binaries with 1bit-SGD functionality
 
 Having 1bit-SGD code on your machine does not automatically mean you have 1bit-SGD functionality in your binaries. To invoke the build with 1bit-SGD perform the following:
