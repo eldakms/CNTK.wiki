@@ -302,7 +302,7 @@ git clone https://github.com/Microsoft/CNTK
 To build CNTK use the following commands (we assume that CNTK repository was cloned to ```~/Repos/cntk```):
 ```
 cd ~/Repos/cntk
-mkdir build/release
+mkdir build/release -p
 cd build/release
 ../../configure
 ```
