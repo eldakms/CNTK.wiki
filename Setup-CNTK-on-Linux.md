@@ -4,7 +4,7 @@
 You need 64-bit Linux installation to use CNTK.
 
 ### C++ Compiler
-Ensure your installation has a C++ compiler. Many distributions do not include it by default. Refer to your platform documentation on how to check and obtain C++ compiler.
+Ensure your installation has a C++ compiler. Many distributions do not include it by default. Refer to your platform documentation on how to check and obtain a C++ compiler.
 
 Example: for Ubuntu run the following command:
 ```
@@ -12,7 +12,7 @@ dpkg --list | grep compiler
 ```
 if in the output you do not see something like
  ```g++-4.8 4.8.4-2ubuntu1~14.04 amd64 GNU C++ compiler```
-then C++ compiler is not installed. Install it with
+then a C++ compiler is not installed. Install it with
 ```
 sudo apt-get install g++
 ```
