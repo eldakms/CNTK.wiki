@@ -12,7 +12,7 @@ dpkg --list | grep compiler
 ```
 if in the output you do not see something like
  ```g++-4.8 4.8.4-2ubuntu1~14.04 amd64 GNU C++ compiler```
-then a C++ compiler is not installed. Install it with
+then a C++ compiler is not installed. Install it with:
 ```
 sudo apt-get install g++
 ```
