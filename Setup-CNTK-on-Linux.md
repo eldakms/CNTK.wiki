@@ -30,7 +30,7 @@ Install AMD Core Math Library (ACML):
 tar -xzvf ./acml-5-3-1-ifort-64bit.tgz
 sudo ./install-acml-5-3-1-ifort-64bit.sh
 ```
-Accept the default installation path
+* Accept the default installation path
 * Add the following environment variable to your current session and your ```.bashrc``` profile:
 ```
 export ACML_FMA=0
