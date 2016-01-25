@@ -67,23 +67,23 @@ You need a [CUDA](https://developer.nvidia.com/cuda-zone)-compatible graphic car
 
 If you have the required card, install the latest driver:
 * Select your card and download the driver pack from [here](http://www.nvidia.com/Download/index.aspx?lang=en-us) (usually available as ```.run``` file)
-* If your X Windows manager is running driver installation will likely fail. Open remote terminal session to your machine and stop X Windows manager. Refer to your platform documentation for exact commands.
+* If your X Windows manager is running, the driver installation will likely fail. Open a remote terminal session to your machine and stop X Windows manager. Refer to your platform documentation for the exact commands.
 
-Example: for Ubuntu use the following command:
+Example: for Ubuntu, use the following command:
 ```
 sudo stop lightdm
 ```
 
-* Install the driver like in the example below (note, that file name may be different for your system):
+* Install the driver like in the example below (note that the file name may be different for your system):
 ```
 sudo chmod +x ./NVIDIA-Linux-x86_64-352.63.run
 ./NVIDIA-Linux-x86_64-352.63.run
 ```
-We suggest accepting default installation options
+We recommend accepting the default installation options
 
 * If stopped during the steps above, start X Windows manager. Refer to your platform documentation for exact commands.
 
-Example: for Ubuntu use the following command:
+Example: for Ubuntu, use the following command:
 ```
 sudo start lightdm
 ```
@@ -91,7 +91,7 @@ sudo start lightdm
 #### CUDA 7.0
 
 Download and install NVIDIA CUDA 7.0 Toolkit:
-* Find the ```.run``` file for your platform [here](https://developer.nvidia.com/cuda-toolkit-70) and download it either with the browser or copy the link to the required file and use ```wget`` command like in example below (note that the file name may be different for your system):
+* Find the ```.run``` file for your platform [here](https://developer.nvidia.com/cuda-toolkit-70) and download it either with the browser or copy the link to the required file and use the ```wget`` command like in the example below (note that the file name may be different for your system):
 ```
 wget http://developer.download.nvidia.com/compute/cuda/7_0/Prod/local_installers/cuda_7.0.28_linux.run
 ```
@@ -110,9 +110,9 @@ sudo ./cuda_7.0.28_linux.run
 ```
 Install NVIDIA Accelerated Graphics Driver for Linux-x86_64 346.46? ((y)es/(n)o/(q)uit):
 ```
-select ```no``` if you have already installed the latest driver by performing the steps in the [previous section](./Setup-CNTK-on-Linu#checking-your-gpu-compatibility-and-getting-the-latest-driver). If you have not done it, select ```yes```, but we **strongly recommend** to update to the latest driver after installing CUDA toolkit.
+select ```no``` if you have already installed the latest driver by performing the steps in the [previous section](./Setup-CNTK-on-Linu#checking-your-gpu-compatibility-and-getting-the-latest-driver). If you have not done it, select ```yes```, but we **strongly recommend** updating to the latest driver after installing CUDA toolkit.
 
-If you declined driver installation from CUDA 7.0 package as described in the previous package, you will get the following warning at the end of the installation:
+If you declined the driver installation from the CUDA 7.0 package as described in the previous section, you will get the following warning at the end of the installation:
 ```
 ***WARNING: Incomplete installation! This installation did not install the CUDA Driver. A driver of version at least 346.00 is required for CUDA 7.0 functionality to work.
 To install the driver using this installer, run the following command, replacing <CudaInstaller> with the name of this run file:
