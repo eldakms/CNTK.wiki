@@ -42,7 +42,7 @@ export LD_LIBRARY_PATH=/opt/acml5.3.1/ifort64/lib:$LD_LIBRARY_PATH
 Install [Open Message Passing Interface Library (Open MPI)](http://www.open-mpi.org/):
 * Get installation sources:
 ```
-wget http://www.open-mpi.org/software/ompi/v1.10/downloads/openmpi-1.10.1.tar.gz 
+wget https://www.open-mpi.org/software/ompi/v1.10/downloads/openmpi-1.10.1.tar.gz 
 ```
 * Unpack, build and install Open MPI to ```$HOME/mpi```:
 ```
