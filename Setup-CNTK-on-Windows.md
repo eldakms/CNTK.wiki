@@ -34,7 +34,7 @@ Download NVidia CUB from <a href="https://github.com/NVlabs/cub/archive/1.4.1.zi
 
     CUB_PATH=c:\src\cub-1.4.1
 
-Install [NVIDIA CUDA Deep Neural Network library (cuDNN)](https://developer.nvidia.com/cuDNN) by downloading the Windows version of cuDNN v4 using the following [link](https://github.com/NVlabs/cub/archive/1.4.1.zip). Unzip the file to a folder, e.g. c:\NVIDIA\cudnn-4.0 and set environment variable CUDNN_PATH to the cuDNN cuda directory, for example:
+Install [NVIDIA CUDA Deep Neural Network library (cuDNN)](https://developer.nvidia.com/cuDNN) by downloading the Windows version of cuDNN v4 using the following [link](http://developer.download.nvidia.com/compute/redist/cudnn/v4/cudnn-7.0-win-x64-v4.0-rc.zip). Unzip the file to a folder, e.g. c:\NVIDIA\cudnn-4.0 and set environment variable CUDNN_PATH to the cuDNN cuda directory, for example:
 
     CUDNN_PATH=C:\NVIDIA\cudnn-4.0\cuda
 
