@@ -9,7 +9,7 @@ In addition there other tasks that CNTK supports such as **edit** existing model
 
 ## Training a model using CNTK
 
-To train a model using CNTK you need to provide a configuration file as the first argument when calling the CNTK executable `cntk configFile=yourExp.config` (see also [examples](Simple2d example) for a detailed walk through) 
+To train a model using CNTK you need to provide a configuration file as the first argument when calling the CNTK executable `cntk configFile=yourExp.cntk` (see also [examples](Simple2d example) for a detailed walk through) 
 The following snippet provides an overview of the contents of a configuration file.
 
     ModelDir = "../Models"
@@ -28,7 +28,7 @@ The following snippet provides an overview of the contents of a configuration fi
 The above code snippet defines a command called `TIMIT_TrainNDL` with `action = "train"`. Other supported actions are for example `test` or `write`. The `deviceId` parameter specifies whether to use CPU or GPU. When set to `auto` CNTK picks the best available device. Set it to `-1` to use the CPU or to a value >=0 to use a specific GPU. The `modelPath` defines where to store the intermediate and final trained models. In this example it uses the `ModelDir` variable defined at the beginning of the configuration file.
 
 The three main configuration blocks for training define the network itself and the parameters for the training algorithm and the data reader. 
-* Network builder - here you define the topology and the details of the network such as the size and number of layers and the type of nodes. You can use the [[Simple Network Builder]] or the [NDL Network Builder](Network Definition Language (NDL)). Please refer to the corresponding wiki pages for details.
+* Network builder - here you define the topology and the details of the network such as the size and number of layers and the type of nodes. You can use the [[Simple Network Builder]] or the [NDL Network Builder](Network Definition Language (NDL)). Please refer to the corresponding Wiki pages for details.
 * SGD - this block lets you parameterize the training algorithm (stochastic gradient descent). Options include using momentum, adaptive learning rate, adaptive minibatch size or parallel training. See [[SGD block]] for more details.
 * reader - the reader block defines which reader to use and where the corresponding input files are. CNTK provides several data readers for different formats and tasks (see [[Reader block]]).
 
