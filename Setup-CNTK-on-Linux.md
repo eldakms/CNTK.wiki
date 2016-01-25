@@ -77,7 +77,7 @@ sudo stop lightdm
 * Install the driver like in the example below (note that the file name may be different for your system):
 ```
 sudo chmod +x ./NVIDIA-Linux-x86_64-352.63.run
-./NVIDIA-Linux-x86_64-352.63.run
+sudo ./NVIDIA-Linux-x86_64-352.63.run
 ```
 We recommend accepting the default installation options
 
