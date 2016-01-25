@@ -40,7 +40,7 @@ export LD_LIBRARY_PATH=/opt/acml5.3.1/ifort64/lib:$LD_LIBRARY_PATH
 ### Open MPI
 
 Install [Open Message Passing Interface Library (Open MPI)](http://www.open-mpi.org/):
-* Get installation sources:
+* Get the installation sources:
 ```
 wget https://www.open-mpi.org/software/ompi/v1.10/downloads/openmpi-1.10.1.tar.gz 
 ```
@@ -60,7 +60,7 @@ export PATH=$HOME/mpi/bin:$PATH
 ### GPU Specific Packages
 This section outlines the packages you need to setup to use GPU with CNTK.
 
-If you do NOT intent to use GPU with CNTK and will rely on CPU only, you may skip directly to the [next general section](./Setup-CNTK-on-Linux#optional-opencv). Otherwise proceed further.
+If you do NOT intent to use any GPUs with CNTK and will rely on the CPU only, you may skip directly to the [next general section](./Setup-CNTK-on-Linux#optional-opencv). Otherwise proceed further.
 
 #### Checking your GPU compatibility and getting the latest driver
 You need a [CUDA](https://developer.nvidia.com/cuda-zone)-compatible graphic card available to use CNTK GPU capabilities. You can check whether your card is CUDA-compatible [here](https://developer.nvidia.com/cuda-gpus) and [here (for older cards)](https://developer.nvidia.com/cuda-legacy-gpus).
