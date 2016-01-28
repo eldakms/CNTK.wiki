@@ -90,7 +90,16 @@ Make sure the following CUDA environment variables are set to the correct path
     CUDA_PATH=C:\Program Files\NVIDIA GPU Computing Toolkit\CUDA\v7.0
     CUDA_PATH_V7_0=C:\Program Files\NVIDIA GPU Computing Toolkit\CUDA\v7.0
 
+### Building CNTK
+
 Open the CNTK solution and build the CNTK project, making sure to select the build configuration you want (Debug or Release for builds that can take advantage of the GPU).
+
+**Important!** There are some limitations in the CNTK build machine configuration. We are working on fixing this, but for the time being please ensure the following:
+* System locale on Build Machine is set to English
+* Do not use very long paths to CNTK code and build directories. Build procedure using XCOPY that usually has issues with paths over 259 characters
+* Ensure you have a "clean" installation of Visual Studio 2013. I.e. you do not have VS 2013 and VS 2012 or VS 2010 installed simultaneously. We found it causes build failures.
+
+### Contributing to CNTK code
 
 If you plan modifications to the code you should read the information on [[Developing and Testing]] in this Wiki.
 
