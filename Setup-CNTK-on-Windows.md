@@ -70,7 +70,7 @@ the ACML library.
 An alternative to the ACML library are the <a href="https://software.intel.com/en-us/intel-math-kernel-library-evaluation-options" target="_blank">Intel MKL libraries</a>.
 
 To use MKL you have to define USE_MKL in the CNTKMath project. MKL is faster and more
-reliable on Intel chips, but it might requires a license.
+reliable on Intel chips, but it might require a license.
 
 ### MS-MPI
 
