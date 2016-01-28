@@ -90,7 +90,7 @@ Make sure the following CUDA environment variables are set to the correct path
     CUDA_PATH=C:\Program Files\NVIDIA GPU Computing Toolkit\CUDA\v7.0
     CUDA_PATH_V7_0=C:\Program Files\NVIDIA GPU Computing Toolkit\CUDA\v7.0
 
-Open the CNTKSolution and build the CNTK project.
+Open the CNTK solution and build the CNTK project, making sure to select the build configuration you want (Debug or Release for builds that can take advantage of the GPU).
 
 If you plan modifications to the code you should read the information on [[Developing and Testing]] in this Wiki.
 
