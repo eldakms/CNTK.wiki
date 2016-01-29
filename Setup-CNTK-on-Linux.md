@@ -1,7 +1,7 @@
 ## Linux Setup
 
 ### 64-bit OS
-You need 64-bit Linux installation to use CNTK.
+You need a 64-bit Linux installation to use CNTK.
 
 ### C++ Compiler
 Ensure your installation has a C++ compiler. Many distributions do not include it by default. Refer to your platform documentation on how to check for and obtain a C++ compiler.
@@ -23,7 +23,7 @@ Install Git on your system as described <a href="https://git-scm.com/download/li
 
 ### ACML
 
-Install AMD Core Math Library (ACML):
+Install the AMD Core Math Library (ACML):
 * Get the file ```acml-5-3-1-ifort-64bit.tgz``` from   http://developer.amd.com/tools-and-sdks/archive/amd-core-math-library-acml/acml-downloads-resources/
 * Install ACML with the following commands:
 ```
@@ -59,7 +59,7 @@ export PATH=$HOME/mpi/bin:$PATH
 ```
 ----------
 ### GPU Specific Packages
-This section outlines the packages you need to setup CNTK for the use of GPUs.
+This section outlines the packages you need to setup in order for CNTK to leverage GPUs.
 
 If you do NOT intent to use any GPUs with CNTK and will rely on the CPU only, you may skip directly to the [next general section](./Setup-CNTK-on-Linux#optional-opencv). Otherwise proceed further.
 
