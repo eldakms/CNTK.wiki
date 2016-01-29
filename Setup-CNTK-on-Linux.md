@@ -53,7 +53,7 @@ make -j all
 make install
 ```
 * Add the following environment variable to your current session and your ```.bashrc``` profile
-(Prepending the new path, ensures this version is used as opposed to a default from the OS):
+(Prepending the new path, ensures this version is used as opposed to a default version available through the OS):
 ```
 export PATH=$HOME/mpi/bin:$PATH
 ```
