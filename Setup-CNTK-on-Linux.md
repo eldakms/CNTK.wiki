@@ -52,7 +52,8 @@ cd openmpi-1.10.1
 make -j all
 make install
 ```
-* Add the following environment variable to your current session and your ```.bashrc``` profile:
+* Add the following environment variable to your current session and your ```.bashrc``` profile
+(Prepending the new path, ensures this version is used as opposed to a default from the OS):
 ```
 export PATH=$HOME/mpi/bin:$PATH
 ```
