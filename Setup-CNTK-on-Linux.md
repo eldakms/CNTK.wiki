@@ -82,6 +82,8 @@ sudo ./NVIDIA-Linux-x86_64-352.63.run
 ```
 We recommend accepting the default installation options
 
+Note that the driver installation program may complain about nouveau kernel driver. Refer to your platform documentation for instructions for disabling it. For Ubuntu you may use [this set of instructions](http://askubuntu.com/a/451248)
+
 * If stopped during the steps above, start X Windows manager. Refer to your platform documentation for the exact commands.
 
 Example: for Ubuntu, use the following command:
