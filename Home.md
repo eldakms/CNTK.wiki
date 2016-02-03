@@ -8,5 +8,5 @@ Here are a few pages to get started:
 * [[Examples]]
 * [[CNTK usage overview]]
 
-For a general introduction to computational networks and the core algorithms please refer to ["An Introduction to Computational Networks and the Computational Network Toolkit"](http://research.microsoft.com/apps/pubs/?id=226641), whose source files are contained in the CNTK repository in the folder [Documentation/CNTK-TechReport/lyx](https://github.com/Microsoft/CNTK/tree/master/Documentation/CNTK-TechReport/lyx).
+For a general introduction to computational networks and the core algorithms please refer to ["An Introduction to Computational Networks and the Computational Network Toolkit"](http://research.microsoft.com/apps/pubs/?id=226641), whose source files are contained in the CNTK repository in the folder [Documentation/CNTK-TechReport/lyx](https://github.com/Microsoft/CNTK/tree/master/Documentation/CNTK-TechReport/lyx). **Please refer to the wiki for the most updated information on features and user guidelines. The book will be less frequently edited**.
 
