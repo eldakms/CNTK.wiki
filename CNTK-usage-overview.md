@@ -69,7 +69,34 @@ The 'MNISTtest' block uses 'action = "test"'. For the 'test' action you need to 
 
 ## Using a trained model in your own solution
 
-TODO
+To use a trained CNTK model in your own solution you can either use the [EvalDll](https://github.com/Microsoft/CNTK/tree/master/Source/EvalDll) from C++ or wrap the EvalDll to call it from other languages. An example for a .NET wrapper and a C# client is provided in [Source/Extensibility/CSEvalClient](https://github.com/Microsoft/CNTK/tree/master/Source/Extensibility/CSEvalClient). The example shows how to use the trained MNIST '01_OneHidden' model to classify an image. The following code snippet is taken from 'Program.cs' in [Source/Extensibility/CSEvalClient](https://github.com/Microsoft/CNTK/tree/master/Source/Extensibility/CSEvalClient).
+
+    ...
+    Dictionary<string, List<float>> outputs;
+
+    using (var model = new IEvaluateModelManagedF())
+    {
+        // Initialize model evaluator
+        string config = GetConfig();
+        model.Init(config);
+
+        // Load model
+        string modelFilePath = Path.Combine(Environment.CurrentDirectory, @"..\Output\Models\01_OneHidden");
+        model.LoadModel(modelFilePath);
+
+        // Generate random input values in the appropriate structure and size
+        var inputs = GetDictionary("features", 28*28, 255);
+                    
+        // We can call the evaluate method and get back the results (single layer)...
+        // List<float> outputList = model.Evaluate(inputs, "ol.z", 10);
+
+        // ... or we can preallocate the structure and pass it in (multiple output layers)
+        outputs = GetDictionary("ol.z", 10, 1);
+        model.Evaluate(inputs, outputs);                    
+    }
+    ...
+
+See [Program.cs](https://github.com/Microsoft/CNTK/blob/master/Source/Extensibility/CSEvalClient/Program.cs) for full details. If you get an exception 'Cannot move externally owned matrices to the preferred device.' please specify 'deviceId=-1' in the config file. 
 
 **Next steps**
 * [[Examples]]
