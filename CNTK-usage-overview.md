@@ -48,7 +48,7 @@ Finally, the line `command = "MNISTtrain"` specifies which of the defined tasks 
 
 ## Evaluating a trained model
 
-To evaluate a trained model you can use the 'eval' or 'test' command (see also [[Train, Test, Eval]] for full details). The corresponding configuration in the MNIST [01_OneHidden.cntk](https://github.com/Microsoft/CNTK/blob/master/Examples/Image/MNIST/Config/01_OneHidden.cntk) example looks as follows.
+To evaluate a trained model you can use the `eval` or `test` command (see also [[Train, Test, Eval]] for full details). The corresponding configuration in the MNIST [01_OneHidden.cntk](https://github.com/Microsoft/CNTK/blob/master/Examples/Image/MNIST/Config/01_OneHidden.cntk) example looks as follows.
 
     MNISTtest = [
         action = "test"
@@ -61,7 +61,7 @@ To evaluate a trained model you can use the 'eval' or 'test' command (see also [
         ]    
     ]
 
-The 'MNISTtest' block uses 'action = "test"'. For the 'test' action you need to define a model that should be used for testing using the 'modelPath' parameter. In this example the 'modelPath' is not defined inside the 'MNISTtest' block but on the top level (see training part above) and is used by both the 'train' and 'test' actions. Inside the 'reader' block you specify the data file that should be used for testing, 'Test-28x28.txt' in the example. Finally, yu have to set 'command = MNISTtest' and run to execute the testing. The result on the command line is: 
+The `MNISTtest` block uses `action = "test"`. For the `test` action you need to define a model that should be used for testing using the `modelPath` parameter. In this example the `modelPath` is not defined inside the `MNISTtest` block but on the top level (see training part above) and is used by both the `train` and `test` actions. Inside the `reader` block you specify the data file that should be used for testing, `Test-28x28.txt` in the example. Finally, you have to set `command = MNISTtest` and run `cntk configFile=01_OneHidden.cntk` to execute the testing. The result on the command line is: 
 
     Final Results: Minibatch[1-625]: Samples Seen = 10000    err: ErrorPrediction/Sample = 0.0239    ce: CrossEntropyWithSoftmax/Sample = 0.076812531    Perplexity = 1.0798396
     COMPLETED
@@ -69,7 +69,7 @@ The 'MNISTtest' block uses 'action = "test"'. For the 'test' action you need to 
 
 ## Using a trained model in your own solution
 
-To use a trained CNTK model in your own solution you can either use the [EvalDll](https://github.com/Microsoft/CNTK/tree/master/Source/EvalDll) from C++ or wrap the EvalDll to call it from other languages. An example for a .NET wrapper and a C# client is provided in [Source/Extensibility/CSEvalClient](https://github.com/Microsoft/CNTK/tree/master/Source/Extensibility/CSEvalClient). The example shows how to use the trained MNIST '01_OneHidden' model to classify an image. The following code snippet is taken from 'Program.cs' in [Source/Extensibility/CSEvalClient](https://github.com/Microsoft/CNTK/tree/master/Source/Extensibility/CSEvalClient).
+To use a trained CNTK model in your own solution you can either use the [EvalDll](https://github.com/Microsoft/CNTK/tree/master/Source/EvalDll) from C++ or wrap the EvalDll to call it from other languages. An example for a .NET wrapper and a C# client is provided in [Source/Extensibility/CSEvalClient](https://github.com/Microsoft/CNTK/tree/master/Source/Extensibility/CSEvalClient). The example shows how to use the trained MNIST `01_OneHidden` model to classify an image. The following code snippet is taken from `Program.cs` in [Source/Extensibility/CSEvalClient](https://github.com/Microsoft/CNTK/tree/master/Source/Extensibility/CSEvalClient).
 
     ...
     Dictionary<string, List<float>> outputs;
@@ -96,7 +96,7 @@ To use a trained CNTK model in your own solution you can either use the [EvalDll
     }
     ...
 
-See [Program.cs](https://github.com/Microsoft/CNTK/blob/master/Source/Extensibility/CSEvalClient/Program.cs) for full details. If you get an exception 'Cannot move externally owned matrices to the preferred device.' please specify 'deviceId=-1' in the config file. 
+See [Program.cs](https://github.com/Microsoft/CNTK/blob/master/Source/Extensibility/CSEvalClient/Program.cs) for full details. If you get an exception `Cannot move externally owned matrices to the preferred device.` please specify `deviceId=-1` in the config file. 
 
 **Next steps**
 * [[Examples]]
