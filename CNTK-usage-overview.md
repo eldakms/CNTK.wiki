@@ -5,13 +5,13 @@ There are three main tasks (or actions) that are supported by CNTK:
 * **Deploy** - Use a trained model, e.g. in your own solution, to classify new instances
 
 A brief overview for each of these tasks is given below and pointers to a more detailed description are provided.
-In addition there other tasks that CNTK supports such as **edit** existing models and **write** node outputs to a file. A description of these is provided in the Advanced Topics section on the [[Top-level commands]] page.
+In addition there are other tasks that CNTK supports such as **edit** existing models and **write** node outputs to a file. A description of these is provided in the Advanced Topics section on the [[Top-level commands]] page.
 
 ## Training a model using CNTK
 
 In the following we use the CNTK configuration and results from the MNIST example, in particular the configuration '01_OneHidden.cntk' (see [Image/MNIST](https://github.com/Microsoft/CNTK/blob/master/Examples/Image/MNIST/README.md) and [01_OneHidden.cntk](https://github.com/Microsoft/CNTK/blob/master/Examples/Image/MNIST/Config/01_OneHidden.cntk) for full details).
 
-To train a model using CNTK you need to provide a configuration file as the first argument when calling the CNTK executable, `cntk configFile=01_OneHidden.cntk` our example (see also [[Config file overview]] for more details on config files). The following snippet provides an overview of the config file contents that are relevant for training.
+To train a model using CNTK you need to provide a configuration file as the first argument when calling the CNTK executable, `cntk configFile=01_OneHidden.cntk` in our example (see also [[Config file overview]] for more details on config files). The following snippet provides an overview of the config file contents that are relevant for training.
 
     ModelDir = "$OutputDir$/Models"
     deviceId = 0
