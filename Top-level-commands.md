@@ -96,7 +96,7 @@ Often it is easy to manually craft the label mapping file. Sometimes, however, y
 ## DoEncoderDecoder Command
 Neural networks can be used to form a chain of networks. The first several networks can work as encoders and the following networks can serve as decoders. A special node, PairNetworkNode, is used in each network to serve a socket to be
 connected by other networks. The related parameters are 
-* `section`: the encoderReader and decoderReader are the readers for encoder and decoder. Similary for encoderCVReader and decoderCVReader for validation set.
+* `section`: the encoderReader and decoderReader are the readers for encoder and decoder. Similarly for encoderCVReader and decoderCVReader for validation set.
 
 * `encoderNetworkBuilder` and `decoderNetworkBuilder`: These specify the simple network builder to used.
 

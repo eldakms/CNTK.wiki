@@ -6,7 +6,7 @@ Macros defined in a single-line nested fashion look like this:
 ```
 RFF(x1, w1, b1)=RectifiedLinear(Plus(Times(w1,x1),b1))
 ```
-Functions will be called and evaluated from the innermost to the outermost. That is, in the example above Function `Times(w1,x1)` will be called first followed by the call of Function `Plus()` with the outcome of `Times(w1,x1)` call as the first parameter. Finally `RectifiedLinear()` is called with the the outcome of `Plus()` as the input parameter. Macro is resolved during the first call and the result is stored with the user assigned variable. For instance:
+Functions will be called and evaluated from the innermost to the outermost. That is, in the example above Function `Times(w1,x1)` will be called first followed by the call of Function `Plus()` with the outcome of `Times(w1,x1)` call as the first parameter. Finally `RectifiedLinear()` is called with the outcome of `Plus()` as the input parameter. Macro is resolved during the first call and the result is stored with the user assigned variable. For instance:
 ```
 RFFResult=RFF(x1, w1, b1)
 ```

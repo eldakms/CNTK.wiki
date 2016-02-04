@@ -1,6 +1,6 @@
 The Network Description Language (NDL) of the Computational Network ToolKit (CNTK) provides a simple way to define a network in a code-like fashion. It contains variables, and Macros, and other well understood concepts. It looks similar to a scripting language in syntax, however it is not a programming “language”, but rather simple way to define a network.
 
-We start with an example showing how to use NDL below. See further NDL wiki pages for more details.
+We start with an example showing how to use NDL below. See further NDL Wiki pages for more details.
 
 ### Example Network Definition
 Below is a simple Neural Network that consist of two layers.
