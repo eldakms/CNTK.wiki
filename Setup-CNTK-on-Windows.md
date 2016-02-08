@@ -26,6 +26,11 @@ Install CUDA 7.0 from the <a href="https://developer.nvidia.com/cuda-toolkit-70"
 
     https://developer.nvidia.com/cuda-toolkit-70
 
+Make sure the following CUDA environment variables are set to the correct path (the installer will create these for you):
+
+    CUDA_PATH=C:\Program Files\NVIDIA GPU Computing Toolkit\CUDA\v7.0
+    CUDA_PATH_V7_0=C:\Program Files\NVIDIA GPU Computing Toolkit\CUDA\v7.0
+
 Download NVidia CUB from <a href="https://github.com/NVlabs/cub/archive/1.4.1.zip" target="_blank">GitHub</a> ...
 
     https://github.com/NVlabs/cub/archive/1.4.1.zip
@@ -83,12 +88,7 @@ install OpenCV v3.0.0 for Windows from <a href="http://opencv.org/downloads.html
 
 Set environment variable OPENCV_PATH to the OpenCV build folder, e.g.
 
-    C:\src\opencv\build
-
-Make sure the following CUDA environment variables are set to the correct path
-
-    CUDA_PATH=C:\Program Files\NVIDIA GPU Computing Toolkit\CUDA\v7.0
-    CUDA_PATH_V7_0=C:\Program Files\NVIDIA GPU Computing Toolkit\CUDA\v7.0
+    OPENCV_PATH=C:\src\opencv\build
 
 ### Building CNTK
 
