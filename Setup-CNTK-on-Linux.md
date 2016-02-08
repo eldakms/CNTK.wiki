@@ -195,7 +195,7 @@ Result = PASS
 ```
 #### GPU Deployment kit
 
-Get and install the latest version of NVIDIA GDU Deployment kit:
+Get and install the latest version of NVIDIA GPU Deployment kit:
 * Find the ```.run``` file for your platform [here](https://developer.nvidia.com/gpu-deployment-kit). Select the latest version. Download the file either with the browser or copy the link to the required file and use ```wget`` command as shown in the example below (note that the file name may be different for your system):
 ```
 wget http://developer.download.nvidia.com/compute/cuda/7.5/Prod/gdk/gdk_linux_amd64_352_55_release.run
