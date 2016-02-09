@@ -99,6 +99,55 @@ Open the CNTK solution and build the CNTK project, making sure to select the bui
 * Do not use very long paths to CNTK code and build directories. Build procedure using XCOPY that usually has issues with paths over 259 characters
 * Ensure you have a "clean" installation of Visual Studio 2013. I.e. you do not have VS 2013 and VS 2012 or VS 2010 installed simultaneously. We found it causes build failures.
 
+### Quick test of CNTK build functionality
+
+To ensure that CNTK is working properly in your system, you can quickly run [Simple2d example](../Examples/Other/Simple2d/README.md) from [CNTK Examples set](./Examples). This example trains a simple network and can be directed to use either CPU or GPU, which helps quickly ensure that CNTK is functioning properly.
+
+Below we assume that the CNTK repository is cloned to ```c:\Repos\cntk``` and ```build\x64\release``` was used as a sub-directory for the build.
+
+* Open Command Prompt
+* Provide the path to the CNTK binaries (via Environment Variable or for Command Prompt session using the first command below) and switch to the Simple2d directory:
+```
+set PATH=C:\Repos\cntk\build\x64\release;%PATH%
+cd C:\Repos\cntk\Examples\Other\Simple2d\Data
+```
+First try the example (note UNIX-style slashes in config file path):
+```
+cntk configFile=../Config/Simple.cntk
+``` 
+If the sample runs, i.e. if there are no error messages, you will get output related first to reading the configuration, followed by the output of the actual network training. Running the command a second time will report that the model has already been trained. To perform the training again, you must first remove the existing models by using the following command:
+```
+del ..\Output\Models\*.*
+```
+#### Trying CNTK with CPU
+
+As seen previously, the Simple2d example produces an extensive output. Among this output is information regarding what processor was used for the Network Builder.
+If you perform the following this command:
+```
+cntk configFile=../Config/Simple.cntk 1> out.txt 2>&1
+```
+and look for the string ```Builder Using``` in the resulting file ```out.txt```  you should be able to find this line
+```
+SimpleNetworkBuilder Using CPU
+```
+It tells us that CNTK was indeed using CPU.
+
+#### Trying CNTK with GPU
+
+If you build CNTK for GPU usage, try using GPU by executing the following command:
+```
+cntk configFile=../Config/Simple.cntk deviceId=auto 1> out.txt 2>&1
+```
+Look for the string ```Builder Using``` in the resulting file ```out.txt```. In this case you should see:
+```
+SimpleNetworkBuilder Using GPU 0
+```
+Note that GPU id may be different. ```deviceId``` parameter defines what processor to use for Network Builder:
+* ```deviceId=-1``` means use CPU. Default value
+* ```deviceId=X``` where X is an integer >=0 means use GPU X, i.e. ```deviceId=0``` means GPU 0, etc.
+* ```deviceId=auto``` means use GPU, select GPU automatically
+
+
 ### Contributing to CNTK code
 
 If you plan modifications to the code you should read the information on [[Developing and Testing]] in this Wiki.
