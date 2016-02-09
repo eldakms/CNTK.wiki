@@ -34,7 +34,7 @@ sudo ./install-acml-5-3-1-ifort-64bit.sh
 * Add the following environment variable to your current session and your ```.bashrc``` profile:
 ```
 export ACML_FMA=0
-export LD_LIBRARY_PATH=/opt/acml5.3.1/ifort64/lib:$LD_LIBRARY_PATH
+export LD_LIBRARY_PATH=/opt/acml5.3.1/ifort64/lib:/opt/acml5.3.1/ifort64_mp/lib:$LD_LIBRARY_PATH
 ```
 
 ### Open MPI
@@ -56,6 +56,7 @@ make install
 (Prepending the new path, ensures this version is used as opposed to a default version available through the OS):
 ```
 export PATH=$HOME/mpi/bin:$PATH
+export LD_LIBRARY_PATH=$HOME/mpi/lib:$LD_LIBRARY_PATH
 ```
 ----------
 ### GPU Specific Packages
