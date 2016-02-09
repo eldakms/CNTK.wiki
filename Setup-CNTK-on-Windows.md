@@ -101,7 +101,7 @@ Open the CNTK solution and build the CNTK project, making sure to select the bui
 
 ### Quick test of CNTK build functionality
 
-To ensure that CNTK is working properly in your system, you can quickly run [Simple2d example](../Examples/Other/Simple2d/README.md) from [CNTK Examples set](./Examples). This example trains a simple network and can be directed to use either CPU or GPU, which helps quickly ensure that CNTK is functioning properly.
+To ensure that CNTK is working properly in your system, you can quickly run [Simple2d example](../blob/master/Examples/Other/Simple2d/README.md) from [CNTK Examples set](./Examples). This example trains a simple network and can be directed to use either CPU or GPU, which helps quickly ensure that CNTK is functioning properly.
 
 Below we assume that the CNTK repository is cloned to ```c:\Repos\cntk``` and ```build\x64\release``` was used as a sub-directory for the build.
 
