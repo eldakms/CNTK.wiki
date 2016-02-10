@@ -47,7 +47,7 @@ from http://www.open-mpi.org/software/ompi/v1.10/
 
 For CPU-only machine
 
-1. Download and unzip CNTK-20151208-Linux-64bit-ACML5.3.1-cpu-only.tar.gz.
+1. Download and unzip CPU only archive
 2. Set the environment variable ACML_FMA=0
 
 You are ready to run CNTK (bin/cntk)
