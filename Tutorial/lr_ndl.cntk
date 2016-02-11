@@ -1,0 +1,131 @@
+# Copyright (c) Microsoft. All rights reserved.
+# Licensed under the MIT license. See LICENSE file in the project root for full license information.
+
+# logistic regression cntk script -- Network Description Language
+
+# which commands to run
+command=Train:Output:dumpNodeInfo:Test
+
+#required...
+modelPath="Models/LR.dnn"		# where to write the model to
+deviceId=-1							    # CPU
+dimension=2                 # input data dimensions
+
+# training config
+Train=[
+	action="train"
+	
+	NDLNetworkBuilder=[
+	
+    run=ndlLR
+	
+    ndlLR=[
+      # sample and label dimensions
+      SDim=$dimension$
+      LDim=2
+    
+      features=Input(SDim, 1)
+      labels=Input(LDim, 1)
+    
+      # parameters to learn
+      B = Parameter(LDim)
+      W = Parameter(LDim, SDim)
+    
+      # operations
+      t = Times(W, features)
+      z = Plus(t, B)
+      s = Sigmoid(z)
+    
+      LR = Logistic(labels, s)
+      EP = ErrorPrediction(labels, s)
+    
+      # root nodes
+      FeatureNodes=(features)
+      LabelNodes=(labels)
+      CriteriaNodes=(LR)
+      EvalNodes=(EP)
+      OutputNodes=(s)
+    ]
+  ]
+	
+	SGD = [	
+		epochSize=0		                      # =0 means size of the training set
+		minibatchSize=25
+		learningRatesPerMB=0.1	            # learning rates per MB
+		maxEpochs=50
+	]
+	
+	# parameter values for the reader
+	reader = [
+	
+		readerType = "UCIFastReader"
+		file = "Train.txt"
+		miniBatchMode = "partial"		
+		verbosity = 1
+		
+		features=[
+			dim = $dimension$
+			start = 0
+		]
+	
+		labels=[
+			start = $dimension$		      # skip $dimension$ elements before reading the label (i.e. the first two dimensions so we have "x1 x2 y" basically)
+			dim = 1		                  # label has 1 dimension
+			labelDim = 2
+			labelMappingFile="SimpleMapping.txt"
+		]
+	]
+]
+
+# test
+Test=[
+
+	action="test"
+	
+	reader=[
+		readerType="UCIFastReader"
+		file="Test.txt"
+		features=[
+			dim=$dimension$
+			start=0
+		]
+		labels=[
+			start = $dimension$		      # skip $dimension$ elements before reading the label (i.e. the first two dimensions so we have "x1 x2 y" basically)
+			dim = 1		                  # label has 1 dimension
+			labelDim = 2
+			labelMappingFile="SimpleMapping.txt"
+		]
+	]
+
+]
+
+# output the results
+Output=[
+
+	action="write"
+	
+	reader=[
+		readerType="UCIFastReader"
+		file="Test.txt"		
+		
+		features=[
+			dim=$dimension$
+			start=0
+		]
+		
+		labels=[
+			start = $dimension$		      # skip $dimension$ elements before reading the label (i.e. the first two dimensions so we have "x1 x2 y" basically)
+			dim = 1		                  # label has 1 dimension
+			labelDim = 2
+			labelMappingFile="SimpleMapping.txt"
+		]
+	]
+	
+	outputPath = "LR.txt"		# dump the output as text
+
+]
+
+dumpNodeInfo=[
+  action=dumpnode
+  printValues=true
+]
