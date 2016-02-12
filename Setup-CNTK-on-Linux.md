@@ -3,6 +3,9 @@
 ### 64-bit OS
 You need a 64-bit Linux installation to use CNTK.
 
+### Simultaneous installation of different versions of the same development packages
+Be very careful in case you would like to have several installations of some of the development packages mentioned below on the same system. It may result in very hard to debug build errors as you can see in [this post](../pull/93#issuecomment-183302591). 
+
 ### C++ Compiler
 Ensure your installation has a C++ compiler. Many distributions do not include it by default. Refer to your platform documentation on how to check for and obtain a C++ compiler.
 
@@ -44,19 +47,19 @@ Install [Open Message Passing Interface Library (Open MPI)](http://www.open-mpi.
 ```
 wget https://www.open-mpi.org/software/ompi/v1.10/downloads/openmpi-1.10.1.tar.gz 
 ```
-* Unpack, build and install Open MPI to ```$HOME/mpi```:
+* Unpack, build and install Open MPI (to ```/usr/local/mpi``` in this example):
 ```
 tar -xzvf ./openmpi-1.10.1.tar.gz
 cd openmpi-1.10.1
-./configure --prefix=$HOME/mpi
+./configure --prefix=/usr/local/mpi
 make -j all
 make install
 ```
 * Add the following environment variable to your current session and your ```.bashrc``` profile
 (Prepending the new path, ensures this version is used as opposed to a default version available through the OS):
 ```
-export PATH=$HOME/mpi/bin:$PATH
-export LD_LIBRARY_PATH=$HOME/mpi/lib:$LD_LIBRARY_PATH
+export PATH=/usr/local/mpi/bin:$PATH
+export LD_LIBRARY_PATH=/usr/local/mpi/lib:$LD_LIBRARY_PATH
 ```
 ----------
 ### GPU Specific Packages
@@ -71,7 +74,7 @@ If you have the required card, install the latest driver:
 * Select your card and download the driver pack from [here](http://www.nvidia.com/Download/index.aspx?lang=en-us) (usually available as ```.run``` file)
 * If your X Windows manager is running, the driver installation will likely fail. Open a remote terminal session to your machine and stop the X Windows manager. Refer to your platform documentation for the exact commands.
 
-Example: for Ubuntu, use the following command:
+Example: for Ubuntu, use the following command (in case of ```lightdm``` as your X Windows manager):
 ```
 sudo stop lightdm
 ```
@@ -87,12 +90,14 @@ Note that the driver installation program may complain about nouveau kernel driv
 
 * If stopped during the steps above, start X Windows manager. Refer to your platform documentation for the exact commands.
 
-Example: for Ubuntu, use the following command:
+Example: for Ubuntu, use the following command (in case of ```lightdm``` as your X Windows manager):
 ```
 sudo start lightdm
 ```
 
 #### CUDA 7.0
+
+**IMPORTANT.** Currently CNTK is set to be build with CUDA 7.0. Building it with higher versions of CUDA may result in build errors.
 
 Download and install the NVIDIA CUDA 7.0 Toolkit:
 * Find the ```.run``` file for your platform [here](https://developer.nvidia.com/cuda-toolkit-70) and download it either with the browser or copy the link to the required file and use the ```wget`` command like in the example below (note that the file name may be different for your system):
@@ -101,7 +106,7 @@ wget http://developer.download.nvidia.com/compute/cuda/7_0/Prod/local_installers
 ```
 * If your X Windows manager is running, the installation will likely fail. Open a remote terminal session to your machine and stop the X Windows manager. Refer to your platform documentation for the exact commands.
 
-Example: for Ubuntu use the following command:
+Example: for Ubuntu use the following command (in case of ```lightdm``` as your X Windows manager):
 ```
 sudo stop lightdm
 ```
@@ -126,7 +131,7 @@ Ignore it
 
 * If stopped during the steps above, start X Windows manager. Refer to your platform documentation for exact commands.
 
-Example: for Ubuntu use the following command:
+Example: for Ubuntu use the following command (in case of ```lightdm``` as your X Windows manager):
 ```
 sudo start lightdm
 ```
@@ -203,7 +208,7 @@ wget http://developer.download.nvidia.com/compute/cuda/7.5/Prod/gdk/gdk_linux_am
 ```
 * If your X Windows manager is running, the installation will likely fail. Open a remote terminal session to your machine and stop the X Windows manager. Refer to your platform documentation for the exact commands.
 
-Example: for Ubuntu use the following command:
+Example: for Ubuntu use the following command (in case of ```lightdm``` as your X Windows manager):
 ```
 sudo stop lightdm
 ```
@@ -216,7 +221,7 @@ We recommend accepting the default values during installation.
 
 * If stopped during the steps above, start X Windows manager. Refer to your platform documentation for exact commands.
 
-Example: for Ubuntu use the following command:
+Example: for Ubuntu use the following command (in case of ```lightdm``` as your X Windows manager):
 ```
 sudo start lightdm
 ```
@@ -264,7 +269,7 @@ If you want to build the **CNTK Image Reader**, you need to install [Open Source
 
 Some aspects to consider:
 * OpenCV requires at least 5.5 GB of free disk space
-* Building OpenCV is a lengthy process and can take a couple of hours
+* Building OpenCV is a lengthy process and can take a couple of hours or even more
 * If you plan to use both CUDA and OpenCV, [install CUDA first](./Setup-CNTK-on-Linu#cuda-70)
 
 OpenCV can have many interfaces and options. In this section we cover only parts necessary to build CNTK. Read more about installing OpenCV [here](http://docs.opencv.org/2.4/doc/tutorials/introduction/linux_install/linux_install.html#linux-installation) and more generally [here](http://docs.opencv.org/2.4/doc/tutorials/introduction/table_of_content_introduction/table_of_content_introduction.html).
