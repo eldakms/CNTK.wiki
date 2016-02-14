@@ -70,6 +70,8 @@ This command dumps the information of node(s) to an output file, which can also 
 
 * `printValues`: determines whether to print the values associated with a node if the node’s values are persisted in the model. Default is true.
 
+* `printMetadata`: determines whether to print the metadata associated with a node. Default is true.
+
 ## WriteWordAndClass Command
 This command reads the text training data, counts the number of occurrences of each each word in the training set, sorts the words in the descending order of the counts, gives each word a unique id, assign each word to a class, and generates
 a four column vocabulary file and a word-to-id mapping file to be used by the LMSequenceReader to train class-based language models. The related parameters are:
@@ -99,7 +101,6 @@ connected by other networks. The related parameters are
 * `section`: the encoderReader and decoderReader are the readers for encoder and decoder. Similarly for encoderCVReader and decoderCVReader for validation set.
 
 * `encoderNetworkBuilder` and `decoderNetworkBuilder`: These specify the simple network builder to used.
-
 
 
 
