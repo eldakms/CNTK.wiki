@@ -4,31 +4,29 @@ We only build release versions after milestones. We encourage users to enlist th
 source code to get most updated features and bug fixes, and to contribute back to the 
 toolkit community.
 
-#### Windows Version
+#### Windows
 Compiled with Microsoft Visual Studio 2013, ACML 5.3.1, and gpu versions with CUDA 7.0. 
 
-##### For GPU machine: 
+##### Prerequisites
 
-1. Download and unzip from the [release page](../releases) to the folder where you want to install CNTK.
-2. If Visual C++ Redistributable for Visual Studio 2013 is not installed on your computer, 
-install it from http://www.microsoft.com/en-us/download/details.aspx?id=40784.
-3. For the GPU built version, ensure the latest NVIDIA driver is installed for your 
-CUDA-enabled GPU.
-4. You do not need to install the CUDA SDK, though it would be fine if you do so 
-now or in the future.
-5. Install Microsoft MS-MPI SDK and runtime from 
-https://msdn.microsoft.com/en-us/library/bb524831(v=vs.85).aspx
-6. Set the environment variable ACML_FMA=0
+Ensure that the following prerequisites are installed on your system:
+* [Visual C++ Redistributable Package for Visual Studio 2013](https://www.microsoft.com/en-ie/download/details.aspx?id=40784)
+* [Microsoft MPI](https://msdn.microsoft.com/en-us/library/windows/desktop/bb524831(v=vs.85).aspx) of version 7 or later. Note, that you need **run-time** (file ```MSMpiSetup.exe```) and **not** SDK.
 
-##### For CPU-only machine
+For correct work of ACML library, set the following environment variable:
+```
+ACML_FMA=0
+```
+No further perquisites are required, but you may want to get yourself familiar with [Developer setup for CNTK on Windows](./Setup-CNTK-on-Windows)
 
-1. Download and unzip from the [release page](../releases)
-2. Set the environment variable ACML_FMA=0
+##### Download
 
-You are ready to run CNTK (cntk.exe) 
+Download the required binary package from [CNTK Releases page](../releases) and extract it to your machine.
 
+You may quickly verify the correctness of installation using [this procedure](./Setup-CNTK-on-Windows#quick-test-of-cntk-build-functionality).
 
-### Linux Version:
+ 
+### Linux
 
 ##### For GPU machine
 1. Download and unzip from the [release page](../releases)
