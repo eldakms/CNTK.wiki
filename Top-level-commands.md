@@ -70,7 +70,7 @@ This command dumps the information of node(s) to an output file, which can also 
 
 * `printValues`: determines whether to print the values associated with a node if the node’s values are persisted in the model. Default is true.
 
-* `printMetadata`: determines whether to print the metadata associated with a node. Default is true.
+* `printMetadata`: determines whether to print the metadata (node name, dimensions, etc) associated with a node. Default is true.
 
 ## WriteWordAndClass Command
 This command reads the text training data, counts the number of occurrences of each each word in the training set, sorts the words in the descending order of the counts, gives each word a unique id, assign each word to a class, and generates
