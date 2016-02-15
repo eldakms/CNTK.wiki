@@ -12,6 +12,7 @@ Compiled with Microsoft Visual Studio 2013, ACML 5.3.1, and gpu versions with CU
 Ensure that the following prerequisites are installed on your system:
 * [Visual C++ Redistributable Package for Visual Studio 2013](https://www.microsoft.com/en-ie/download/details.aspx?id=40784)
 * [Microsoft MPI](https://msdn.microsoft.com/en-us/library/windows/desktop/bb524831(v=vs.85).aspx) of version 7 or later. Note, that you need **run-time** (file ```MSMpiSetup.exe```) and **not** SDK.
+* For GPU systems ensure that you have the [latest NVIDIA driver](http://www.nvidia.com/Download/index.aspx?lang=en-us)
 
 For correct work of ACML library, set the following environment variable:
 ```
@@ -28,28 +29,23 @@ You may quickly verify the correctness of installation using [this procedure](./
  
 ### Linux
 
-##### For GPU machine
-1. Download and unzip from the [release page](../releases)
-2. Download and install CUDA for your Linux distro 
-https://developer.nvidia.com/cuda-downloads?sid=742762
-3. Install the GPU deployment kit from NVIDIA by going to 
-https://developer.nvidia.com/gpu-deployment-kit Download the .run file, make it 
-executable and run it.
-4. Download and install the latest video driver for your CUDA-enabled GPU: 
-http://www.nvidia.com/download/driverResults.aspx/84721/en-us
-5. Set your cuda path (you can follow: 
-http://docs.nvidia.com/cuda/cuda-getting-started-guide-for-linux/#environment-setup ).
-6. Install OpenMPI 1.10.0. Install OpenMPI 1.10.0 
-from http://www.open-mpi.org/software/ompi/v1.10/ 
-7. Set the environment variable ACML_FMA=0
+##### Prerequisites
+Today you have to install all required prerequisites manually. We work to make a package, that includes the required dependencies and hope to deliver it soon.
 
-For CPU-only machine
+The following needs to be installed:
 
-1. Download and unzip CPU only archive
-2. Set the environment variable ACML_FMA=0
+##### All systems
+* [C++ Compiler](./Setup-CNTK-on-Linux#c-compiler)
+* [ACML](./Setup-CNTK-on-Linux#acml)
+* [Open MPI](./Setup-CNTK-on-Linux#open-mpi)
+* If you want to use **CNTK Image Reader**, install [Open CV](./Setup-CNTK-on-Linux#optional-opencv). Note, that if you plan to install **CUDA** (see next section), install Open CV **after** you have installed CUDA
 
-You are ready to run CNTK (bin/cntk)
+##### GPU Systems
+For GPU systems **in addition to the above** you need to install:
+* [CUDA 7.0](./Setup-CNTK-on-Linux#cuda-70)
 
-### Downloads location
+##### Download
 
-To download the binaries, go to [Releases page](../releases).
+Download the required binary package from [CNTK Releases page](../releases) and extract it to your machine.
+
+You may quickly verify the correctness of installation using [this procedure](./Setup-CNTK-on-Linux#quick-test-of-cntk-build-functionality).
