@@ -3,8 +3,10 @@
 * [[Setup CNTK on your machine]]
   * [[Enabling 1bit SGD]]
   * [[Developing and Testing]]
+  	* [How to contribute to CNTK](./Contributing-to-CNTK)
 * [[CNTK usage overview]]
 * [[Examples]]
+* [Tutorial](./Tutorial/Tutorial)
 
 **Configuring CNTK**
 * [[Config file overview]]
