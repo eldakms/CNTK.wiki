@@ -8,7 +8,7 @@ tests for your platform locally to verify that your code changes didn't break an
 
 Unit test are currently only supported (and checked) on Windows platform and only for GPU builds.
 Make sure you set up the Boost libraries and environment variables as well as the Boost test runner
-for Visual Studio. For instructions see [here](/Setup-CNTK-on-Windows#boost). 
+for Visual Studio. For instructions see [here](https://github.com/Microsoft/CNTK/wiki/Setup-CNTK-on-Window#boost). 
 
 Restart Visual Studio and goto to the 'Test --> Test Settings' menu. There set 
 the default processor architecture to x64 and uncheck the option 'Keep Test 
