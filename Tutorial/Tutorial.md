@@ -1,6 +1,17 @@
-# CNTK Tutorial: Getting Started
+**Table of Contents**
 
-[TOC]
+- [CNTK Tutorial: Getting Started](#cntk-tutorial-getting-started)
+  - [Install CNTK](#install-cntk)
+  - [Logistic Regression (LR)](#logistic-regression-lr)
+    - [Learning Parameters *W*](#learning-parameters-w)
+    - [Synthetic Data](#synthetic-data)
+    - [Setting up LR in CNTK](#setting-up-lr-in-cntk)
+  - [Multi-Class Classification](#multi-class-classification)
+    - [Softmax](#softmax)
+    - [The Network Description](#the-network-description)
+    - [Putting it all together](#putting-it-all-together)
+
+# CNTK Tutorial: Getting Started
 
 [CNTK](http://www.cntk.ai) is a unified framework for describing arbitrary learning machines where the logic of the machine is described by a series of computational steps in a network. A Computational Network (CN) is a directed graph where each leaf node consists of an input value or parameter, and each non-leaf node represents a matrix operation upon its children. The beauty of CNTK is that once a CN has been described, all the computation required to learn the network parameters is taken care of automatically. There is no need to derive gradients analytically or to code the interactions between variables in backpropagation.
 
