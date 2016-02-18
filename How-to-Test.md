@@ -1,34 +1,14 @@
-## Unit tests
+# How to test
 
 The unit tests and end-to-end tests provided in the <CNTK Repo root>\Tests folder are run as part 
-of the check-in workflow on the build server. You can run all tests locally 
-to verify that your code changes didn't break any test.
+of the check-in workflow on the build server on the Windows and Linux platforms. You can run the
+tests for your platform locally to verify that your code changes didn't break any test.
 
-If you followed the install instructions and installed Boost on your machine 
-you should see the unit tests in the Visual Studio Test Explorer. You can run 
-and debug the unit tests from there. We recall the required steps in the following.
+## Unit tests
 
-How to run and debug end-to-end tests is described further below.
-
-### Boost Unit tests
-
-We are using the Boost library (http://www.boost.org/) for unit tests. We are 
-probably going to incorporate the Boost library into CNTK code in the future. 
-We are currently using Boost 1.59. Download and install boost version 1.59 
-(you need msvc-12.0 binaries) from here: 
-http://sourceforge.net/projects/boost/files/boost-binaries/1.59.0/boost_1_59_0-msvc-12.0-64.exe/download 
-
-Set the environment variable BOOST_INCLUDE PATH to your boost installation, e.g.:
-
-    BOOST_INCLUDE_PATH=c:\local\boost_1_59_0
-
-Set the environment variable BOOST_LIB_PATH to the boost libraries, e.g.:
-
-    BOOST_LIB_PATH=c:\local\boost_1_59_0\lib64-msvc-12.0
-
-To integrate Boost into the Visual Studio test framework you can install a 
-runner for Boost tests in VS from here: 
-https://visualstudiogallery.msdn.microsoft.com/5f4ae1bd-b769-410e-8238-fb30beda987f 
+Unit test are currently only supported (and checked) on Windows platform and only for GPU builds.
+Make sure you set up the Boost libraries and environment variables as well as the Boost test runner
+for Visual Studio. For instructions see [here](https://github.com/Microsoft/CNTK/wiki/Setup-CNTK-on-Windows#boost). 
 
 Restart Visual Studio and goto to the 'Test --> Test Settings' menu. There set 
 the default processor architecture to x64 and uncheck the option 'Keep Test 
@@ -38,7 +18,7 @@ the Test Explorer. You can run and debug using the context menu.
 
 ## End-to-end tests
 
-The CNTK end-to-end tests can be run on Linux and Windows using the python 
+The CNTK end-to-end tests can be run on Linux and Windows using the Python 
 script 'TestDriver.py' located in <CNTK Repo root>\Tests\EndToEndTests. 
 Alternatively they can be run and debugged from Visual Studio. In the following 
 we detail:
@@ -48,7 +28,7 @@ we detail:
 
 ### How to use the TestDriver.py script.
 
-Start a shell (CygWin shell under Windows) and change directory to the Tests\EndToEndTests folder of 
+Start a shell (CygWin Bash shell under Windows) and change directory to the Tests\EndToEndTests folder of 
 your local CNTK repository (note: c:\src\CNTK in CygWin is /cygdrive/c/src/CNTK/).
 Start with one of the following commands to learn the usage and options of the 
 TestDriver:
