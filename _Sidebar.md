@@ -1,3 +1,5 @@
+* [[News]]
+
 **Getting started**
 * [[Home]]
 * [[Setup CNTK on your machine]]
