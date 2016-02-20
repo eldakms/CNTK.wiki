@@ -1,5 +1,5 @@
 ## February 2016
-*2016-02-16.* CNTK Contribution Guidelines are published.
+*2016-02-17.* CNTK Contribution Guidelines are published.
 
 *2016-02-15.* The first part of CNTK tutorial is published.
 
