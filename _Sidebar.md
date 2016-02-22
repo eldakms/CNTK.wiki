@@ -1,4 +1,4 @@
-* [[News]]
+* [What's new](./News)
 
 **Getting started**
 * [[Home]]
