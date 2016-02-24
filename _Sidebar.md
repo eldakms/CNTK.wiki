@@ -9,6 +9,7 @@
 * [[CNTK usage overview]]
 * [[Examples]]
 * [Tutorial](./Tutorial/Tutorial)
+* [Tutorial II](./Tutorial2/Tutorial2)
 
 **Configuring CNTK**
 * [[Config file overview]]
