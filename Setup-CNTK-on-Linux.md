@@ -295,6 +295,22 @@ sudo make install
 ```
 Note that in the instructions above we suggest using "plain" ```make``` rather than ```make -j```. We found that using ```make -j``` with OpenCV results in unstable system behavior and may result in a build failure and system crash.
 
+### OPTIONAL. libzip
+If you want to use ImageReader with .zip files as container of images, install and build libzip library.
+```
+LIBZIP_VERSION=1.1.2
+LIBZIP_STRING=libzip-$LIBZIP_VERSION
+LIBZIP_STAGE_PATH=~/$LIBZIP_STRING
+cd ~
+wget --no-verbose http://www.nih.at/libzip/$LIBZIP_STRING.tar.gz -O $LIBZIP_STRING.tar.gz
+tar xvfz $LIBZIP_STRING.tar.gz
+cd $LIBZIP_STRING
+./configure
+make -s -j all
+make -s install
+cd ~
+rm -rf ~/$LIBZIP_STRING*
+```
 
 ### Getting CNTK Source code
 
