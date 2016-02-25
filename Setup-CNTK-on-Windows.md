@@ -90,6 +90,24 @@ Set environment variable OPENCV_PATH to the OpenCV build folder, e.g.
 
     OPENCV_PATH=C:\src\opencv\build
 
+### libzip and zlib
+
+If you want to use ImageReader with .zip files as container of images, install and build zlib and libzip libraries.
+To install the libraries on Windows, follow the steps below.
+These steps are based on [StackOverflow post](http://stackoverflow.com/questions/10507893/libzip-with-visual-studio-2010).
+
+1. Install [CMake](https://cmake.org/download/).
+2. Download [zlib](http://www.zlib.net/) and unpack to `c:\src\zlib`. You can choose any path you want.
+3. Download [libzip](http://www.nih.at/libzip/index.html) and unpack to `c:\src\libzip`. You can choose any path you want.
+4. Open VS 2013 x64 Tools command prompt. In case you can't find that command prompt, try `C:\Program Files (x86)\Microsoft Visual Studio 12.0\Common7\Tools\Shortcuts`
+5. `cd c:\src\zlib && mkdir build && cd build`
+6. `cmake .. -G"Visual Studio 12 2013 Win64" -DCMAKE_INSTALL_PREFIX="C:\src\zlib\install"`
+7. `msbuild /P:Configuration=Release INSTALL.vcxproj`
+8. `cd c:\src\libzip && mkdir build && cd build`
+9. `cmake .. -G"Visual Studio 12 2013 Win64" -DCMAKE_INSTALL_PREFIX="C:\src\zlib\install"`
+10. `msbuild libzip.sln /t:zip /P:Configuration=Release`
+11. Set `ZLIB_PATH` environment variable to zlib install folder: `setx ZLIB_PATH C:\src\zlib\install`
+
 ### Building CNTK
 
 Open the CNTK solution and build the CNTK project, making sure to select the build configuration you want (Debug or Release for builds that can take advantage of the GPU).
