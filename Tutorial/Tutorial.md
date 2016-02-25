@@ -10,7 +10,7 @@
     - [Softmax](#softmax)
     - [The Network Description](#the-network-description)
     - [Putting it all together](#putting-it-all-together)
-- [Where to Go Next ?](#where-to-go-next)
+- [Where to Go Next](#where-to-go-next)
 
 # CNTK Tutorial: Getting Started
 
@@ -480,6 +480,6 @@ So on our test data (as we would expect given the decision boundary we plotted b
 
 ![3 class decision boundaries](./Tutorial/3class_decision.png)
 
-# Where to Go Next ?
+# Where to Go Next
 
 Check out [Tutorial II](https://github.com/Microsoft/CNTK/wiki/Tutorial2) to learn how to build more complex models like convolutional neural networks.
