@@ -85,6 +85,19 @@ SetInputValue(L1.BFF.FF.T, 1, inputVal)
 # Save the model 
 SaveModel("c:\models\mymodel4HiddenWithMeanVarNorm.cn")
 ```
+This MEL script is using a network that was deﬁned originally by the NDL script.
+
+```
+# constants defined # Sample, Hidden, and Label dimensions SDim=784 HDim=256 LDim=10
+features=Input(SDim, tag="feature") labels=Input(LDim, tag="label")
+# Layer operations 
+L1 = RBFF(features, HDim, SDim) 
+L2 = RBFF(L1, HDim, HDim) 
+L3 = RBFF(L2, HDim, HDim) 
+CE = SMBFF(L3, LDim, HDim, labels, tag="criterion") 
+Err=ErrorPrediction(labels, CE.F, tag="eval")
+# rootNodes defined here OutputNodes=(CE.F)
+```
 
 # Start Shallow: One Hidden Layer Neural Network
 
