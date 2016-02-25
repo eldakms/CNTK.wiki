@@ -10,6 +10,7 @@
     - [Softmax](#softmax)
     - [The Network Description](#the-network-description)
     - [Putting it all together](#putting-it-all-together)
+- [Where to Go Next ?](#where-to-go-next)
 
 # CNTK Tutorial: Getting Started
 
