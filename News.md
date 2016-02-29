@@ -1,4 +1,14 @@
 ## February 2016
++ 2016-02-29: Added ZIP files support to the ImageReader
+
+     Examples: https://github.com/Microsoft/CNTK/wiki/Image-reader
+     
+     Updated build steps at https://github.com/Microsoft/CNTK/wiki/Setup-CNTK-on-your-machine
+     
++ 2016-02-29: Added documentation for the ImageReader
+
+     https://github.com/Microsoft/CNTK/wiki/Image-reader
+
 + 2016-02-17: CNTK Contribution Guidelines are published
 
      Check it out here: https://github.com/Microsoft/CNTK/wiki/Contributing-to-CNTK
