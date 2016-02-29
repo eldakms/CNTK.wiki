@@ -1,0 +1,49 @@
+Image reader can be used to read images and apply some image-specific transforms like random cropping, scaling, horizontal flipping and others. It takes as an input a simple text file where each line contains a tab-separated mapping between image file (e.g. JPEG, PNG etc) and 0-based label. For example:
+```
+/home/user/data/train/n01440764/n01440764_10026.JPEG<tab>0
+/home/user/data/train/n01440764/n01440764_10027.JPEG<tab>0
+```
+As some image datasets can be pretty large (e.g. millions of images), it is sometimes beneficial to put these images into a container. Image reader currently supports one container type: ZIP files. In this case it is recommended to use STORE compression mode as it provides fastest access to the contents of the .zip file, also, images usually do not require compression anyway. For example (note the @ sign at the end of .zip file name):
+```
+/home/user/data/train.zip@/n01440764/n01440764_10026.JPEG<tab>0
+/home/user/data/train.zip@/n01440764/n01440764_10027.JPEG<tab>0
+/home/user/data/train_01.zip@/n01534433/n01534433_7285.JPEG<tab>0
+/home/user/data/train/n01534433/n01534433_7285.JPEG<tab>0
+```
+Note that you can mix-and-match containers and files, however, it is recommended to limit the number of containers for the better performance i.e. put all images into a single (or few) .zip files.
+
+The following example demonstrates usage of `ImageReader`:
+```
+    reader=[
+        readerType=ImageReader
+        file=$ConfigDir$/train_map.txt
+        randomize=Auto
+        features=[
+            # Below are the required parameters.
+            width=224
+            height=224
+            channels=3
+            # Below are the optional parameters.
+            # Possible values: Center, Random. Default: Center
+            cropType=Random
+            # Horizontal random flip, will be enabled by default if cropType=Random
+            #hflip=0
+            # Crop scale ratio. Examples: cropRatio=0.9, cropRatio=0.7:0.9. Default: 1.
+            cropRatio=0.875
+            # Crop scale ratio jitter type.
+            # Possible values: None, UniRatio, UniLength, UniArea. Default: UniRatio
+            jitterType=UniRatio
+            # Interpolation to use when scaling image to width x height size.
+            # Possible values: nearest, linear, cubic, lanczos. Default: linear.
+            interpolations=Linear
+            # Stores mean values for each pixel in OpenCV matrix XML format.
+            meanFile=$ConfigDir$/ImageNet1K_mean.xml
+        ]
+        labels=[
+            labelDim=1000
+        ]
+    ]    
+
+```
+There are very few mandatory parameters, like width, height and channels and several optional parameters which configure image transformations.
+
