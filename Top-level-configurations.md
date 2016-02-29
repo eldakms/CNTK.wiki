@@ -22,12 +22,15 @@ You can add comments or comment out lines using `#`. You can define variables li
 All logging information in CNTK is sent to standard error, and will appear on the console screen. You can redirect the logging information to a file with the `stderr` parameter. The value of the `stderr` parameter defines the folder and the prefix of the log file. The suffix is determined by the command block executed. For example, if you set `stderr="c:\cntk\log\cntk` and the command block `mnistTrain` is to be executed then the full log file name will be `c:\cntk\log\cntk_mnistTrain.log`. It is important to note that this file is overwritten on subsequent executions if the `stderr` parameter and the command being run are identical.
 
 ## DeviceId
-CNK supports CPU and GPU computation. Users can determine what device to use by setting the `deviceId` parameter. The possible values are
+CNTK supports CPU and GPU computation. Users can determine what device to use by setting the `deviceId` parameter. The possible values are
 * `auto`: choose the best device available. If multiple GPUs are available, it will choose the fastest, least busy GPU. If no usable GPUs can be found CPU will be used.
 
 * `cpu` or `-1`: use the CPU for all computation.
 
 * a non-negative integer: use the GPU identified by this number to carry out all computation.
+
+## ExcludedDevices
+This option is meant to be used in conjunction with the 'DeviceId = auto' automatic device selection setting. An explicit list of device ids (separated by ':') can be specified here to exclude from the device selection process. For example, to avoid using the CPU, set 'ExcludedDevices =-1'.
 
 ## Precision
 The precision of the floating point values determines the tradeoff between the numerical accuracy and the training and testing speed. In CNTK the precision is specified at the top-level as `precision = "float"` The valid values are `float` (default) and `double`. For most experiments you should use float since it’s significantly faster, especially when running under GPUs. To run gradient check you should set precision to double.
