@@ -45,5 +45,5 @@ The following example demonstrates usage of `ImageReader`:
     ]    
 
 ```
-There are very few mandatory parameters, like width, height and channels and several optional parameters which configure image transformations.
+There are very few mandatory parameters, like `width`, `height` and `channels` and several optional parameters which configure image transformations. `cropType` specifies which part of the image is cropped and currently can be either `Center` or `Random`. `Random` is usually used during training while `Center` - during testing. Random cropping is a popular data augmentation technique used to improve generalization of the DNN. `hflip` parameter specifies whether the image will be randomly flipped in horizontal direction. Horizontal flipping is another popular data augmentation technique and should be used if images exhibit vertical symmetry, for example, like many real-world objects.
 
