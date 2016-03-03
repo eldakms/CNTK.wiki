@@ -250,7 +250,6 @@ Test=[
 			start=$dimension$
 			dim=1
 			labelDim=2
-			labelMappingFile="SimpleMapping.txt"
 		]
 	]
 ]
@@ -365,7 +364,7 @@ This particular reader is very basic, and most likely your needs will quickly ou
 
 In the previous several sections, we have explained how to describe the computational network, how to read in data, and how to setup the learning that will be done over the network. Here, let's put it all together into a single CNTK configuration file.
 
-The final configuration file is [here](./Tutorial/lr_ndl.cntk). (Also ensure that [Test](./Tutorial/Test.txt), [Train](./Tutorial/Train.txt) and [Mapping](./Tutorial/SimpleMapping.txt) files are present in your working directory) The order of defining commands is not important. For example, we can have `command=Train:Test` and then define `Test` first, followed by `Train`. What is important is the order of the commands within the `command=` line. In the example here, `Train` would happen before `Test` (and of course it makes sense to train your network before testing it!). 
+The final configuration file is [here](./Tutorial/lr_ndl.cntk). (Also ensure that [Test](./Tutorial/Test.txt) and [Train](./Tutorial/Train.txt) files are present in your working directory) The order of defining commands is not important. For example, we can have `command=Train:Test` and then define `Test` first, followed by `Train`. What is important is the order of the commands within the `command=` line. In the example here, `Train` would happen before `Test` (and of course it makes sense to train your network before testing it!). 
 
 In our CNTK configuration file, the first line reads `command=Train:Output:dumpNodeInfo:Test`. So, when we run it through CNTK we will train the model, output the predictions, dump the node info, and finally test the network. For all of this magic to happen, we simply run:
 
