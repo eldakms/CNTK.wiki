@@ -106,7 +106,8 @@ These steps are based on [StackOverflow post](http://stackoverflow.com/questions
 8. `cd c:\src\libzip && mkdir build && cd build`
 9. `cmake .. -G"Visual Studio 12 2013 Win64" -DCMAKE_INSTALL_PREFIX="C:\src\zlib\install"`
 10. `msbuild libzip.sln /t:zip /P:Configuration=Release`
-11. Set `ZLIB_PATH` environment variable to zlib install folder: `setx ZLIB_PATH C:\src\zlib\install`
+11. `cmake.exe -DBUILD_TYPE=Release -P cmake_install.cmake` This command will complain that it could not find `zipcmp.exe` - this can be ignored. You can verify that required `libzip` files are installed by inspecting respective directories in `C:\src\zlib\install`.
+12. Set `ZLIB_PATH` environment variable to zlib install folder: `setx ZLIB_PATH C:\src\zlib\install`
 
 ### Building CNTK
 
