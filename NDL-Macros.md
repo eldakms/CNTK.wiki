@@ -28,7 +28,7 @@ Note the following about Macros:
 - Parameters used in Macros are local to each Macro
 - Return Value of a Macro is returned via the local Macro variable that has the same name as the Macro. If no such variable found, the last variable in the Macro will be returned
 - Parameters can be declared within Macros
-- A Macro can call another Macro, but the recursion is nor supported
+- A Macro can call another Macro, but recursion is not supported
 - `#` declares a comment line
 
 ### Examples
@@ -82,7 +82,7 @@ SMBFF(x,r,c, labels)
 }
 ```
 ----------
-The example below uses all the Macros defined in above. The network definition is equivalent to the network presented in [[NDL Basic concepts]] but using Macros.
+The example below uses all the Macros defined above. The network definition is equivalent to the network presented in [[NDL Basic concepts]] but using Macros.
 
 Note how to manage access to Macro variables. `ErrorPrediction()` needs accessing the result of the `FeedForward` result before the `CrossEntropyWithSoftmax()` is applied to it. However the needed variable is local to the Macro, but can still be accessed via “dot” syntax. The return value of the Macro is `CE` variable, so to access the local `F` variable defined in the Macro itself `CE.F` syntax can be used.  Note, that in the single line version of Macros this syntax can not be used, because single line Macros do not support user defined variable names.
 ```
