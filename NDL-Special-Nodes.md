@@ -5,12 +5,12 @@ If both methods are used the values are combined.
 
 ### Node Arrays
 
-CNTK supports multiple nodes for each type, so the values in types are arrays. However in many there is only a single node for each node type. The array syntax (parenthesis) must be used when setting special nodes, even if there is only one element. If more than one element is include, the entries are comma separated and surrounded by parenthesis. For example:
+CNTK supports multiple nodes for each type, so the values in types are arrays. However in many there is only a single node for each node type. The array syntax (parenthesis) must be used when setting special nodes, even if there is only one element. If more than one element is included, the entries are comma separated and surrounded by parenthesis. For example:
 ```
 FeatureNodes=(features)
 LabelNodes=(labels)
 CriterionNodes=(CrossEntropy)
-EvalNodes=(ErrPredictOutputNodes=(Plus2)
+EvalNodes=(ErrPredictOutputNodes, Plus2)
 ```
 
 ### Special Tags
