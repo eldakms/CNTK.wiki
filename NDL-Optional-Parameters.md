@@ -9,12 +9,12 @@ W0=Parameter(HDim, SDim)
 ```
 where ```W0``` is the weight matrix and ```B0``` is the bias matrix. 
 
-Optional parameters are allow to specify how the functions will be initialized. For instance:
+Optional parameters are allowed to specify how the functions will be initialized. For instance:
 ```
 B0=Parameter(HDim, init=zero)
 W0=Parameter(HDim, SDim, init=uniform)
 ```
-Here the Bias matrix will be zero initialized, and the weight matrix will be initialized with uniform random numbers. Please consult the [Full NDL Function Reference] to find which functions accept optional parameters.
+Here the Bias matrix will be zero initialized, and the weight matrix will be initialized with uniform random numbers. Please consult the [[Full NDL Function Reference]] to find which functions accept optional parameters.
 
 ### Tagging special values
 
