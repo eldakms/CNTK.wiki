@@ -1,0 +1,1 @@
+Using CNTK with multiple GPUs or machines is easy -- just an MPI command. With CNTK, there is no difference in the command line between running with multiple GPUs on a single machine or with multiple GPUs across multiple machines. To see how to use this, look for multigpu in the CNTK/Examples/Other/Simple2d example. 
