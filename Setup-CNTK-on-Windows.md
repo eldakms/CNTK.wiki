@@ -81,33 +81,85 @@ reliable on Intel chips, but it might require a license.
 
 Install the latest Microsoft MS-MPI SDK (version 7 or later) and runtime from <a href="https://msdn.microsoft.com/en-us/library/bb524831(v=vs.85).aspx" target="_blank">Microsoft Developer Network</a>.
 
-### OpenCV
+### OPTIONAL. OpenCV
 
-If you want to use ImageReader, install OpenCV v3.0.0. Download and
-install OpenCV v3.0.0 for Windows from <a href="http://opencv.org/downloads.html" target="_blank">OpenCV-Org</a>.
+If you want to build the **CNTK Image Reader**, you need to install [Open Source Computer Vision (OpenCV)](http://opencv.org/).
+
+(See also next section if you want Image Reader to support *ZIP file format*)
+
+Download and install [version 3.0 for Windows](http://sourceforge.net/projects/opencvlibrary/files/opencv-win/3.0.0/opencv-3.0.0.exe/download).
 
 Set environment variable OPENCV_PATH to the OpenCV build folder, e.g.
+```
+OPENCV_PATH=C:\src\opencv\build
+```
 
-    OPENCV_PATH=C:\src\opencv\build
+### OPTIONAL. zlib and libzip
 
-### libzip and zlib
+If you want to build the **CNTK Image Reader**, that supports **ZIP File format**, you need to install [zlib](http://zlib.net/) and [libzip](http://nih.at/libzip/) libraries.
 
-If you want to use ImageReader with .zip files as container of images, install and build zlib and libzip libraries.
-To install the libraries on Windows, follow the steps below.
-These steps are based on [StackOverflow post](http://stackoverflow.com/questions/10507893/libzip-with-visual-studio-2010).
+Please note, that you also need to install **OpenCV** to build CNTK Image Reader. See previous section.
 
-1. Install [CMake](https://cmake.org/download/).
-2. Download [zlib](http://www.zlib.net/) and unpack to `c:\src\zlib`. You can choose any path you want.
-3. Download [libzip](http://www.nih.at/libzip/index.html) and unpack to `c:\src\libzip`. You can choose any path you want.
-4. Open VS 2013 x64 Tools command prompt. In case you can't find that command prompt, try `C:\Program Files (x86)\Microsoft Visual Studio 12.0\Common7\Tools\Shortcuts`
-5. `cd c:\src\zlib && mkdir build && cd build`
-6. `cmake .. -G"Visual Studio 12 2013 Win64" -DCMAKE_INSTALL_PREFIX="C:\src\zlib\install"`
-7. `msbuild /P:Configuration=Release INSTALL.vcxproj`
-8. `cd c:\src\libzip && mkdir build && cd build`
-9. `cmake .. -G"Visual Studio 12 2013 Win64" -DCMAKE_INSTALL_PREFIX="C:\src\zlib\install"`
-10. `msbuild libzip.sln /t:zip /P:Configuration=Release`
-11. `cmake.exe -DBUILD_TYPE=Release -P cmake_install.cmake` This command will complain that it could not find `zipcmp.exe` - this can be ignored. You can verify that required `libzip` files are installed by inspecting respective directories in `C:\src\zlib\install`.
-12. Set `ZLIB_PATH` environment variable to zlib install folder: `setx ZLIB_PATH C:\src\zlib\install`
+*(The process described below is somewhat tedious and cumbersome. We currently are working on providing an easier option of enabling zlib and libzip and will publish it soon)<sup>[*](#zlibfootnote1)</sup>
+
+We use the following installation paths in our instructions:
+* zlib sources: ```c:\zlib```
+* libzip sources: ```c:\libzip```
+* Build directory for zlib and libzip binaries: ```c:\zip```
+You can use any paths you like, but note the remark on target folder for binaries below 
+
+* Install [CMake](https://cmake.org/download/). Include CMake binaries folder to your ```PATH```
+* Download [zlib source code](http://zlib.net/) and unpack it to ```c:\zlib```
+* Download [libzip source code](http://nih.at/libzip/) and unpack to ```c:\libzip```
+
+**IMPORTANT!** The following two aspects are important:
+* Build commands for zlib and libzip should use *the same* target folder for binaries (specified via ```-DCMAKE_INSTALL_PREFIX``` parameter in ```cmake``` command below)
+* Build order is important. You should *build zlib first* because libzip is dependent on it.
+
+#### Command prompt environment for building
+Use **VS2013 x64 Native Tools Command Prompt** for executing all commands described below. You will the correspondent shortcut in
+```%ProgramFiles(x86)%\Microsoft Visual Studio 12.0\Common7\Tools\Shortcuts```
+
+#### Building zlib
+
+Execute the following commands from *VS2013 x64 Native Tools Command Prompt*:
+```
+cd c:\zlib
+mkdir build
+cd build
+cmake .. -G"Visual Studio 12 2013 Win64" -DCMAKE_INSTALL_PREFIX="C:\zip"
+msbuild /P:Configuration=Release INSTALL.vcxproj
+```
+
+#### Building libzib
+
+Execute the following commands from *VS2013 x64 Native Tools Command Prompt*:
+```
+cd c:\libzip
+mkdir build
+cd build
+cmake .. -G"Visual Studio 12 2013 Win64" -DCMAKE_INSTALL_PREFIX="C:\zip"
+msbuild libzip.sln /t:zip /P:Configuration=Release
+cmake -DBUILD_TYPE=Release -P cmake_install.cmake
+
+```
+MSBuild command above may generate some warnings. It is expected and may be ignored.
+
+The last ```cmake``` command from the list above will generate the following error:
+```
+CMake Error at src/cmake_install.cmake:34 (file):
+  file INSTALL cannot find "C:/libzip/build/src/Release/zipcmp.exe".
+```
+It is expected and may be ignored - all required binaries (```zip.dll``` and ```zlib.dll```) should be already in ```C:\zip\bin```
+
+#### Preparing the environment
+
+* Go to ```C:\zip\bin``` and rename ```zlib.dll``` to ```zlib1.dll``` (see Question 2 in [zlib DLL FAQ](http://www.zlib.net/DLL_FAQ.txt) for details)
+* Set the following environment variable:
+```
+ZLIB_PATH=c:\zip
+```
+<a name="zlibfootnote1">*</a>: Build instructions in this section are based on the information from [this post](http://stackoverflow.com/questions/10507893/libzip-with-visual-studio-2010)
 
 ### Building CNTK
 
