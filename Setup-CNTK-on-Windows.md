@@ -106,6 +106,7 @@ We use the following installation paths in our instructions:
 * zlib sources: ```c:\zlib```
 * libzip sources: ```c:\libzip```
 * Build directory for zlib and libzip binaries: ```c:\zip```
+
 You can use any paths you like, but note the remark on target folder for binaries below 
 
 * Install [CMake](https://cmake.org/download/). Include CMake binaries folder to your ```PATH```
@@ -116,9 +117,11 @@ You can use any paths you like, but note the remark on target folder for binarie
 * Build commands for zlib and libzip should use *the same* target folder for binaries (specified via ```-DCMAKE_INSTALL_PREFIX``` parameter in ```cmake``` command below)
 * Build order is important. You should *build zlib first* because libzip is dependent on it.
 
-#### Command prompt environment for building
-Use **VS2013 x64 Native Tools Command Prompt** for executing all commands described below. You will the correspondent shortcut in
-```%ProgramFiles(x86)%\Microsoft Visual Studio 12.0\Common7\Tools\Shortcuts```
+#### Command prompt environment for build
+Use **VS2013 x64 Native Tools Command Prompt** for executing all commands described below. You will find the correspondent shortcut in
+```
+%ProgramFiles(x86)%\Microsoft Visual Studio 12.0\Common7\Tools\Shortcuts
+```
 
 #### Building zlib
 
