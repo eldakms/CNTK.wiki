@@ -100,7 +100,7 @@ If you want to build the **CNTK Image Reader**, that supports **ZIP File format*
 
 Please note, that you also need to install **OpenCV** to build CNTK Image Reader. See previous section.
 
-*(The process described below is somewhat tedious and cumbersome. We currently are working on providing an easier option of enabling zlib and libzip and will publish it soon)<sup>[*](#zlibfootnote1)</sup>
+*(The process described below is somewhat tedious and cumbersome. We currently are working on providing an easier option of enabling zlib and libzip and will publish it soon)*<sup>[*](#zlibfootnote1)</sup>
 
 We use the following installation paths in our instructions:
 * zlib sources: ```c:\zlib```
