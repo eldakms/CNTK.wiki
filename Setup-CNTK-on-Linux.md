@@ -1,10 +1,28 @@
 ## Linux Setup
 
+### Current limitations and precautions
+Please, read carefully this section before you proceed with your system configuration. The information below may save you a lot of time otherwise spent on build errors debugging.
+
+#### Expected components locations in ```configure``` and ```Makefile``` scripts
+Today ```configure``` and ```Makefile``` scripts support only limited set of installation paths for all dependency components listed in this section. We know, that this is a limitation and will fix it soon (also if you feel like improving these scripts yourselves and [submit your proposed changes](.//Contributing-to-CNTK) your help is welcome and much appreciated).
+
+```configure``` looks for all dependency components among the paths listed in ```default_path_list``` variable defined within the script. 
+
+**IMPORTANT!** If you want to modify ```default_path_list``` variable in ```configure``` to add a custom path for a certain dependancy component be sure to check the correspondent section of ```Makefile```. Otherwise you may get build errors due to inability of finding INCLUDE files, libraries, etc.
+
+#### Installation methods and paths of dependency components
+Below we list all dependency components required to build CNTK and explain how to install them. We understand that there are many other versions to get the same components. However, if you prefer an alternative way of installation, please ensure that **you get the same thing**, because quite often alternative installation sources, namely network distibution  packagespackages (like Debian, RPM, etc.) contain older versions of the software, miss some libraries, etc. In some sections below we specifically highlight these limitations, but please take it as a general precaution.
+
+#### Using of ```make -j```
+In most of the sections we suggest using ```make -j``` command to invoke parallel build jobs and thus increasing the speed of the build process. However please be aware that on some systems and *especially on virtual machines* using ```make -j``` results in "Out of memory" errors. In you face this, just use "plain" ```make``` or limit the number of jobs that run simaltenously (two simulatenous jobs usually work for most of the systems - use the command ```make -j 2```)  
+
+#### Simultaneous installation of different versions of the same development packages
+Be very careful in case you would like to have several installations of some of the development packages mentioned below on the same system. It may result in very hard to debug build errors as you can see in [this post](../pull/93#issuecomment-183302591). 
+
+And now let's proceed to the setup.
+
 ### 64-bit OS
 You need a 64-bit Linux installation to use CNTK.
-
-### Simultaneous installation of different versions of the same development packages
-Be very careful in case you would like to have several installations of some of the development packages mentioned below on the same system. It may result in very hard to debug build errors as you can see in [this post](../pull/93#issuecomment-183302591). 
 
 ### C++ Compiler
 Ensure your installation has a C++ compiler. Many distributions do not include it by default. Refer to your platform documentation on how to check for and obtain a C++ compiler.
@@ -42,7 +60,7 @@ export LD_LIBRARY_PATH=/opt/acml5.3.1/ifort64/lib:/opt/acml5.3.1/ifort64_mp/lib:
 
 ### Open MPI
 
-Install [Open Message Passing Interface Library (Open MPI)](http://www.open-mpi.org/):
+Install [Open Message Passing Interface Library (Open MPI)](http://www.open-mpi.org/). We recommend installing from sources as described below for a lot of distribution packages contain older versions and miss the libraries required by CNTK.
 * Get the installation sources:
 ```
 wget https://www.open-mpi.org/software/ompi/v1.10/downloads/openmpi-1.10.1.tar.gz 
@@ -98,6 +116,8 @@ sudo start lightdm
 #### CUDA 7.0
 
 **IMPORTANT.** Currently CNTK is set to be build with CUDA 7.0. Building it with higher versions of CUDA may result in build errors.
+
+The procedure below explains how to install CUDA using ```.run``` file distribution. You can also use ```DEB``` or ```RPM``` packages installation. You will find the package for your system at [NVIDIA CUDA 7.0 Download page](https://developer.nvidia.com/cuda-toolkit-70) and installation instructions in [CUDA Online Documentation](http://docs.nvidia.com/cuda/cuda-installation-guide-linux/index.html).
 
 Download and install the NVIDIA CUDA 7.0 Toolkit:
 * Find the ```.run``` file for your platform [here](https://developer.nvidia.com/cuda-toolkit-70) and download it either with the browser or copy the link to the required file and use the ```wget`` command like in the example below (note that the file name may be different for your system):
@@ -201,10 +221,12 @@ Result = PASS
 ```
 #### GPU Deployment kit
 
+If you installed CUDA using ```DEB`` or ```RPM``` package (see previous section), you already have GPU Deployment kit installed, so skip to the [next section](./Setup-CNTK-on-Linux#cub). Otherwise proceed further.
+
 Get and install the latest version of NVIDIA GPU Deployment kit:
 * Find the ```.run``` file for your platform [here](https://developer.nvidia.com/gpu-deployment-kit). Select the latest version. Download the file either with the browser or copy the link to the required file and use ```wget`` command as shown in the example below (note that the file name may be different for your system):
 ```
-wget http://developer.download.nvidia.com/compute/cuda/7.5/Prod/gdk/gdk_linux_amd64_352_55_release.run
+wget http://developer.download.nvidia.com/compute/cuda/7.5/Prod/gdk/gdk_linux_amd64_352_79_release.run
 ```
 * If your X Windows manager is running, the installation will likely fail. Open a remote terminal session to your machine and stop the X Windows manager. Refer to your platform documentation for the exact commands.
 
@@ -214,8 +236,8 @@ sudo stop lightdm
 ```
 * Install the GPU Deployment kit (note that the ```.run``` file name may be different for your system):
 ```
-sudo chmod +x ./gdk_linux_amd64_352_55_release.run
-sudo ./gdk_linux_amd64_352_55_release.run
+sudo chmod +x ./gdk_linux_amd64_352_79_release.run
+sudo ./gdk_linux_amd64_352_79_release.run
 ```
 We recommend accepting the default values during installation.
 
