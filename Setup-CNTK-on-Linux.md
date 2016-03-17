@@ -3,7 +3,7 @@
 ### Current limitations and precautions
 Please, read carefully this section before you proceed with your system configuration. The information below may save you a lot of time otherwise spent on build errors debugging.
 
-#### Expected components locations in ```configure``` and ```Makefile``` scripts
+#### Expected component locations in ```configure``` and ```Makefile``` scripts
 Today ```configure``` and ```Makefile``` scripts support only limited set of installation paths for all dependency components listed in this section. We know, that this is a limitation and will fix it soon (also if you feel like improving these scripts yourselves and [submit your proposed changes](.//Contributing-to-CNTK) your help is welcome and much appreciated).
 
 ```configure``` looks for all dependency components among the paths listed in ```default_path_list``` variable defined within the script. 
@@ -11,10 +11,10 @@ Today ```configure``` and ```Makefile``` scripts support only limited set of ins
 **IMPORTANT!** If you want to modify ```default_path_list``` variable in ```configure``` to add a custom path for a certain dependancy component be sure to check the correspondent section of ```Makefile```. Otherwise you may get build errors due to inability of finding INCLUDE files, libraries, etc.
 
 #### Installation methods and paths of dependency components
-Below we list all dependency components required to build CNTK and explain how to install them. We understand that there are many other versions to get the same components. However, if you prefer an alternative way of installation, please ensure that **you get the same thing**, because quite often alternative installation sources, namely network distibution  packagespackages (like Debian, RPM, etc.) contain older versions of the software, miss some libraries, etc. In some sections below we specifically highlight these limitations, but please take it as a general precaution.
+Below we list all dependency components required to build CNTK and explain how to install them. We understand that there are many other ways to get the same components. However, if you prefer an alternative way of installation, please ensure that **you get the same thing**, because quite often alternative installation sources, namely network distibution  packagespackages (like Debian, RPM, etc.) contain older versions of the software, miss some libraries, etc. In some sections below we specifically highlight these limitations, but please take it as a general precaution.
 
 #### Using of ```make -j```
-In most of the sections we suggest using ```make -j``` command to invoke parallel build jobs and thus increasing the speed of the build process. However please be aware that on some systems and *especially on virtual machines* using ```make -j``` results in "Out of memory" errors. In you face this, just use "plain" ```make``` or limit the number of jobs that run simaltenously (two simulatenous jobs usually work for most of the systems - use the command ```make -j 2```)  
+In most of the sections we suggest using ```make -j``` command to invoke parallel build jobs and thus increasing the speed of the build process. However please be aware that on some systems and *especially on virtual machines* using ```make -j``` may result in "Out of memory" errors. In you face this, just use "plain" ```make``` or limit the number of jobs that run simaltenously (two simulatenous jobs usually work for the most of the systems - use the command ```make -j 2```)  
 
 #### Simultaneous installation of different versions of the same development packages
 Be very careful in case you would like to have several installations of some of the development packages mentioned below on the same system. It may result in very hard to debug build errors as you can see in [this post](../pull/93#issuecomment-183302591). 
@@ -60,7 +60,7 @@ export LD_LIBRARY_PATH=/opt/acml5.3.1/ifort64/lib:/opt/acml5.3.1/ifort64_mp/lib:
 
 ### Open MPI
 
-Install [Open Message Passing Interface Library (Open MPI)](http://www.open-mpi.org/). We recommend installing from sources as described below for a lot of distribution packages contain older versions and miss the libraries required by CNTK.
+Install [Open Message Passing Interface Library (Open MPI)](http://www.open-mpi.org/). We recommend installing from sources as described below because a lot of distribution packages contain older versions and miss the libraries required by CNTK.
 * Get the installation sources:
 ```
 wget https://www.open-mpi.org/software/ompi/v1.10/downloads/openmpi-1.10.1.tar.gz 
@@ -115,7 +115,7 @@ sudo start lightdm
 
 #### CUDA 7.0
 
-**IMPORTANT.** Currently CNTK is set to be build with CUDA 7.0. Building it with higher versions of CUDA may result in build errors.
+**IMPORTANT.** Currently CNTK is set to be built with CUDA 7.0. Building it with higher versions of CUDA may result in build errors.
 
 The procedure below explains how to install CUDA using ```.run``` file distribution. You can also use ```DEB``` or ```RPM``` packages installation. You will find the package for your system at [NVIDIA CUDA 7.0 Download page](https://developer.nvidia.com/cuda-toolkit-70) and installation instructions in [CUDA Online Documentation](http://docs.nvidia.com/cuda/cuda-installation-guide-linux/index.html).
 
@@ -221,7 +221,7 @@ Result = PASS
 ```
 #### GPU Deployment kit
 
-If you installed CUDA using ```DEB`` or ```RPM``` package (see previous section), you already have GPU Deployment kit installed, so skip to the [next section](./Setup-CNTK-on-Linux#cub). Otherwise proceed further.
+If you installed CUDA using ```DEB``` or ```RPM``` package (see previous section), you already have GPU Deployment kit installed, so skip to the [next section](./Setup-CNTK-on-Linux#cub). Otherwise proceed further.
 
 Get and install the latest version of NVIDIA GPU Deployment kit:
 * Find the ```.run``` file for your platform [here](https://developer.nvidia.com/gpu-deployment-kit). Select the latest version. Download the file either with the browser or copy the link to the required file and use ```wget`` command as shown in the example below (note that the file name may be different for your system):
@@ -317,21 +317,34 @@ sudo make install
 ```
 Note that in the instructions above we suggest using "plain" ```make``` rather than ```make -j```. We found that using ```make -j``` with OpenCV results in unstable system behavior and may result in a build failure and system crash.
 
-### OPTIONAL. libzip
-If you want to use ImageReader with .zip files as container of images, install and build libzip library.
+### OPTIONAL. zlib and libzip
+
+If you want to build the **CNTK Image Reader**, that supports **ZIP File format**, you need to install [zlib](http://zlib.net/) and [libzip](http://nih.at/libzip/) libraries.
+
+Please note, that you also need to install **OpenCV** to build CNTK Image Reader. See previous section.
+
+#### Getting zlib
+zlib today is a part of many popular Linux distributions so with the high probability you have it preinstalled. However note, that libzip requires **zlib  version 1.1.2 or later" and this usually is NOT preinstalled.
+
+ See your platform documentation on how to get the required zlib package or get it directly from [zlib website](http://zlib.net/). 
+
+Example: for Ubuntu use the following command:
 ```
-LIBZIP_VERSION=1.1.2
-LIBZIP_STRING=libzip-$LIBZIP_VERSION
-LIBZIP_STAGE_PATH=~/$LIBZIP_STRING
-cd ~
-wget --no-verbose http://www.nih.at/libzip/$LIBZIP_STRING.tar.gz -O $LIBZIP_STRING.tar.gz
-tar xvfz $LIBZIP_STRING.tar.gz
-cd $LIBZIP_STRING
+sudo apt-get install zlib1g-dev
+```
+#### Building libzib
+libzip is available in different network distribution packages, but we found that many of them contain old versions. Using these versions will likely result in build errors. So we strongly recommend to build libzip from sources as described below.
+
+Note that the following procedure will install libzip to ```/usr/local```. This is exactly where CNTK build procedure expects it (see [the beginning of this page](./Setup-CNTK-on-Linux#expected-components-locations-in-configure-and-makefile-scripts) for details). If you want to install libzip to a different path see instructions in ```INSTALL``` file in the root of libzip distribution folder. **However beware that in this case you have to manually edit ```configure``` AND ```Makefile``` of CNTK to support this path**.
+
+Use the following commands:
+```
+wget http://nih.at/libzip/libzip-1.1.2.tar.gz
+tar -xzvf ./libzip-1.1.2.tar.gz
+cd libzip-1.1.2
 ./configure
-make -s -j all
-make -s install
-cd ~
-rm -rf ~/$LIBZIP_STRING*
+make -j all
+sudo make install
 ```
 
 ### Getting CNTK Source code
