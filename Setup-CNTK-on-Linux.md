@@ -324,7 +324,7 @@ If you want to build the **CNTK Image Reader**, that supports **ZIP File format*
 Please note, that you also need to install **OpenCV** to build CNTK Image Reader. See previous section.
 
 #### Getting zlib
-zlib today is a part of many popular Linux distributions so with the high probability you have it preinstalled. However note, that libzip requires **zlib  version 1.1.2 or later" and this usually is NOT preinstalled.
+zlib today is a part of many popular Linux distributions so with the high probability you have it preinstalled. However note, that libzip requires **zlib  version 1.1.2 or later** and this usually is NOT preinstalled.
 
  See your platform documentation on how to get the required zlib package or get it directly from [zlib website](http://zlib.net/). 
 
@@ -335,7 +335,7 @@ sudo apt-get install zlib1g-dev
 #### Building libzib
 libzip is available in different network distribution packages, but we found that many of them contain old versions. Using these versions will likely result in build errors. So we strongly recommend to build libzip from sources as described below.
 
-Note that the following procedure will install libzip to ```/usr/local```. This is exactly where CNTK build procedure expects it (see [the beginning of this page](./Setup-CNTK-on-Linux#expected-components-locations-in-configure-and-makefile-scripts) for details). If you want to install libzip to a different path see instructions in ```INSTALL``` file in the root of libzip distribution folder. **However beware that in this case you have to manually edit ```configure``` AND ```Makefile``` of CNTK to support this path**.
+Note that the following procedure will install libzip to ```/usr/local```. This is exactly where CNTK build procedure expects it (see [the beginning of this page](https://github.com/Microsoft/CNTK/wiki/Setup-CNTK-on-Linux#expected-component-locations-in-configure-and-makefile-scripts) for details). If you want to install libzip to a different path see instructions in ```INSTALL``` file in the root of libzip distribution folder. **However beware that in this case you have to manually edit ```configure``` AND ```Makefile``` of CNTK to support this path**.
 
 Use the following commands:
 ```
