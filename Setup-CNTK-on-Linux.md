@@ -353,7 +353,7 @@ Before proceeding further, please note, that if you plan on making modifications
 
 Use [Git](./Setup-CNTK-on-Linu#git) to clone the CNTK Repository and access the source code:
 ```
-git clone https://github.com/Microsoft/CNTK
+git clone https://github.com/Microsoft/cntk
 ```
 **IMPORTANT!** The command above does not provide you with the access to 1-bit Stochastic Gradient Descent (1bit-SGD) component. If you want to build CNTK with 1bit-SGD functionality enabled, please read the instructions on [this page](./Enabling-1bit-SGD) and then proceed with installation.
 
