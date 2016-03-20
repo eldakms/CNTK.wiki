@@ -5,7 +5,7 @@ Before proceeding further, please note, that if you plan modifications to the CN
 
 The CNTK project uses Git as the source version control system. After installing Git for your OS you can clone the CNTK source code with the command
 
-    git clone https://github.com/Microsoft/CNTK
+    git clone https://github.com/Microsoft/cntk
 
 If you have Visual Studio 2013 installed, Git is already available. This <a href="http://blogs.msdn.com/b/visualstudioalm/archive/2013/02/06/set-up-connect-and-publish-using-visual-studio-with-git.aspx" target="_blank">blog post</a> about "Microsoft Application Lifestyle Management" gives a good overview about Git support in Visual Studio. Once you have cloned the CNTK repository to your local machine you can use Git from inside Visual Studio for your day-to-day work.
 
