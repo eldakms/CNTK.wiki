@@ -35,7 +35,7 @@ This method works if you want to make a *new* clone of CNTK repository.
 
 To get a new CNTK repository clone with 1bit-SGD source code on your machine you need to use *git recursive clone*:
 ```
-git clone --recursive https://github.com/Microsoft/CNTK/
+git clone --recursive https://github.com/Microsoft/cntk/
 ```
 
 You will find 1bit-SGD code in ```Source/1BitSGD``` directory of the CNTK repository.
@@ -44,7 +44,7 @@ You will find 1bit-SGD code in ```Source/1BitSGD``` directory of the CNTK reposi
 
 If you already have a working clone of CNTK repository and would like to expand it with 1bit-SGD perform the following set of commands:
 
-* Change directory to the root of CNTK repository on your machine, e.g. ```cd /usr/cntk-user/git/repos/CNTK``` or ```cd c:\code\git\repos\CNTK```
+* Change directory to the root of CNTK repository on your machine, e.g. ```cd /usr/cntk-user/git/repos/cntk``` or ```cd c:\code\git\repos\cntk```
 * Execute ```git submodule update --init --recursive```
 
 You will find 1bit-SGD code in ```Source/1BitSGD``` directory of the CNTK repository.
