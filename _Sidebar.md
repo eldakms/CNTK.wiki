@@ -39,6 +39,7 @@
 * [[HTKMLF Reader]]
 * [[LM sequence reader]]
 * [[LU sequence reader]]
+* [[Image reader]]
 
 **Advanced topics**
 * [[Command line parsing rules]]
