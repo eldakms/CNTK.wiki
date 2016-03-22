@@ -35,11 +35,10 @@
 * [[Full MEL Command Reference]]
 
 **Data readers**
-* [[UCI Fast Reader]]
-* [[HTKMLF Reader]]
-* [[LM sequence reader]]
-* [[LU sequence reader]]
-* [[Image reader]]
+* [UCI Fast Reader](./Readers/UCI-Fast-Reader)
+* [HTKMLF Reader](./Readers/HTKMLF-Reader)
+* [LM sequence reader](./Readers/LM-sequence-reader)
+* [LU sequence reader](./Readers/LU-sequence-reader)
 
 **Advanced topics**
 * [[Command line parsing rules]]
