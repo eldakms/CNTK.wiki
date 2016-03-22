@@ -36,9 +36,9 @@
 
 **Data readers**
 * [[UCI Fast Reader]]
-* [HTKMLF Reader](./Readers/HTKMLF-Reader)
-* [LM sequence reader](./Readers/LM-sequence-reader)
-* [LU sequence reader](./Readers/LU-sequence-reader)
+* [[HTKMLF Reader]]
+* [[LM sequence reader]]
+* [[LU sequence reader]]
 
 **Advanced topics**
 * [[Command line parsing rules]]
