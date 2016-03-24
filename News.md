@@ -1,5 +1,6 @@
 ## March 2016
 *2016-03-24.* New Text Reader (CNTKTextFormatReader) is available
+
 Read description here https://github.com/Microsoft/CNTK/wiki/CNTKTextFormat-Reader
 
 ## February 2016
