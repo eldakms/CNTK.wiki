@@ -1,3 +1,7 @@
+**IMPORTANT!** UCIFastReader becomes obsolete and is being replaced by [[CNTKTextFormat Reader]]. Please use [[CNTKTextFormat Reader]] for new networks.
+
+----------
+
 UCIFastReader reads text-based UCI format data, in which each data record is a line of space-delimited floating point feature and label values. The label information is either at the beginning or the end of each line, if label information is provided. To use the UCIFastReader you set the `readerType` to `UCIFastReader` as in
 
     reader = [

@@ -1,25 +1,23 @@
+## March 2016
+*2016-03-24.* New Text Reader (CNTKTextFormatReader) is available
+Read description here https://github.com/Microsoft/CNTK/wiki/CNTKTextFormat-Reader
+
 ## February 2016
-+ 2016-02-29: Added ZIP files support to the ImageReader
-
-     Examples: https://github.com/Microsoft/CNTK/wiki/Image-reader
+*2016-02-29.* Added ZIP files support to the ImageReader
+Examples: https://github.com/Microsoft/CNTK/wiki/Image-reader
+Updated build steps at https://github.com/Microsoft/CNTK/wiki/Setup-CNTK-on-your-machine
      
-     Updated build steps at https://github.com/Microsoft/CNTK/wiki/Setup-CNTK-on-your-machine
-     
-+ 2016-02-29: Added documentation for the ImageReader
+*2016-02-29.* Added documentation for the ImageReader
+https://github.com/Microsoft/CNTK/wiki/Image-reader
 
-     https://github.com/Microsoft/CNTK/wiki/Image-reader
+*2016-02-17.* CNTK Contribution Guidelines are published
+Check it out here: https://github.com/Microsoft/CNTK/wiki/Contributing-to-CNTK
 
-+ 2016-02-17: CNTK Contribution Guidelines are published
+*2016-02-15.* The first part of CNTK tutorial is published.
+You can find it here: https://github.com/Microsoft/CNTK/wiki/Tutorial
 
-     Check it out here: https://github.com/Microsoft/CNTK/wiki/Contributing-to-CNTK
-
-+ 2016-02-15: The first part of CNTK tutorial is published.
-
-     You can find it here: https://github.com/Microsoft/CNTK/wiki/Tutorial
-
-+ 2016-02-10: Binary release
-
-     Most up-to-date binaries are on the [CNTK Releases page](../releases)
+*2016-02-10.* Binary release
+Most up-to-date binaries are on the [CNTK Releases page](../releases)
 
 ## January 2016
 *2016-01-26.* First binary release after the move to GitHub is published (GPU only).
