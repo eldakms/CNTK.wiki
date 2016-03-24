@@ -1,4 +1,4 @@
-**IMPORTANT!** UCIFastReader is deprecated and is being replaced by [[CNTKTextFormat Reader]]. Please use [[CNTKTextFormat Reader]] for new networks.
+**IMPORTANT!** UCIFastReader **is deprecated** and is being replaced by [[CNTKTextFormat Reader]]. Please use [[CNTKTextFormat Reader]] for new networks.
 
 ----------
 
