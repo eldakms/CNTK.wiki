@@ -22,7 +22,7 @@ Updates -> Updates -> Product Updates -> Visual Studio 2013 Update 5
 
 ### CUDA
 
-Install CUDA 7.0 from the <a href="https://developer.nvidia.com/cuda-toolkit-70" target="_blank">Nvidia website</a>.
+Install CUDA 7.0 from the <a href="https://developer.nvidia.com/cuda-toolkit-70" target="_blank">Nvidia website</a>. During the installation process, select "Custom" installation, and make sure the option "CUDA Visual Studio Integration" is ticked, too.
 
     https://developer.nvidia.com/cuda-toolkit-70
 
