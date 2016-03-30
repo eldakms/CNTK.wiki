@@ -24,7 +24,7 @@ The following functions are presented in the section:
 * ErrorPrediction
 * Dropout
 * Mean
-* Convolution, Convolve
+* [[Convolution]]
 * MaxPooling
 * AveragePooling
 * Delay
