@@ -40,8 +40,8 @@ Convolution(w, input,
             stride = {stride dimensions}, 
             sharing = {sharing},
             autoPadding = {padding (boolean)},
-            lowerPad = { lower padding (int) },
-            upperPad = { upper padding (int) },
+            lowerPad = {lower padding (int)},
+            upperPad = {upper padding (int)},
             maxTempMemSizeInSamples = 0,
             imageLayout = "cudnn")
 ```
