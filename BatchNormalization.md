@@ -1,4 +1,4 @@
-BatchNormalization implements a technique described in paper 
+`BatchNormalization` implements a technique described in paper 
 [Batch Normalization: Accelerating Deep Network Training by Reducing Internal Covariate Shift (Sergey Ioffe, Christian Szegedy)](http://arxiv.org/abs/1502.03167).
 In short, it normalizes layer outputs for every minibatch for each output (feature) independently and applies affine transformation to preserve representation of the layer. That is, for layer `input`:
 ```
@@ -8,7 +8,8 @@ input_norm = (input - mean)/sqrt(var)
 output = gamma * input_norm + beta
 ```
 where `gamma` and `beta` are trainable parameters (represented as [[LearnableParameter]]).
-BatchNormalization has the following syntax:
+
+`BatchNormalization` has the following syntax:
 ```
 BatchNormalization(input, scale, bias, runMean, runInvStdDev, spatial,
                    normalizationTimeConstant = 0, blendTimeConstant = 0,
@@ -17,10 +18,10 @@ BatchNormalization(input, scale, bias, runMean, runInvStdDev, spatial,
 ```
 Where:
 * `input` is the input of the batch normalization node
-* `scale` is [[LearnableParameter]] that stores scale vector (`gamma` term in the equation above)
-* `bias` is [[LearnableParameter]] that stores bias vector (`beta` term)
-* `runMean` is the running mean which is used during evaluation phase and might be used during training as well
-* `runInvStdDev` is the running inverse square root of variance (so `InvStdDev = 1 / sqrt(var + epsilon)`)
+* `scale` is a [[LearnableParameter]] that stores scale vector (`gamma` term in the equation above).
+* `bias` is a [[LearnableParameter]] that stores bias vector (`beta` term). `scale` and `bias` must have the same dimensions which must be equal to the `input` dimensions in case of `spatial = false` or number of output convolution feature maps in case of `spatial = true`.
+* `runMean` is the running mean which is used during evaluation phase and might be used during training as well. It is represented as a [[LearnableParameter]] with the same dimensions as `scale` and `bias`.
+* `runInvStdDev` is the running inverse square root of variance (so `InvStdDev = 1 / sqrt(var + epsilon)`). It is represented as a [[LearnableParameter]] with the same dimensions as `scale` and `bias`.
 * `spatial` is a flag that specifies whether to compute mean/var for each feature in a mininbatch independently or, in case of convolutional layers, per feature map.
 * `normalizationTimeConstant` is the time constant which is used to compute running average of mean and variance. Value `0` (default) means there will be no exponential smoothing and running mean/variance will always have values computed for the last seen mininbatch. Value `1#INF` (infinity) means running values are "frozen" (i.e. will not be updated). Depending on the dataset and network configuration, different values can be used. For example, for MNIST dataset you can set it to 1024 and for speech datasets to number of frames corresponding to 24 hour period. 
 * `blendTimeConstant` is the time constant which allows to specify how much of running mean/var should be "blended" into mean/var of the current minibatch. Value `0` (default) means no blending will happen and only the current minibatch statistics will be used. Value `1#INF` (infinity) means only running mean/var will be used (this is used, for example, in evaluation phase).
@@ -29,3 +30,4 @@ Where:
 * `imageLayout` is the image layout. Only `cudnn` is supported.
 
 Depending on the stage (training/evaluation) CNTK will set time constants accordingly, users do not have to change anything to switch between the stages.
+For more information about time constants and exponential smoothing: https://en.wikipedia.org/wiki/Exponential_smoothing#Time_Constant
