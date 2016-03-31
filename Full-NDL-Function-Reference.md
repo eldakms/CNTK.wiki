@@ -28,3 +28,4 @@ The following functions are presented in the section:
 * MaxPooling
 * AveragePooling
 * Delay
+* [[BatchNormalization]]
