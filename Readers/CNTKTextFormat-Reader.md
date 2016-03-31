@@ -39,6 +39,7 @@ reader = [
         ]
             
         Oranges = [
+            dim = 1000000
             format = "sparse"
         ]
         
@@ -54,9 +55,9 @@ reader = [
 
 The Text Reader requires the following set of parameters:
 * ```file``` - path to the file with the dataset.
-* ```input``` - sub-section defining *inputs* identified by *input names* (```Apples```, ```Oranges```and ```Bananas``` in the example above). Within each input the following parameters should be specified:
-	* ```format``` - specifies input type. Must either be ```dense``` or ```sparse```
-	* ```dim``` - for *dense* input specifies the dimension of the input value and is a required parameter in this case. Not needed for sparse input and ignored if met
+* ```input``` - sub-section defining *inputs* identified by *input names* (```Apples```, ```Oranges```and ```Bananas``` in the example above). Within each input the following required parameters must be specified:
+	* ```format``` - specifies the input type. Must either be ```dense``` or ```sparse```
+	* ```dim``` - specifies the dimension of the input value vector (for *dense* input this directly corresponds to the number of values in each sample, for *sparse* this represents the upper bound on the range of possible index values).
 
 The input data corresponding to the reader configuration above should look something like this:
 
@@ -192,7 +193,7 @@ For example, the following datasets are **invalid**:
 | --------- |:---------:| :--------------:| :-----------: | :----------:|
 | ```alias``` | No | String | N/A | An alternative shorthand name used in the input file |
 | ```format``` | Yes | ```dense```, ```sparse``` | N/A | Specifies input type |
-| ```dim``` | Yes if ```format``` is ```dense``` | Positive integer | N/A | For dense input specifies the dimension of the input value. Not required and ignored if met for sparse input |
+| ```dim``` | Yes if ```format``` is ```dense``` | Positive integer | N/A | Dimension of the input value (i.e., number of input values in a sample for *dense* input, upper bound on the index range for *sparse* input) |
 
 
 You will find [complete network definitions](https://github.com/Microsoft/CNTK/tree/master/Tests/UnitTests/ReaderTests/Config) and [the corresponding data set examples](https://github.com/Microsoft/CNTK/tree/master/Tests/UnitTests/ReaderTests/Data) in the CNTK Repository. There you will also find an [End-to-End Test](https://github.com/Microsoft/CNTK/tree/master/Tests/EndToEndTests/CNTKTextFormatReader/ParallelTraining) using Text Reader.
