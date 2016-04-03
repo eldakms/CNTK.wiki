@@ -271,7 +271,7 @@ If you would like to use CNTK together with the [NVIDIA CUDA Deep Neural Network
 
 * Use the following commands:
 ```
-wget http://developer.download.nvidia.com/compute/redist/cudnn/v4/cudnn-7.0-linux-x64-v4.0-rc.tgz
+wget http://developer.download.nvidia.com/compute/redist/cudnn/v4/cudnn-7.0-linux-x64-v4.0-prod.tgz
 tar -xzvf ./cudnn-7.0-linux-x64-v4.0-rc.tgz
 sudo mkdir /usr/local/cudnn-4.0
 sudo cp -r cuda /usr/local/cudnn-4.0
