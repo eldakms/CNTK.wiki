@@ -22,14 +22,14 @@ Updates -> Updates -> Product Updates -> Visual Studio 2013 Update 5
 
 ### CUDA
 
-Install CUDA 7.0 from the <a href="https://developer.nvidia.com/cuda-toolkit-70" target="_blank">Nvidia website</a>. During the installation process, select "Custom" installation, and make sure the option "CUDA Visual Studio Integration" is ticked, too.
+Install CUDA 7.5 from the <a href=" https://developer.nvidia.com/cuda-downloads" target="_blank">Nvidia website</a>. During the installation process, select "Custom" installation, and make sure the option "CUDA Visual Studio Integration" is ticked, too.
 
-    https://developer.nvidia.com/cuda-toolkit-70
+     https://developer.nvidia.com/cuda-downloads
 
 Make sure the following CUDA environment variables are set to the correct path (the installer will create these for you):
 
-    CUDA_PATH=C:\Program Files\NVIDIA GPU Computing Toolkit\CUDA\v7.0
-    CUDA_PATH_V7_0=C:\Program Files\NVIDIA GPU Computing Toolkit\CUDA\v7.0
+    CUDA_PATH=C:\Program Files\NVIDIA GPU Computing Toolkit\CUDA\v7.5
+    CUDA_PATH_V7_0=C:\Program Files\NVIDIA GPU Computing Toolkit\CUDA\v7.5
 
 Download NVidia CUB from <a href="https://github.com/NVlabs/cub/archive/1.4.1.zip" target="_blank">GitHub</a> ...
 
