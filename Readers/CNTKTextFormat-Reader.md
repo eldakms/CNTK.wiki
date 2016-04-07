@@ -70,7 +70,7 @@ Note the following about the input format:
 * `|Input_Name` identifies the beginning of each input sample. This element is mandatory and is followed by the correspondent value vector.
 * Dense vector is just a list of numbers; sparse vector is a list of `index:value`.
 * Only spaces are allowed as value delimiters (i.e., *within input* vectors). Both spaces and tabs are allowed as input delimiters (i.e., *between inputs*).
-* Each separate line constitutes a *sequence* (there is an alternative way to form a sequence as explained in the extended example below).
+* Each separate line constitutes a "*sequence*" of length 1 ("Real" variable-length sequences are explained in the extended example below).
 * Each input can have only a single sample per line.
 * The order of input samples within a line is NOT important (conceptually, each line is an unordered collection of key-value pairs)
 * Each well-formed line must end with either a "Line Feed" ```\n``` or "Carriage Return, Line Feed" ```\r\n``` symbols (**including the last line of the file**).
