@@ -17,6 +17,7 @@ If you want to take a look at the CNTK codebase, compile CNTK yourself, make cha
 * [[Setup CNTK on Linux]]
 * [[Enabling 1bit SGD]]
 * [[Developing and Testing]]
+* [CNTK Production Test Configurations](./Test-Configurations)
 
 #### Usage and Samples
 

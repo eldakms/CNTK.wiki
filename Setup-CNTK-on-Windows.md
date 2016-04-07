@@ -11,6 +11,9 @@ If you have Visual Studio 2013 installed, Git is already available. This <a href
 
 **IMPORTANT!** The procedure above does not provide you the access to 1-bit Stochastic Gradient Descent (1bit-SGD) component. If you want to build CNTK with 1bit-SGD functionality enabled, read the instructions on [this page](./Enabling-1bit-SGD) and then proceed with installation.
 
+-------------------------
+Below we describe the installation of the required prerequisites. If you would like to know what prerequisite configuration is used in the CNTK production environment, i.e. what we use internally for building and testing, see [this section](./Test-Configurations) 
+
 
 ## Windows Visual Studio Setup (64-bit OS only)
 -------------------------------

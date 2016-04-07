@@ -21,6 +21,8 @@ Be very careful in case you would like to have several installations of some of 
 
 And now let's proceed to the setup.
 
+If you would like to know what prerequisite configuration is used in the CNTK production environment, i.e. what we use internally for building and testing, see [this section](./Test-Configurations)
+
 ### 64-bit OS
 You need a 64-bit Linux installation to use CNTK.
 

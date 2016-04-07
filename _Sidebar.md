@@ -5,6 +5,7 @@
 * [[Setup CNTK on your machine]]
   * [[Enabling 1bit SGD]]
   * [[Developing and Testing]]
+  * [CNTK Production Test Configurations](./Test-Configurations)
   * [How to contribute to CNTK](./Contributing-to-CNTK)
 * [Tutorial](./Tutorial/Tutorial)
 * [Tutorial II](./Tutorial2/Tutorial2)
