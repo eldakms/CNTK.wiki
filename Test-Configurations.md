@@ -17,6 +17,7 @@ Here are the current configurations that are used in CNTK team environment for a
 ### NVIDIA Components
 * NVIDIA CUDA 7.5
 * NVIDIA cuDNN 4.0
+* NVIDIA CUB 1.4.1
 
 ### OpenCV
 * OpenCV v.3.0.0
@@ -35,7 +36,7 @@ Here are the current configurations that are used in CNTK team environment for a
 * GNU C++ 4.8.4
 
 ### MPI
-* Open MPI v. 1.10.1
+* Open MPI v. 1.10.2
 
 ### Math Library
 * AMD ACML 5.3.1 with Intel Fortran
@@ -43,6 +44,7 @@ Here are the current configurations that are used in CNTK team environment for a
 ### NVIDIA Components
 * NVIDIA CUDA 7.5
 * NVIDIA cuDNN 4.0
+* NVIDIA CUB 1.4.1
 
 ### OpenCV
 * OpenCV v.3.0.0
