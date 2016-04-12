@@ -47,12 +47,13 @@ Convolution(w, input,
 ```
 Where:
 * `w` - convolution weight matrix, it has the dimensions of `[kernelCount, kernelDimensionsProduct]`.
+* `input` - convolution input
 * `{kernel dimensions}` - dimensions of the kernel
 * `stride` - [named, optional, default is 1] stride dimensions
 * `sharing` - [named, optional, default is true] sharing flags for each input dimension
 * `autoPadding` - [named, optional, default is true] automatic padding flags for each input dimension
-* `lowerPad` - [named, optional, default is 1] precise lower padding for each input dimension
-* `upperPad` - [named, optional, default is 1] precise upper padding for each input dimension
+* `lowerPad` - [named, optional, default is 0] precise lower padding for each input dimension
+* `upperPad` - [named, optional, default is 0] precise upper padding for each input dimension
 * `maxTempMemSizeInSamples` - [named optional] maximum amount of auxiliary memory (in samples) that should be reserved to perform convolution operations. Some convolution engines (e.g. cuDNN and GEMM-based engines) can benefit from using workspace as it may improve performance. However, sometimes this may lead to higher memory utilization. Default is 0 which means the same as the input samples.
 * `imageLayout` - [named optional] the storage format of each image. The only supported value is `cudnn`, which means each image is stored as `[width, height, channel]`.
 
