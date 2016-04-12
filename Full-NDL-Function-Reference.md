@@ -25,7 +25,6 @@ The following functions are presented in the section:
 * Dropout
 * Mean
 * [[Convolution]]
-* MaxPooling
-* AveragePooling
+* [[Pooling]]
 * Delay
 * [[BatchNormalization]]
