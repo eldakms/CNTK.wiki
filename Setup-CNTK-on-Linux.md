@@ -353,6 +353,10 @@ cd libzip-1.1.2
 make -j all
 sudo make install
 ```
+* Add the following environment variable to your current session and your ```.bashrc``` profile:
+```
+export LD_LIBRARY_PATH=/usr/local/lib:$LD_LIBRARY_PATH
+```
 
 ### Getting CNTK Source code
 
