@@ -1,5 +1,8 @@
 ## Linux Setup
 
+### CNTK as a Docker container
+Before moving any further you may consider deploying CNTK as Docker container. Read the [corresponding section](./CNTK-Docker-Containers).
+
 ### Current limitations and precautions
 Please, read carefully this section before you proceed with your system configuration. The information below may save you a lot of time otherwise spent on build errors debugging.
 

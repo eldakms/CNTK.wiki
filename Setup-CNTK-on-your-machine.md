@@ -9,6 +9,13 @@ If you just want to download the latest precompiled binaries to your machine, fo
 
 * [[CNTK Binary Download and Configuration]]
 
+#### Installation as Azure Virtual Machine or Linux Docker container
+
+You may use CNTK via Microsoft Azure Virtual Machine offering (Windows and Linux) or install it as a Docker container (Linux). See the corresponding sections:
+
+* [[CNTK on Azure]]
+* [[CNTK Docker Containers]]
+
 #### Installation of the CNTK codebase
 
 If you want to take a look at the CNTK codebase, compile CNTK yourself, make changes to the CNTK codebase and contribute these changes back to the community, these are the pages for you:
