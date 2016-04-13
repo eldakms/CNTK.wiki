@@ -1,4 +1,4 @@
-CNTK is available as [Microsoft Azure](http://azure.microsoft.com/) Virtual Machine offerings. Use the links below to set up the machines and get additional information.
+CNTK is available as [Microsoft Azure](http://azure.microsoft.com/) Virtual Machine offerings. Currently CPU-only configurations are provided. Use the links below to set up the machines and get additional information.
 
 ### Windows
 
