@@ -24,7 +24,7 @@ The following example demonstrates usage of `ImageReader`:
             height=224
             channels=3
             # Below are the optional parameters.
-            # Possible values: Center, Random. Default: Center
+            # Possible values: Center, Random, MultiView10. Default: Center
             cropType=Random
             # Horizontal random flip, will be enabled by default if cropType=Random
             #hflip=0
@@ -47,7 +47,7 @@ The following example demonstrates usage of `ImageReader`:
 ```
 There are very few mandatory parameters, like `width`, `height` and `channels` and several optional parameters which configure image transformations. 
 
-`cropType` specifies which part of the image is cropped and currently can be either `Center` or `Random`. `Random` is usually used during training while `Center` - during testing. Random cropping is a popular data augmentation technique used to improve generalization of the DNN. 
+`cropType` specifies which part of the image is cropped and currently can be either `Center` or `Random`. `Random` is usually used during training while `Center` - during testing. Random cropping is a popular data augmentation technique used to improve generalization of the DNN. `MultiView10` is usually used during testing/evaluation phase and enables 10-view image evaluation: (4(corners) + 1(center)) * 2(original + horizontal flip) = 10.
 
 `hflip` parameter specifies whether the image will be randomly flipped in horizontal direction. Horizontal flipping is another popular data augmentation technique and should be used if images exhibit vertical symmetry, for example, like many real-world objects.
 
