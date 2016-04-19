@@ -183,11 +183,11 @@ For example, the following datasets are **invalid**:
 0 |token 234:1 
 0 |token 123:1
 0 |token 123:1
-0 |label 3:1
+0 |class 3:1
 0 |token 11:1 
 0 |token 344:1
 0 |token 456:1
-0 |label 2:1
+0 |class 2:1
 ```
 * Sequence to sequence: Map a source sequence to a target sequence.
 ```
