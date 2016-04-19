@@ -189,7 +189,7 @@ For example, the following datasets are **invalid**:
 0 |token 456:1
 0 |label 2:1
 ```
-* Sequence to sequence: 
+* Sequence to sequence: Map a source sequence to a target sequence.
 ```
 0 |src 234:1 
 0 |src 123:1
