@@ -168,28 +168,32 @@ For example, the following datasets are **invalid**:
 |class 13:1 |features 1 2 0 2 3
 ...
 ```
-
-* Part-of-speech tagging: Sequences mapping every element to a corresponding label.
+* DSSM: Every line contains a source-target document pair, expressed through a bag of words, encoded as sparse vectors. 
 ```
-0 |token 234:1 |label 12:1
-0 |token 123:1 |label 10:1
-0 |token 123:1 |label 13:1
-1 |token 234:1 |label 12:1
-1 |token 123:1 |label 10:1
+|src 12:1 23:1 345:2 45001:1 |tgt 233:1 766:2 234:1
+|src 123:1 56:1 10324:1 18001:3 |tgt 233:1 2344:2 8889:1 2234:1 253434:1
+```
+
+* Part-of-speech tagging: Sequences mapping every element to a corresponding label. The sequences are aligned vertically (one token + tag per line)
+```
+0 |token 234:1 |tag 12:1
+0 |token 123:1 |tag 10:1
+0 |token 123:1 |tag 13:1
+1 |token 234:1 |tag 12:1
+1 |token 123:1 |tag 10:1
 ...
 ```
-* Sequence classification: Sequences mapped to a single label
+* Sequence classification: Sequences mapped to a single label. Sequences are aligned vertically; The "class" label can occur in any line that has the same sequenceId (so it can also appear on its own).
 ```
 0 |token 234:1 
 0 |token 123:1
 0 |token 123:1
 0 |class 3:1
-0 |token 11:1 
-0 |token 344:1
-0 |token 456:1
-0 |class 2:1
+1 |token 11:1 
+1 |token 344:1
+1 |class 2:1
 ```
-* Sequence to sequence: Map a source sequence to a target sequence.
+* Sequence to sequence: Map a source sequence to a target sequence. The two sequences are aligned vertically and, in the easiest case, just printed after another. They are joined by having the same overall "sequence ID" (which then becomes a "work unit ID" in this case).
 ```
 0 |src 234:1 
 0 |src 123:1
