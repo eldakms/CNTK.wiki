@@ -160,6 +160,47 @@ For example, the following datasets are **invalid**:
 456 |a 4 5 6 
 456 |b 101 201
 ```
+### A Few Real-World Examples
+
+* Classification: Every line contains a sample, consisting of a label and features. No sequence ID needed.
+```
+|class 23:1 |features 2 3 4 5 6
+|class 13:1 |features 1 2 0 2 3
+...
+```
+
+* Part-of-speech tagging: Sequences mapping every element to a corresponding label.
+```
+0 |token 234:1 |label 12:1
+0 |token 123:1 |label 10:1
+0 |token 123:1 |label 13:1
+1 |token 234:1 |label 12:1
+1 |token 123:1 |label 10:1
+...
+```
+* Sequence classification: Sequences mapped to a single label
+```
+0 |token 234:1 
+0 |token 123:1
+0 |token 123:1
+0 |label 3:1
+0 |token 11:1 
+0 |token 344:1
+0 |token 456:1
+0 |label 2:1
+```
+* Sequence to sequence: 
+```
+0 |src 234:1 
+0 |src 123:1
+0 |src 123:1
+0 |tgt 11:1 
+0 |tgt 344:1
+0 |tgt 456:1
+0 |tgt 2222:1
+1 |src 123:1 
+...
+```
 
 ### Configuration Parameters
 
