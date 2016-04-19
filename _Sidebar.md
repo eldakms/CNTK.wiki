@@ -11,6 +11,7 @@
 * [Tutorial II](./Tutorial2/Tutorial2)
 * [[CNTK usage overview]]
 * [[Examples]]
+* [[Presentations]]
 * [[Multiple GPUs and machines]]
 
 **Configuring CNTK**
