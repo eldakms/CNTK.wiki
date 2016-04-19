@@ -162,7 +162,7 @@ For example, the following datasets are **invalid**:
 ```
 ### A Few Real-World Examples
 
-* Classification: Every line contains a sample, consisting of a label and features. No sequence ID needed.
+* Classification: Every line contains a sample, consisting of a label and features. No sequence ID needed, since every line is its own "sequence" of length 1.
 ```
 |class 23:1 |features 2 3 4 5 6
 |class 13:1 |features 1 2 0 2 3
@@ -174,38 +174,38 @@ For example, the following datasets are **invalid**:
 |src 123:1 56:1 10324:1 18001:3 |tgt 233:1 2344:2 8889:1 2234:1 253434:1
 ```
 
-* Part-of-speech tagging: Sequences mapping every element to a corresponding label. The sequences are aligned vertically (one token + tag per line)
+* Part-of-speech tagging: Sequences mapping every element to a corresponding label. The sequences are aligned vertically (one word + tag per line).
 ```
-0 |token 234:1 |tag 12:1
-0 |token 123:1 |tag 10:1
-0 |token 123:1 |tag 13:1
-1 |token 234:1 |tag 12:1
-1 |token 123:1 |tag 10:1
+0 |word 234:1 |tag 12:1
+0 |word 123:1 |tag 10:1
+0 |word 123:1 |tag 13:1
+1 |word 234:1 |tag 12:1
+1 |word 123:1 |tag 10:1
 ...
 ```
 * Sequence classification: Sequences mapped to a single label. Sequences are aligned vertically; The "class" label can occur in any line that has the same sequenceId (so it can also appear on its own).
 ```
-0 |token 234:1 
-0 |token 123:1
-0 |token 123:1
+0 |word 234:1 
+0 |word 123:1
+0 |word 890:1
 0 |class 3:1
-1 |token 11:1 
-1 |token 344:1
+1 |word 11:1 
+1 |word 344:1
 1 |class 2:1
 ```
 * Sequence to sequence: Map a source sequence to a target sequence. The two sequences are aligned vertically and, in the easiest case, just printed after another. They are joined by having the same overall "sequence ID" (which then becomes a "work unit ID" in this case).
 ```
-0 |src 234:1 
-0 |src 123:1
-0 |src 123:1
-0 |tgt 11:1 
-0 |tgt 344:1
-0 |tgt 456:1
-0 |tgt 2222:1
-1 |src 123:1 
+0 |sourceWord 234:1 
+0 |sourceWord 123:1
+0 |sourceWord 123:1
+0 |targetWord 11:1 
+0 |targetWord 344:1
+0 |targetWord 456:1
+0 |targetWord 2222:1
+1 |sourceWord 123:1 
 ...
 ```
-* Learning to Rank: A "sequence" represents a query, every sample a document with a hand-labeled rating.
+* Learning to Rank: A "sequence" represents a query, every sample a document with a hand-labeled rating. In this case the "sequence" is just a multiset that (in the context of a learning-to-rank loss function) doesn't have an ordering.
 ```
 0 |rating 4 |features 23 35 0 0 0 21 2345 0 0 0 0 0 
 0 |rating 2 |features 0 123 0 22 44 44 290 22 22 22 33 0 
