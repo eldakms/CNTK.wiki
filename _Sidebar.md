@@ -49,6 +49,7 @@
 * [[Top-level commands]]
 * [[Plot command]]
 * [[ConvertDBN command]]
+* [[C# Evaluation Interface]]
 
 **Licenses**
 * [CNTK License](../blob/master/LICENSE.md)
