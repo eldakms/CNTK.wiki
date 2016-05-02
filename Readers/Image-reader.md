@@ -73,12 +73,12 @@ To enable scale jitter (another popular data augmentation technique), use colon-
 `aspectRatioRadius` allows to apply aspect ratio random jitter. For example, a value of 0.2 means aspect ratio of the image can be randomly changed (uniform distribution) to be 80% to 120% of the original.
 
 #### Color jitter transforms
-`brightnessRadius` and `contrastRadius` allow to apply brightness and contrast jitter. These transforms apply the following formula to every pixel of an image: `Yij = alpha * Xij + beta` where `alpha` is a contrast adjustment and `beta` - brightness. For example, if `contrastRadius` is 0.2 then alpha will be randomly chosen (uniform distribution) from 0.8 to 1.2. `brightnessRadius` randomly selects values as a proportion of the image mean, for example, `brightnessRadius` equals 0.2 randomly selects values from -0.2 * mean to 0.2 * mean.
+`brightnessRadius` and `contrastRadius` allow to apply brightness and contrast jitter. These transforms apply the following formula to every pixel of an image: `Yij = alpha * Xij + beta` where `alpha` is a contrast adjustment and `beta` - brightness. For example, if `contrastRadius` is `0.2` then alpha will be randomly chosen (uniform distribution) from `0.8` to `1.2`. `brightnessRadius` randomly selects values as a proportion of the image mean, for example, `brightnessRadius` equals `0.2` randomly selects values from `-0.2 * mean` to `0.2 * mean`.
 
-`saturationRadius` allows to apply saturation random jitter. For example, a value of 0.3 means saturation of the image can be changed from 70% to 130% of the original.
+`saturationRadius` allows to apply saturation random jitter. For example, a value of `0.3` means saturation of the image can be changed from 70% to 130% of the original.
 
 `intensityFile` and `intensityStdDev` allow to apply PCA-based intensity jitter as described in [this paper](http://papers.nips.cc/paper/4824-imagenet-classification-with-deep-convolutional-neural-networks.pdf).
 `intensityFile` is a path to a file which contains eigenvalues and eigenvectors in OpenCV XML format. `intensityStdDev` specifies a standard deviation of random coefficients of eigenvalues.
 
 #### Mean subtraction transform
-`meanFile` parameter is a path to a file in OpenCV XML matrix format which contains per-pixel mean of the whole dataset. For example, for the input layer of size 224x224x3 the file will contain 150528 entries which will be subtracted during the training (or testing) from the input image. The same or similar effect can be achieved by using few other techniques, for example, `Mean` node or even just subtracting some fixed value, like 128, from the input.
+`meanFile` parameter is a path to a file in OpenCV XML matrix format which contains per-pixel mean of the whole dataset. For example, for the input layer of size `224x224x3` the file will contain 150528 entries which will be subtracted during the training (or testing) from the input image. The same or similar effect can be achieved by using few other techniques, for example, `Mean` node or even just subtracting some fixed value, like 128, from the input.
