@@ -14,6 +14,8 @@ This command asks CNTK to train a model. An example for a `train` command sectio
 
 * `makeMode` – if set to `true` (default) the training will continue from whatever epoch interrupted. If set to `false` the training will restart from scratch.
 
+* `firstMBsToShowResult` – indicates for how many minibatches at the beginning of an epoch to show intermediate results for individually.
+
 * `numMBsToShowResult` – indicates after how many minibatches the intermediate results should be shown.
 
 ## Test or Eval Command

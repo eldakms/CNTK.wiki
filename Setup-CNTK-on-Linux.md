@@ -1,4 +1,5 @@
-## Linux Setup
+### CNTK Production Build and Test configuration
+CNTK may be successfully run in many Linux configurations, but in case you want to avoid possible compatibility issues you may get yourself familiar with [CNTK Production Build and Test configuration](https://github.com/Microsoft/CNTK/wiki/Test-Configurations) where we list all dependency component and component versions that we use.
 
 ### CNTK as a Docker container
 Before moving any further you may consider deploying CNTK as Docker container. Read the [corresponding section](./CNTK-Docker-Containers).
@@ -74,8 +75,8 @@ wget https://www.open-mpi.org/software/ompi/v1.10/downloads/openmpi-1.10.1.tar.g
 ```
 * Unpack, build and install Open MPI (to ```/usr/local/mpi``` in this example):
 ```
-tar -xzvf ./openmpi-1.10.1.tar.gz
-cd openmpi-1.10.1
+tar -xzvf ./openmpi-1.10.2.tar.gz
+cd openmpi-1.10.2
 ./configure --prefix=/usr/local/mpi
 make -j all
 sudo make install
@@ -120,37 +121,35 @@ Example: for Ubuntu, use the following command (in case of ```lightdm``` as your
 sudo start lightdm
 ```
 
-#### CUDA 7.0
+#### CUDA 7.5
 
-**IMPORTANT.** Currently CNTK is set to be built with CUDA 7.0. Building it with higher versions of CUDA may result in build errors.
+**IMPORTANT.** Currently CNTK is set to be built with CUDA 7.5. Building it with higher versions of CUDA may result in build errors.
 
-The procedure below explains how to install CUDA using ```.run``` file distribution. You can also use ```DEB``` or ```RPM``` packages installation. You will find the package for your system at [NVIDIA CUDA 7.0 Download page](https://developer.nvidia.com/cuda-toolkit-70) and installation instructions in [CUDA Online Documentation](http://docs.nvidia.com/cuda/cuda-installation-guide-linux/index.html).
+The procedure below explains how to install CUDA using ```.run``` file distribution. You can also use ```DEB``` or ```RPM``` packages installation. You will find the package for your system at [NVIDIA CUDA 7.5 Download page](https://developer.nvidia.com/cuda-downloads) and installation instructions in [CUDA Online Documentation](http://docs.nvidia.com/cuda/cuda-installation-guide-linux/index.html).
 
-Download and install the NVIDIA CUDA 7.0 Toolkit:
-* Find the ```.run``` file for your platform [here](https://developer.nvidia.com/cuda-toolkit-70) and download it either with the browser or copy the link to the required file and use the ```wget`` command like in the example below (note that the file name may be different for your system):
-```
-wget http://developer.download.nvidia.com/compute/cuda/7_0/Prod/local_installers/cuda_7.0.28_linux.run
-```
+Download and install the NVIDIA CUDA 7.5 Toolkit:
+* Find the ```.run``` file for your platform [here](https://developer.nvidia.com/cuda-downloads) and download it.
+
 * If your X Windows manager is running, the installation will likely fail. Open a remote terminal session to your machine and stop the X Windows manager. Refer to your platform documentation for the exact commands.
 
 Example: for Ubuntu use the following command (in case of ```lightdm``` as your X Windows manager):
 ```
 sudo stop lightdm
 ```
-* Install CUDA 7.0 Toolkit (note that the ```.run``` file name may be different for your system):
+* Install CUDA 7.5 Toolkit (note that the ```.run``` file name may be different for your system):
 ```
-sudo chmod +x ./cuda_7.0.28_linux.run
-sudo ./cuda_7.0.28_linux.run
+sudo chmod +x ./cuda_7.5.18_linux.run
+sudo ./cuda_7.5.18_linux.run
 ```
 **IMPORTANT!** When prompted by the installer:
 ```
-Install NVIDIA Accelerated Graphics Driver for Linux-x86_64 346.46? ((y)es/(n)o/(q)uit):
+Install NVIDIA Accelerated Graphics Driver for Linux-x86_64 352.39? ((y)es/(n)o/(q)uit):
 ```
 select ```no``` if you have already installed the latest driver by performing the steps in the [previous section](./Setup-CNTK-on-Linu#checking-your-gpu-compatibility-and-getting-the-latest-driver). If you have not done it, select ```yes```, but we **strongly recommend** updating to the latest driver after installing CUDA toolkit.
 
-If you declined the driver installation from the CUDA 7.0 package as described in the previous section, you will get the following warning at the end of the installation:
+If you declined the driver installation from the CUDA 7.5 package as described in the previous section, you will get the following warning at the end of the installation:
 ```
-***WARNING: Incomplete installation! This installation did not install the CUDA Driver. A driver of version at least 346.00 is required for CUDA 7.0 functionality to work.
+***WARNING: Incomplete installation! This installation did not install the CUDA Driver. A driver of version at least 352.00 is required for CUDA 7.5 functionality to work.
 To install the driver using this installer, run the following command, replacing <CudaInstaller> with the name of this run file:
     sudo <CudaInstaller>.run -silent -driver
 ```
@@ -164,34 +163,34 @@ sudo start lightdm
 ```
 * Add the following environment variable to your current session and your ```.bashrc``` profile (if you modified the default paths during the CUDA installation, change the values below accordingly):
 ```
-export PATH=/usr/local/cuda-7.0/bin:$PATH
-export LD_LIBRARY_PATH=/usr/local/cuda-7.0/lib64:$LD_LIBRARY_PATH
+export PATH=/usr/local/cuda-7.5/bin:$PATH
+export LD_LIBRARY_PATH=/usr/local/cuda-7.5/lib64:$LD_LIBRARY_PATH
 ```
 The next step is optional. You may skip further to the [next section](./Setup-CNTK-on-Linu#gpu-deployment-kit).
 
-##### OPTIONAL. Verifying CUDA 7.0 installation
+##### OPTIONAL. Verifying CUDA 7.5 installation
 
 You may verify your CUDA installation by compiling the CUDA samples (we assume the default paths were used during the CUDA installation). Note that building all samples is a lengthy operation:
 ```
-cd ~/NVIDIA_CUDA-7.0_Samples/
+cd ~/NVIDIA_CUDA-7.5_Samples/
 make
 ```
 
 After the successful build invoke ```deviceQuery``` utility:
 ```
-~/NVIDIA_CUDA-7.0_Samples/1_Utilities/deviceQuery/deviceQuery
+~/NVIDIA_CUDA-7.5_Samples/1_Utilities/deviceQuery/deviceQuery
 ```
 
 If everything works well, you should get an output similar to the one below:
 ```
-/home/alexey/NVIDIA_CUDA-7.0_Samples/1_Utilities/deviceQuery/deviceQuery Starting...
+/home/alexey/NVIDIA_CUDA-7.5_Samples/1_Utilities/deviceQuery/deviceQuery Starting...
 
  CUDA Device Query (Runtime API) version (CUDART static linking)
 
 Detected 1 CUDA Capable device(s)
 
 Device 0: "Quadro 600"
-  CUDA Driver Version / Runtime Version          7.5 / 7.0
+  CUDA Driver Version / Runtime Version          8.0 / 7.5
   CUDA Capability Major/Minor version number:    2.1
   Total amount of global memory:                 1016 MBytes (1065734144 bytes)
   ( 2) Multiprocessors, ( 48) CUDA Cores/MP:     96 CUDA Cores
@@ -213,7 +212,7 @@ Device 0: "Quadro 600"
   Maximum memory pitch:                          2147483647 bytes
   Texture alignment:                             512 bytes
   Concurrent copy and kernel execution:          Yes with 1 copy engine(s)
-  Run time limit on kernels:                     Yes
+  Run time limit on kernels:                     No
   Integrated GPU sharing Host Memory:            No
   Support host page-locked memory mapping:       Yes
   Alignment requirement for Surfaces:            Yes
@@ -223,7 +222,7 @@ Device 0: "Quadro 600"
   Compute Mode:
      < Default (multiple host threads can use ::cudaSetDevice() with device simultaneously) >
 
-deviceQuery, CUDA Driver = CUDART, CUDA Driver Version = 7.5, CUDA Runtime Version = 7.0, NumDevs = 1, Device0 = Quadro 600
+deviceQuery, CUDA Driver = CUDART, CUDA Driver Version = 8.0, CUDA Runtime Version = 7.5, NumDevs = 1, Device0 = Quadro 600
 Result = PASS
 ```
 #### GPU Deployment kit
@@ -277,7 +276,7 @@ If you would like to use CNTK together with the [NVIDIA CUDA Deep Neural Network
 * Use the following commands:
 ```
 wget http://developer.download.nvidia.com/compute/redist/cudnn/v4/cudnn-7.0-linux-x64-v4.0-prod.tgz
-tar -xzvf ./cudnn-7.0-linux-x64-v4.0-rc.tgz
+tar -xzvf ./cudnn-7.0-linux-x64-v4.0-prod.tgz
 sudo mkdir /usr/local/cudnn-4.0
 sudo cp -r cuda /usr/local/cudnn-4.0
 ```

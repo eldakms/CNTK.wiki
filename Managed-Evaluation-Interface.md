@@ -1,0 +1,43 @@
+# C# Evaluation Interface
+
+There is a managed interface available for evaluating models without requiring a data reader or data file(s). This interface is implemented in CLI managed code inside the EvalWrapper.DLL library. This library in turn uses the EvalDLL.dll library to perform the actual network evaluations (in native C++).
+
+The managed interface name (in C#) is the following:  
+    `
+    public interface IEvaluateModelManaged<T> : IDisposable
+    `
+Where `T` is the element type (`float` or `double`)
+
+This interface provides the following methods:    
+
+`void Init(string config)`    
+This method initializes the evaluation engine with the specified configuration file. The entries from the configuration file are parsed and assigned to evaluation engine, however, the network is not created inside this call.
+
+`void CreateNetwork(string networkDescription)`    
+This method builds the network from either the network description in the configuration file, or if a model is specified, it loads the model from disk.    
+* `networkDescription` : contains the description of the network, either through a NetworkBuilder entry of a modelPath attribute.
+
+`List<T> Evaluate(string outputKey, int outputSize)`    
+This method evaluates the network with a single forward pass (no input) and returns the values associated with the specified layer `outputKey`.    
+* `outputKey`  : layer name to return the values from.    
+* `outputSize` : number of values in the output layer.    
+
+`void Evaluate(Dictionary<string, List<T>> inputs, Dictionary<string, List<T>> outputs)`    
+This method evaluates the network using the provided input and retrieves multiple output layers.    
+* `inputs`  : the dictionary mapping input layer names to values to use as input to the network.    
+* `outputs` : the dictionary mapping output layer names to values to retrieve from the network.    
+
+`List<T> Evaluate(Dictionary<string, List<T>> inputs, string outputKey, int outputSize)`    
+This method evaluates a network with the provided input and retrieves a single output layer
+* `inputs`     : the dictionary mapping input layer names to values to use as input to the network.      
+* `outputKey`  : the name of the desired output layer.    
+* `outputSize` : the number of values in the output layer.    
+
+There are two implementations of this interface available to the manage client:    
+`IEvaluateModelManagedF : IEvaluateModelManaged<float>`    (Assumes data elements of type `float`)    
+and    
+`IEvaluateModelManagedD : IEvaluateModelManaged<double>`    (Assumes data elements of type `double`)
+
+
+## Example
+The CSEvalClient program located in `<cntk>\Extensibility` demonstrates the usage of this evaluation interface.

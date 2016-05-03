@@ -11,6 +11,7 @@
 * [Tutorial II](./Tutorial2/Tutorial2)
 * [[CNTK usage overview]]
 * [[Examples]]
+* [[Presentations]]
 * [[Multiple GPUs and machines]]
 
 **Configuring CNTK**
@@ -48,6 +49,7 @@
 * [[Top-level commands]]
 * [[Plot command]]
 * [[ConvertDBN command]]
+* [C# Evaluation Interface](./Managed-Evaluation-Interface)
 
 **Licenses**
 * [CNTK License](../blob/master/LICENSE.md)
