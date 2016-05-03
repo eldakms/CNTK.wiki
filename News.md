@@ -1,3 +1,8 @@
+## May 2016
+*2016-05-03.* New transformations are implemented for **Image Reader**. 
+See the description in the [Image Reader Wiki section](https://github.com/Microsoft/CNTK/wiki/Image-reader)
+
+
 ## April 2016
 *2016-04-25.* V 1.1 Binary release
 CNTK v.1.1 binaries are on the [CNTK Releases page](../releases)
