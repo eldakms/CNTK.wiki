@@ -170,10 +170,11 @@ using the following options:
 -   `blockMomentumAsTimeConstant` specifies the time constant of the low-pass filter 
 in block-level model update. It is calculated as: 
     
-
+```
     blockMomentumAsTimeConstant = -syncPeriod / log(block_momentum)
-    #or inversely, 
+    #or inversely 
     block_momentum= exp(-syncPeriod/blockMomentumAsTimeConstant)
+```
 
 -  `blockLearningRate` specifies the block learning rate. 
 
