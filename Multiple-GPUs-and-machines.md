@@ -75,7 +75,7 @@ To use ModelAveragingSGD, it is required to have a sub-block named
 1.  `syncPeriod` specifies the number of samples that each worker need to
 process before a model averaging is conducted. The default value is 40,000.
 
-### 2.1.1 ** _Using ModelAveragingSGD_ **
+### 2.1.1 _Using ModelAveragingSGD_
 
 Our experience on various speech tasks indicates that ModelAveragingSGD often
 yields comparable word recognition accuracy as the standard SGD, and achieves
@@ -218,7 +218,7 @@ factor is relatively robust.
 leads to divergence of training criterion. Resetting SGD momentum to 0 after
 every model synchronization essentially cuts off the contribution from the last mini-batches, therefore it
 is recommended not to use a large SGD momentum. For example, when the
-`syncPeriod` is 120,000, we observe significant accuracy lost if the momentum
+`syncPeriod` is 120,000, we observe a significant accuracy lost if the momentum
 used for SGD is 0.99. Reducing the SGD momentum to 0.9, 0.5 or even 0.0 gives
 similar accuracies as the one can achieved by the standard SGD algorithm. 
 
