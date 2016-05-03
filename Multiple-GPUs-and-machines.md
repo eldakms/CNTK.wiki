@@ -177,7 +177,7 @@ in block-level model update. It is calculated as:
 
 -  `blockLearningRate` specifies the block learning rate. 
 
-### 2.3.1 ** _Using BlockMomentumSGD_ **
+### 2.3.1  _Using BlockMomentumSGD_ 
 
 #### 1.  Re-tunning learning parameters 
 
