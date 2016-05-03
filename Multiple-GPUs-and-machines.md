@@ -178,6 +178,25 @@ in block-level model update. It is calculated as:
 
 -  `blockLearningRate` specifies the block learning rate. 
 
+
+Following is an example of BlockMomentumSGD configuration section:
+
+```
+   learningRatesPerSample=0.0005
+   # 0.0005 is the optimal learning rate for single-GPU training. 
+   # Use it for BlockMomentumSGD as well 
+    ParallelTrain=[
+            parallelizationMethod=BlockMomentumSGD
+            distributedMBReading=true
+            syncPerfStats=5
+            BlockMomentumSGD=[
+                syncPeriod = 120000
+                resetSGDMomentum = true
+                useNesterovMomentum = true
+            ]
+        ]
+```
+
 ### 2.3.1  _Using BlockMomentumSGD_ 
 
 #### 1.  Re-tunning learning parameters 
@@ -211,6 +230,7 @@ observed elapsed time. These two metrics are introduced due to the latency in
 I/O can greatly affect the average speed-up factor measurement, especially
 when the synchronization is performed at the mini-batch level. At the same time the maximum speed-up
 factor is relatively robust.
+
 
 
 #### 3.  Caveat
