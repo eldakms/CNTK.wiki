@@ -202,7 +202,7 @@ Following is an example of BlockMomentumSGD configuration section:
 #### 1.  Re-tunning learning parameters 
 
 - Similar to the ModelAveragingSGD, to achieve similar throughput per worker, it
-is necessary to increase the number samples in a minibatch proportional to the
+is necessary to increase the number of samples in a minibatch proportional to the
 number of workers. This can be achieved by adjusting `minibatchSize` or
 `nbruttsineachrecurrentiter`, depending on whether frame-mode randomization is used. 
 
