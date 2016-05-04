@@ -15,7 +15,7 @@ find 1bit-SGD license more restrictive than CNTK license:
 
 It also requires some additional setup steps to enable either
 _DataParallelSGD_ or _BlockMomentumSGD_. For details, see the
-[instruction](Enabling-1bit-SGD.md).  
+[instruction](Enabling-1bit-SGD).  
 
 
 # 2. Configuration to Enable Parallel Training in CNTK
