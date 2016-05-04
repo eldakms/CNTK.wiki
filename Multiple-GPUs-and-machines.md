@@ -141,7 +141,7 @@ The following figure summarizes the procedure in the block momentum algorithm.
 ![bm](figures/bm.jpg)
 
 
-To use ModelAveragingSGD, it is required to have a sub-block named
+To use BlockMomentumSGD, it is required to have a sub-block named
 `BlockMomentumSGD` in the `SGD` block with the following options: 
 
 
