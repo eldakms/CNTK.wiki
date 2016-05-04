@@ -170,7 +170,7 @@ For example, the following datasets are **invalid**:
 ```
 * DSSM: Every line contains a source-target document pair, expressed through a bag of words, encoded as sparse vectors. 
 ```
-|src 12:1 23:1 345:2 45001:1 |tgt 233:1 766:2 234:1
+|src 12:1 23:1 345:2 45001:1    |tgt 233:1 766:2 234:1
 |src 123:1 56:1 10324:1 18001:3 |tgt 233:1 2344:2 8889:1 2234:1 253434:1
 ```
 
@@ -183,25 +183,24 @@ For example, the following datasets are **invalid**:
 1 |word 123:1 |tag 10:1
 ...
 ```
-* Sequence classification: Sequences mapped to a single label. Sequences are aligned vertically; The "class" label can occur in any line that has the same sequenceId (so it can also appear on its own).
+* Sequence classification: Sequences mapped to a single label. Sequences are aligned vertically; The "class" label can occur in any line that has the same sequenceId.
+
+NOTE: At the moment the number of lines must not exceed the length of the longest sequence. This means that the label cannot appear on a line on its own. This is an implementation detail that will be lifted in the future.
 ```
-0 |word 234:1 
+0 |word 234:1 |class 3:1
 0 |word 123:1
 0 |word 890:1
-0 |class 3:1
-1 |word 11:1 
+1 |word 11:1 |class 2:1
 1 |word 344:1
-1 |class 2:1
 ```
 * Sequence to sequence: Map a source sequence to a target sequence. The two sequences are aligned vertically and, in the easiest case, just printed after another. They are joined by having the same overall "sequence ID" (which then becomes a "work unit ID" in this case).
+
+NOTE: At the moment the number of lines must not exceed the length of the longest sequence. This means that sequences must be aligned horizontally. This is an implementation detail that will be lifted in the future.
 ```
-0 |sourceWord 234:1 
-0 |sourceWord 123:1
-0 |sourceWord 123:1
-0 |targetWord 11:1 
-0 |targetWord 344:1
-0 |targetWord 456:1
-0 |targetWord 2222:1
+0 |sourceWord 234:1  |targetWord 344:1
+0 |sourceWord 123:1  |targetWord 456:1
+0 |sourceWord 123:1  |targetWord 2222:1
+0 |sourceWord 11:1 
 1 |sourceWord 123:1 
 ...
 ```
