@@ -1,5 +1,5 @@
 ## May 2016
-*2016-05-03.* CNTK now supports *BlockMomentum* Stochastic Gradient Descent (SGD) algorithm. 
+*2016-05-05.* CNTK now supports *BlockMomentum* Stochastic Gradient Descent (SGD) algorithm. 
 See the details in the [Multiple GPUs and machines Wiki section](https://github.com/Microsoft/CNTK/wiki/Multiple-GPUs-and-machines)
 
 *2016-05-03.* New transformations are implemented for **Image Reader**. 
