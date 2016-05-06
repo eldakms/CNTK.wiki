@@ -6,19 +6,20 @@ CNTK currently supports three parallel SGD algorithms:
 2.  [_DataParallelSGD_](#22-dataparallelsgd)
 3.  [_BlockMomentumSGD_](#23-blockmomentumsgd)
 
-*DataParallelSGD* may be used **with or without** 1-bit Stochastic Gradient Descent (1bit-SGD). *BlockMomentumSGD* may be used with 1bit-SGD **only**. (See next paragraphs)
+##### Notes on SGD Algorithm implementations location and licensing.
 
-Please note that when used with 1bit-SGD both _DataParallelSGD_ and _BlockMomentumSGD_ licensed under a different license (1bit-SGD license) than the rest of CNTK. You may 
-find 1bit-SGD license more restrictive than the CNTK license:
+As explained in the [corresponding Wiki section](./Enabling-1bit-SGD) the complete CNTK has two licenses, that applicable to different components of the kit:
 
 * [CNTK License](https://github.com/Microsoft/CNTK/blob/master/LICENSE.md)
 * [CNTK 1bit-SGD License](https://cntk1bitsgd.codeplex.com/license)
 
-It also requires some additional setup steps to enable either
-_DataParallelSGD_ or _BlockMomentumSGD_ with 1bit-SGD. For details, see the
-[instruction](Enabling-1bit-SGD).
+The second license is specific for the 1-bit Stochastic Gradient Descent (1bit-SGD) component and is more restrictive, than the main CNTK license.
 
-When *DataParallelSGD* is used **without** 1bit-SGD it is licensed under the [main CNTK License](https://github.com/Microsoft/CNTK/blob/master/LICENSE.md).
+*ModelAveragingSGD* implementation is stored with the main CNTK code and is licensed under the [main CNTK License](https://github.com/Microsoft/CNTK/blob/master/LICENSE.md).
+
+*DataParallelSGD* may be used **with or without** 1bit-SGD. When *DataParallelSGD* is used **without** 1bit-SGD it is licensed under the [main CNTK License](https://github.com/Microsoft/CNTK/blob/master/LICENSE.md). When it is used **with** 1bit-SGD it is licensed under the [CNTK 1bit-SGD License](https://cntk1bitsgd.codeplex.com/license).
+
+*BlockMomentumSGD* is **always** licensed under the [CNTK 1bit-SGD License](https://cntk1bitsgd.codeplex.com/license) irrespective of the usage scenario. Note, that to obtain the source code implementation for this algorithm, you need to follow the [instructions for enabling 1bit-SGD](./Enabling-1bit-SGD) even if you do not plan to use 1bit-SGD itself.
 
 
 # 2. Configuration to Enable Parallel Training in CNTK
