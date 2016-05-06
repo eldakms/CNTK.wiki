@@ -6,7 +6,7 @@ CNTK currently supports three parallel SGD algorithms:
 2.  [_DataParallelSGD_](#22-dataparallelsgd)
 3.  [_BlockMomentumSGD_](#23-blockmomentumsgd)
 
-*DataParallelSGD* may be used ***with or without** 1-bit Stochastic Gradient Descent (1bit-SGD). *BlockMomentumSGD* may be used with 1bit-SGD **only**. (See next paragraphs)
+*DataParallelSGD* may be used **with or without** 1-bit Stochastic Gradient Descent (1bit-SGD). *BlockMomentumSGD* may be used with 1bit-SGD **only**. (See next paragraphs)
 
 Please note that when used with 1bit-SGD both _DataParallelSGD_ and _BlockMomentumSGD_ licensed under a different license (1bit-SGD license) than the rest of CNTK. You may 
 find 1bit-SGD license more restrictive than the CNTK license:
