@@ -21,8 +21,26 @@ Below we describe the installation of the required prerequisites. If you would l
 Install Visual Studio 2013. After installation make sure to
 install Update 5 or higher: Go to menu Tools -> Extensions and
 Updates -> Updates -> Product Updates -> Visual Studio 2013 Update 5
-(or higher if applicable)
+(or higher if applicable).
 
+### Preparation
+
+If you decide to follow all default dependencies and locations, copy-paste the following instructions into an CMD shell with administrator privileges. This creates a number of directories you will need to `unzip` files into, and install the necessary environment variables:
+```
+mkdir c:\src
+mkdir c:\local
+mkdir c:\AMD
+mkdir c:\NVIDIA\cudnn-4.0
+setx           CUDA_PATH "C:\Program Files\NVIDIA GPU Computing Toolkit\CUDA\v7.5
+setx      CUDA_PATH_V7_0 "C:\Program Files\NVIDIA GPU Computing Toolkit\CUDA\v7.5
+setx            CUB_PATH c:\src\cub-1.4.1\
+setx          CUDNN_PATH C:\NVIDIA\cudnn-4.0\cuda
+setx  BOOST_INCLUDE_PATH c:\local\boost_1_59_0
+setx      BOOST_LIB_PATH c:\local\boost_1_59_0\lib64-msvc-12.0
+setx           ACML_PATH C:\AMD\acml5.3.1\ifort64_mp
+setx         OPENCV_PATH C:\src\opencv\build
+setx           ZLIB_PATH C:\src\zlib\install
+```
 ### CUDA
 
 Install CUDA 7.5 from the <a href=" https://developer.nvidia.com/cuda-downloads" target="_blank">Nvidia website</a>. During the installation process, select "Custom" installation, and make sure the option "CUDA Visual Studio Integration" is ticked, too.
@@ -170,6 +188,21 @@ It is expected and may be ignored - all required binaries (```zip.dll``` and ```
 ZLIB_PATH=c:\zip
 ```
 <a name="zlibfootnote1">*</a>: Build instructions in this section are based on the information from [this post](http://stackoverflow.com/questions/10507893/libzip-with-visual-studio-2010)
+
+### Double-checking the setup
+
+Once done, run these commands to help verify that all has been installed as expected:
+```
+dir "%CUDA_PATH%"
+dir "%CUDA_PATH_V7_0%"
+dir %CUB_PATH%
+dir %CUDNN_PATH%
+dir %BOOST_INCLUDE_PATH%
+dir %BOOST_LIB_PATH%
+dir %ACML_PATH%
+dir %OPENCV_PATH%
+dir %ZLIB_PATH%
+```
 
 ### Building CNTK
 
