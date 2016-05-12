@@ -57,7 +57,7 @@ Download NVidia CUB from <a href="https://github.com/NVlabs/cub/archive/1.4.1.zi
 
     https://github.com/NVlabs/cub/archive/1.4.1.zip
 
-... and unzip the archive into a directory on your local disk, set the environment variable CUB_PATH to that location (```setx``` may require a shell started with "Run as administrator"):
+... and unzip the archive into a directory on your local disk, set the environment variable CUB_PATH to that location (```setx``` may require a Windows Command Prompt started with "Run as administrator"):
 
     setx CUB_PATH c:\src\cub-1.4.1\
 
