@@ -25,7 +25,7 @@ Updates -> Updates -> Product Updates -> Visual Studio 2013 Update 5
 
 ### Preparation
 
-If you decide to follow all default dependencies and locations, copy-paste the following instructions into an CMD shell with administrator privileges. This creates a number of directories you will need to `unzip` files into, and install the necessary environment variables:
+If you decide to follow all default dependencies and locations, copy-paste the following instructions into an CMD shell with administrator privileges (i.e. a Windows Command Prompt that you opened with "Run as administrator"). This creates a number of directories you will need to `unzip` files into, and install the necessary environment variables:
 ```
 mkdir c:\src
 mkdir c:\local
