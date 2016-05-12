@@ -57,15 +57,15 @@ Download NVidia CUB from <a href="https://github.com/NVlabs/cub/archive/1.4.1.zi
 
     https://github.com/NVlabs/cub/archive/1.4.1.zip
 
-... and unzip the archive into a directory on your local disk, set the environment variable CUB_PATH to that location:
+... and unzip the archive into a directory on your local disk, set the environment variable CUB_PATH to that location (```setx``` may require a shell started with "Run as administrator"):
 
-    CUB_PATH=c:\src\cub-1.4.1
+    setx CUB_PATH c:\src\cub-1.4.1\
 
 As a sanity check: With these suggested settings, you should have the file `cub.cuh` at `C:\src\cub-1.4.1\cub\cub.cuh`
 
 Install [NVIDIA CUDA Deep Neural Network library (cuDNN)](https://developer.nvidia.com/cuDNN) by downloading the Windows version of cuDNN v4 using the following [link](http://developer.download.nvidia.com/compute/redist/cudnn/v4/cudnn-7.0-win-x64-v4.0-prod.zip). Unzip the file to a folder, e.g. c:\NVIDIA\cudnn-4.0 and set environment variable CUDNN_PATH to the cuDNN cuda directory, for example:
 
-    CUDNN_PATH=C:\NVIDIA\cudnn-4.0\cuda
+    setx CUDNN_PATH C:\NVIDIA\cudnn-4.0\cuda
 
 As a sanity check: With these suggested settings, you should have the file `cudnn.h` at `C:\NVIDIA\cudnn-4.0\cuda\include\cudnn.h`
 
@@ -75,11 +75,11 @@ We are using the Boost library (http://www.boost.org/) for unit tests. We are pr
 
 Set the environment variable BOOST_INCLUDE PATH to your boost installation, e.g.:
 
-    BOOST_INCLUDE_PATH=c:\local\boost_1_59_0
+    setx BOOST_INCLUDE_PATH c:\local\boost_1_59_0
 
 Set the environment variable BOOST_LIB_PATH to the boost libraries, e.g.:
 
-    BOOST_LIB_PATH=c:\local\boost_1_59_0\lib64-msvc-12.0
+    setx c:\local\boost_1_59_0\lib64-msvc-12.0
 
 To integrate Boost into the Visual Studio Test Framework you can install a runner for Boost tests in VS from the <a href="https://visualstudiogallery.msdn.microsoft.com/5f4ae1bd-b769-410e-8238-fb30beda987f" target="_blank">VisualStudio Gallery</a>.
 
@@ -90,11 +90,11 @@ acml5.3.1-ifort64.exe) from the <a href="http://developer.amd.com/tools/cpu-deve
 
 Set the environment variable ACML_PATH, to the folder you installed the library to, e.g.
 
-    ACML_PATH=C:\AMD\acml5.3.1\ifort64_mp
+    setx ACML_PATH C:\AMD\acml5.3.1\ifort64_mp
 
-If you are running on an Intel processor with FMA3 support, we also
-advise to set ACML_FMA=0 in your environment to work around an issue in
-the ACML library.
+If you are running on an Intel processor with FMA3 support, it may be required
+to ```setx ACML_FMA 0``` in your environment to work around a known bug in
+this version of the ACML library.
 
 ### MKL
 
@@ -116,9 +116,8 @@ If you want to build the **CNTK Image Reader**, you need to install [Open Source
 Download and install [version 3.0 for Windows](http://sourceforge.net/projects/opencvlibrary/files/opencv-win/3.0.0/opencv-3.0.0.exe/download).
 
 Set environment variable OPENCV_PATH to the OpenCV build folder, e.g.
-```
-OPENCV_PATH=C:\src\opencv\build
-```
+
+    setx OPENCV_PATH C:\src\opencv\build
 
 ### OPTIONAL. zlib and libzip
 
@@ -185,9 +184,9 @@ It is expected and may be ignored - all required binaries (```zip.dll``` and ```
 
 * Go to ```C:\zip\bin``` and rename ```zlib.dll``` to ```zlib1.dll``` (see Question 2 in [zlib DLL FAQ](http://www.zlib.net/DLL_FAQ.txt) for details)
 * Set the following environment variable:
-```
-ZLIB_PATH=c:\zip
-```
+
+    setx ZLIB_PATH c:\zip
+
 <a name="zlibfootnote1">*</a>: Build instructions in this section are based on the information from [this post](http://stackoverflow.com/questions/10507893/libzip-with-visual-studio-2010)
 
 ### Double-checking the setup
