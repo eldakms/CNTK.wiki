@@ -32,7 +32,7 @@ mkdir c:\local
 mkdir c:\AMD
 mkdir c:\NVIDIA\cudnn-4.0
 setx           CUDA_PATH "C:\Program Files\NVIDIA GPU Computing Toolkit\CUDA\v7.5
-setx      CUDA_PATH_V7_0 "C:\Program Files\NVIDIA GPU Computing Toolkit\CUDA\v7.5
+setx      CUDA_PATH_V7_5 "C:\Program Files\NVIDIA GPU Computing Toolkit\CUDA\v7.5
 setx            CUB_PATH c:\src\cub-1.4.1\
 setx          CUDNN_PATH C:\NVIDIA\cudnn-4.0\cuda
 setx  BOOST_INCLUDE_PATH c:\local\boost_1_59_0
@@ -194,7 +194,7 @@ ZLIB_PATH=c:\zip
 Once done, run these commands to help verify that all has been installed as expected:
 ```
 dir "%CUDA_PATH%"
-dir "%CUDA_PATH_V7_0%"
+dir "%CUDA_PATH_V7_5%"
 dir %CUB_PATH%
 dir %CUDNN_PATH%
 dir %BOOST_INCLUDE_PATH%
