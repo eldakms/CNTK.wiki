@@ -9,7 +9,7 @@ The CNTK project uses Git as the source version control system. After installing
 
 If you have Visual Studio 2013 installed, Git is already available. This <a href="http://blogs.msdn.com/b/visualstudioalm/archive/2013/02/06/set-up-connect-and-publish-using-visual-studio-with-git.aspx" target="_blank">blog post</a> about "Microsoft Application Lifestyle Management" gives a good overview about Git support in Visual Studio. Once you have cloned the CNTK repository to your local machine you can use Git from inside Visual Studio for your day-to-day work.
 
-**IMPORTANT!** The procedure above does not provide you the access to 1-bit Stochastic Gradient Descent (1bit-SGD) component. If you want to build CNTK with 1bit-SGD functionality enabled, read the instructions on [this page](./Enabling-1bit-SGD) and then proceed with installation.
+**IMPORTANT!** The procedure above does not provide you the access to the parallel-training methods "1-bit Stochastic Gradient Descent (1bit-SGD)" and "BlockMomentum." If you want to build CNTK with these functionalities enabled, read the instructions on [this page](./Enabling-1bit-SGD) and then proceed with installation.
 
 -------------------------
 Below we describe the installation of the required prerequisites. If you would like to know what prerequisite configuration is used in the CNTK production environment, i.e. what we use internally for building and testing, see [this section](./Test-Configurations) 
