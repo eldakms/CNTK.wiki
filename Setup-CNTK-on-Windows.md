@@ -1,10 +1,10 @@
 ### CNTK Production Build and Test configuration
-CNTK may be successfully run in many Windows configurations, but in case you want to avoid possible compatibility issues you may get yourself familiar with [CNTK Production Build and Test configuration](https://github.com/Microsoft/CNTK/wiki/Test-Configurations) where we list all dependency component and component versions that we use.
+CNTK may be successfully run in many Windows configurations, but in case you want to avoid possible compatibility issues you may get yourself familiar with the [CNTK Production Build and Test configuration](https://github.com/Microsoft/CNTK/wiki/Test-Configurations) where we list all dependency components and component versions that we use.
 
 #### Known limitations
 **IMPORTANT!** There are some limitations in the CNTK build machine configuration. We are working on fixing this, but for the time being please ensure the following:
 * System locale on Build Machine is set to English (known [bug](../issues/47))
-* Do not use very long paths to CNTK code and build directories. Build procedure using XCOPY that usually has issues with paths over 259 characters
+* Do not use very long paths to CNTK code and build directories. Build procedure using XCOPY that usually has issues with the paths over 259 characters
 * We found that if you have Visual Studio 2013 and Visual Studio 2012 or Visual Studio 2010 installed simultaneously it may cause build failures. Therefore we recommend to have a "clean" installation of Visual Studio 2013.
 
 And now let's proceed to the setup.
@@ -13,7 +13,7 @@ And now let's proceed to the setup.
 You need a 64-bit Windows installation to use CNTK.
 
 ### OPTIONAL. Setting all required environment variables in batch mode
-Almost all installation procedures described above involve some manual environment variables setting. In case you accept the default/suggested paths for the required prerequisite components, you may set all required environment variables by creating a batch file with the code below and running it (you need to run this procedure as Administrator). The set of the variables imply that you install all mandatory and optional components for GPU enabled configuration using ACML as Math library. The commands below also create some basic root directories used as example paths at this page. If you do need it, omit all ```mkdir``` commands.
+Almost all installation procedures described below involve some manual environment variables setting. In case you accept the default/suggested paths for the required prerequisite components, you may set all required environment variables by creating a batch file with the code below and running it (you need to run this procedure as Administrator). The set of the variables imply that you install all mandatory and optional components for GPU enabled configuration using ACML as Math library. The commands below also create some basic root directories used as example paths at this page. If you do need it at this stage, omit all ```mkdir``` commands.
 ```
 mkdir c:\src
 mkdir c:\local
@@ -65,7 +65,7 @@ You need to have *Git* installed to work with the CNTK code base. You may use th
 
 * Git client is available as a part of the Visual Studio 2013 installation. Read the blog post [Microsoft Application Lifecycle Management](https://blogs.msdn.microsoft.com/visualstudioalm/2013/02/06/create-connect-and-publish-using-visual-studio-with-git/) about using the built-in Git client.
 
-In addition you may consider the following Git packages:
+You may also consider the following Git packages:
 
 * [Git for Windows](https://git-scm.com/download/win])
 * [GitHub Desktop client](https://desktop.github.com/)
@@ -94,7 +94,7 @@ To use MKL you have to specify ```USE_MKL``` in the ```Math``` project by openin
 
 ### MS-MPI
 
-Install the latest version of [Microsoft MPI (MS-MPI)](https://msdn.microsoft.com/en-us/library/windows/desktop/bb524831(v=vs.85).aspx). a Microsoft implementation of the Message Passing Interface standard. CNTK requires at least **Version 7**.
+Install the latest version of [Microsoft MPI (MS-MPI)](https://msdn.microsoft.com/en-us/library/windows/desktop/bb524831(v=vs.85).aspx), a Microsoft implementation of the Message Passing Interface standard. CNTK requires at least **Version 7**.
 
 **IMPORTANT!** You need to download and install **both Run-time and SDK** (files ```msmpisdk.msi``` and ```MSMpiSetup.exe```).
 
@@ -109,9 +109,9 @@ setx BOOST_INCLUDE_PATH c:\local\boost_1_59_0
 ```
 * Set the environment variable ```BOOST_LIB_PATH``` to the boost libraries, e.g.:
 ```
-setx c:\local\boost_1_59_0\lib64-msvc-12.0
+setx BOOST_LIB_PATH c:\local\boost_1_59_0\lib64-msvc-12.0
 ```
-* To integrate Boost into the Visual Studio Test Framework you can install a runner for Boost tests in VS from the <a href="https://visualstudiogallery.msdn.microsoft.com/5f4ae1bd-b769-410e-8238-fb30beda987f" target="_blank">VisualStudio Gallery</a>.
+* To integrate Boost into the Visual Studio Test Framework you can install a runner for Boost tests in Visual Studio from the <a href="https://visualstudiogallery.msdn.microsoft.com/5f4ae1bd-b769-410e-8238-fb30beda987f" target="_blank">Visual Studio Gallery</a>.
 
 
 ----------
@@ -120,7 +120,7 @@ This section outlines the packages you need to setup in order for CNTK to levera
 
 If you do NOT intend to use any GPUs with CNTK and will rely on the CPU only, you may skip directly to the [next general section](./Setup-CNTK-on-Windows#optional-opencv). Otherwise proceed further.
 
-#### Checking your GPU compatibility and getting the latest driver
+#### Checking your GPU compatibility
 You need a [CUDA](https://developer.nvidia.com/cuda-zone)-compatible graphic card available to use CNTK GPU capabilities. You can check whether your card is CUDA-compatible [here](https://developer.nvidia.com/cuda-gpus) and [here (for older cards)](https://developer.nvidia.com/cuda-legacy-gpus).
 
 **IMPORTANT!** Do NOT update your GPU card driver at this step because with the high probability it will be replaced by the CUDA installation procedure. **This will be the case even if your system contains the driver newer, than the one included in the CUDA installation.** This guide will instruct you to update the driver at a later step.
@@ -132,10 +132,10 @@ You need a [CUDA](https://developer.nvidia.com/cuda-zone)-compatible graphic car
 
 
 Download and install the NVIDIA CUDA 7.5 Toolkit:
-* Download the required package in the desired form from [here](https://developer.nvidia.com/cuda-downloads)
+* Download the required package from [here](https://developer.nvidia.com/cuda-downloads)
 * Run the installation procedure
 
-**IMPORTANT!** CUDA installation will propose to install a certain version of Graphics Driver. Accept this selection **even if you have a newer driver installed**. Otherwise the *GPU Deployment Kit* component required by CNTK will NOT be installed. You will install the latest Graphics Driver in the next section.
+**IMPORTANT!** CUDA installation will propose to install a certain version of the Graphics Driver. Accept this selection **even if you have a newer driver installed**. Otherwise the *GPU Deployment Kit* component required by CNTK will NOT be installed. You will install the latest Graphics Driver in the next section.
 
 Make sure that the following CUDA environment variables are set to the correct path (the installer will create these for you). Default installation paths are assumed:
 ```
@@ -146,21 +146,21 @@ CUDA_PATH_V7_5="C:\Program Files\NVIDIA GPU Computing Toolkit\CUDA\v7.5"
 #### Latest GPU card driver
 Now install the latest driver for your GPU card:
 * Select your card and download the driver pack from [here](http://www.nvidia.com/Download/index.aspx?lang=en-us) 
-* Run the driver installation
+* Run the driver installation procedure
 
 
 #### CUB
 
-Get and install [NVIDIA CUB](https://github.com/NVlabs/cub).
+Get and install [NVIDIA CUB](http://nvlabs.github.io/cub/).
 
 **IMPORTANT!** Install NVIDIA CUB using the exact version specified below. This is necessary because it is expected by the CNTK build configuration program.
 
-* Download [NVIDIA CUB v.1.4](https://github.com/NVlabs/cub/archive/1.4.1.zip)
+* Download [NVIDIA CUB v.1.4.1](https://github.com/NVlabs/cub/archive/1.4.1.zip)
 * Extract the archive to a folder on your local disk and set the environment variable ```CUB_PATH``` pointing to that location, e.g.:
 ```
 setx CUB_PATH c:\src\cub-1.4.1\
 ```
-* Quick installation check. If you followed the instruction above and used the same paths, you should have the file `cub.cuh` at `C:\src\cub-1.4.1\cub\cub.cuh`
+* Quick installation check. If you followed the instruction above and used the same paths, you should have the file `cub.cuh` at `C:\src\cub-1.4.1\cub`
 
 
 #### cuDNN
@@ -173,7 +173,7 @@ Install [NVIDIA CUDA Deep Neural Network library (cuDNN)](https://developer.nvid
 ```
 setx CUDNN_PATH C:\NVIDIA\cudnn-4.0\cuda
 ```
-* Quick installation check. If you followed the instruction above and used the same paths, you should have the file `cudnn.h` at `C:\NVIDIA\cudnn-4.0\cuda\include\cudnn.h`
+* Quick installation check. If you followed the instruction above and used the same paths, you should have the file `cudnn.h` at `C:\NVIDIA\cudnn-4.0\cuda\include`
 
 ----------
 
@@ -184,11 +184,11 @@ This completes GPU Specific section
 ### OPTIONAL. OpenCV
 If you want to build the **CNTK Image Reader**, you need to install [Open Source Computer Vision (OpenCV)](http://opencv.org/).
 
-(See also the next section if you want Image Reader to support *ZIP file format*)
+(See also the next section if you want the Image Reader to support *ZIP file format*)
 
 Download and install [version 3.0 for Windows](http://sourceforge.net/projects/opencvlibrary/files/opencv-win/3.0.0/opencv-3.0.0.exe/download).
 
-Set environment variable OPENCV_PATH to the OpenCV build folder, e.g.
+Set the environment variable ```OPENCV_PATH``` pointing to the OpenCV build folder, e.g.
 ```
 setx OPENCV_PATH C:\src\opencv\build
 ```
@@ -281,18 +281,18 @@ git clone https://github.com/Microsoft/cntk
 https://github.com/Microsoft/cntk
 ```
 
-**IMPORTANT!** The procedure above does not provide you with the access to 1-bit Stochastic Gradient Descent (1bit-SGD) and [BlockMomentumSGD](./Multiple-GPUs-and-machines#23-blockmomentumsgd) components. If you want to build CNTK with this functionality enabled, please read the instructions on [this page](./Enabling-1bit-SGD) and then proceed with installation.
+**IMPORTANT!** The procedure above does not provide you with the access to 1-bit Stochastic Gradient Descent (1bit-SGD) and [BlockMomentumSGD](./Multiple-GPUs-and-machines#23-blockmomentumsgd) components. If you want to build CNTK with this functionality enabled, please read the instructions on [this page](./Enabling-1bit-SGD) and then proceed with  the installation.
 
 
 ### Building CNTK
 
 Open the CNTK solution and select the desired configuration:
-* Right-click the Solution in Solution Explorer and select ```Properties```
+* Right-click the CNTK Solution in Solution Explorer and select ```Properties```
 * In the appeared window select ```Configuration Properties``` and press ```Configuration Manager...``` button
 * In Configuration Manager select the desired configuration:
  * Debug or Release
  * GPU or CPU-only. CPU-only configurations are explicitly named. All other configurations imply GPU usage (i.e. ```Release``` means *Release. GPU enabled mode*)
- * You need to always select CPU-only configurations if you have NOT installed the [components required for GPU configurations](./Setup-CNTK-on-Windows#gpu-specific-packages)
+ * You should always select CPU-only configurations if you have NOT installed the [components required for GPU configurations](./Setup-CNTK-on-Windows#gpu-specific-packages)
 
   
 Build the CNTK solution.
@@ -310,18 +310,18 @@ Below we assume that the CNTK repository is cloned to ```c:\Repos\cntk``` and ``
 set PATH=C:\src\cntk\build\x64\release;%PATH%
 cd C:\src\cntk\Examples\Other\Simple2d\Data
 ```
-First try the example (note UNIX-style slashes in config file path):
+First try the example (note UNIX-style slashes in the config file path):
 ```
 cntk configFile=../Config/Simple.cntk
 ``` 
-If the sample runs, i.e. if there are no error messages, you will get output related first to reading the configuration, followed by the output of the actual network training. Running the command a second time will report that the model has already been trained. To perform the training again, you must first remove the existing models by using the following command:
+If the sample runs, i.e. if there are no error messages, you will get an output related first to reading the configuration, followed by the output of the actual network training. Running the command a second time will report that the model has already been trained. To perform the training again, you must first remove the existing models by using the following command:
 ```
 del ..\Output\Models\*.*
 ```
 #### Trying CNTK with CPU
 
-As seen previously, the Simple2d example produces an extensive output. Among this output is information regarding what processor was used for the Network Builder.
-If you perform the following this command:
+As seen previously, the Simple2d example produces an extensive output. Among this output there is the information regarding what processor was used for the Network Builder.
+If you perform the following command:
 ```
 cntk configFile=../Config/Simple.cntk 1> out.txt 2>&1
 ```
@@ -333,7 +333,7 @@ It tells us that CNTK was indeed using CPU.
 
 #### Trying CNTK with GPU
 
-If you build CNTK for GPU usage, try using GPU by executing the following command:
+If you built CNTK for GPU usage, try using GPU by executing the following command:
 ```
 cntk configFile=../Config/Simple.cntk deviceId=auto 1> out.txt 2>&1
 ```
