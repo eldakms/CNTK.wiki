@@ -18,20 +18,20 @@
 **Configuring CNTK**
 * [[Config file overview]]
 * [[Simple Network Builder]]
-* [[NDL Network Builder]]
+* [[BrainScript Network Builder]]
 * [[SGD block]]
 * [[Reader block]]
 * [[Train, Test, Eval]]
 * [[Top-level configurations]]
 
-**Network Description Language (NDL)**
-* [[NDL Basic concepts]]
-* [[NDL Variables]]
-* [[NDL Functions]]
-* [[NDL Macros]]
-* [[NDL Optional Parameters]]
-* [[NDL Special Nodes]]
-* [[Full NDL Function Reference]]
+**Describing Networks**
+* [[Basic concepts]]
+* [[Variables]]
+* [[Functions]]
+* [[Macros]]
+* [[Optional Parameters]]
+* [[Special Nodes]]
+* [[Full Function Reference]]
 
 **Model Editing Language (MEL)**
 * [[Basic MEL Features]]
