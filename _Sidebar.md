@@ -26,10 +26,11 @@
 
 **Describing Networks**
 * [[Basic concepts]]
-* [[Variables]]
-* [[Primitives]]
-* [[Defining Functions]]
-* [[Optional Parameters]]
+* [[Expressions]]
+* [[Functions]]
+* [[Records]]
+* [[Arrays]]
+* [[CNTK C++ Objects]]
 * [[Special Nodes]]
 * [[Full Function Reference]]
 
