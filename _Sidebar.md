@@ -27,8 +27,8 @@
 **Describing Networks**
 * [[Basic concepts]]
 * [[Variables]]
-* [[Functions]]
-* [[Macros]]
+* [[Primitives]]
+* [[Defining Functions]]
 * [[Optional Parameters]]
 * [[Special Nodes]]
 * [[Full Function Reference]]
