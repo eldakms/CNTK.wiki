@@ -49,8 +49,8 @@ This method evaluates a network with the provided input and retrieves a single o
 * `outputKey`  : the name of the desired output layer.    
 Internally the method, determines the required data buffer size for the output and allocates the necessary buffer.
 
-`Dictionary<String^, int>^ GetNodeDimensions(NodeGroup nodeGroup)`    
-This method provides the node dimensions for a specific node group. The node group is defined through the `NodeGroup` enumeration:
+`Dictionary<string, int> GetNodeDimensions(NodeGroup nodeGroup)`    
+This method returns a dictionary of items, with each item mapping the layer name (key) to the dimension size. The node group is defined through the `NodeGroup` enumeration:
 
     public enum class NodeGroup     
     {      
