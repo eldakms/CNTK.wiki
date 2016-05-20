@@ -52,7 +52,7 @@ reader = [
 ]
 # the rest of the cntk config ...
 ```
-(This fragment as well as other NDL examples in this document presents only ```reader``` section, omitting the rest of the CNTK configuration; see the end of this page for pointers to a set of complete example Networks and the corresponding datasets)
+(This fragment as well as other NDL examples in this document present only ```reader``` section, omitting the rest of the CNTK configuration; see the end of this page for pointers to a set of complete example Networks and the corresponding datasets)
 
 The Text Reader requires the following set of parameters:
 * ```file``` - path to the file with the dataset.
@@ -222,18 +222,18 @@ NOTE: At the moment the number of lines must not exceed the length of the longes
 ### Configuration Parameters
 
 | Parameter | Mandatory | Accepted values | Default value | Description |
-| --------- |:---------:| :--------------:| :-----------: | :---------: |
+|:----------|:---------:|-----------------|---------------|-------------|
 | ```precision``` | No | ```double```, ```float``` | ```float``` | Specifies the floating point precision of the input values |
 
 
 #### ```reader``` section
 
 | Parameter | Mandatory | Accepted values | Default value | Description |
-| --------- |:---------:| :--------------:| :-----------: | :----------:|
-| ```readerType``` | Yes | one of the supported CNTK readers (e.g., ```CNTKTextFormatReader```) | N/A | Specifies the reader flavor to load |
-| ```file``` | Yes | File path (Windows or Linux style) | N/A | Path to the file containing the input dataset |
+|:----------|:---------:|-----------------|---------------|-------------|
+| ```readerType``` | Yes | one of the supported CNTK readers | | Specifies the reader flavor to load (e.g., ```CNTKTextFormatReader```) |
+| ```file``` | Yes | File path | | Path to the file containing the input dataset (Windows or Linux style) |
 | ```randomize``` | No | ```true```, ```false``` | ```true``` | Specifies whether the input should be randomized |
-| ```randomizationWindow``` | No | Positive integer | N/A | Specifies the randomization range (in number of samples)<sup>[1](#footnote1)</sup> |
+| ```randomizationWindow``` | No | Positive integer | | Specifies the randomization range (in number of samples)<sup>[1](#footnote1)</sup> |
 | ```skipSequenceIds``` | No | ```true```, ```false``` | ```false``` | If `true`, the reader will ignore sequence IDs in the input file ([see section on input format below](./CNTKTextFormat-Reader#advancedinputformat)) |
 | ```maxErrors``` | No | Positive integer | ```0``` | Number of input errors after which an exception should be raised. By default, the first malformed value will trigger an exception |
 | ```traceLevel``` | No | ```0```, ```1```, ```2``` | ```1``` | Output verbosity level. ```0``` - show only errors; ```1``` - show errors and warnings; ```2``` - show all output<sup>[2](#footnote2)</sup> |
@@ -247,13 +247,13 @@ NOTE: At the moment the number of lines must not exceed the length of the longes
 
 #### ```input``` sub-section
 
-```input``` combines a number of individual inputs, with an appropriately named configuration sub-section. All parameters below are specific to an *Input name* sub-section associated with a particular input.
+```input``` combines a number of individual inputs, each with an appropriately labeled configuration sub-section. All parameters described below are specific to an *Input name* sub-section associated with a particular input.
 
-| Parameter | Mandatory | Accepted values | Default value | Description |
-| --------- |:---------:| :--------------:| :-----------: | :----------:|
-| ```alias``` | No | String | N/A | An alternative shorthand name used in the input file |
-| ```format``` | Yes | ```dense```, ```sparse``` | N/A | Specifies input type |
-| ```dim``` | Yes if ```format``` is ```dense``` | Positive integer | N/A | Dimension of the input value (i.e., number of input values in a sample for *dense* input, upper bound on the index range for *sparse* input) |
+| Parameter | Mandatory | Accepted values | Description |
+|:----------|:---------:|-----------------|-------------|
+| ```alias``` | No | String |An alternative shorthand name used in the input file |
+| ```format``` | Yes | ```dense```, ```sparse``` | Specifies input type |
+| ```dim``` | Yes | Positive integer | Dimension of the input value (i.e., number of input values in a sample for *dense* input, upper bound on the index range for *sparse* input) |
 
 
-You will find [complete network definitions](https://github.com/Microsoft/CNTK/tree/master/Tests/UnitTests/ReaderTests/Config) and [the corresponding data set examples](https://github.com/Microsoft/CNTK/tree/master/Tests/UnitTests/ReaderTests/Data) in the CNTK Repository. There you will also find an [End-to-End Test](https://github.com/Microsoft/CNTK/tree/master/Tests/EndToEndTests/CNTKTextFormatReader/ParallelTraining) using Text Reader.
+You will find [complete network definitions](https://github.com/Microsoft/CNTK/tree/master/Tests/UnitTests/ReaderTests/Config) and [the corresponding data set examples](https://github.com/Microsoft/CNTK/tree/master/Tests/UnitTests/ReaderTests/Data) in the CNTK Repository. There you will also find an [End-to-End Test](https://github.com/Microsoft/CNTK/tree/master/Tests/EndToEndTests/CNTKTextFormatReader/ParallelTraining) that uses the CNTKTextFormat reader.
