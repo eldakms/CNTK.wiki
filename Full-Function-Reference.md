@@ -1,30 +1,19 @@
-This section provides information on NDL Functions implemented by today.
+This section provides information on BrainScript built-in functions implemented by today.
 
 The following functions are presented in the section:
 
-* Input, InputValue
-* ImageInput
-* Parameter, LearnableParameter
-* Sum
-* Scale
-* Times
-* Plus
-* Minus
-* Negate
-* RectifiedLinear
-* Sigmoid
-* Tanh
-* Log
-* Softmax
+* Input, InputValue, ImageInput
+* Parameter, ParameterTensor
+* RectifiedLinear, Sigmoid, Tanh, Softmax
+* Log, Exp
+* CrossEntropyWithSoftmax, CrossEntropy
 * SquareError
-* CrossEntropyWithSoftmax, CEWithSM
-* MatrixL1Reg, L1Reg
-* MatrixL2Reg, L2Reg
-* PerDimMeanVarNormalization, PerDimMVNorm
+* MatrixL1Reg
+* MatrixL2Reg
 * ErrorPrediction
+* PerDimMeanVarNormalization
 * Dropout
-* Mean
 * [[Convolution]]
 * [[Pooling]]
-* Delay
+* PastValue, FutureValue
 * [[BatchNormalization]]
