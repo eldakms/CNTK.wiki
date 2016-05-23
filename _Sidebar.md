@@ -28,10 +28,6 @@
 * [Basic concepts](./BS-Basic-Concepts)
 * [Expressions](./BS-Expressions)
 * [Defining functions](./BS-Functions)
-* [[Records]]
-* [[Arrays]]
-* [[CNTK C++ Objects]]
-* [[Special Nodes]]
 * [[Full Function Reference]]
 
 **Model Editing Language (MEL)**

@@ -5,28 +5,42 @@ BrainScript provides a simple way to define a network in a code-like fashion, us
 
 We start with an BrainScript example below. See further network-description Wiki pages for more details.
 
-### Example Network Definition
-Below is a simple Neural Network that consist of two layers.
-```
-SDim = 784  
-HDim = 256  
-LDim = 10  
+## General BrainScript Syntax
+BrainScript uses a simple syntax that is aimed at allowing to express neural networks in a way that looks like math formulas.
 
-features = Input (SDim, tag='feature') 
-labels   = Input (LDim, tag='label') 
+The fundamental syntactical unit is the assignment, which assigns expressions to variables/record members.
 
-W0 = Parameter (HDim, SDim) ; b0 = Parameter (HDim, 1)  
-W1 = Parameter (LDim, HDim) ; b1 = Parameter (LDim, 1)
+Although an assignment is typically written on a single line, expressions can span multiple lines. To put multiple assignments on a single line, however, you must be separated by a semicolon.
 
-r = RectifiedLinear (W0 * features + b0)
-z = W1 * r + b1 
+Other than requiring a semicolon between assignments in absence of a line break, BrainScript is not white-space sensitive.
+
+An `include "PATH"` directive may be used at any place to insert the content of a file at the point of the statement. Here, `PATH` can be an absolute or a relative relative path (with or without subdirectories). If it is a relative path, the following locations are searched in order: current working directory; directory(s) containing outer including files if any; directory(s) containing the config file(s); and lastly the directory containing the CNTK executable. All built-in BrainScript functions are included this way from a file called `CNTK.core.bs` which is located next to the CNTK executable.
+
+BrainScript understands line-end comments using both Python style `#` and C++-style `//`. Inline comments use C syntax (`/* this is a comment*/`), but unlike C, these may not span multiple lines.
+
+For BrainScript embedded in CNTK config files (as opposed to BrainScript read from a separate file through an `include` directive), due to an interaction with the config parser, there is the (somewhat strange) additional restriction that any parentheses, curly braces, or brackets must be balanced inside C/C++ style comments and string literals. Smileys only in `#`-style comments.
+
+## Example Network Definition
+Below is a simple Neural Network that consist of two layers. Subsequently, we will explain concepts along this example.
+
+    SDim = 28*28 # feature dimension
+    HDim = 256   # hidden dimension
+    LDim = 10    # number of classes
+
+    features = Input (SDim, tag='feature') 
+    labels   = Input (LDim, tag='label') 
+
+    W0 = Parameter (HDim, SDim) ; b0 = Parameter (HDim, 1)  
+    W1 = Parameter (LDim, HDim) ; b1 = Parameter (LDim, 1)
+
+    r = RectifiedLinear (W0 * features + b0)
+    z = W1 * r + b1 
  
-P    = Softmax (z, tag='output')
-ce   = CrossEntropyWithSoftmax (labels, z, tag='criterion')
-errs = ErrorPrediction         (labels, z, tag='evaluation')
-```  
+    P    = Softmax (z, tag='output')
+    ce   = CrossEntropyWithSoftmax (labels, z, tag='criterion')
+    errs = ErrorPrediction         (labels, z, tag='evaluation')
 
-### Expressions
+## Expressions
 [BrainScript expressions](./BS-Expressions) are written math-like in a syntax like to popular languages. The simplest expressions are literals, e.g. numbers and strings. A math-like expression is `W1 * r + b`, where `*` refers to a scalar, matrix, or tensor product depending on the type of the variables. Another example of an expression is a function invocation, e.g. `RectifiedLinear (.)`.
 
 BrainScript is a dynamically-typed language. An important expression type is the record, defined using the `[ ]` syntax, whose elements are accessed by the dot syntax. For example `r = [ x = 13 ; y = 42 ]` and `r.x`. In addition to the usual operators, BrainScript has conditional expressions (`if c then t else f`), array expressions, and simple lambdas. Lastly, to interface with the CNTK C+++ code, BrainScript can directly instantiate a limited set of C++ objects, predominantly the ComputationNode that computational networks are composed of. For more details, see [[Expressions]].
@@ -46,7 +60,7 @@ Here the *variables* are set to scalar numeric values that are used as parameter
 
 Variables are always record members (the outer BrainScript block is a record); record members behave the same as variables.
 
-### Defining the Network
+## Defining the Network
 A network is primarily described by formulae of how the network's outputs are computed from the inputs. In addition, the user must declare the *network inputs*, *model parameters*, and the network's *outputs*.
 
 #### Model parameters
@@ -57,7 +71,7 @@ b0 = Parameter (HDim, 1)
 ```
 In this case, `W0` is the weight matrix and `b0` is the bias vector. The `Parameter()` primitive instantiates a matrix, and has two dimension parameters. A vector can be declared as a matrix with 1 column. Alternatively, parameter tensors of arbitrary-rank are instantiated using `ParameterTensor()`.
 
-By default, Parameters are initialized with uniform random numbers, but other options exist (see [[NDL Functions]]).
+By default, Parameters are initialized with uniform random numbers, but other options exist (see [Functions](./BS-Functions.md)).
 
 #### Inputs
 *Inputs* into the network are defined by the sample data and the labels associated with the samples:
@@ -94,7 +108,7 @@ errs = ErrorPrediction (labels, z)
 ```
 The probabilities produced by the network are compared to the actual label and the error rate is computed. This is generally displayed by the system. Though this is useful, it is not mandatory to use `ErrorPrediction`.
 
-### Special Nodes
+#### Special Nodes
 Special nodes have additional "magic" semantics understood by the system. These are denoted by the optional `tag` parameter, in our example `features` and `labels` for inputs, `output` for the probability, and `criterion` and `evaluation` for our criteria.
 
 An alternative to the `tag` syntax is to define the following 5 variables, which allow multiple nodes of each type. The values are arrays, the values should be separated by a colon. For example,
@@ -107,4 +121,4 @@ outputNodes = (z:P)
 ```
 would declare both `z` and `P` as outputs.
 
-(Note: The deprecated NDLNetworkBuilder required the array elements to be separated by commas instead.)
+(Note: The deprecated `NDLNetworkBuilder` required the array elements to be separated by commas instead.)
