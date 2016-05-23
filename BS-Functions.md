@@ -85,10 +85,11 @@ SMBFF(x,r,c, labels)
 The example below uses all the Macros defined above. The network definition is equivalent to the network presented in [[NDL Basic concepts]] but using Macros.
 
 Note how to manage access to Macro variables. `ErrorPrediction()` needs accessing the result of the `FeedForward` result before the `CrossEntropyWithSoftmax()` is applied to it. However the needed variable is local to the Macro, but can still be accessed via “dot” syntax. The return value of the Macro is `CE` variable, so to access the local `F` variable defined in the Macro itself `CE.F` syntax can be used.  Note, that in the single line version of Macros this syntax can not be used, because single line Macros do not support user defined variable names.
+
 ```
 # constants defined
 # Sample, Hidden, and Label dimensions
-SDim=784
+SDim=28*28
 HDim=256
 LDim=10
 

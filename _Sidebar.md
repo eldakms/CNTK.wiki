@@ -25,9 +25,9 @@
 * [[Top-level configurations]]
 
 **Describing Networks**
-* [[Basic concepts]]
-* [[Expressions]]
-* [[Functions]]
+* [Basic concepts](./BS-Basic-Concepts)
+* [Expressions](./BS-Expressions)
+* [Defining functions](./BS-Functions)
 * [[Records]]
 * [[Arrays]]
 * [[CNTK C++ Objects]]
