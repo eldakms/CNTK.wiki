@@ -4,7 +4,7 @@ CNTK - Computational Network Toolkit - is a unified deep-learning toolkit by Mic
 source working code.
 
 Here are a few pages to get started:
-* [[Setup CNTK on your machine]]
+* [[Setting up CNTK on your machine]]
 * [[Examples]]
 * [[CNTK usage overview]]
 * [How to contribute to CNTK](./Contributing-to-CNTK)
