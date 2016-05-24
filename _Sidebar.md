@@ -38,8 +38,9 @@
 * [[Full MEL Command Reference]]
 
 **Data readers**
-* [Text Reader (CNTKTextFormat-Reader)](./CNTKTextFormat-Reader)
-  * [[UCI Fast Reader]]
+* Text Format Reader
+  * [CNTK Text Format Reader](./CNTKTextFormat-Reader)
+  * [UCI Fast Reader (deprecated)](./UCI-Fast-Reader)
 * [[HTKMLF Reader]]
 * [[LM sequence reader]]
 * [[LU sequence reader]]
