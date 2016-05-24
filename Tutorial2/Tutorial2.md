@@ -389,7 +389,7 @@ In this section we will add to our network a widely used technique called Batch 
 
 ## Batch Normalization in a Nutshell
 
-One problem with training deep neural networks is that the distribution of each layer's inputs changes during training because the parameters of the previous layers change. This causes the training to slow down. One common technique to address the problem is called Batch Normalization (BN). BN consists of normalizing layer inputs and performing the normalization for each training mini-batch. BN makes it possible to use much higher learning rates and allows us to be less careful about initialization. For more details, please refer to the paper [here](http://arxiv.org/pdf/1502.03167v3.pdf).
+One problem with training deep neural networks is that the distribution of each layer's inputs changes during training because the parameters of the previous layers change. This causes the training to slow down. One common technique to address the problem is called Batch Normalization (BN). BN consists of normalizing layer inputs and performing the normalization for each training mini-batch. BN makes it possible to use much higher learning rates and allows us to be less careful about initialization. For more details, please refer to the paper [here](http://arxiv.org/pdf/1502.03167v3.pdf), and to the following page:[BatchNormalization](https://github.com/Microsoft/CNTK/wiki/BatchNormalization)
 
 Disclaimer: Batch Normalization is currently only supported on GPU.
 
@@ -471,23 +471,6 @@ DNN = [
     CriterionNodes = (ce)
     EvalNodes = (err)
     OutputNodes = (ol)
-]
-```
-
-The behaviour of a batch normalization node changes during testing. In order to apply this change in CNTK we use MEL to edit our trained model. As you may have many BN nodes in your network, the easiest way to switch all of them is to set a property, `batchNormEvalMode`, to `true` for every applicable node in a tree with root node `CE`. This means that for every node that has this property, the command will make the appropriate changes and leave other nodes unchanged. This is done with the file [03_ConvBatchNorm.mel](https://github.com/Microsoft/CNTK/blob/master/Examples/Image/MNIST/Config/03_ConvBatchNorm.mel) as follows:
-
-```
-SetPropertyForSubTree(CE, batchNormEvalMode, true)
-```
-
-In the main configuration file we add an `edit` command to execute the model update:
-
-```
-CreateEvalModel=[    
-    action=edit
-    CurModel=$ModelDir$/03_ConvBatchNorm
-    NewModel=$ModelDir$/03_ConvBatchNorm.Eval
-    editPath=$ConfigDir$/03_ConvBatchNorm.mel
 ]
 ```
 
