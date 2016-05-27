@@ -76,7 +76,7 @@ To use a trained CNTK model in your own solution you can either use the [EvalDll
 
     using (var model = new IEvaluateModelManagedF())
     {
-        // Create network based on a trained model (running on CPU)
+        // Create network based on a trained model (for CPU evaluation)
         string modelFilePath = Path.Combine(Environment.CurrentDirectory, @"..\Output\Models\01_OneHidden");
         string config = string.Format(modelPath=\"{0}\"", modelFilePath);
         model.CreateNetwork(config, deviceId: -1);
