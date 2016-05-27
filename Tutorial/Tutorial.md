@@ -234,7 +234,7 @@ So, what does this output? It gives the prediction values at our output nodes (r
 
 #####Command `Test`
 
-The `Test` command performs the action `test` and will make use of the specified `EvalNodes` from our network description. Just as above with the `Output` command, we will specify a reader for some test data but this time instead of simply outputting the prediction for each test sample, it will use the function `ClassificationError` as specified in the configuration and compute the error for our test set. Here is the description of the `Test` command:
+The `Test` command performs the action `test` and will make use of the specified `EvalNodes` from our network description. Just as above with the `Output` command, we will specify a reader for some test data but this time instead of simply outputting the prediction for each test sample, it will use the function `SquareError` as specified in the configuration and compute the error for our test set. Here is the description of the `Test` command:
 
 ```
 Test=[
