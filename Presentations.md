@@ -1,8 +1,8 @@
 Here you can find CNTK and Deep Learning related presentations:
 
 * Frank Seide. **CNTK: Microsoft's Open-Source Deep-Learning Toolkit**. [Microsoft Research Latin American Faculty Summit](http://research.microsoft.com/en-us/events/latamfacsum2016/). May 2016. [Video](https://www.youtube.com/watch?v=TK671HxrufE&feature=youtu.be) and <a href="./ppt/LATAM_Frank_Seide_CNTK, 2016-5-19, Print.pptx" target="_blank">Slides</a>. The talk covers the following topics:
-    * what--Microsoft's open-source, cross-platform, production-ready deep-learning toolkit designed around computational networks
-    * how--one uses CNTK (configuration of key components, workflow) 
-    * deep dive into CNTK technologies: automatic unrolling of time & efficient minibatching of variable-length sequences; parallelization techniques 1-bit SGD and Block Momentum
-    * example--source code walk-through for ResNet image classification and sequence-to-sequence modeling with attention
+    * what: Microsoft's open-source, cross-platform, production-ready deep-learning toolkit designed around computational networks
+    * how: how typical use of CNTK looks like (configuration of key components, workflow) 
+    * deep dive: into unique CNTK technologies: automatic unrolling of time & efficient minibatching of variable-length sequences; data-parallel training with 1-bit SGD and Block Momentum
+    * examples: source code walk-through for ResNet image classification and sequence-to-sequence modeling with attention
 * Alexey Kamenev. **Deep Learning in Microsoft with CNTK**. [GPU Technology Conference](http://www.gputechconf.com/). April 2016. [Video](http://on-demand.gputechconf.com/gtc/2016/video/S6843.html) and <a href="./ppt/S6843-Deep-Learning-in-Microsoft-with-CNTK.pptx" target="_blank">Slides</a>.
