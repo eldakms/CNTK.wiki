@@ -52,6 +52,7 @@
 * [[Plot command]]
 * [[ConvertDBN command]]
 * [C# Evaluation Interface](./Managed-Evaluation-Interface)
+* [[Evaluating Hidden Layers]](./CNTK-Evaluate-Hidden-Layers)
 
 **Licenses**
 * [CNTK License](../blob/master/LICENSE.md)
