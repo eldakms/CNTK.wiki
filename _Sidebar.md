@@ -35,8 +35,9 @@
 * [[Full MEL Command Reference]]
 
 **Data readers**
-* [Text Reader (CNTKTextFormat-Reader)](./CNTKTextFormat-Reader)
-  * [[UCI Fast Reader]]
+* Text Format Reader
+  * [CNTK Text Format Reader](./CNTKTextFormat-Reader)
+  * [UCI Fast Reader (deprecated)](./UCI-Fast-Reader)
 * [[HTKMLF Reader]]
 * [[LM sequence reader]]
 * [[LU sequence reader]]
@@ -48,6 +49,7 @@
 * [[Plot command]]
 * [[ConvertDBN command]]
 * [C# Evaluation Interface](./Managed-Evaluation-Interface)
+* [Evaluating Hidden Layers](./CNTK-Evaluate-Hidden-Layers)
 
 **Licenses**
 * [CNTK License](../blob/master/LICENSE.md)

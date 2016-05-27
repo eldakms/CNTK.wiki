@@ -1,4 +1,4 @@
-CNTKTextFormatReader (later simply *Text Reader*) is designed to consume input text data formatted according the specification below. It supports the following main features:
+CNTKTextFormatReader (later simply *Text Reader*) is designed to consume input text data formatted according to the specification below. It supports the following main features:
 * Multiple inputs per file
 * Both sparse and dense inputs
 * Variable length sequences
@@ -16,8 +16,9 @@ where
 * Each line starts with a sequence id and contains one or more samples (in other words, each line is an unordered collection of samples).
 * Sequence id is a number. It can be omitted, in which case the line number will be used as the sequence id.
 * Each sample is effectively a key-value pair consisting of an input name and the corresponding value vector (mapping to higher dimensions is done as part of the network itself).
-* Each sample begins with a pipe symbol followed by the input name (no spaces), followed by a space and then a list of values.
-* Each value is either a number or an index-prefixed number for sparse inputs. 
+* Each sample begins with a pipe symbol followed by the input name (no spaces), followed by a whitespace delimiter and then a list of values.
+* Each value is either a number or an index-prefixed number for sparse inputs.
+* Both tabs and spaces can be used interchangeably as delimiters.
 
 ### Simple Example
 
@@ -51,7 +52,7 @@ reader = [
 ]
 # the rest of the cntk config ...
 ```
-(This fragment as well as other NDL examples in this document presents only ```reader``` section, omitting the rest of the CNTK configuration; see the end of this page for pointers to a set of complete example Networks and the corresponding datasets)
+(This fragment as well as other NDL examples in this document present only ```reader``` section, omitting the rest of the CNTK configuration; see the end of this page for pointers to a set of complete example Networks and the corresponding datasets)
 
 The Text Reader requires the following set of parameters:
 * ```file``` - path to the file with the dataset.
@@ -68,10 +69,10 @@ The input data corresponding to the reader configuration above should look somet
 ```
 Note the following about the input format:
 * `|Input_Name` identifies the beginning of each input sample. This element is mandatory and is followed by the correspondent value vector.
-* Dense vector is just a list of numbers; sparse vector is a list of `index:value`.
-* Only spaces are allowed as value delimiters (i.e., *within input* vectors). Both spaces and tabs are allowed as input delimiters (i.e., *between inputs*).
+* Dense vector is just a list of floating point values; sparse vector is a list of `index:value` tuples.
+* Both tabs and spaces are allowed as value delimiters (within *input vectors*) as well as input delimiters (*between inputs*).
 * Each separate line constitutes a "*sequence*" of length 1 ("Real" variable-length sequences are explained in the extended example below).
-* Each input can have only a single sample per line.
+* Each input identifier can only appear once on a single line (which translates into *one sample per input per line* requirement).
 * The order of input samples within a line is NOT important (conceptually, each line is an unordered collection of key-value pairs)
 * Each well-formed line must end with either a "Line Feed" ```\n``` or "Carriage Return, Line Feed" ```\r\n``` symbols (**including the last line of the file**).
 
@@ -86,13 +87,16 @@ precision="double"
 reader = [
     readerType = "CNTKTextFormatReader" 
     file = "/home/mydata/SampleInput.txt" # See the first example for Windows style path example
-    randomize="auto"
-    skipSequenceIds = "false"
+    randomize = true
+    randomizationWindow = 30
+    skipSequenceIds = false
     maxErrors = 100
     traceLevel = 2
     
     chunkSizeInBytes = 1024
-    numChunksToCache = 10
+
+    keepDataInMemory = true
+    frameMode = false
     
     input = [
         Some_very_long_input_name = [
@@ -134,9 +138,9 @@ Input names can be arbitrary long and thus repeating them throughout the input f
 
  
 #### Sequence IDs
-As already mentioned, each line in the input file terminated by ```\n``` or ```\r\n``` symbols represents a *sequence* containing a single sample for each input. If a line is prefixed with a number, the number is used as the corresponding *sequence id*. All subsequent lines that share the same sequence id, become a part of the same sequence. Therefore, repeating the same numerical prefix for N lines allows to build up a multi-sample sequence, which each input containing between 1 and N samples. Omitting the sequence prefix on the second and following lines would have the same effect. Thus, the example dataset above *five* sequences with ids ```100```,  ```200```, ```333```, ```400``` and ```500```. 
+As already mentioned, each line in the input file terminated by ```\n``` or ```\r\n``` symbols represents a *sequence* containing a single sample for each input. If a line is prefixed with a number, the number is used as the corresponding *sequence id*. All subsequent lines that share the same sequence id, become a part of the same sequence. Therefore, repeating the same numerical prefix for N lines allows to build up a multi-sample sequence, with each input containing between 1 and N samples. Omitting the sequence prefix on the second and following lines has the same effect. Thus, the example dataset above defines *five* sequences with ids ```100```,  ```200```, ```333```, ```400``` and ```500```. 
 
-Setting `skipSequenceIds` parameter in the reader section set to `true`, forces the reader to ignore all explicit sequence ids in the dataset and treat separate lines as individual sequence. Also, omitting the sequence id on the first line in the dataset has the same effect -- all subsequent sequence ids are ignored, lines treated as individual sequences, as in this example:
+Setting `skipSequenceIds` parameter in the reader section to `true`, forces the reader to ignore all explicit sequence ids in the dataset and treat separate lines as individual sequences. Also, omitting the sequence id on the first line in the dataset has the same effect -- all subsequent sequence ids are ignored, lines treated as individual sequences, as in this example:
 
 ```
 |a 1 2 3 |b 100 200
@@ -218,36 +222,38 @@ NOTE: At the moment the number of lines must not exceed the length of the longes
 ### Configuration Parameters
 
 | Parameter | Mandatory | Accepted values | Default value | Description |
-| --------- |:---------:| :--------------:| :-----------: | :---------: |
-| ```precision``` | No | ```double```, ```float``` | ```float``` | Sets the precision of the input value |
+|:----------|:---------:|-----------------|---------------|-------------|
+| ```precision``` | No | ```double```, ```float``` | ```float``` | Specifies the floating point precision of the input values |
 
 
 #### ```reader``` section
 
 | Parameter | Mandatory | Accepted values | Default value | Description |
-| --------- |:---------:| :--------------:| :-----------: | :----------:|
-| ```readerType``` | Yes | Known CNTK Reader Type, ```CNTKTextFormatReader``` for Text Reader | N/A | CNTK Reader Type to use |
-| ```file``` | Yes | Path to data set file (Windows or Linux style) | N/A | Path to the file with the dataset |
-| ```randomize``` | No | ```auto```, ```none``` | ```auto``` | Specifies whether the input should be randomized |
+|:----------|:---------:|-----------------|---------------|-------------|
+| ```readerType``` | Yes | one of the supported CNTK readers | | Specifies the reader flavor to load (e.g., ```CNTKTextFormatReader```) |
+| ```file``` | Yes | File path | | Path to the file containing the input dataset (Windows or Linux style) |
+| ```randomize``` | No | ```true```, ```false``` | ```true``` | Specifies whether the input should be randomized |
+| ```randomizationWindow``` | No | Positive integer | | Specifies the randomization range (in number of samples)<sup>[1](#footnote1)</sup> |
 | ```skipSequenceIds``` | No | ```true```, ```false``` | ```false``` | If `true`, the reader will ignore sequence IDs in the input file ([see section on input format below](./CNTKTextFormat-Reader#advancedinputformat)) |
-| ```maxErrors``` | No | Positive integer | ```0``` | Number of input errors after which an exception will be generated. By default an exception is thrown after the first encountered malformed value |
-| ```traceLevel``` | No | ```0```, ```1```, ```2``` | ```0``` | Verbose output level. ```0``` - show only errors; ```1``` - show errors and warnings; ```2``` - show all output<sup>[1](#footnote1)</sup> |
-| ```chunkSizeInBytes``` | No | Positive integer | ```33554432``` | Smallest reading unit in bytes (default is 32MB)<sup>[2](#footnote2)</sup> |
-| ```numChunksToCache``` | No | Positive integer | ```32``` | Number of chuks to keep in memory. The size of a single chunk is set by ```chunkSizeInBytes```<sup>[2](#footnote2)</sup> |
+| ```maxErrors``` | No | Positive integer | ```0``` | Number of input errors after which an exception should be raised. By default, the first malformed value will trigger an exception |
+| ```traceLevel``` | No | ```0```, ```1```, ```2``` | ```1``` | Output verbosity level. ```0``` - show only errors; ```1``` - show errors and warnings; ```2``` - show all output<sup>[2](#footnote2)</sup> |
+| ```chunkSizeInBytes``` | No | Positive integer | ```33554432``` | Number of consecutive bytes to read from disk in a single read operation (default is 32MB) |
+| ```keepDataInMemory``` | No | ```true```, ```false``` | ```false``` | If ```true```, the whole dataset will be cached in memory |
+| ```frameMode``` | No | ```true```, ```false``` | ```false``` | ```true``` signals the reader to use a packing method optimized for frames (single sample sequences) |
 
-<a name = "footnote1"><sup>1</sup></a> In order to force the reader to show a warning for each input error it ignores (in the sense of now raising an exception), non-default `maxErrors` value should be used in combination with the  `traceLevel` set to `1` or above.
+<a name = "footnote1"><sup>1</sup></a> If no `randomizationWindow` is specified, the randomization range is set to be equal to the size of the dataset (i.e., the input is randomized across the whole dataset). `randomizationWindow` is ignored when `randomize` is set to ```false```.
 
-<a name = "footnote2"><sup>2</sup></a> Using default values of ```chunkSizeInBytes``` and   ```numChunksToCache``` results in 1GB of input data stored in memory (32MB * 32).
+<a name = "footnote2"><sup>2</sup></a> In order to force the reader to show a warning for each input error it ignores (in the sense of not raising an exception), non-default `maxErrors` value should be used in combination with the  `traceLevel` set to `1` or above.
 
 #### ```input``` sub-section
 
-```input``` combines a number of individual inputs, with an appropriately named configuration sub-section. All parameters below are specific to an *Input name* sub-section associated with a particular input.
+```input``` combines a number of individual inputs, each with an appropriately labeled configuration sub-section. All parameters described below are specific to an *Input name* sub-section associated with a particular input.
 
-| Parameter | Mandatory | Accepted values | Default value | Description |
-| --------- |:---------:| :--------------:| :-----------: | :----------:|
-| ```alias``` | No | String | N/A | An alternative shorthand name used in the input file |
-| ```format``` | Yes | ```dense```, ```sparse``` | N/A | Specifies input type |
-| ```dim``` | Yes if ```format``` is ```dense``` | Positive integer | N/A | Dimension of the input value (i.e., number of input values in a sample for *dense* input, upper bound on the index range for *sparse* input) |
+| Parameter | Mandatory | Accepted values | Description |
+|:----------|:---------:|-----------------|-------------|
+| ```alias``` | No | String |An alternative shorthand name used in the input file |
+| ```format``` | Yes | ```dense```, ```sparse``` | Specifies input type |
+| ```dim``` | Yes | Positive integer | Dimension of the input value (i.e., number of input values in a sample for *dense* input, upper bound on the index range for *sparse* input) |
 
 
-You will find [complete network definitions](https://github.com/Microsoft/CNTK/tree/master/Tests/UnitTests/ReaderTests/Config) and [the corresponding data set examples](https://github.com/Microsoft/CNTK/tree/master/Tests/UnitTests/ReaderTests/Data) in the CNTK Repository. There you will also find an [End-to-End Test](https://github.com/Microsoft/CNTK/tree/master/Tests/EndToEndTests/CNTKTextFormatReader/ParallelTraining) using Text Reader.
+You will find [complete network definitions](https://github.com/Microsoft/CNTK/tree/master/Tests/UnitTests/ReaderTests/Config) and [the corresponding data set examples](https://github.com/Microsoft/CNTK/tree/master/Tests/UnitTests/ReaderTests/Data) in the CNTK Repository. There you will also find an [End-to-End Test](https://github.com/Microsoft/CNTK/tree/master/Tests/EndToEndTests/CNTKTextFormatReader/ParallelTraining) that uses the CNTKTextFormat reader.

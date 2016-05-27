@@ -81,19 +81,16 @@ The following example shows how to use the trained MNIST `01_OneHidden` model to
 
     using (var model = new IEvaluateModelManagedF())
     {
-        // Initialize model evaluator
-        string config = GetConfig();
-        model.Init(config);
-
-        // Load model
+        // Create network based on a trained model (for CPU evaluation)
         string modelFilePath = Path.Combine(Environment.CurrentDirectory, @"..\Output\Models\01_OneHidden");
-        model.LoadModel(modelFilePath);
+        string config = string.Format(modelPath=\"{0}\"", modelFilePath);
+        model.CreateNetwork(config, deviceId: -1);
 
         // Generate random input values in the appropriate structure and size
         var inputs = GetDictionary("features", 28*28, 255);
                     
         // We can call the evaluate method and get back the results (single layer)...
-        // List<float> outputList = model.Evaluate(inputs, "ol.z", 10);
+        // List<float> outputList = model.Evaluate(inputs, "ol.z");
 
         // ... or we can preallocate the structure and pass it in (multiple output layers)
         outputs = GetDictionary("ol.z", 10, 1);

@@ -9,7 +9,7 @@
   - [Multi-Class Classification](#multi-class-classification)
     - [Softmax](#softmax)
     - [The Network Description](#the-network-description)
-    - [Putting it all together](#putting-it-all-together)
+    - [Let us put it all together](#let-us-put-it-all-together)
 - [Where to Go Next](#where-to-go-next)
 
 # CNTK Tutorial: Getting Started
@@ -234,7 +234,7 @@ So, what does this output? It gives the prediction values at our output nodes (r
 
 #####Command `Test`
 
-The `Test` command performs the action `test` and will make use of the specified `EvalNodes` from our network description. Just as above with the `Output` command, we will specify a reader for some test data but this time instead of simply outputting the prediction for each test sample, it will use the function `ClassificationError` as specified in the configuration and compute the error for our test set. Here is the description of the `Test` command:
+The `Test` command performs the action `test` and will make use of the specified `EvalNodes` from our network description. Just as above with the `Output` command, we will specify a reader for some test data but this time instead of simply outputting the prediction for each test sample, it will use the function `SquareError` as specified in the configuration and compute the error for our test set. Here is the description of the `Test` command:
 
 ```
 Test=[
@@ -456,7 +456,7 @@ NDLNetworkBuilder = [
 ]
 ```
 
-### Putting it all together
+### Let us put it all together
 Similarly to the binary classification problem, the final configuration file is [here](./Tutorial/3Classes_ndl.cntk) together with [Test](./Tutorial/Test-3Classes.txt), [Train](./Tutorial/Train-3Classes.txt) and [Mapping](./Tutorial/SimpleMapping-3Classes.txt). We run:
 
 ```
