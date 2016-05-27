@@ -59,6 +59,7 @@ Add the Environment Variable ```CNTK_ENABLE_1BitSGD``` and set its value to ```t
 ```
 setx CNTK_ENABLE_1BitSGD true
 ```
+If you already built CNTK, you just need to rebuild the SGDLib Project (right-click, Project Only -> Rebuild Only SGDLib).
 
 #### Linux
 
