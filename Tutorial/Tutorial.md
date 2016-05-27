@@ -9,7 +9,7 @@
   - [Multi-Class Classification](#multi-class-classification)
     - [Softmax](#softmax)
     - [The Network Description](#the-network-description)
-    - [Putting it all together](#putting-it-all-together)
+    - [Let us put it all together](#lets-put-it-all-together)
 - [Where to Go Next](#where-to-go-next)
 
 # CNTK Tutorial: Getting Started
@@ -456,7 +456,7 @@ NDLNetworkBuilder = [
 ]
 ```
 
-### Putting it all together
+### Let us put it all together
 Similarly to the binary classification problem, the final configuration file is [here](./Tutorial/3Classes_ndl.cntk) together with [Test](./Tutorial/Test-3Classes.txt), [Train](./Tutorial/Train-3Classes.txt) and [Mapping](./Tutorial/SimpleMapping-3Classes.txt). We run:
 
 ```
