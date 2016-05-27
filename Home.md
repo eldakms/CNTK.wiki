@@ -5,6 +5,8 @@ source working code.
 
 Here are a few pages to get started:
 * [Setting up CNTK on your machine](./Setup-CNTK-on-your-machine)
+* [Tutorial](./Tutorial)
+* [Tutorial II](./Tutorial2)
 * [[Examples]]
 * [[CNTK usage overview]]
 * [How to contribute to CNTK](./Contributing-to-CNTK)
