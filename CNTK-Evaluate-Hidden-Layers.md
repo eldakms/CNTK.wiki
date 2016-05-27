@@ -1,5 +1,3 @@
-# CNTK Evaluate Hidden Layers
-
 This page describes how to obtain a trained model's hidden layer’s values during evaluation using the EvalDLL/EvalWrapper modules.
 ### Overview
 A CNTK model is built on interconnected layers. Some of these layers can be evaluated using the EvalDLL because they are tagged as being 'output' layers. In order to expose other layers through the EvalDLL, these layers must be tagged as output layers by adding them to the OutputNodes property.
