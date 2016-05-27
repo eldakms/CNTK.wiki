@@ -55,7 +55,10 @@ Having 1bit-SGD code on your machine does not automatically mean you have 1bit-S
 
 #### Windows
 
-Add the Environment Variable ```CNTK_ENABLE_1BitSGD``` and set its value to ```true```.
+Add the Environment Variable ```CNTK_ENABLE_1BitSGD``` and set its value to ```true```. E.g. run this in an Admin (elevated) CMD prompt, and then reopen your CMD shell(s) and Visual Studio to pick up the change:
+```
+setx CNTK_ENABLE_1BitSGD true
+```
 
 #### Linux
 
