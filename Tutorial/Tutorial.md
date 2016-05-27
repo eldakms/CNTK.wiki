@@ -9,7 +9,7 @@
   - [Multi-Class Classification](#multi-class-classification)
     - [Softmax](#softmax)
     - [The Network Description](#the-network-description)
-    - [Let us put it all together](#lets-put-it-all-together)
+    - [Let us put it all together](#let-us-put-it-all-together)
 - [Where to Go Next](#where-to-go-next)
 
 # CNTK Tutorial: Getting Started
