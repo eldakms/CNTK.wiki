@@ -14,10 +14,10 @@
 
 # CNTK Tutorial: Getting Started
 
-[CNTK](http://www.cntk.ai) is a unified framework for describing arbitrary learning machines where the logic of the machine is described by a series of computational steps in a network. A Computational Network (CN) is a directed graph where each leaf node consists of an input value or parameter, and each non-leaf node represents a matrix operation upon its children. The beauty of CNTK is that once a CN has been described, all the computation required to learn the network parameters is taken care of automatically. There is no need to derive gradients analytically or to code the interactions between variables in backpropagation.
+[CNTK](http://www.cntk.ai) is a framework for describing learning machines. Although intended for neural networks, the learning machines are arbitrary in that the logic of the machine is described by a series of computational steps in a *Computational Network*. A Computational Network defines the function to be learned as a directed graph where each leaf node consists of an input value or parameter, and each non-leaf node represents a matrix or tensor operation upon its children. The beauty of CNTK is that once a computational network has been described, all the computation required to learn the network parameters is taken care of automatically. There is no need to derive gradients analytically or to code the interactions between variables for backpropagation.
 
 In this tutorial we will walk through several complete CNTK examples, showing 
-- how to describe a network in the [Network Description Language (NDL)](https://github.com/Microsoft/CNTK/wiki/NDL-Network-Builder); 
+- how to describe a network in our network-description language [BrainScript](https://github.com/Microsoft/CNTK/wiki/BrainScript-Network-Builder); 
 - how to set the learning parameters; and 
 - how to read in, and write out, data
 
@@ -29,138 +29,120 @@ Before starting, please follow the instructions [here](https://github.com/Micros
 
 ## Logistic Regression (LR)
 
-Logistic regression is a simple model for performing binary classification. Given some example *x* in *R^d*, we want to output one of two labels: 0 or 1, true or false, spam or not-spam, etc. So, we want to learn a function *y = f(x; W)* where *y* is in *{0, 1}* and *W* are some parameters we will learn that describe the relationship between *x* and *y*.
+Logistic regression is a simple model for performing binary classification. Given some real-valued *d*-dimensional example *x = (x_1, .., x_d)'*, we want to output one of two labels: 0 or 1, true or false, spam or not-spam, etc. So, we want to learn a function *y = f(x; w, b)* where *y* is in *{0, 1}* and *w = (w_1, ... , w_d)* and *b* are parameters that we will learn that describe the relationship between *x* and *y*.
 
-Like other regression models, logistic regression models the relationship between the independent variable *x* and the dependent variable *y* by a linear combination of *x* with the parameters *W*. In particular, the evidence is described as:
+Like other regression models, logistic regression models the relationship between the independent variable *x* and the dependent variable *z* by a linear combination of *x* with the parameters *w* and *b*. In particular, the evidence is described as a linear regression:
 
-*y = W_0 + W_1 x_1 + W_2 x_2 + ...*
+*z = b + w_1 w_1 + w_2 x_2 + ...*
 
-where *x_d* is the element of the vector *x* at dimension *d*. The above is just the equation for linear regression. The model learns the weights *W* and determines that, for example, if a high value of *x_1* corresponds to a more likely label of *y = 1*, then the weight *W_1* should also be high. If, on the other hand, the value of *x_2* corresponds to a more likely label of *y = 0*, then *W_2* should have a large negative value.
+The model learns the weights *w* and *b* and determines that, for example, if a high value of *x_1* corresponds to a more likely label of *y = 1*, then the weight *w_1* should also be high. If, on the other hand, the value of *x_2* corresponds to a more likely label of *y = 0*, then *w_2* should have a large negative value.
 
 The logistic part of logistic regression comes into play because instead of predicting an unbounded number, we are instead interested in predicting the probability of one of two labels. To output a probability, we transform the evidence using the logistic function: *sigma(x) = 1 / (1 + exp(-x))*. The logistic function looks like this:
 
 ![Logistic Function](./Tutorial/logistic.png)
 
-So, applying the logistic function has the effect of 'squashing' the evidence to fall between 0 and 1. Large positive evidence values become close to 1, and large negative evidence values become close to 0. This allows our model to output probabilities!
+So, applying the logistic function has the effect of 'squashing' the evidence to fall between 0 and 1. Large positive evidence values become close to 1, and large negative evidence values become close to 0. This allows our model to output probabilities.
 
-Our model can then be seen as *y ~ p(y | x; W) = h(x) = sigma(Wx) = 1 / (1 + exp(-Wx))* Then, we predict *y = 1* when *h(x) > 0.5* and *y = 0* otherwise.
+Our model can then be seen as *y ~ p(y | x; w, b) = sigma(wx+b) = 1 / (1 + exp(-wx-b))* Then, we predict *y = 1* if *p(y | x; w, b) > 0.5* and *y = 0* otherwise.
 
-### Learning Parameters *W*
+### Learning Parameters *w* and *b*
 
-Without CNTK, we need to choose an optimization procedure and solve the derivatives of a cost function with respect to the parameters we want to learn. Seeing logistic regression as a probabilistic model, we can maximize the likelihood of the data. This turns out to be the same as minimizing the cross entropy cost function, which for logistic regression is specifically known as the logistic loss function. In general this cannot be fully done analytically, but we can determine analytic solutions for the gradients and then use gradient descent to converge towards the correct parameters.
+Without CNTK, we need to choose an optimization procedure and solve the derivatives of a cost function with respect to the parameters we want to learn. Seeing logistic regression as a probabilistic model, we can maximize the likelihood of the data. This turns out to be the same as minimizing the *cross-entropy* cost function, which for logistic regression is also known as the 'logistic loss function'. In general this cannot be done analytically, but we can determine analytic solutions for the gradients and then use gradient descent to converge towards the correct parameters.
 
-CNTK uses stochastic gradient descent (SGD) to learn parameters in a CN. The gradients are learned through automatic differentiation. Before going through how we would set up the problem in CNTK, let's take a look at the data we will use for our first classification problem.
+CNTK uses the common stochastic gradient descent (SGD) algorithm to learn parameters in a Computational Network. The gradients are determined through automatic differentiation. Before going through how we would set up the problem in CNTK, let's take a look at the data we will use for our first classification problem.
 
 ### Synthetic Data
 
-We will start with an easy, but visualizable problem. This data is generated by sampling from two 2d gaussians with slightly offset means. The script used to generate the data is [here](./Tutorial/create_data.py) and pre-generated data from this script is included for [training](./Tutorial/Train.txt) and [testing](./Tutorial/Test.txt). Plotting the training data looks like this:
+We will start with an easy, but visualizable problem. This data is generated by sampling from two 2-dimensional gaussians with different means. The script used to generate the data is [here](./Tutorial/create_data.py) and pre-generated data from this script is included for [training](./Tutorial/Train.txt) and [testing](./Tutorial/Test.txt). Plotting the training data looks like this:
 
 ![Generated 2d data](./Tutorial/synth_data.png)
 
-As we said, it's an easy problem to start with :-)
+and our task is to classify and point in the 2D plane as originating from one of the two classes. As we said, it's an easy problem to start with :-)
 
-### Setting up LR in CNTK
+### Setting up Logistic Regression in CNTK
 
-To setup a CN, we will write a `.cntk` configuration file that
+To setup and train the Computational Network, we will write a `.cntk` configuration file that
 
 1. describes the network;
 2. specifies the commands we want to perform on the network (train, test, output, etc.);
 3. sets how we want to learn the parameters of the network (SGD and its parameters); and 
 4. how CNTK should read and write the data.
 
-We will start with how to describe the CN.
+We will start with how to describe the Computational Network.
 
-####Describing LR as a CN
+####Describing Logistic Regression as a Computational Network
 
-To describe our CN, we use CNTK's [Network Description Language (NDL)](https://github.com/Microsoft/CNTK/wiki/NDL-Network-Builder). For this simple problem, we will need to define the input features, the labels, the parameters to learn, the computational operations, and the root nodes. Let's go through them each in turn. First, though, here is the ```.cntk``` block that describes our network:
+To describe our Computational Network, we use CNTK's network-description language [BrainScript](https://github.com/Microsoft/CNTK/wiki/BrainScript-Network-Builder). We will need to define:
+* the input features
+* the labels
+* the parameters to learn
+* the computational operations, and
+* the root nodes (outputs)
 
-```
-NDLNetworkBuilder = [
+Let's go through them each in turn. Let's go through them each in turn. First, though, here is the ```.cntk``` block that describes the our network:
 
-    run = ndlLR
+    BrainScriptNetworkBuilder = [
 
-    ndlLR = [
-      # sample and label dimensions
-      SDim = 2
-      LDim = 1
+        # sample and label dimensions
+        SDim = 2       # sample dimension
+        LDim = 1       # label dimension
 
-      features = Input(SDim, 1)
-      labels = Input(LDim, 1)
+        features = Input (SDim, 1)
+        labels   = Input (LDim, 1)
 
-      # parameters to learn
-      B = Parameter(LDim, 1)
-      W = Parameter(LDim, SDim)
+        # parameters to learn
+        b = Parameter (LDim, 1)     # bias
+        w = Parameter (LDim, SDim)  # weights
 
-      # operations
-      t = Times(W, features)
-      z = Plus(t, B)
-      s = Sigmoid(z)
+        # operations
+        p = Sigmoid (w * features + b)
 
-      LR = Logistic(labels, s)
-      EP = SquareError(labels, s)
+        lr  = Logistic (labels, p)
+        err = SquareError (labels, p)
 
-      # root nodes
-      FeatureNodes = (features)
-      LabelNodes = (labels)
-      CriteriaNodes = (LR)
-      EvalNodes = (EP)
-      OutputNodes = (s)
+        # root nodes
+        featureNodes  = (features)
+        labelNodes    = (labels)
+        criteriaNodes = (lr)
+        evalNodes     = (err)
+        outputNodes   = (p)
     ]
-]
-```
 
-The name of our network block is `ndlLR` and so we first specify through `run = ndlLR` that this is the network that CNTK will run.
+##### Input features and labels
 
-#####Input features and labels
+The two principal inputs to the network are the features and the labels. Because we have two-dimensional data, we set the features to be of type `Input` where the dimension of a sample is 2. All objects are matrices so we defined a single sample of our features to be a matrix with `SDim` (2) rows and 1 column.
 
-The two principal inputs to the network are the features and the labels. Because we have two-dimensional data, we set the features to be of type `Input` where the dimension of a sample is 2. All objects are matrices so we defined a single sample of our features to be a matrix with `SDim` (2) rows and 1 column. Note that we can leave out the 1 and the column numbers will default to 1 so we could also write
-```
-features = Input(SDim)
-```
-which would be stored the exact same way as how we did it above.
+We must also define the possible labels. Because we are performing binary classification, we could set this up either as a multi-class classification problem where we will predict the probability of label 0 and the probability of label 1, or we can see the problem as the equivalent true binary classification problem that only wants to predict one of the labels. In the latter case, the probability of the other label is of course *p(y=0) = 1 - p(y=1)*. In this tutorial we match the original definition of LR and go with the one label prediction.
 
-We must also define the possible labels. Because we are performing binary classification, we could set this up either as a multi-class classification problem where we will predict the probability of label 0 and the probability of label 1, or we can see the problem as a true binary classification problem that only wants to predict one of the labels. In the latter case, the probability of the other label is of course *p(y=0) = 1 - p(y=1)*. In this tutorial we match the original definition of LR and go with the one label prediction. Again, we could also have written
-```
-labels = Input(LDim)
-```
-with the same effect.
-
-#####Model parameters
+##### Model parameters
 
 Above we defined the evidence for logistic regression as 
 
-*y = W_0 + W_1 x_1 + W_2 x_2 + ...*
+*z = b + w_1 x_1 + w_2 x_2 + ...*
 
-When dealing with computational networks, it is common practice to separate out the bias term *W_0* from the rest of the weights. We'll do that here. Therefore, we have a bias `B` and weights `W`. Because our input data has 2 dimensions, and we are only predicting a single label, `W` will be a 2x1 matrix and `B` will be a single value.
+Because our input data has 2 dimensions, and we are only predicting a single label, `w` will be a row vector (expressed as a `[1 x 2]` matrix) and `b` will be a scalar value (expressed as a `[1 x 1]` matrix).
 
-#####Computational operations
+##### Computational operations
 
-Performing the LR prediction can be thought of as 3 successive operations: 
+Next we need to express the logistic-regression function. This is straight-forward in BrainScript:
 
-1. multiply the weights `W` with the `features`,
-2. add the bias term `B`, and
-3. squash the evidence down to a probability `s`. 
+    p = Sigmoid (w * features + b)
 
-We can easily describe these operations as nodes in the graph using the NDL:
-```
-    t = Times(W, features)
-    z = Plus(t, B)
-    s = Sigmoid(z)
-```
+Under the hood, this will expand into these 3 successive operations as nodes in the graph: 
 
-Note that we can also *nest* statements in NDL. So, if it fits your mathematical understanding of LR better, we can also write:
-```
-    s = Sigmoid(Plus(Times(W, features), B))
-```
+1. multiply the weights `w` with the `features`,
+2. add the bias term `b`, and
+3. squash the evidence down to a probability `p`. 
 
 Next, we want to describe the criteria that are used to learn the parameters. The line 
 ```
-    LR = Logistic(labels, s)
+    lr = Logistic (labels, p)
 ```
 sets up a criterion node that is used for learning the parameters that are involved in any related computation. Here, we are specifying that CNTK should run the Logistic loss function with the correct answers `labels` and the current predictions `s`. The function `Logistic` is built-in to CNTK and computes the loss as follows:
 ```
-    -sum(labels * log(s) + (1 - labels) * log(1 - s) )
+    -sum (labels * log(p) + (1 - labels) * log(1 - p) )
 ```
+### ... continue here
 which would have worked just as well in the configuration file (though NDL doesn't provide overloaded operators). This makes it easy to define your own loss functions.
 
 The lines 
@@ -202,7 +184,7 @@ As you can see, each of the commands is separated by a `:` and you can have as m
     ]
 ```
 
-We first specify that the *action* of this command is to "train". There is nothing special about the *command* name "Train" but there is something special about the *action* "train". Within the `Train` command, we describe our network (as discussed in the previous section), we specify how to learn on the CN with the `SGD` Learner (next section), and we specify the `reader` that will import our training data into the network (section below on Data Readers).
+We first specify that the *action* of this command is to "train". There is nothing special about the *command* name "Train" but there is something special about the *action* "train". Within the `Train` command, we describe our network (as discussed in the previous section), we specify how to learn on the computational network with the `SGD` Learner (next section), and we specify the `reader` that will import our training data into the network (section below on Data Readers).
 
 #####Command `Output`
 
@@ -397,7 +379,7 @@ This will make CNTK use the GPU for computation (and thus uncover the *real* pow
 Now let's make things a little more interesting with multiclass classification...
 
 ## Multi-Class Classification
-Let us make our simple problem slightly harder by adding a third class. We can borrow the majority of the stuff we have used for the binary classification problem above. However, we will use *Softmax* instead of Sigmoid. So, let us start with a quick introduction of the softmax before building the CN for this problem.
+Let us make our simple problem slightly harder by adding a third class. We can borrow the majority of the stuff we have used for the binary classification problem above. However, we will use *Softmax* instead of Sigmoid. So, let us start with a quick introduction of the softmax before building the computational network for this problem.
 
 ![Generated 3 classes data](./Tutorial/synth_data_3.png)
 
@@ -411,7 +393,7 @@ where `X` is our input vector, and `W` is the weight matrix, that includes both 
 
 ### The Network Description
 
-We want to define a CN that looks like the one in the figure below. This network can be understood as a combination of three linear models, each of which will be trained to separate one of the three classes from the other two. Then, on top, we have the softmax layer that squashes the linear model scores into a probability distribution. Thus, for each instance, the network outputs three probability values that sum up to one. For example, if a given instance is of class (1), the model might output the following probabilities (95%, 3%, 2%), which basically means that the probability of the instance belonging to class (1) is 95%. 
+We want to define a computational network that looks like the one in the figure below. This network can be understood as a combination of three linear models, each of which will be trained to separate one of the three classes from the other two. Then, on top, we have the softmax layer that squashes the linear model scores into a probability distribution. Thus, for each instance, the network outputs three probability values that sum up to one. For example, if a given instance is of class (1), the model might output the following probabilities (95%, 3%, 2%), which basically means that the probability of the instance belonging to class (1) is 95%. 
 
 ![The network with softmax layer for 3-class problem with two input features](./Tutorial/softmax.png)
 
