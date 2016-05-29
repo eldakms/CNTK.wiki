@@ -29,9 +29,12 @@ setx      BOOST_LIB_PATH c:\local\boost_1_59_0\lib64-msvc-12.0
 setx           ACML_PATH C:\AMD\acml5.3.1\ifort64_mp
 setx         OPENCV_PATH C:\src\opencv\build
 setx           ZLIB_PATH C:\zip
-setx ACML_FMA 0
 ```
-
+Depending on your configuration, you may also need these:
+```
+setx ACML_FMA 0
+setx CNTK_ENABLE_1BitSGD true
+```
 You may verify that the required ```PATH``` environment variables were set by running the following set of commands:
 
 ```
