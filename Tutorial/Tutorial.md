@@ -134,22 +134,22 @@ Under the hood, this will expand into these 3 successive operations as nodes in 
 2. add the bias term `b`, and
 3. squash the evidence down to a probability `p`. 
 
-Next, we want to describe the criteria that are used to learn the parameters. The line 
-```
+Next, we want to describe the criteria that are used to learn the parameters. The line
+
     lr = Logistic (labels, p)
-```
+
 sets up a criterion node that is used for learning the parameters that are involved in any related computation. Here, we are specifying that CNTK should run the Logistic loss function with the correct answers `labels` and the current predictions `s`. The function `Logistic` is built-in to CNTK and computes the loss as follows:
-```
+
     -sum (labels * log(p) + (1 - labels) * log(1 - p) )
-```
+
 ### ... continue here
 which would have worked just as well in the configuration file (though NDL doesn't provide overloaded operators). This makes it easy to define your own loss functions.
 
 The lines 
-```
-    EP = SquareError(labels, s)
-    EvalNodes = (EP)
-```
+
+    err = SquareError (labels, p)
+    evalNodes = (err)
+
 are used for model evaluation as the training occurs. While the learning is solely concerned with minimizing the logistic loss, in the end we're actually (probably) most interested in accuracy. We can then evaluate the model as it trains by setting up an evaluation node as we do here. Note that we make use of the `SquareError` function. That means that, though we are minimizing the logistic loss, we want to see how *sure* our model is, combined with how correct it is, on the test data. For example, if our model predicts that a sample has *p(y=1 | x) = 0.99* and the true label is *y=1*, we've done very well. However, the squared error for this sample is still *(1-0.99)^2 = 0.0001*. When we talk about multi-class classification with 3 or more classes, we will use the classification error for model evaluation.
 
 #####Root nodes
