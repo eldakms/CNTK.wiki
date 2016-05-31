@@ -1,3 +1,4 @@
+**IMPORTANT!** HTKMLFReader becomes obsolete and is being replaced by [[ExperimentalHTKMLF Reader]]. Please use [[ExperimentalHTKMLF Reader]] for your networks.
 HTKMLFReader is a data reader that reads files typically associated with speech recognition tasks, and specifically with the [Hidden Markov Model Toolkit (HTK)](http://htk.eng.cam.ac.uk/) suite of tools. The reader can take as input two types of files, a list of feature files known in HTK parlance as an ```scp``` file (“script” file), a label file known as ```mlf``` file (“model label file”) and an archive file.
 
 HTKMLFReader relies on HTK defined formats of datasets, so we recommend to get familiar with HTK basics by using, e.g. [HTK Book](http://htk.eng.cam.ac.uk/docs/docs.shtml). 
