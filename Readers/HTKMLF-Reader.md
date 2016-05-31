@@ -45,7 +45,7 @@ To specify the corresponding labels, e.g. phoneme or senone labels, a configurat
 
 * `labelDim`: the total cardinality of the label set.
 
-* `labelMappingFile`: a list of all the labels seen in the ```mlf``` file.
+* `labelMappingFile`: the path to a file which lists all the labels seen in the ```mlf``` file, one per line.
 
 Note that multiple inputs and outputs can be specified using additional reader blocks for either features read from files listed in an ```scp``` file or labels read from an ```mlf``` file. For example, in a multi-task learning scenario, where the network was predicting both speaker identity and senone label, the user would specify an additional block that includes an ```mlf``` file that contains labels corresponding about speaker identity. Similarly, for a network with multiple inputs, e.g. both MFCC and PLP features, an additional feature block would be used. 
 
