@@ -34,6 +34,20 @@ The ExperimentalHTKMLFReader has the following configuration parameters:
 * `labelDim`: type: unsigned integer; the total cardinality of the label set; please prefer to use `dim`
 * `labelMappingFile`: type: file path, the path to a file which lists all the labels seen in the ```mlf``` file, one per line.
 
+### Configuration Parameters
+
+| Parameter | Mandatory | Accepted values | Default value | Description |
+|:----------|:---------:|-----------------|---------------|-------------|
+| ```precision``` | No | ```double```, ```float``` | ```float``` | Specifies the floating point precision of the input values |
+
+
+#### ```reader``` section
+
+| Parameter | Mandatory | Accepted values | Default value | Description |
+|:----------|:---------:|-----------------|---------------|-------------|
+| ```readerType``` | Yes | one of the supported CNTK readers | | Specifies the reader flavor to load (e.g., ```ExperimentalHTKMLFReader```) |
+| ```file``` | Yes | File path | | Path to the file containing the input dataset (Windows or Linux style) |
+| ```randomize``` | No | ```true```, ```false``` | ```true``` | Specifies whether the input should be randomized |
 
 TODOs
 
