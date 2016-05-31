@@ -19,10 +19,7 @@ The composite reader is currently also responsible for asynchronous prefetching 
 A reader configuration section to compose several data deserializers looks as follows:
 
     reader = [
-        verbosity=0
-        randomize=true
-        randomizationWindow=3600
-        useLegacy=false
+        # Reader composition options (cf. below)
 
         deserializers=[
             <deserializerConfiguration1>:
