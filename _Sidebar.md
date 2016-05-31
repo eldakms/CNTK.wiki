@@ -47,6 +47,8 @@
 * [[LM sequence reader]]
 * [[LU sequence reader]]
 * [[Image reader]]
+* [Composite Data Reader](./CompositeDataReader.md)
+
 
 **Advanced topics**
 * [[Command line parsing rules]]
