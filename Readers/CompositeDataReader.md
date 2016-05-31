@@ -1,4 +1,4 @@
-# Composition of Deserializers and Transformations
+# Composition of Deserializers and Transformers
 The composite data reader enables to compose data deserializers and transformation of supporting reader modules
 (currently: [CNTK Text Format Reader](./CNTKTextFormat-Reader), [[Image reader]], and [[ExperimentalHTKMLF
 Reader]]).
