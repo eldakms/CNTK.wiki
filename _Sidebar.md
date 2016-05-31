@@ -41,7 +41,9 @@
 * Text Format Reader
   * [CNTK Text Format Reader](./CNTKTextFormat-Reader)
   * [UCI Fast Reader (deprecated)](./UCI-Fast-Reader)
-* [[HTKMLF Reader]]
+* Speech Format Reader
+  * [[ExperimentalHTKMLF Reader]]
+  * [[HTKMLF Reader]]
 * [[LM sequence reader]]
 * [[LU sequence reader]]
 * [[Image reader]]
