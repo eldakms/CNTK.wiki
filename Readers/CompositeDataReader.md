@@ -1,7 +1,6 @@
 # Composition of Deserializers and Transformers
 The composite data reader enables to compose data deserializers and transformation of supporting reader modules
-(currently: [CNTK Text Format Reader](./CNTKTextFormat-Reader), [[Image reader]], and [[ExperimentalHTKMLF
-Reader]]).
+(currently: [CNTK Text Format Reader](./CNTKTextFormat-Reader), [[Image reader]], and [[ExperimentalHTKMLF Reader]]).
 It is implicitly being used when the reader configuration section includes the ```deserializers``` key to
 describe the composition of several data deserializers.
 
@@ -17,7 +16,7 @@ The composite reader is currently also responsible for asynchronous prefetching 
 
 ## Configuration format
 
-The snippet below describes a reader configuration section with data deserializer composition:
+A reader configuration section to compose several data deserializers looks as follows:
 
     reader = [
         verbosity=0
@@ -42,8 +41,8 @@ Each data deserializer configuration is specified as:
 
         # Input streams
         input=[
-            InputName1=[<inputConfiguration>]:
-            InputName2=[<inputConfiguration>]:
+            InputName1=<inputConfiguration>:
+            InputName2=<inputConfiguration>:
             ...
         ]
     ]
@@ -65,37 +64,40 @@ Finally, transformation configuration identify the transformation type plus any 
 options:
 
     [
-        type="Crop"
+        type="TransformationName"
         # Plus transformation-specific options
     ]
 
 ## Configuration options
+
+| Parameter | Mandatory | Accepted values | Default value | Description |
+|:----------|:---------:|-----------------|---------------|-------------|
+| ```precision``` | No | ```double```, ```float``` | ```float``` | Specifies the floating point precision of the input values |
+| ```frameMode``` | No | Boolean | ```false``` | Whether data should be randomized and returned at the frame or sequence level. When set, input sequence are split into frames. |
+| ```truncated``` | No | Boolean | ```false``` | This enables truncated back-propagation through time (BPTT). |
+| ```truncationLength``` | If ```truncated``` is set | Positive integer | | TODO |
+| ```checkData``` | No | Boolean | ```true``` | Whether to filter out sequence of uneven (non-matching) length across all input streams |
+| ```verbosity``` | No | Integer | ```0```| Verbosity level [TODO describes which components this applies to at least] |
+| ```randomize``` | No | ```true```, ```false``` | ```true``` | Specifies whether the input should be randomized |
+| ```randomizationWindow``` | No | Integer | Size of the dataset | Specifies the randomization range (in number of samples)<sup>[1](#footnote1)</sup> |
+| ```multiThreadedDeserialization``` | No | Boolean | ```false``` | Whether to use multiple-threads when getting the sequence for each minibatch from the deserializers. |
+| ```useLegacyRandomization``` | No | Boolean | ```false``` | When set, uses ```rand()``` and custom shuffle function, otherwise ```std::mt19937``` and ```std::shuffle``` |
+
+<a name = "footnote1"><sup>1</sup></a> If no `randomizationWindow` is specified, the randomization range is set to be equal to the size of the dataset (i.e., the input is randomized across the whole dataset). `randomizationWindow` is ignored when `randomize` is set to ```false```.
+
 TODO
+module, type for deserializer configuration
 
-    bool frameMode = config(L"frameMode", false);
-    bool truncated = config(L"truncated", false);
-        m_truncationLength = config(L"truncationLength", 0);
+TODO
+type for transform configuration
 
-    m_precision = config("precision", "float");
+# Reader Modules with Composition and Transformation Support
 
-        bool cleanse = config(L"checkData", true);
-    int verbosity = config(L"verbosity", 0);
-    bool randomize = config(L"randomize", false);
+* [[Image Reader]] (module: ```ImageReader```) exposes the data deserializer ```ImageDataDeserializer``` and transforms ```Crop```, ```Scale```, ```Color```, ```Intensity```, ```Mean```, and ```Transpose```.
+* [[ExperimentalHTKMLF Reader]] (module ```ExperimentalHTKMLFReader```) exposes the data deserializers ```HTKDataDeserializer``` and ```MLFDataDeserializer```.
+* [CNTK Text Format Reader](./CNTKTextFormat-Reader) (module ```CNTKTextFormatReader```) exposes the data deserializer ```CNTKTextFormatDeserializer```.
 
-    bool multiThreadedDeserialization = config(L"multiThreadedDeserialization", false);
-        size_t randomizationWindow = config(L"randomizationWindow", requestDataSize);
-        bool useLegacyRandomization = config(L"useLegacyRandomization", false);
-        readerConfig(L"deserializers", ConfigParameters::Array(argvector<ConfigValue>(vector<ConfigValue> {})));
-    std::string deserializerModule = deserializerConfig("module");
-    std::wstring deserializerType = deserializerConfig("type");
-
-    std::string defaultModule = deserializerConfig("module");
-    argvector<ConfigParameters> inputs = deserializerConfig("input");
-auto inputSections = TryGetSectionsWithParameter(inputs[i], "transforms");
-
-# Reader modules exposing data deserializer and transformer interfaces
-
-# Examples
+# Examples Configurations and Tests
 
 * These end-to-end tests:
 * https://github.com/Microsoft/CNTK/tree/master/Tests/EndToEndTests/Speech/ExperimentalHtkmlfReader/LSTM/FullUtterance
@@ -110,3 +112,8 @@ auto inputSections = TryGetSectionsWithParameter(inputs[i], "transforms");
 * Describe which deserializers are exposed through which module.
 * Rename this to data deserializer composition and transforms
 * Corpus descriptor not fully implemented yet.
+* Composite reader changes frame mode default value to false?
+* Do deserializers need to understand frame mode?
+* Composite data reader ```checkData``` default different then elsewhere?
+* Randomization window - want non-zero? check is missing...
+* bug here: Tests/EndToEndTests/Image/AlexNet/AlexNetComposite.cntk:        useLegacy=false [should be useLegacyRandomization or omitted]
