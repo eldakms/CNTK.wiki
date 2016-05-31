@@ -121,73 +121,99 @@ Let's get back to the task at hand: classifying images of hand-written digits. T
 
 ## Neural Network vs. Softmax Regression
 
-We saw in the previous tutorial that softmax regression can learn to separate data with more than two classes. However, the separation boundaries are linear. What if those boundaries were trickier? In that case, we could distort the feature space in a way to make the data linearly separable, and this is what a hidden layer can do for us. So basically, we take our softmax regression solution and plug in a hidden layer connected to the network’s inputs. Such a layer will learn to apply a feature mapping that projects the data into a space where it is (hopefully) linearly separable. Then, the next layer will receive an easier problem to deal with using its linear decision boundaries.
+We saw in the previous tutorial that softmax regression can learn to separate data with more than two classes. However, the separation boundaries are linear. What if those boundaries were trickier? In that case, we could distort the feature space in a way to bring the data closer to being linearly separable, and this is what a hidden layer can do for us. So basically, we take our softmax regression solution and insert in a hidden layer connected to the network’s inputs. Such a layer will learn to apply a feature mapping that projects the data into a space where it is (hopefully) linearly separable. Then, the next layer will receive an easier problem to deal with using its linear decision boundaries.
 
-If we run softmax regression (from the previous tutorial) on MNIST problem we get an error rate of *7.5%*, we will show that with one hidden layer the error can go down to *2.39%*.
+If we run softmax classification (from the previous tutorial) on the MNIST problem, we will get an error rate of *7.5%*. We will show that by adding one hidden layer, the error is reduced to *2.39%*.
 
 ## The Network Definition
 
-First, we define our features and labels. Note that we apply a scaling of *(1.0 / 256.0)* on the features in order to have their values within the range `[0-1]`. Normalization helps SGD to converge faster with better predictive performance. Then, we specify the topology of our network which looks similar to the one we used in Part 1 of the tutorial, except that it has an additional layer, that is, the hidden layer `DNNSigmoid`. The layers are defined in a separate macro file, [Macros.ndl](https://github.com/Microsoft/CNTK/blob/master/Examples/Image/MNIST/Config/Macros.ndl).
+First, we define our features and labels. Note that we apply a scaling of (1.0 / 256.0) on the features in order to have their values within the range `[0-1]`. Normalization helps SGD to converge faster with better predictive performance. Then, we specify the topology of our network which looks similar to the one we used in Part 1 of the tutorial, except that it has an additional layer, that is, the hidden layer `DNNSigmoidLayer`. The layers are defined in a separate shared BS file, [Shared.bs](https://github.com/Microsoft/CNTK/blob/master/Examples/Image/MNIST/Config/Shared.bs).
 
-```
-# macros to include
-load = ndlMnistMacros
+    featDim = 28 * 28                           # number of pixels
+    labelDim = 10                               # number of distinct labels
 
-# the actual NDL that defines the network
-run = DNN
+    features = Input (featDim)
+    featScaled = Constant (1.0 / 256.0) .* features
+    labels = Input (labelDim)
 
-ndlMnistMacros = [
-    featDim = 784							# 28x28 pixel images
-    labelDim = 10
-
-    features = InputValue(featDim)
-    featScale = Constant(0.00390625)		# 1.0 / 256.0
-    featScaled = Scale(featScale, features)
-    labels = InputValue(labelDim)
-]
-
-DNN = [
     hiddenDim = 200
 
     # DNNSigmoidLayer and DNNLayer are defined in Macros.ndl
-    h1 = DNNSigmoidLayer(featDim, hiddenDim, featScaled, 1)
-    ol = DNNLayer(hiddenDim, labelDim, h1, 1)
-    
-    ce = CrossEntropyWithSoftmax(labels, ol)
-    err = ErrorPrediction(labels, ol)
-    
+    h1 = DNNSigmoidLayer (featDim,   hiddenDim, featScaled, /*parmScale*/1)
+    ol = DNNLayer        (hiddenDim, labelDim,  h1,         1)
+
+    ce   = CrossEntropyWithSoftmax (labels, ol)
+    errs = ErrorPrediction         (labels, ol)
+
     # Special Nodes
-    FeatureNodes = (features)
-    LabelNodes = (labels)
-    CriterionNodes = (ce)
-    EvalNodes = (err)
-    OutputNodes = (ol)
-]
-```
+    featureNodes    = (features)
+    labelNodes      = (labels)
+    criterionNodes  = (ce)
+    evaluationNodes = (err)
+    outputNodes     = (ol)
 
 ## SGD Parameters
 The SGD (Stochastic Gradient Descent) block tells CNTK how to optimize the network to find the best parameters. This includes information about mini-batch size (so the computation is more efficient), the learning rate, and how many epochs to train. Here is the SGD block for our example:
 
-```
     SGD = [
         epochSize = 60000
         minibatchSize = 32
-        learningRatesPerMB = 0.1
-        momentumPerMB = 0
+        learningRatesPerSample = 0.003125
+        momentumAsTimeConstant = 0
         maxEpochs = 30
     ]
-```
 
 Below is a list of the most common parameters used with the SGD block:
 
 - `epochSize`: the number of samples to use in each epoch. An intermediate model and other check point information are saved for each epoch. When set to 0 the whole dataset size is used. 
-- `minibatchSize`: the minibatch size. The default value is 256. You can use different values for different epochs, e.g., 128*2:1024 means using minibatch size of 128 for the first two epochs and then 1024 for the rest. 
-- `learningRatesPerMB`: the learning rates per epoch. You can use different values for different epochs, e.g., 0.8*10:0.2 means use the learning rate 0.8 for the first 10 epochs and then 0.2 for the rest. 
-- `learningRatesPerSample`: the learning rates per sample per epoch. If you want your learning rate to vary in function of the minibatch size, you can use `learningRatesPerSample` instead of `learningRatesPerMB`. This will automatically increase the learning rate for the minibatch when the minibatch size increases, that is, the value defined here will be multiplied by the minibatch size to get the learning rate. You can use different values for different epochs, e.g., 0.008*10:0.002 means use the learning rate 0.008 for the first 10 epochs and then 0.002 for the rest. 
-- `momentumPerMB`: The default value is 0.9. Different values can be given to different epochs. It is important to note that CNTK has a particular behaviour when dealing with momentum, the learning rate is automatically further scaled by a factor of (1 – momentum).
-- `momentumPerSample`: similarly to learning rate, momentum can be defined on the sample level, also, different values can be given to different epochs.
+- `minibatchSize`: the minibatch size. The default value is 256. You can use different values for different epochs, e.g., 128*2:1024 means using minibatch size of 128 for the first two epochs and then 1024 for the rest. 'Minibatch size' in CNTK means the number of samples processed between model updates. This definition also holds when parallelizing across workers (e.g. for `K` workers, the number of samples each worker would process is `minibatchSize/K`). In case of variable-length inputs, SGD will try to fit up to as many sequence as possible into the minibatch that does not exceed `minibatchSize` total samples.
+- `learningRatesPerSample`: the learning rates per epoch with which each sample's gradient updates the model. You can use different values for different epochs, e.g., 0.025*10:0.00625 means use the learning rate 0.025 for the first 10 epochs and then 0.00625 for the rest. 
+- `learningRatesPerMB`: alternatively, you can specify the learning rates to be applied to the average over samples in the minibatch. This is common in other toolkits, but would be confusing in CNTK where data-parallel training modifies the minibatch size.
+- per sample per epoch. If you want your learning rate to vary in function of the minibatch size, you can use `learningRatesPerSample` instead of `learningRatesPerMB`. This will automatically increase the learning rate for the minibatch when the minibatch size increases, that is, the value defined here will be multiplied by the minibatch size to get the learning rate. You can use different values for different epochs, e.g., 0.008*10:0.002 means use the learning rate 0.008 for the first 10 epochs and then 0.002 for the rest. 
+- `momentumAsTimeConstant`: similarly to `learningratesPerSample`, CNTK specifies momentum in a minibatch-size agnostic way as the time constant (in samples) of a unit-gain 1st-order IIR filter. The value specifies the number of samples after which a gradient has an effect of 1/e=37%.
+- `momentumPerMB`: this alternative mimics the behavior of common toolkits. E.g. specifying 0.9 means that the previous gradient will be retained with a weight of 0.9. Note, however, that, unlike some other toolkits, CNTK still uses a unit-gain filter, i.e. the new gradient will be multiplied with `(1-momentumPerMB)`. 
 - `maxEpochs`: the maximum number of epochs to run. 
-- `dropoutRate`: the dropout rate per epoch. The default value is 0.
+- `dropoutRate`: the dropout rate per epoch. The default value is 0 (off).
+
+### Converting Learning-rate and Momentum Parameters From Other Toolkits
+
+CNTK's model-update formulae differ somewhat from some other toolkits and from literature, in that in CNTK, the parameters are specified in a way that is *agnostic of the minibatch size*. This is important in the context of data-parallel training, where CNTK itself may modify the minibatch size. Specifying learning rate and momentum in an agnostic way avoids complexities of adjusting these values upon changes of minibatch size.
+
+These are CNTK's model-update formulae:
+
+    G(t) = (1-mu) sum { g(t-minibatchSize+1) ... g(t) } + mu * G(t-minibatchSize)
+      mu = exp (-minibatchSize/momentumAsTimeConstant)
+    M(t) = M(t-minibatchSize) + learningRatePerSample G(t)
+
+with
+
+* `G(t)`: momentum-smoothed gradient after `t` samples
+* `g(t')`: raw gradient of sample at time `t'`
+* `M(t)`: model used after seeing `t` samples.
+* `t` incrementing in multiples of `minibatchSize`
+
+You notice:
+
+* The momentum filter `G(t)` is unit-gain. Every sample's gradient is distributed over time such that their sum is 1.
+* The learning rate is specified per sample, rather than w.r.t. an average over samples.
+
+The specification used in other toolkits and neural-network literature is often this:
+
+    G'(t) = (1-mu) average { g(t-minibatchSize+1) ... g(t) } + mu * G'(t-minibatchSize)
+    M(t) = M(t-minibatchSize) + eta G'(t)
+
+with
+
+* `G'`: gradient defined in the alternative way as a per-minibatch *average*
+* `mu`: momentum per minibatch, e.g. 0.9, of a *non-unit-gain* IIR filter
+* `eta`: learning rate with minibatch-*average* gradient
+
+Parameters specified in this way can be mapped to CNTK parameters using these formulas:
+
+    learningRatePerSample = eta / minibatchSize / (1-mu)
+    momentumAsTimeConstant = -minibatchSize / ln (mu)
+
+# ... continue here
 
 ## Putting it all Together
 
