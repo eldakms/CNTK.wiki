@@ -70,9 +70,9 @@ options:
 | Parameter | Mandatory | Accepted values | Default value | Description |
 |:----------|:---------:|-----------------|---------------|-------------|
 | ```precision``` | No | ```double```, ```float``` | ```float``` | Specifies the floating point precision of the input values |
-| ```frameMode``` | No | Boolean | ```false``` | Whether data should be randomized and returned at the frame or sequence level. When set, input sequence are split into frames. |
-| ```truncated``` | No | Boolean | ```false``` | This enables truncated back-propagation through time (BPTT). |
-| ```truncationLength``` | If ```truncated``` is set | Positive integer | | TODO |
+| ```frameMode``` | No | Boolean | ```false``` | Whether data should be randomized and returned at the frame or sequence level. When set, input sequence are split into frames. If set, ```truncated``` needs to be ```false```. |
+| ```truncated``` | No | Boolean | ```false``` | This enables truncated back-propagation through time (BPTT). If set, ```frameMode``` needs to be ```false```. |
+| ```truncationLength``` | If ```truncated``` is set | Positive integer | | Specifies the truncation length in samples for BPTT. Ignored if ```truncated``` is ```false```. |
 | ```checkData``` | No | Boolean | ```true``` | Whether to filter out sequence of uneven (non-matching) length across all input streams |
 | ```verbosity``` | No | Integer | ```0```| Verbosity level [TODO describes which components this applies to at least] |
 | ```randomize``` | No | ```true```, ```false``` | ```true``` | Specifies whether the input should be randomized |
@@ -113,4 +113,5 @@ type for transform configuration
 * Do deserializers need to understand frame mode?
 * Composite data reader ```checkData``` default different then elsewhere?
 * Randomization window - want non-zero? check is missing...
+* ExperimentalHTKMLFReader: change checkData to default true
 * bug here: Tests/EndToEndTests/Image/AlexNet/AlexNetComposite.cntk:        useLegacy=false [should be useLegacyRandomization or omitted]
