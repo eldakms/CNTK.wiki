@@ -4,57 +4,97 @@
 - [The MNIST Data](#the-mnist-data)
   - [Getting the Data](#getting-the-data)
 - [Some Important CNTK Concepts](#some-important-cntk-concepts)
-  - [CNTK Macros](#cntk-macros)
+  - [CNTK Functions](#cntk-functions)
   - [Model Editing Language](#model-editing-language)
-- [Start Shallow: One Hidden Layer Neural Network](#start-shallow-one-hidden-layer-neural-network)
+- [Starting Shallow: One Hidden Layer Neural Network](#start-shallow-one-hidden-layer-neural-network)
   - [Neural Network vs. Softmax Regression](#neural-network-vs-softmax-regression)
   - [The Network Definition](#the-network-definition)
   - [SGD Parameters](#sgd-parameters)
   - [Putting it all Together](#putting-it-all-together)
-- [Go Deep: Convolutional Neural Networks (CNNs)](#go-deep-convolutional-neural-networks-cnns)
+- [Going Deep: Convolutional Neural Networks (CNNs)](#going-deep-convolutional-neural-networks-cnns)
   - [CNNs: The Ingredients](#cnns-the-ingredients)
   - [The Network Definition](#the-network-definition-1)
   - [Putting it all Together](#putting-it-all-together-1)
-- [Improve Training: CNN with Batch Normalization](#improve-training-cnn-with-batch-normalization)
+- [Improving Training: CNN with Batch Normalization](#improve-training-cnn-with-batch-normalization)
   - [Batch Normalization in a Nutshell](#batch-normalization-in-a-nutshell)
   - [The Network Definition](#the-network-definition-2)
   - [Putting it all Together](#putting-it-all-together-2)
 
 # Introduction
 
-This is the second part of the CNTK tutorial where we will start using CNTK more to its full potential. We will go deep! This tutorial assumes that you have already gone through the [first part](https://github.com/Microsoft/CNTK-Docu-Private/wiki/Tutorial), and thus you are familiar with basic CNTK/ML concepts such as logistic regression and softmax. In the first tutorial we built models to solve simple binary and multi-class classification problems. Though those models achieved good accuracy, they will not perform as well on harder real-world problems. One principal reason is that the decision boundaries between the classes are not always linear. In this tutorial, we will learn to build more complex models, namely, neural networks and convolutional neural networks. We will build an image classification system using the MNIST dataset as our benchmark.
+This is the second part of the CNTK tutorial where we will start using CNTK more to its full potential. We will go deep! This tutorial assumes that you have already gone through the [first part](https://github.com/Microsoft/CNTK-Docu-Private/wiki/Tutorial), and thus you are familiar with basic CNTK/ML concepts such as logistic regression and softmax. In the first tutorial we built models to solve simple binary and multi-class classification problems. Though those models achieved good accuracy, they will not perform as well on harder real-world problems. One principal reason is that the decision boundaries between the classes are not typically linear. In this tutorial, we will learn to build more complex models, namely, neural networks and convolutional neural networks. We will build an image classification system using the MNIST dataset as our benchmark.
 
 # The MNIST Data
 
-MNIST is an image dataset of handwritten digits. It is divided into a training set of 60,000 examples, and a test set of 10,000 examples. This dataset is a subset of the original data from NIST, pre-processed and published by LeCun et al. For more details please refer to [this page](http://yann.lecun.com/exdb/mnist/). The MNIST dataset has become a standard benchmark for machine learning methods because it is real-world data, yet it is simple and requires minimal efforts in pre-processing and formatting. Each instance of the data consists of a 28x28 pixel image representing one digit, with a label between 0 and 9. Here are some examples: 
+MNIST is a popular image dataset of handwritten digits. It is divided into a training set of 60,000 examples, and a test set of 10,000 examples. This dataset is a subset of the original data from NIST, pre-processed and published by LeCun et al. For more details please refer to [this page](http://yann.lecun.com/exdb/mnist/). The MNIST dataset has become a standard benchmark for machine learning methods because it is real-world data, yet it is simple and requires minimal efforts in pre-processing and formatting. Each instance of the data consists of a 28x28 pixel image representing one digit, with a label between 0 and 9. Here are some examples: 
  
 ![MNIST Examples](./Tutorial2/mnist_examples.png)
  
 ## Getting the Data
 
-We have put up a Python script that easily fetches and prepares the data for CNTK consumption. Download it here: [mnist_convert.py](https://github.com/Microsoft/CNTK/blob/master/Examples/Image/MNIST/AdditionalFiles/mnist_convert.py).
+CNTK comes with a Python script that fetches and prepares the MNIST data for CNTK consumption. You find it here: [mnist_convert.py](https://github.com/Microsoft/CNTK/blob/master/Examples/Image/MNIST/AdditionalFiles/mnist_convert.py).
 
 # Some Important CNTK Concepts
 
 Before building the neural networks for written digit image recognition using the MNIST dataset, we will go through two important concepts of CNTK: (1) Macros; and (2) the Model Editing Language (MEL). If you are interested in additional information on any of these topics, please refer to the [CNTK book](http://research.microsoft.com/apps/pubs/?id=226641) for more details.
 
-## CNTK Macros
+## CNTK Functions
 
-Macros cut down on the verbosity of defining networks, increase code re-use, and help to prevent errors. Plus, defining macros in CNTK is easy! They can be defined in-line or as a block. Macros can have parameters, and can be shared across multiple configuration files. The variables and parameters used inside the macros are local to the macro but are accessible externally with dot operators (e.g. `macro.V1`). The return value of a block macro is defined by a local macro variable that has the same name as the macro. If no variable matches, the last variable in the macro will be returned. Other macros can be called from within a macro, but recursion is not supported. Here is an example:
+BrainScript allows user-defined functions. User-defined functions are CNTK's mechanism of creating reusable blocks. Using functions is easy, cuts down on the verbosity of defining networks, increases code re-use, and helps to prevent errors. Using BrainScript's `include` directive, they can be shared across multiple configuration files. Functions are parameterized expressions. A function's value can be of any type understood by BrainScript, including scalars,
 
-```
-# Block macro to define a layer with a sigmoid activation function
-DNNSigmoidLayer(inDim, outDim, x, parmScale) = [
-    W = LearnableParameter(outDim, inDim, init="uniform", initValueScale=parmScale) 
-    b = LearnableParameter(outDim, 1,     init="uniform", initValueScale=parmScale) 
-    t = Times(W, x)
-    z = Plus(t, b)
-    y = Sigmoid(z)
-]
+    MaxOf (a, b) = if a > b then a else b
 
-# In-line macro for a ReLU unit
-RFF(x1, w1, b1) = RectifiedLinear(Plus(Times(w1, x1), b1))
-```
+nodes of the Computational Network,
+
+    # one-liner defining a ReLU unit
+    RFF (x, W, b) = RectifiedLinear (W * x + b)
+
+and records of values,
+
+    RecurrentLSTM (outputDim, x, inputDim) =
+    [
+        # previous values of our outputs h and c below
+        dh = PastValue (h)  // h(t-1) 
+        dc = PastValue (c)  // c(t-1)
+
+        # functions to define parameters. Each invocation comes with its own set of weights.
+        newB() = Parameter (cellDim, 1)         // bias
+        newW() = Parameter (cellDim, inputDim)  // input-to-hiden
+        newH() = Parameter (cellDim, outputDim) // hidden-to-hidden
+        newC() = Parameter (cellDim, 1)         // cell-to-hiddden (elementwise)
+
+        # projections of the LSTM's inputs. Each invocation has its own weights.
+        newPIn() = newW() * x + newH() * dh + newB()
+
+        # gates
+        i = Sigmoid (newPIn() + newC() .* dc)  // input gate(t)
+        f = Sigmoid (newPIn() + newC() .* dc)  // forget-me-not gate(t)
+        o = Sigmoid (newPIn() + newC() .* c)   // output gate(t)
+
+        # gated values
+        bi = i .* Tanh (newPIn())              // input gate applied to tanh of input network
+        bf = f .* dc                           // forget-me-not-gate applied to cell(t-1)
+
+        # function return values
+        c = bi + bf                            // c(t) is sum of both
+        h = o .* Tanh (c)                      // output gate applied to tanh(cell(t))
+        dim = outputDim
+    ]
+
+which in this case is meant to return the LSTM's state variables `h` and `c` as well as the dimension for convenience.
+
+The record syntax can also be used for local variables, by declaring the result inside a record and immediately accessing it:
+
+    # Block macro to define a layer with a sigmoid activation function
+    DNNSigmoidLayer (x, inDim, outDim, parmScale) = [
+        W = Parameter (outDim, inDim, init="uniform", initValueScale=parmScale)
+        b = Parameter (outDim, 1,     init="uniform", initValueScale=parmScale) 
+        y = Sigmoid (W * x + b)
+    ].y
+
+That final `.y` reads out `y` immediately, effectively turning `W` and `b` into local variables that are inaccessible from the outside (albeit captured in the expression for `y`).
+
+Functions can be declared locally inside other functions as seen in `RecurrentLSTM()` above. Functions can be called recursively, which is one way of creating stacks of networks.
 
 ## Model Editing Language
 
@@ -108,7 +148,7 @@ Err=ErrorPrediction(labels, CE.F, tag="eval")
 OutputNodes=(CE.F)
 ```
 
-# Start Shallow: One Hidden Layer Neural Network
+# Starting Shallow: One Hidden Layer Neural Network
 
 Let's get back to the task at hand: classifying images of hand-written digits. To do so, we will build our first neural network with CNTK. Starting simple, our network will only have one hidden layer.
 
@@ -206,7 +246,7 @@ err: ErrorPrediction/Sample = 0.0239    ce: CrossEntropyWithSoftmax/Sample = 0.0
 
 This model has an error of *2.39%*. Not too bad for image recognition! But now let's build an even better model by using  Convolutional Neural Networks...
 
-# Go Deep: Convolutional Neural Networks (CNNs)
+# Going Deep: Convolutional Neural Networks (CNNs)
 
 As we have seen, a simple neural network can achieve impressive results on this task. However, these results are not all that good when compared to what is out there in the literature. But we can do much better if we introduce some concepts from CNN theory. So, let's start by introducing the main concept of CNNs, and then building such a network with CNTK.
 
@@ -383,7 +423,7 @@ With an error of *0.88%*, this model (unsurprisingly) greatly outperforms the pr
 
 Now let's check out a technique that helps us to reduce the training time without significantly compromising the predictive performance of the model. 
 
-# Improve Training: CNN with Batch Normalization
+# Improving Training: CNN with Batch Normalization
 
 In this section we will add to our network a widely used technique called Batch Normalization. It helps to make training much more efficient. We will give a brief introduction before demonstrating how to add it to our CNN.
 
