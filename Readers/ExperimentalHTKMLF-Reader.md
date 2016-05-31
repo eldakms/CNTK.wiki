@@ -33,6 +33,7 @@ The ExperimentalHTKMLFReader has the following configuration parameters:
 * checkData: type: Boolean
 * `labelDim`: type: unsigned integer; the total cardinality of the label set; please prefer to use `dim`
 * `labelMappingFile`: type: file path, the path to a file which lists all the labels seen in the ```mlf``` file, one per line.
+* prefetch, type: Boolean, default: true; whether to use pre-fetching at the minibatch level
 
 ### Configuration Parameters
 
@@ -54,4 +55,5 @@ TODOs
 * SCP files: only archive file format is supported.
 * Writing
 * Unsupported features of the old reader
+* rolling window
 * HTKMLFReaders notes that only symmetric context windows are supported?
