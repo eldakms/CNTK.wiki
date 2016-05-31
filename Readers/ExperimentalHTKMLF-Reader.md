@@ -1,4 +1,3 @@
-
 ExperimentalHTKMLFReader is a data reader that reads files typically associated with speech recognition tasks,
 and specifically with the [Hidden Markov Model Toolkit (HTK)](http://htk.eng.cam.ac.uk/) suite of tools.
 The reader can take as input two types of files, a list of feature files known in HTK parlance as an ```scp```
