@@ -56,3 +56,4 @@ TODOs
 * Unsupported features of the old reader
 * rolling window
 * HTKMLFReaders notes that only symmetric context windows are supported?
+* ExperimentalHTKMLFReader: change checkData to default true [matching composite reader]?

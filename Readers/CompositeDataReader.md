@@ -113,9 +113,4 @@ options:
 * https://github.com/Microsoft/CNTK/blob/master/Tests/UnitTests/ReaderTests/Config/CNTKTextFormatReader/dense.cntk
 
 # TODOs
-* Corpus comment in example - remove for now?
-* Rename this to data deserializer composition and transforms
-* Corpus descriptor not fully implemented yet.
-* Randomization window - want non-zero? check is missing...
-* ExperimentalHTKMLFReader: change checkData to default true
-* bug here: Tests/EndToEndTests/Image/AlexNet/AlexNetComposite.cntk:        useLegacy=false [should be useLegacyRandomization or omitted]
+* Rename this to data deserializer composition and transforms? (CompositeDataReader is implementation detail?)
