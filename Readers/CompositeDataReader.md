@@ -84,13 +84,6 @@ options:
 
 <a name = "footnote1"><sup>1</sup></a> If no `randomizationWindow` is specified, the randomization range is set to be equal to the size of the dataset (i.e., the input is randomized across the whole dataset). `randomizationWindow` is ignored when `randomize` is set to ```false```.
 
-### Mandatory Deserializer Configuration
-
-| Parameter | Mandatory | Accepted values | Default value | Description |
-|:----------|:---------:|-----------------|---------------|-------------|
-| ```module``` | Yes | Reader module name | | Specifies the reader module (DLL / SO) implementing the data deserializer |
-| ```type``` | Yes | Deserializer name | | Specifies a data deserializer exposed by the given reader module |
-
 ### General Deserializer Configuration
 
 | Parameter | Mandatory | Accepted values | Default value | Description |
