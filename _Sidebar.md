@@ -47,7 +47,7 @@
 * [[LM sequence reader]]
 * [[LU sequence reader]]
 * [[Image reader]]
-* [Composite Data Reader](./CompositeDataReader.md)
+* [Composite Data Reader](./CompositeDataReader)
 
 
 **Advanced topics**
