@@ -109,8 +109,6 @@ type for transform configuration
 * Describe which deserializers are exposed through which module.
 * Rename this to data deserializer composition and transforms
 * Corpus descriptor not fully implemented yet.
-* Composite reader changes frame mode default value to false?
-* Do deserializers need to understand frame mode?
 * Composite data reader ```checkData``` default different then elsewhere?
 * Randomization window - want non-zero? check is missing...
 * ExperimentalHTKMLFReader: change checkData to default true
