@@ -199,13 +199,13 @@ You notice:
 
 The specification used in other toolkits and neural-network literature is often this:
 
-    G'(t) = (1-mu) average { g(t-minibatchSize+1) ... g(t) } + mu * G'(t-minibatchSize)
+    G'(t) = average { g(t-minibatchSize+1) ... g(t) } + mu * G'(t-minibatchSize)
     M(t) = M(t-minibatchSize) + eta G'(t)
 
 with
 
-* `G'`: gradient defined in the alternative way as a per-minibatch *average*
-* `mu`: momentum per minibatch, e.g. 0.9, of a *non-unit-gain* IIR filter
+* `G'`: gradient defined in the alternative way as a per-minibatch *average* and without `(1-mu)`
+* `mu`: momentum parameter, e.g. 0.9, of a *non-unit-gain* IIR filter, applied *per minibatch*
 * `eta`: learning rate with minibatch-*average* gradient
 
 Parameters specified in this way can be mapped to CNTK parameters using these formulas:
@@ -213,31 +213,31 @@ Parameters specified in this way can be mapped to CNTK parameters using these fo
     learningRatePerSample = eta / minibatchSize / (1-mu)
     momentumAsTimeConstant = -minibatchSize / ln (mu)
 
-# ... continue here
+You will get close to this by using `learningRatePerMB` and `momentumPerMB`, which are mapped as follows (notice the absence of `/ (1-mu)` for `learningRatePerSample`:
+
+    learningRatePerSample = learningRatePerMB / minibatchSize
+    momentumAsTimeConstant = -momentumPerMB / ln (mu)
 
 ## Putting it all Together
 
 Here are the configuration files you need to run this example:
 - [The main configuration file](https://github.com/Microsoft/CNTK/blob/master/Examples/Image/MNIST/Config/01_OneHidden.cntk)
-- [The network definition](https://github.com/Microsoft/CNTK/blob/master/Examples/Image/MNIST/Config/01_OneHidden.ndl)
-- [The macros](https://github.com/Microsoft/CNTK/blob/master/Examples/Image/MNIST/Config/Macros.ndl)
+- [The network definition](https://github.com/Microsoft/CNTK/blob/master/Examples/Image/MNIST/Config/01_OneHidden.bs)
+- [The macros](https://github.com/Microsoft/CNTK/blob/master/Examples/Image/MNIST/Config/Shared.bs)
 
 Once you have cloned the CNTK repository you will have all the required files. You can then run the example from the Image/MNIST/Data folder using:
 
-`cntk configFile=../Config/01_OneHidden.cntk`
+    cntk  configFile=../Config/01_OneHidden.cntk
 
 or you can run it from any folder and specify the Data folder as the `currentDirectory`, e.g. running from the Image/MNIST folder using:
 
-`cntk configFile=Config/01_OneHidden.cntk currentDirectory=Data`
+    cntk  configFile=Config/01_OneHidden.cntk  currentDirectory=Data
 
 The output folder will be created inside Image/MNIST/, and we get the test results on the console:
 
-```
-Final Results: Minibatch[1-625]: Samples Seen = 10000    
-err: ErrorPrediction/Sample = 0.0239    ce: CrossEntropyWithSoftmax/Sample = 0.076812531
-```
+    Final Results: Minibatch[1-625]: errs = 2.39% * 10000; ce = 0.076812531 * 10000
 
-This model has an error of *2.39%*. Not too bad for image recognition! But now let's build an even better model by using  Convolutional Neural Networks...
+This model has an error of *2.39%*. Not too bad for image recognition! But now let's build an even better model by using Convolutional Neural Networks...
 
 # Going Deep: Convolutional Neural Networks (CNNs)
 
@@ -245,21 +245,23 @@ As we have seen, a simple neural network can achieve impressive results on this 
 
 ## CNNs: The Ingredients
 
-A convolutional neural network is formed by stacking different types of layers in a certain order. Here we describe each of these layers briefly.
+A *convolutional neural network* consists of model layers that apply local filters and are stacked in a certain order. Here we describe each of these layers briefly.
 
 ### Convolutional Layer
 
-A convolutional layer can capture local patterns thanks to the local connectivity of its units. Each layer has a one or more feature map (a.k.a. kernel). A feature map is basically a sliding window over sub-regions of the layer's inputs, where each application of the map results in one output. A feature map is computed by performing a dot product between its parameters and the corresponding inputs. Each feature map is called a depth slice. Here is a simple example of how the feature map is applied.
+A convolutional layer applies a learned local linear filter, e.g. of `[3 x 3]` pixels, to every pixel position in an image. Such filter capture local patterns thanks to the local connectivity of its units. Whereas the input image has a single dimension (gray-scale level), hidden layers maintain their spatial layout but store an entire activation vector for each pixel position, where each dimension of the activation vector has its own filter kernel, or *feature map*. A feature map is basically a sliding window over sub-regions of the layer's inputs, where each application of the map results in one dimension of the output activation vector. A feature map is computed by performing a dot product between its filter parameters and the corresponding input rectangle, which is slid across the entire 2D plane. This linear filter operation is called *convolution*. Each feature map is called a depth slice. Here is a simple example of how the feature map is applied.
 
 ![Conv Layer Example](./Tutorial2/convLayer.PNG)
 
+For example, for a `[28 x 28]` image and a 16 elements-deep feature map, the resulting hidden layer would be a tensor of dimension `[28 x 28 x 16]`. It is common to drop the outer pixels for which the filter would fall outside the image bounds; in that case, the resulting tensor dimensions will be reduced accordingly. 
+
 ### Activation Function Layer
 
-It is the non-linear activation function that is applied to each unit output. It comes after the convolutional layer. One of the most commonly used functions is the Rectified Linear Unit (ReLU), which is simply `max(0, x)`. Its advantage over a sigmoid function is that it does not suffer from the vanishing gradient problem and therefore learning can be more efficient. Note that ReLU gradient at zero is zero.
+A non-linear activation function is then applied to each unit output element of the convolutional layer. One of the most commonly used functions is the *Rectified Linear Unit*, or ReLU, which is simply `max(0, x)`. Its advantage over a sigmoid function is that it does not suffer from the vanishing gradient problem, and therefore learning can be more efficient.
 
 ### MaxPooling Layer
 
-MaxPooling is a layer placed after the activation function. It divides the input into a set of non-overlapping regions, where for each region it outputs the maximum activation value. The advantage of this is two-fold: (1) it reduces the number of parameters and thus helps controlling overfitting; and (2) it selects the salient activation values regardless of their location in the region, which helps training models that are more resilient to things like rotation / translation. Note that MaxPooling operates independently on each depth slice of the input. Here is an example (from Wikipedia) of max pooling with a window size of 2x2.
+MaxPooling is a layer placed after the activation function that aims at reducing dimensionality. It divides the input into a set of non-overlapping regions, where for each region it outputs the maximum activation value (independently for each depth slice). By reducing each region into a single point, the image dimension is reduced. What this achieves is two-fold: (1) it reduces the number of parameters and thus helps controlling overfitting; and (2) it selects the salient activation values regardless of their location in the region, which helps training models that are more resilient to things like rotation / translation. Here is an example (from Wikipedia) of max pooling with a window size of `[2 x 2]` (which would reduce a hidden layer of `[28 x 28 x 16]` to `[14 x 14 x 16]`):
 
 ![Attribution: By Aphex34 (Own work) [CC BY-SA 4.0 (http://creativecommons.org/licenses/by-sa/4.0)], via Wikimedia Commons](./Tutorial2/Max_pooling.png)
 
@@ -269,7 +271,7 @@ Finally, after cascading several convolutional, activation function, and MaxPool
 
 ### Softmax Layer
 
-We know this from the first part of the tutorial. The output is a probability distribution over the possible classes. Below is a chart of a CNN with two alternating convolution / activation and MaxPooling layers, one dense layer, and one softmax layer.
+Finally, the softmax layer for classification. We know the softmax from the first part of the tutorial. The output is a probability distribution over the possible classes. Below is a chart of a CNN with two alternating convolution / activation and MaxPooling layers, one dense layer, and one softmax layer.
 
 ![CNN](./Tutorial2/cnn.png)
 
@@ -277,70 +279,56 @@ We know this from the first part of the tutorial. The output is a probability di
 
 Our CNN will have a bit more of a complex definition than our previous networks. Starting from the features, you will notice that we define each sample as a `28 x 28` matrix rather than a vector. This is because a CNN exploits local correlations in the image, thus, we need to preserve this information. Second, in addition to the layer we saw in the previous network, we define a cascade of convolutional and max pooling layers. We have two of each type. The core layer is `ConvReLULayer` which is defined as a macro in [Macros.ndl](https://github.com/Microsoft/CNTK/blob/master/Examples/Image/MNIST/Config/Macros.ndl). Here is what this macro looks like:
 
-```
-ConvReLULayer(inp, outMap, inWCount, kW, kH, hStride, vStride, wScale, bValue) = [
-    convW = LearnableParameter(outMap, inWCount, init="uniform", initValueScale=wScale)
-    convB = ImageParameter(1, 1, outMap, init="fixedValue", value=bValue, imageLayout=$imageLayout$)
-    conv = Convolution(convW, inp, kW, kH, outMap, hStride, vStride, zeroPadding=false, imageLayout=$imageLayout$)
-    convPlusB = Plus(conv, convB)
-    act = RectifiedLinear(convPlusB)
-]
-```
+    ConvReLULayer (inp, outMap, inWCount, kW, kH, hStride, vStride) = [
+        convW = Parameter (outMap, inWCount, init="uniform", initValueScale=wScale)
+        convB = ImageParameter (1, 1, outMap, init="fixedValue", value=bValue, imageLayout="$imageLayout$")
+        conv = Convolution (convW, inp, kW, kH, outMap, hStride, vStride, zeroPadding=false, imageLayout="$imageLayout$")
+        act = RectifiedLinear (conv + convB)
+    ].act
 
-The `Convolution` node takes the following parameters:
+(where `wScale` and `bValue` are expected to be declared outside).
 
-```
-Convolution(w, image, kernelWidth, kernelHeight, outputChannels, 
+The `Convolution()` built-in function takes the following parameters:
+
+    Convolution (W, image, kernelWidth, kernelHeight, outputChannels, 
 			horizontalSubsample, verticalSubsample, 
-			[zeroPadding=false, maxTempMemSizeInSamples=0, 
-			imageLayout="HWC|cudnn"])
-```
+            # optional parameters:
+			zeroPadding=false, maxTempMemSizeInSamples=0, imageLayout="cudnn" /*or "HWC"*/)
 
-- `w`: convolution weight matrix. It has the dimensions of [outputChannels, kernelWidth * kernelHeight * inputChannels]. If `w`’s dimensions are not specified (i.e., all are zeroes), they will be automatically set by CNTK using a depth-ﬁrst traversing pass.
-- `image`: the input image. 
-- `kernelWidth`: width of the kernel 
-- `kernelHeight`: height of the kernel
-- `outputChannels`: number of output channels 
+- `W`: convolution weight matrix. It has the dimensions of `[outputChannels, kernelWidth * kernelHeight * inputChannels]`. If `W`’s dimensions are not specified (i.e., all are zeroes), they will be automatically set by CNTK using a depth-ﬁrst traversing pass.
+- `image`: the input image, a rank-3 tensor
+- `kernelWidth`: width of the filter kernel 
+- `kernelHeight`: height of the filter kernel
+- `outputChannels`: number of output channels (depth of feature map)
 - `horizontalSubsample`: subsamples (or stride) in the horizontal direction. In most cases this should be set to 1. 
 - `verticalSubsample`: subsamples (or stride) in the vertical direction. In most cases this should be set to 1. 
-- `zeroPadding`: [optional] specify whether the sides of the image should be padded with zeros. Default is false. When it’s true, the convolution window can move out of the image. 
+- `zeroPadding`: [optional] specify whether the sides of the image should be padded with zeros. Default is false. If true, the convolution window can move out of the image, the image is padded with zeroes where it does.
 - `maxTempMemSizeInSamples`: [optional] maximum amount of memory (in samples) that should be reserved to do matrix packing. Default is 0 which means the same as the input samples. 
-- `imageLayout`: [optional] the storage format of each image. By default it’s `HWC`, which means each image is stored as [channel, width, height] in column major. If you use cuDNN to speed up training, you should set it to `cudnn`, which means each image is stored as [width, height, channel].
+- `imageLayout`: [optional] the storage format of each image. By default this is `cudnn`, which means each image is stored as `[width x height x channel]`. The alternative, `HWC`, means each image is stored as `[channel x width x height]` in column major, and is used for legacy applications, and may also perform faster when run on the CPU.
 
-`MaxPooling` is a CNTK node type which takes the following parameters:
+`MaxPooling()` is a CNTK built-in function which takes the following parameters:
 
-```
-MaxPooling(m, windowWidth, windowHeight, stepW, stepH, imageLayout="HWC|cudnn")
-```
+    MaxPooling (image, windowWidth, windowHeight, stepW, stepH, imageLayout="cudnn" /* or "HWC"*/)
 
-- `m`: input matrix
+- `image`: input matrix (rank-3 tensor)
 - `windowWidth`: width of the pooling window
 - `windowHeight`: height of the pooling window
 - `stepW`: step (or stride) used in the width direction
 - `stepH`: step (or stride) used in the height direction
-- `imageLayout`: [optional] the storage format of each image. By default it’s `HWC`, which means each image is stored as [channel, width, height] in column major. If you use cuDNN to speed up training, you should set it to `cudnn`, which means each image is stored as [width, height, channel].
+- `imageLayout`: [optional] the storage format of each image, see `Convolution()` above.
 
 Finally, here is the full definition of our CNN that will learn to classify images of hand-written digits:
 
-```
-# macros to include
-load = ndlMnistMacros
+    wScale = 10 ; bValue = 1 # in Shared.bs
 
-# the actual NDL that defines the network
-run = DNN
-
-ndlMnistMacros = [
     imageW = 28
     imageH = 28
     labelDim = 10
 
-    features = ImageInput(imageW, imageH, 1, imageLayout=$imageLayout$)
-    featScale = Constant(0.00390625)
-    featScaled = Scale(featScale, features)
-    labels = InputValue(labelDim)
-]
+    features = ImageInput (imageW, imageH, 1, imageLayout="$imageLayout$")
+    featScaled = Constant(1/256) .* features)
+    labels = InputValue (labelDim)
 
-DNN=[
     # conv1
     kW1 = 5
     kH1 = 5
@@ -348,15 +336,15 @@ DNN=[
     hStride1 = 1
     vStride1 = 1
     # weight[cMap1, kW1 * kH1 * inputChannels]
-    # ConvReLULayer is defined in Macros.ndl
-    conv1_act = ConvReLULayer(featScaled, cMap1, 25, kW1, kH1, hStride1, vStride1, 10, 1)
+    # ConvReLULayer is defined in Shared.bs
+    conv1_act = ConvReLULayer (featScaled, cMap1, 25, kW1, kH1, hStride1, vStride1)
 
     # pool1
     pool1W = 2
     pool1H = 2
     pool1hStride = 2
     pool1vStride = 2
-    pool1 = MaxPooling(conv1_act, pool1W, pool1H, pool1hStride, pool1vStride, imageLayout=$imageLayout$)
+    pool1 = MaxPooling (conv1_act, pool1W, pool1H, pool1hStride, pool1vStride, imageLayout="$imageLayout$")
 
     # conv2
     kW2 = 5
@@ -365,50 +353,45 @@ DNN=[
     hStride2 = 1
     vStride2 = 1
     # weight[cMap2, kW2 * kH2 * cMap1]
-    # ConvReLULayer is defined in Macros.ndl
-    conv2_act = ConvReLULayer(pool1, cMap2, 400, kW2, kH2, hStride2, vStride2, 10, 1)
+    # ConvReLULayer is defined in Shared.bs
+    conv2_act = ConvReLULayer (pool1, cMap2, 400, kW2, kH2, hStride2, vStride2, 10, 1)
 
     # pool2
     pool2W = 2
     pool2H = 2
     pool2hStride = 2
     pool2vStride = 2
-    pool2 = MaxPooling(conv2_act, pool2W, pool2H, pool2hStride, pool2vStride, imageLayout=$imageLayout$)
+    pool2 = MaxPooling (conv2_act, pool2W, pool2H, pool2hStride, pool2vStride, imageLayout="$imageLayout$")
 
     h1Dim = 128
     # DNNSigmoidLayer and DNNLayer are defined in Macros.ndl
-    h1 = DNNSigmoidLayer(512, h1Dim, pool2, 1)
-    ol = DNNLayer(h1Dim, labelDim, h1, 1)
+    h1 = DNNSigmoidLayer (512, h1Dim, pool2, 1)
+    ol = DNNLayer (h1Dim, labelDim, h1, 1)
     
-    ce = CrossEntropyWithSoftmax(labels, ol)
-    err = ErrorPrediction(labels, ol)
+    ce = CrossEntropyWithSoftmax (labels, ol)
+    errs = ErrorPrediction (labels, ol)
 
-    # Special Nodes
-    FeatureNodes = (features)
-    LabelNodes = (labels)
-    CriterionNodes = (ce)
-    EvalNodes = (err)
-    OutputNodes = (ol)
-]
-```
+    # Special nodes
+    featureNodes    = (features)
+    labelNodes      = (labels)
+    criterionNodes  = (ce)
+    evaluationNodes = (errs)
+    outputNodes     = (ol)
 
 ## Putting it all Together
 
 Here are the configuration files you will need to run this example:
 - [The main configuration file](https://github.com/Microsoft/CNTK/blob/master/Examples/Image/MNIST/Config/02_Convolution.cntk)
-- [The network definition](https://github.com/Microsoft/CNTK/blob/master/Examples/Image/MNIST/Config/02_Convolution.ndl)
-- [The macros](https://github.com/Microsoft/CNTK/blob/master/Examples/Image/MNIST/Config/Macros.ndl)
+- [The network definition](https://github.com/Microsoft/CNTK/blob/master/Examples/Image/MNIST/Config/02_Convolution.bs)
+- [The macros](https://github.com/Microsoft/CNTK/blob/master/Examples/Image/MNIST/Config/Shared.bs)
 
 Similar to the previous example, it runs using the following command:
 
-`cntk configFile=../Config/02_Convolution.cntk`
+    cntk  configFile=../Config/02_Convolution.cntk
 
 The output folder will be created inside `Image/MNIST/`, and we get the test results on the console:
 
-```
-Final Results: Minibatch[1-625]: Samples Seen = 10000
-err: ErrorPrediction/Sample = 0.0088    ce: CrossEntropyWithSoftmax/Sample = 0.029200574
-```
+    Final Results: Minibatch[1-625]: errs = 0.88% * 10000 ; ce = 0.029200574 * 10000
 
 With an error of *0.88%*, this model (unsurprisingly) greatly outperforms the previous one. It took only 2-3 minutes and 15 epochs to train on a single GPU. It is worth mentioning that with a GPU the results can vary slightly from run to run due to some non-deterministic CUDA functions.​ Let us compare the loss per epoch for the three models, softmax regression, one hidden layer network and CNN. As expected, loss for the CNN drops at a faster rate and reaches lower level than the loss of the other two models.
 
@@ -422,39 +405,25 @@ In this section we will add to our network a widely used technique called Batch 
 
 ## Batch Normalization in a Nutshell
 
-One problem with training deep neural networks is that the distribution of each layer's inputs changes during training because the parameters of the previous layers change. This causes the training to slow down. One common technique to address the problem is called Batch Normalization (BN). BN consists of normalizing layer inputs and performing the normalization for each training mini-batch. BN makes it possible to use much higher learning rates and allows us to be less careful about initialization. For more details, please refer to the paper [here](http://arxiv.org/pdf/1502.03167v3.pdf), and to the following page:[BatchNormalization](https://github.com/Microsoft/CNTK/wiki/BatchNormalization)
+One problem with training deep neural networks is that the distribution of each layer's inputs changes during training because the parameters of the previous layers change. This causes the training to slow down, as upper layers constantly have to adapt themselves to the changed ranges. One common technique to address the problem is called Batch Normalization (BN). BN consists of normalizing layer inputs w.r.t. their zero-mean/unit-variance, and to do so for each training minibatch. BN makes it possible to use much higher learning rates and allows us to be less careful about initialization. For more details, please refer to the paper [here](http://arxiv.org/pdf/1502.03167v3.pdf), and to the following page:[BatchNormalization](https://github.com/Microsoft/CNTK/wiki/BatchNormalization)
 
-Disclaimer: Batch Normalization is currently only supported on GPU.
+Disclaimer: Training with Batch Normalization is currently only supported on GPU (but models can be evaluated using the CPU).
 
 ## The Network Definition
 
 We start from the CNN we just built and add a batch normalization node to each layer's macro. Also, we change the sigmoid layer to a ReLU layer as it gives a slight bump to the model's accuracy.
 
-```
-# macros to include
-load = ndlMnistMacros
-
-# the actual NDL that defines the network
-run = DNN
-
-ndlMnistMacros = [
     imageW = 28
     imageH = 28
     labelDim = 10
 
-    features = ImageInput(imageW, imageH, 1, imageLayout=$imageLayout$)
-    featScale = Constant(0.00390625)
-    featScaled = Scale(featScale, features)
-    labels = InputValue(labelDim)
+    features = ImageInput (imageW, imageH, 1, imageLayout="$imageLayout$")
+    featScaled = Constant(1/256) .* features)
+    labels = InputValue (labelDim)
 
     scValue = 1
     expAvg = 1
-    
-    convWScale = 10
-    convBValue = 0
-]
 
-DNN = [
     # conv1
     kW1 = 5
     kH1 = 5
@@ -463,14 +432,14 @@ DNN = [
     vStride1 = 1
     # weight[cMap1, kW1 * kH1 * inputChannels]
     # ConvBNReLULayer is defined in Macros.ndl
-    conv1 = ConvBNReLULayer(featScaled, cMap1, 25, kW1, kH1, hStride1, vStride1, convWScale, convBValue, scValue, expAvg)
+    conv1 = ConvBNReLULayer (featScaled, cMap1, 25, kW1, kH1, hStride1, vStride1, scValue, expAvg)
 
     # pool1
     pool1W = 2
     pool1H = 2
     pool1hStride = 2
     pool1vStride = 2
-    pool1 = MaxPooling(conv1, pool1W, pool1H, pool1hStride, pool1vStride, imageLayout=$imageLayout$)
+    pool1 = MaxPooling (conv1, pool1W, pool1H, pool1hStride, pool1vStride, imageLayout="$imageLayout$")
 
     # conv2
     kW2 = 5
@@ -479,50 +448,43 @@ DNN = [
     hStride2 = 1
     vStride2 = 1
     # weight[cMap2, kW2 * kH2 * cMap1]
-    conv2 = ConvBNReLULayer(pool1, cMap2, 400, kW2, kH2, hStride2, vStride2, convWScale, convBValue, scValue, expAvg)
+    conv2 = ConvBNReLULayer (pool1, cMap2, 400, kW2, kH2, hStride2, vStride2, scValue, expAvg)
 
     # pool2
     pool2W = 2
     pool2H = 2
     pool2hStride = 2
     pool2vStride = 2
-    pool2 = MaxPooling(conv2, pool2W, pool2H, pool2hStride, pool2vStride, imageLayout=$imageLayout$)
+    pool2 = MaxPooling (conv2, pool2W, pool2H, pool2hStride, pool2vStride, imageLayout="$imageLayout$")
 
     h1Dim = 128
-    fcWScale = 1
-    fcBValue = 0
     # DnnBNReLULayer is defined in Macros.ndl
-    h1 = DnnBNReLULayer(1568, h1Dim, pool2, fcWScale, fcBValue, scValue, expAvg)
-    ol = DNNLayer(h1Dim, labelDim, h1, 1)
+    h1 = DnnBNReLULayer (1568, h1Dim, pool2, scValue, expAvg)
+    ol = DNNLayer (h1Dim, labelDim, h1, 1)
     
-    ce = CrossEntropyWithSoftmax(labels, ol)
-    err = ErrorPrediction(labels, ol)
+    ce = CrossEntropyWithSoftmax (labels, ol)
+    errs = ErrorPrediction (labels, ol)
     
     # Special Nodes
-    FeatureNodes = (features)
-    LabelNodes = (labels)
-    CriterionNodes = (ce)
-    EvalNodes = (err)
-    OutputNodes = (ol)
-]
-```
+    featureNodes    = (features)
+    labelNodes      = (labels)
+    criterionNodes  = (ce)
+    evaluationNodes = (errs)
+    outputNodes     = (ol)
 
 ## Putting it all Together
 
 Here are the configuration files you need to run this example:
 - [The main configuration file](https://github.com/Microsoft/CNTK/blob/master/Examples/Image/MNIST/Config/03_ConvBatchNorm.cntk)
-- [The network definition](https://github.com/Microsoft/CNTK/blob/master/Examples/Image/MNIST/Config/03_ConvBatchNorm.ndl)
-- [The macros](https://github.com/Microsoft/CNTK/blob/master/Examples/Image/MNIST/Config/Macros.ndl)
+- [The network definition](https://github.com/Microsoft/CNTK/blob/master/Examples/Image/MNIST/Config/03_ConvBatchNorm.bs)
+- [The macros](https://github.com/Microsoft/CNTK/blob/master/Examples/Image/MNIST/Config/Shared.bs)
 
 Similar to the previous example, it runs using the following command:
 
-`cntk configFile=../Config/03_ConvBatchNorm.cntk`
+    cntk  configFile=../Config/03_ConvBatchNorm.cntk
 
 The output folder will be created inside `Image/MNIST/`, and we get the test results on the console:
 
-```
-Final Results: Minibatch[1-313]: Samples Seen = 10000    
-err: ErrorPrediction/Sample = 0.0096    ce: CrossEntropyWithSoftmax/Sample = 0.029642786
-```
+    Final Results: Minibatch[1-313]: errs = 0.96% * 10000; ce = 0.029642786 * 10000
 
 With Batch Normalization the network achieves a tiny *0.96%* error rate after training for just 2 epochs (and less than 30 seconds)!
