@@ -104,12 +104,9 @@ type for transform configuration
 * https://github.com/Microsoft/CNTK/blob/master/Tests/UnitTests/ReaderTests/Config/CNTKTextFormatReader/dense.cntk
 
 # TODOs
-* Corpus
-* Corpus comment in example
-* Describe which deserializers are exposed through which module.
+* Corpus comment in example - remove for now?
 * Rename this to data deserializer composition and transforms
 * Corpus descriptor not fully implemented yet.
-* Composite data reader ```checkData``` default different then elsewhere?
 * Randomization window - want non-zero? check is missing...
 * ExperimentalHTKMLFReader: change checkData to default true
 * bug here: Tests/EndToEndTests/Image/AlexNet/AlexNetComposite.cntk:        useLegacy=false [should be useLegacyRandomization or omitted]
