@@ -11,7 +11,7 @@ In addition there are other tasks that CNTK supports such as **edit** existing m
 
 In the following we use the CNTK configuration and results from the MNIST example, in particular the configuration '01_OneHidden.cntk' (see [Image/MNIST](https://github.com/Microsoft/CNTK/blob/master/Examples/Image/MNIST/README.md) and [01_OneHidden.cntk](https://github.com/Microsoft/CNTK/blob/master/Examples/Image/MNIST/Config/01_OneHidden.cntk) for full details).
 
-To train a model using CNTK you need to provide a configuration file as the first argument when calling the CNTK executable in a specific syntax, e.g. `cntk configFile=01_OneHidden.cntk` in our example. Please see [[Config file overview]] for more details on config files. The following snippet provides an overview of the config file contents that are relevant for training.
+To train a model using CNTK you need to provide a configuration file as the first argument when calling the CNTK executable in a specific syntax, e.g. `cntk  configFile=01_OneHidden.cntk` in our example. Please see [[Config file overview]] for more details on config files. The following snippet provides an overview of the config file contents that are relevant for training.
 
     modelDir = "$OutputDir$/Models"
     deviceId = 0
@@ -24,7 +24,7 @@ To train a model using CNTK you need to provide a configuration file as the firs
  
         # network definition   
         BrainScriptNetworkBuilder = (new ComputationNetwork
-            networkDescription = "$ConfigDir$/01_OneHidden.ndl"
+            include "$ConfigDir$/01_OneHidden.bs"
         )
  
         # learner configuration       
@@ -42,12 +42,13 @@ To train a model using CNTK you need to provide a configuration file as the firs
 
 The above code snippet defines a command called `MNISTtrain` with `action = "train"`. Other supported actions are for example `test` or `write`. The `deviceId` parameter specifies whether to use CPU or GPU. When set to `"auto"`, CNTK will pick the best available device. Set it to `-1` to use the CPU or to a value >=0 to use a specific GPU. The `modelPath` defines where to store the intermediate and final trained models. In this example it uses the `ModelDir` variable defined at the beginning of the configuration file.
 
-The three main configuration blocks for training define the network itself and the parameters for the training algorithm and the data reader. 
+The three main configuration blocks for training define the network itself and the parameters for the training algorithm and the data reader.
+
 * Network builder - here you define the topology and the details of the network such as the size and number of layers and the type of nodes. You can use the [[Simple Network Builder]] for standard models or the [[BrainScript Network Builder]] for custom ones. Please refer to the corresponding Wiki pages for details.
 * SGD - this block lets you parameterize the training algorithm (stochastic gradient descent). Configurable options include momentum, adaptive learning rate, adaptive minibatch size, parallel training. See [[SGD block]] for more details.
 * reader - the reader block defines which reader to use and where the corresponding input files are. CNTK provides several data readers for different formats and tasks (see [[Reader block]]).
 
-Finally, the line `command = "MNISTtrain"` specifies which of the defined tasks to execute. To execute several tasks consecutively, e.g. training and evaluation, simply add more tasks to the command separated by a colon: `command = "MNISTtrain:MNISTtest"`.
+Finally, the line `command = MNISTtrain` specifies which of the defined tasks to execute. To execute several tasks consecutively, e.g. training and evaluation, simply add more tasks to the command separated by a colon: `command = "MNISTtrain:MNISTtest"`.
 
 ## Evaluating a trained model
 
@@ -64,11 +65,10 @@ To evaluate a trained model's accuracy, you use the `eval` or `test` command (se
         ]    
     ]
 
-The `MNISTtest` block uses `action = "test"`. For the `test` action you need to define a model that should be used for testing using the `modelPath` parameter. In this example the `modelPath` is not defined inside the `MNISTtest` block but on the top level (see training part above) and is used by both the `train` and `test` actions. Inside the `reader` block you specify the data file that should be used for testing, `Test-28x28.txt` in the example. Finally, you have to set `command = MNISTtest` and run `cntk configFile=01_OneHidden.cntk` to execute the testing. The result on the command line is: 
+The `MNISTtest` block uses `action = "test"`. For the `test` action you need to define a model that should be used for testing using the `modelPath` parameter. In this example the `modelPath` is not defined inside the `MNISTtest` block but on the top level (see training part above) and is used by both the `train` and `test` actions. Inside the `reader` block you specify the data file that should be used for testing, `Test-28x28.txt` in the example. Finally, you have to set `command = MNISTtest` and run `cntk  configFile=01_OneHidden.cntk` to execute the testing. The result on the command line is: 
 
-    Final Results: Minibatch[1-625]: err = 0.0239 * 10000    ce = 0.076812531 * 10000    Perplexity = 1.0798396
+    Final Results: Minibatch[1-625]: errs = 2.39% * 10000; ce = 0.076812531 * 10000; Perplexity = 1.0798396
     COMPLETED!
-
 
 ## Using a trained model in your own code
 
@@ -98,9 +98,7 @@ The following example shows how to use the trained MNIST `01_OneHidden` model to
     }
     ...
 
-(Note: If this example fails with an exception `Cannot move externally owned matrices to the preferred device.` then please specify `deviceId=-1` in the config file.)
-
-TODO/REVIEW: Verify this comment. Is this still needed? Shouldn't we then also say that this restricts you to the CPU?
+(Note: If this example fails with an exception `Cannot move externally owned matrices to the preferred device.` then please specify `deviceId=-1` in the config file, which restricts evaluation to the CPU.)
 
 **Next steps**
 * [[Examples]]
