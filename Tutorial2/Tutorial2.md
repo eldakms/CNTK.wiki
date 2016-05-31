@@ -5,7 +5,7 @@
   - [Getting the Data](#getting-the-data)
 - [Some Important CNTK Concepts](#some-important-cntk-concepts)
   - [CNTK Functions](#cntk-functions)
-  - [Model Editing Language](#model-editing-language)
+  - [Model Editing](#model-editing)
 - [Starting Shallow: One Hidden Layer Neural Network](#start-shallow-one-hidden-layer-neural-network)
   - [Neural Network vs. Softmax Regression](#neural-network-vs-softmax-regression)
   - [The Network Definition](#the-network-definition)
@@ -96,57 +96,24 @@ That final `.y` reads out `y` immediately, effectively turning `W` and `b` into 
 
 Functions can be declared locally inside other functions as seen in `RecurrentLSTM()` above. Functions can be called recursively, which is one way of creating stacks of networks.
 
-## Model Editing Language
+## Model Editing
 
-The model editing language (MEL) of CNTK provides a means to modify both the structure and the model parameters of an existing trained network using a set of provided commands. It provides a number of functions to modify the network and can use the network description language (NDL) to define new elements. MEL allows users to, for example, train a network with one configuration and later use it as part of another network designed for another purpose. To use MEL, you need to use the `edit` command in the configuration file (we will elaborate on that later on). Below is an MEL script that loads an existing network, normalizes the input, and then saves the new model.
+Model editing refers to modifying the structure or the model parameters of an existing trained network. One form is to load a network and create a new network referencing nodes of the old network. This can be done on the fly in all operations that operate on networks.
 
-```
-# Load a trained model
-model1 = LoadModel("c:\models\mymodel.dnn", format=cntk) 
+The following example shows how add an evaluation node to a network that counts the top-5 error (a common metric in image processing). We do not want to include this top-5 evaluation during training since it is quite costly.
 
-# Set it as the default model
-SetDefaultModel(model1)
+    Test = [
+        ...
+        BrainScriptNetworkBuilder = (new ComputationNetwork [
+            network = BS.Network.Load ("$decodeModelPath$")
+            errs = Pass (network.errs)   # Pass() creates a new top-level name, so that it shows as "errs"
+            top5errs = ErrorPrediction (network.labels, network.z, Constant (5))
+            evaluationNodes = (errs : top5errs)
+        ])
+        ...
+    ]
 
-# Create an additional hidden layer 
-Copy(L3.*, L4.*, copy="all")
-
-# Hook up the  new layer 
-SetInputValue(L4.*.T, 1, L3.RL) # Layer 3 output to Layer 4 input 
-SetInputValue(CE.*.T, 1, L4.RL) # Layer 4 output to Top layer input
-
-# Add mean variance normalization using in-line NDL 
-meanVal = Mean(features)
-invstdVal = InvStdDev(features) 
-inputVal = PerDimMeanVarNormalization(features,meanVal, invstdVal)
-
-# Make the features input now take the normalized input 
-SetInputValue(L1.BFF.FF.T, 1, inputVal)
-
-# Save the model 
-SaveModel("c:\models\mymodel4HiddenWithMeanVarNorm.cn")
-```
-This MEL script is using a network that was deﬁned originally by the NDL script.
-
-```
-# constants defined 
-# Sample, Hidden, and Label dimensions 
-SDim=784 
-HDim=256 
-LDim=10
-
-features=InputValue(SDim, tag="feature") 
-labels=InputValue(LDim, tag="label")
-
-# Layer operations 
-L1 = RBFF(features, HDim, SDim) 
-L2 = RBFF(L1, HDim, HDim) 
-L3 = RBFF(L2, HDim, HDim) 
-CE = SMBFF(L3, LDim, HDim, labels, tag="criterion") 
-Err=ErrorPrediction(labels, CE.F, tag="eval")
-
-# rootNodes defined here 
-OutputNodes=(CE.F)
-```
+Other model-editing operations include adding new layers for discriminative pre-training and freezing parameters.
 
 # Starting Shallow: One Hidden Layer Neural Network
 
