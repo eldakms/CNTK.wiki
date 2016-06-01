@@ -2,9 +2,9 @@
 
 CNTK currently supports three parallel SGD algorithms: 
 
-1.  [_ModelAveragingSGD_](#21-modelaveragingsgd) 
-2.  [_DataParallelSGD_](#22-dataparallelsgd)
-3.  [_BlockMomentumSGD_](#23-blockmomentumsgd)
+1.  [_DataParallelSGD_](#22-dataparallelsgd)
+2.  [_BlockMomentumSGD_](#23-blockmomentumsgd)
+3.  [_ModelAveragingSGD_](#21-modelaveragingsgd) 
 
 ##### Notes on SGD Algorithm implementations location and licensing.
 
@@ -13,13 +13,13 @@ As explained in the [corresponding Wiki section](./Enabling-1bit-SGD) the comple
 * [CNTK License](https://github.com/Microsoft/CNTK/blob/master/LICENSE.md)
 * [CNTK 1bit-SGD License](https://cntk1bitsgd.codeplex.com/license)
 
-The second license is specific for the 1-bit Stochastic Gradient Descent (1bit-SGD) component and is more restrictive, than the main CNTK license.
+The second license is specific for the 1-bit Stochastic Gradient Descent (1bit-SGD) and Block-Momentum components and is more restrictive than the main CNTK license.
 
-*DataParallelSGD* may be used **with or without** 1bit-SGD. When *DataParallelSGD* is used **without** 1bit-SGD it is licensed under the [main CNTK License](https://github.com/Microsoft/CNTK/blob/master/LICENSE.md). When it is used **with** 1bit-SGD it is licensed under the [CNTK 1bit-SGD License](https://cntk1bitsgd.codeplex.com/license).
+*Data-Parallel SGD* may be used **with or without** 1bit-SGD. When *Data-Parallel SGD* is used **without** 1bit-SGD, it is licensed under the [main CNTK License](https://github.com/Microsoft/CNTK/blob/master/LICENSE.md). When it is used **with** 1bit-SGD, it is licensed under the [CNTK 1bit-SGD License](https://cntk1bitsgd.codeplex.com/license).
 
-*BlockMomentumSGD* is **always** licensed under the [CNTK 1bit-SGD License](https://cntk1bitsgd.codeplex.com/license) irrespective of the usage scenario. Note, that to obtain the source code implementation for this algorithm, you need to follow the [instructions for enabling 1bit-SGD](./Enabling-1bit-SGD) even if you do not plan to use 1bit-SGD itself.
+*Block-Momentum SGD* is **always** licensed under the [CNTK 1bit-SGD License](https://cntk1bitsgd.codeplex.com/license) irrespective of the usage scenario. Note, that to obtain the source code implementation for this algorithm, you need to follow the [instructions for enabling 1bit-SGD](./Enabling-1bit-SGD) even if you do not plan to use 1bit-SGD itself.
 
-*ModelAveragingSGD* implementation is stored with the main CNTK code and is licensed under the [main CNTK License](https://github.com/Microsoft/CNTK/blob/master/LICENSE.md).
+*Model-Averaging SGD*'s implementation is stored with the main CNTK code and is licensed under the [main CNTK License](https://github.com/Microsoft/CNTK/blob/master/LICENSE.md).
 
 # 2. Configuring Parallel Training in CNTK
 
@@ -89,13 +89,15 @@ For maximum effeciency, the technique should be combined with *automatic minibat
             DataParallelSGD = [
                 gradientBits = 1
             ]
-            parallelizationStartEpoch = 2  # "warm start": don't use 1-bit SGD for first epoch
+            parallelizationStartEpoch = 2  # warm start: don't use 1-bit SGD for first epoch
             AutoAdjust = [
-                autoAdjustMinibatch = true       # enable automatic growing of minibatch sizes
+                autoAdjustMinibatch = true       # enable automatic growing of minibatch size
                 minibatchSizeTuningFrequency = 3 # try to enlarge after this many epochs
             ]
         ]
     ]
+
+Note that Data-Parallel SGD can also be used without 1-bit quantization. However, in typical scenarios, especially scenarios in which each model parameter is applied only once like for a feed-forward DNN, this will not be efficient due to high communication-bandwidth needs. 
 
 Section 2.2.3 below shows results of 1-bit SGD on a speech task, comparing with the Block-Momentum SGD method which is described next. Both methods have no or nearly no loss of accuracy at near-linear speed-up.
 

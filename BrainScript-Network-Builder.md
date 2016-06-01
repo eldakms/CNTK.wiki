@@ -4,7 +4,7 @@ Custom networks are described in CNTK's custom network description language "Bra
         include "yourNetwork.bs"
     )
 
-where `yourNetwork.bs` contains the network described using NDL. In the above form, `yourNetwork.bs` is searched for first in the same directory as the config file, and if not found, in the directory of the CNTK executable. Both absolute and relative pathnames are accepted here. E.g., `bs/yourNetwork.bs` means a file located in a directory `bs` next to your config file (or alternatively in the CNTK executable directory). A special directory name `...` (as in `.../yourNetwork.bs`) always refers to the directory of the config file.
+where `yourNetwork.bs` contains the network described using NDL. In the above form, `yourNetwork.bs` is searched for first in the same directory as the config file, and if not found, in the directory of the CNTK executable. Both absolute and relative pathnames are accepted here. E.g., `bs/yourNetwork.bs` means a file located in a directory `bs` next to your config file (or alternatively in the CNTK executable directory).
 
 Alternatively, you can define your network inline, inside the config file. This can simplify configuration if you don't plan to share the same brain script across multiple configurations. Use this form:
 

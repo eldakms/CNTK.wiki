@@ -3,25 +3,31 @@ In CNTK, custom networks are described using the CNTK network description langua
 
 BrainScript provides a simple way to define a network in a code-like fashion, using expressions, variables, primitive and self-defined functions, nested blocks, and other well understood concepts. It looks similar to a scripting language in syntax.
 
-We start with an BrainScript example below. See further network-description Wiki pages for more details.
+See further network-description Wiki pages for more details.
 
 ## General BrainScript Syntax
 BrainScript uses a simple syntax that is aimed at allowing to express neural networks in a way that looks like math formulas.
 
-The fundamental syntactical unit is the assignment, which assigns expressions to variables/record members.
+The fundamental syntactical unit is the assignment, which assigns expressions to variables/record members. For example:
 
-Although an assignment is typically written on a single line, expressions can span multiple lines. To put multiple assignments on a single line, however, you must be separated by a semicolon.
+    h = Sigmoid (W * v + b)
+
+Although an assignment is typically written on a single line, expressions can span multiple lines. To put multiple assignments on a single line, however, you must be separated by a semicolon. For example:
+
+    SDim = 28*28 ; HDim = 256 ; LDim = 10    # feature, hidden, and label dimension
 
 Other than requiring a semicolon between assignments in absence of a line break, BrainScript is not white-space sensitive.
 
-An `include "PATH"` directive may be used at any place to insert the content of a file at the point of the statement. Here, `PATH` can be an absolute or a relative relative path (with or without subdirectories). If it is a relative path, the following locations are searched in order: current working directory; directory(s) containing outer including files if any; directory(s) containing the config file(s); and lastly the directory containing the CNTK executable. All built-in BrainScript functions are included this way from a file called `CNTK.core.bs` which is located next to the CNTK executable.
-
 BrainScript understands line-end comments using both Python style `#` and C++-style `//`. Inline comments use C syntax (`/* this is a comment*/`), but unlike C, these may not span multiple lines.
 
-For BrainScript embedded in CNTK config files (as opposed to BrainScript read from a separate file through an `include` directive), due to an interaction with the config parser, there is the (somewhat strange) additional restriction that any parentheses, curly braces, or brackets must be balanced inside C/C++ style comments and string literals. Smileys only in `#`-style comments.
+For BrainScript embedded in CNTK config files (as opposed to BrainScript read from a separate file through an `include` directive), due to an interaction with the config parser, there is the (somewhat strange) additional restriction that any parentheses, curly braces, or brackets must be balanced inside C/C++ style comments and string literals. Hence, no smileys in C/C++-style comments!
+
+An `include "PATH"` directive may be used at any place to insert the content of a file at the point of the statement. Here, `PATH` can be an absolute or a relative relative path (with or without subdirectories). If it is a relative path, the following locations are searched in order: current working directory; directory(s) containing outer including files if any; directory(s) containing the config file(s); and lastly the directory containing the CNTK executable. All built-in BrainScript functions are included this way from a file called `CNTK.core.bs` which is located next to the CNTK executable.
+
+Enough preliminaries... Let us start with an BrainScript example!
 
 ## Example Network Definition
-Below is a simple Neural Network that consist of two layers. Subsequently, we will explain concepts along this example.
+The following example shows the network description of a simple Neural Network with one hidden layer and one classification layer. We will explain concepts along this example.
 
     SDim = 28*28 # feature dimension
     HDim = 256   # hidden dimension
@@ -41,84 +47,84 @@ Below is a simple Neural Network that consist of two layers. Subsequently, we wi
     errs = ErrorPrediction         (labels, z, tag='evaluation')
 
 ## Expressions
-[BrainScript expressions](./BS-Expressions) are written math-like in a syntax like to popular languages. The simplest expressions are literals, e.g. numbers and strings. A math-like expression is `W1 * r + b`, where `*` refers to a scalar, matrix, or tensor product depending on the type of the variables. Another example of an expression is a function invocation, e.g. `RectifiedLinear (.)`.
+[BrainScript expressions](./BS-Expressions) are written math-like in a syntax similar to popular programming languages. The simplest expressions are literals, e.g. numbers and strings. A math-like example is `W1 * r + b`, where `*` refers to a scalar, matrix, or tensor product depending on the type of the variables. Another common kind of expression is the function invocation, e.g. `RectifiedLinear (.)`.
 
-BrainScript is a dynamically-typed language. An important expression type is the record, defined using the `[ ]` syntax, whose elements are accessed by the dot syntax. For example `r = [ x = 13 ; y = 42 ]` and `r.x`. In addition to the usual operators, BrainScript has conditional expressions (`if c then t else f`), array expressions, and simple lambdas. Lastly, to interface with the CNTK C+++ code, BrainScript can directly instantiate a limited set of C++ objects, predominantly the ComputationNode that computational networks are composed of. For more details, see [[Expressions]].
+BrainScript is a dynamically-typed language. An important expression type is the *record*, defined using the `[ ]` syntax, and accessed through the dot syntax. For example, `r = [ x = 13 ; y = 42 ]` assigns a record with two members to `r`, where the first member can be accessed as `r.x`.
 
-BrainScript expressions are evaluated upon first use. But since the primary purpose of BrainScript is to describe the network, the value of an expression is often a node in a computation graph for deferred computation (as in `W1 * r + b`). Only BrainScript expressions of scalars (e.g. `28*28`) are 'computed' at the time the BrainScript is parsed. Expressions that are never used (e.g. due to a condition) are never evaluated.
+In addition to the usual math operators, BrainScript has a conditional expression (`if c then t else f`), an array expression, and simple lambdas. Lastly, to interface with the CNTK C+++ code, BrainScript can directly instantiate a limited set of predefined C++ objects, predominantly the `ComputationNode` that computational networks are composed of. For more details, see [Expressions](./BS-Expressions).
+
+BrainScript expressions are evaluated upon first use. The primary purpose of BrainScript is to describe the network, so the value of an expression is often not a final value, but rather a node in a computation graph for deferred computation (as in `W1 * r + b`). Only BrainScript expressions of scalars (e.g. `28*28`) are 'computed' at the time the BrainScript is parsed. Expressions that are never used (e.g. due to a condition) are never evaluated.
 
 Note: The now deprecated `NDLNetworkBuilder` version only supported function-invocation syntax; e.g., one would have to write `Plus (Times (W1, r), b1)`.
 
 ### Variables
-Variables can hold the value of any BrainScript expression (number, string, record, array, lambda, CNTK C++ object), and are substituted when used in an expression. Variables are immutable, i.e. assigned only once. The network definition above starts from:
-```
-SDim = 28*28  
-HDim = 256  
-LDim = 10  
-```
-Here the *variables* are set to scalar numeric values that are used as parameters in subsequent expressions. These values are the dimensions of the data samples, hidden layers, and labels used in training. This particular setup is for the [MNIST dataset](http://yann.lecun.com/exdb/mnist/), which is a collection of 28x28-pixel images. Each image is a handwritten digit (0-9), so there are 10 possible labels that can be applied to each image. The hidden activation dimension `HDim` is a user choice.
+Variables can hold the value of any BrainScript expression (number, string, record, array, lambda, CNTK C++ object), and are substituted when used in an expression. Variables are immutable, i.e. assigned only once. For example, the network definition above begins with:
+
+    SDim = 28*28  
+    HDim = 256
+    LDim = 10
+
+Here the *variables* are set to scalar numeric values that are used as parameters in subsequent expressions. These values are the dimensions of the data samples, hidden layers, and labels used in training. This particular example setup is for the [MNIST dataset](http://yann.lecun.com/exdb/mnist/), which is a collection of `[28 x 28]`-pixel images. Each image is a handwritten digit (0-9), so there are 10 possible labels that can be applied to each image. The hidden activation dimension `HDim` is a user choice.
 
 Variables are always record members (the outer BrainScript block is a record); record members behave the same as variables.
 
 ## Defining the Network
 A network is primarily described by formulae of how the network's outputs are computed from the inputs. In addition, the user must declare the *network inputs*, *model parameters*, and the network's *outputs*.
 
-#### Model parameters
-*Model parameters* are matrices, bias vectors, or any other tensor that constitute the learned model upon completion of training. The model-parameter tensors are used in transforming the input sample data into the desired output, and are updated by the learning process. The example network above contains the following matrix parameters:
-```
-W0 = Parameter (HDim, SDim)
-b0 = Parameter (HDim, 1)  
-```
-In this case, `W0` is the weight matrix and `b0` is the bias vector. The `Parameter()` primitive instantiates a matrix, and has two dimension parameters. A vector can be declared as a matrix with 1 column. Alternatively, parameter tensors of arbitrary-rank are instantiated using `ParameterTensor()`.
-
-By default, Parameters are initialized with uniform random numbers, but other options exist (see [Functions](./BS-Functions.md)).
-
 #### Inputs
 *Inputs* into the network are defined by the sample data and the labels associated with the samples:
-```
-features = Input (SDim, tag='feature')
-labels   = Input (LDim, tag='label')
-```
-The `features` input will have the dimensions of the sample data, and the `labels` input will have the dimensions of the labels. The `tag` declares these two variables to be of a special type that receives input from outside the network, from the reader. The variable names are expected to match corresponding entries in the reader definition.    
 
-#### Computation (Network Formula)
+    features = Input (SDim, tag='feature')
+    labels   = Input (LDim, tag='label')
+
+In this example, the `features` input will have the dimensions of the sample data, and the `labels` input will have the dimensions of the labels. The `tag` declares these two variables to be of a special type that receives input from outside the network, from the reader. The variable names are expected to match corresponding entries in the reader definition.    
+
+#### Model Parameters
+*Model parameters* are matrices, bias vectors, or any other tensor that constitute the learned model upon completion of training. The model-parameter tensors are used in transforming the input sample data into the desired output, and are updated by the learning process. The example network above contains the following matrix parameters:
+
+    W0 = Parameter (HDim, SDim)
+    b0 = Parameter (HDim, 1)  
+
+In this case, `W0` is the weight matrix and `b0` is the bias vector. The `Parameter()` primitive instantiates a matrix, and has two dimension parameters. A vector can be declared as a matrix with 1 column. Alternatively, parameter tensors of arbitrary-rank are instantiated using `ParameterTensor()`.
+
+By default, Parameters are initialized with uniform random numbers, but other options exist (see [Function Reference](./Full-Function-reference)).
+
+#### Computation (The Network Formula)
 The *Computation* portion describes the actual network formulas. Our example uses matrix product and addition, and the 'primitive' (built-in) function for the energy function `RectifiedLinear()`:
-```
-r = RectifiedLinear (W0 * features + b0)
-z = W1 * r + b1 
-```
-Another example of an energy function is `Sigmoid()`, see [[NDL Functions]].
+
+    r = RectifiedLinear (W0 * features + b0)
+    z = W1 * r + b1 
+
+Another example of an energy function is `Sigmoid()`, see [Function Reference](./Full-Function-reference).
 
 #### Network Outputs
-The *Outputs* of the network normally include a probability (such as the posterior probability of a class given its input; note that the unnormalized log posterior 'z' can often be used for classification directly). Outputs also include the criteria for supervised learning and error counting.
+The *Outputs* of the network normally include a probability (such as the posterior probability of a class given its input; note that the unnormalized log posterior `z` can often be used for classification directly). Outputs also include the criteria for supervised learning and error counting.
 
 The example network uses category labels, which are represented as one-hot vectors. For the MNIST example these will appear as an array of 10 floating point values, all of which are zero except for the proper label category which is *1.0*.
 
-```
-ce = CrossEntropyWithSoftmax (labels, z)
-```
+    ce = CrossEntropyWithSoftmax (labels, z)
 
 Classification tasks like ours commonly use the `SoftMax()` function to obtain the probabilities for each label. The error between the actual and the probability is then computed using `CrossEntropy()`. In CNTK these two actions can be combined in one function for efficiency. `CrossEntropyWithSoftmax()` function takes the input, computes the `SoftMax()` function, calculates the error from the actual value using cross-entropy, and that error signal is used to update the parameters in the network via back propagation. Hence, in the example above, `P` is not used during training; but will be needed for using the network (in many cases, `z` is sufficient for classification; in that case, `z` itself should be tagged as an `output`).
 
 CNTK uses *Stochastic Gradient Descent (SGD)* as the learning algorithm. SGD needs to compute the gradient of the objective function with respect to all model parameters. However, CNTK does not require users to specify those gradients. Rather, each built-in function in CNTK also has a derivative counterpart function, and the system automatically performs the back propagation update of the network parameters. This is not visible to the user.
 
 In addition to the training criterion, predicted error rates are often computed during the training phase to validate improvement of the system as the training is going further. This is handled in CNTK using the following function:
-```
-errs = ErrorPrediction (labels, z)
-```
+
+    errs = ErrorPrediction (labels, z)
+
 The probabilities produced by the network are compared to the actual label and the error rate is computed. This is generally displayed by the system. Though this is useful, it is not mandatory to use `ErrorPrediction`.
 
 #### Special Nodes
 Special nodes have additional "magic" semantics understood by the system. These are denoted by the optional `tag` parameter, in our example `features` and `labels` for inputs, `output` for the probability, and `criterion` and `evaluation` for our criteria.
 
 An alternative to the `tag` syntax is to define the following 5 variables, which allow multiple nodes of each type. The values are arrays, the values should be separated by a colon. For example,
-```
-featureNodes = (features)
-labelNodes = (labels)
-criteriaNodes = (ce)
-evalNodes = (errs)
-outputNodes = (z:P)
-```
+
+    featureNodes    = (features)
+    labelNodes      = (labels)
+    criteriaNodes   = (ce)
+    evaluationNodes = (errs)
+    outputNodes     = (z:P)
+
 would declare both `z` and `P` as outputs.
 
 (Note: The deprecated `NDLNetworkBuilder` required the array elements to be separated by commas instead.)

@@ -1,21 +1,23 @@
 To run CNTK you use a command line similar to `cntk configFile=yourExp.cntk` where yourExp.cntk is a CNTK configuration file, which typically contains several command blocks. A command block is a top level block of the configuration. Each command block must specify what action to be carried out with related information. To illustrate configuration and command blocks, we use a simple example below (taken from the [MNIST example](Examples)).
 
-    RootDir = ".."
-    
-    ConfigDir = "$RootDir$/Config"
-    DataDir = "$RootDir$/Data"
-    OutputDir = "$RootDir$/Output"
-    ModelDir = "$OutputDir$/Models"
-    
-    command = "mnistTrain"
-    
+    rootDir = ".."   # often, this is overwritten on the command line
+
+    configDir = "$rootDir$/Config"
+    dataDir   = "$rootDir$/Data"
+    outputDir = "$rootDir$/Output"
+    modelDir  = "$outputDir$/Models"
+
+    command = mnistTrain
+
     mnistTrain = [
         action = "train"
-    
-        NDLNetworkBuilder = [
-            networkDescription = "$ConfigDir$/01_OneHidden.ndl"
-        ]
-    
+
+        # network definition
+        BrainScriptNetworkBuilder = (new ComputationNetwork
+            include "$ConfigDir$/01_OneHidden.bs"
+        )
+
+        # SGD learner configuration
         SGD = [
             modelPath = "$ModelDir$/01_OneHidden_Model.dnn"
             epochSize = 60000
@@ -23,7 +25,8 @@ To run CNTK you use a command line similar to `cntk configFile=yourExp.cntk` whe
             learningRatesPerMB = 0.1
             maxEpochs = 30
         ]
-    
+
+        # reader configuration    
         reader = [
             readerType = "UCIFastReader"
             file = "$DataDir$/mnist_train.txt"
@@ -44,13 +47,13 @@ In this example, you can notice that all configuration values are specified as a
 
 The top-level configuration parameter `command` determines what command blocks are to be executed and in what order they are executed if more than one command block is specified. In this example, the `mnistTrain` command block will be executed. This command block specifies the action to execute, which is `train` in this case. There are often three parameter blocks associated with the train action: a network builder block, which specifies how to build a network from scratch and how to load a model from an existing model file, a learner block, which specifies what training algorithm to use, and a reader block, which specifies where and how to load features and labels. 
 
-In this specific example, the NDL (network definition language) network builder indicated by the [NDLNetworkBuilder](NDL Network Builder) block is used to define the network, the stochastic gradient descent learning algorithm as indicated
-by the [[SGD block]] is used to train the model, and the [UCIFastReader](UCI Fast Reader) is used to load the features and labels from files in UCI format. Note that readers are implemented as separate DLLs, and the name of the reader is also the name of the DLL file that will be loaded to read data.
+In this specific example, the network builder indicated by the [BrainScriptNetworkBuilder](BrainScript Network Builder) block is used to define the network; the stochastic gradient descent learning algorithm as indicated
+by the [[SGD block]] is used to train the model; and the [UCIFastReader](UCI Fast Reader) is used to load the features and labels from files in UCI format. Note that readers are implemented as separate DLLs, and the name of the reader is also the name of the DLL file that will be loaded to read data.
 
 The most frequently used configuration blocks are:
 * Network Builders
   * [SimpleNetworkBuilder](Simple Network Builder) - creates one of the predefined networks with limited customization.
-  * [NDLNetworkBuilder](NDL Network Builder) - creates a network defined using the network description language ([NDL](NDL Basic concepts)). It provides full flexibility in designing your own network operations and structure.
+  * [BrainScriptNetworkBuilder](BrainScript Network Builder) - creates a network defined using CNTK's network description language ([BrainScript](BS Basic concepts)). It provides full flexibility in designing your own network operations and structure.
 * Learners
   * [SGD](SGD block) - uses the stochastic gradient descent algorithm to train the model. It is the desired trainer for most applications.
 * Data Readers

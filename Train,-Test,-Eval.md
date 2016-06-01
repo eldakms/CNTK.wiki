@@ -6,9 +6,9 @@ This command asks CNTK to train a model. An example for a `train` command sectio
 
 * `SGD` – the SGD training setup. For details see [[SGD block]].
 
-* `NDLNetworkBuilder` – the NDL network builder configuration block. For details see [[NDL Network Builder]].
+* `BrainScriptNetworkBuilder` – the BrainScript configuration block. For details see [[BrainScript Network Builder]].
 
-* `simpleNetworkBuilder` – the simple network builder configuration block. For details see [[Simple Network Builder]].
+* `SimpleNetworkBuilder` – the simple network builder configuration block. For details see [[Simple Network Builder]].
 
 * `cvReader` – (optional) the reader configuration block for cross-validation data.
 
@@ -23,6 +23,8 @@ These commands evaluate/test a model for accuracy, usually with a test dataset. 
 * `reader` – the reader configuration block to read the test data. For details see [[Reader block]].
 
 * `modelPath` – the path to the model to be evaluated.
+
+* `BrainScriptNetworkBuilder` – if this is given, the model is not just read from `modelPath` but instead constructed from this configuration. This is used to modify models on the fly for evaluation.
 
 * `minibatchSize` – the minibatch size to use when reading and processing the dataset.
 
@@ -40,7 +42,7 @@ The following example is taken form the [Simple2d example](Examples). In that ex
         # Parameter values for the reader
         reader = [
             readerType = "UCIFastReader"
-            file = "$DataDir$/SimpleDataTest.txt"
+            file = "$dataDir$/SimpleDataTest.txt"
             randomize = "none"
             features = [
                 dim = 2
@@ -50,7 +52,7 @@ The following example is taken form the [Simple2d example](Examples). In that ex
                 start = 2
                 dim = 1
                 labelDim = 2
-                labelMappingFile = "$DataDir$/SimpleMapping.txt"
+                labelMappingFile = "$dataDir$/SimpleMapping.txt"
             ]
         ]
     ]

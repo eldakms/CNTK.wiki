@@ -1,7 +1,8 @@
 # BrainScript expressions
 This section describes BrainScript expressions in more detail.
 
-Every brain script is an expression consisting of expressions assigned to record member variables. This includes the outermost level of a network description which is an implied record expression. BrainScript has the following kinds of expressions:
+Every brain script is an expression, which in turn consists of expressions assigned to record member variables. The outermost level of a network description is an implied record expression. BrainScript has the following kinds of expressions:
+
 * literals like numbers and strings
 * math-like infix and unary operations like `a + b`
 * a ternary conditional expression
@@ -17,23 +18,23 @@ Before describing the individual kinds of expression, first some basic concepts.
 ### Immediate vs. Deferred Computation
 BrainScript knows two kinds of values: *immediate* and *deferred*. Immediate values are computed during the processing of BrainScript, while deferred values are objects that represent nodes in the computation network. The computation network describes the actual computation performed by the CNTK execution engine during training and use of the model.
 
-Immediate values in BrainScript are meant to parameterize the computation. They typically denote tensor dimensions, the number of network layers, a pathname to load a model from, etc. Since BrainScript variables are immutable, immediate values are always constants.
+Immediate values in BrainScript are meant to parameterize the computation. They denote tensor dimensions, the number of network layers, a pathname to load a model from, etc. Since BrainScript variables are immutable, immediate values are always constants.
 
-Deferred values arise from the primary purpose of brain scripts: to describe the computation network. The computation network can be seen as a function that is passed to the training or inference routine, which then executes the network function via the CNTK execution engine. Hence, the result of many BrainScript expressions is a computation node in a computation network, rather than an actual value. From the viewpoint of BrainScript, a deferred value is a C++ object that represents a network node, and for example taking the sum of two network nodes creates a new network node that represents the summation operation, which takes the two nodes as inputs.
+Deferred values arise from the primary purpose of brain scripts: to describe the computation network. The computation network can be seen as a function that is passed to the training or inference routine, which then executes the network function via the CNTK execution engine. Hence, the result of many BrainScript expressions is a computation node in a computation network, rather than an actual value. From the viewpoint of BrainScript, a deferred value is a C++ object of type `ComputationNode` that represents a network node. For example, taking the sum of two network nodes creates a new network node that represents the summation operation which takes the two nodes as inputs.
 
 ### Scalars vs. Matrices vs. Tensors
 All values in the computation network are numeric *n*-dimensional arrays which we call *tensors*, and *n* denotes the *tensor rank*. Tensor dimensions are explicitly specified for inputs and model parameters; and automatically inferred by operators.
 
-*Matrices* are defined as tensors of rank 2. Column vectors are tensors of rank 1, while row vectors are rank 2. The matrix product is a common operation in neural networks.
+The most common data type for computation, *matrices*, are just tensors of rank 2. Column vectors are tensors of rank 1, while row vectors are rank 2. The matrix product is a common operation in neural networks.
 
-Tensors are always deferred values, that is, objects in the deferred computation graph. Any operation that involves a matrix or tensor becomes part of the computation graph that is evaluated during training and inference; tensor *dimensions*, however, are inferred/checked upfront at BS processing time.
+Tensors are always deferred values, that is, objects in the deferred computation graph. Any operation that involves a matrix or tensor becomes part of the computation graph and is evaluated during training and inference. Tensor *dimensions*, however, are inferred/checked upfront at BS processing time.
 
-Scalars may be either immediate or deferred values. Scalars that parameterize the computation network itself, such as tensor dimensions, must be immediate, i.e. computable at the time of processing the BrainScript. Deferred scalars are rank-1 tensors of dimension `[1]` that are part of the network itself, including learnable scalar parameters such as self-stabilizers, and constants as in `Log (1 + Exp(x))`.
+Scalars may be either immediate or deferred values. Scalars that parameterize the computation network itself, such as tensor dimensions, must be immediate, i.e. computable at the time of processing the BrainScript. Deferred scalars are rank-1 tensors of dimension `[1]`. They are part of the network itself, including learnable scalar parameters such as self-stabilizers, and constants as in `Log (Constant (1) + Exp(x))`.
 
 ### Dynamic Typing
 BrainScript is a dynamically-typed language with an extremely simple type system. Types are checked during processing of BrainScript when a value is used.
 
-Immediate values are numbers, Booleans, strings, records, arrays, functions/lambdas, or CNTK C++ objects. Their types are checked at time of use (for example, the `COND` argument to the `if` statement is verified to be a `Boolean`, and an array element access requires the object to be an array).
+Immediate values are of type number, Boolean, string, record, array, function/lambda, or one of CNTK's predefined C++ classes. Their types are checked at time of use (for example, the `COND` argument to the `if` statement is verified to be a `Boolean`, and an array element access requires the object to be an array).
 
 All deferred values are tensors. Tensor dimensions are part of their type, which are checked or inferred during processing of BrainScript.
 
@@ -206,7 +207,7 @@ All built-in functions are really `new` expressions that construct objects of th
 ```
 
 ### Expression Evaluation Semantics
-BrainScript expressions are evaluated upon first use. But since the primary purpose of BrainScript is to describe the network, the value of an expression is often a node in a computation graph for deferred computation. For example, from the BrainScript angle, `W1 * r + b1` in the example above 'evaluates' to a `ComputationNode` object rather than a numerical value; whereas actual numerical values get computed by the graph execution engine. Only BrainScript expressions of scalars (e.g. `28*28`) are 'computed' at the time the BrainScript is parsed. Expressions that are never used (e.g. due to a condition) are never evaluated (nor checked for type errors).
+BrainScript expressions are evaluated upon first use. Since the primary purpose of BrainScript is to describe the network, the value of an expression is often a node in a computation graph for deferred computation. For example, from the BrainScript angle, `W1 * r + b1` in the example above 'evaluates' to a `ComputationNode` object rather than a numerical value; whereas the actual numerical values involved will get computed by the graph execution engine. Only BrainScript expressions of scalars (e.g. `28*28`) are 'computed' at the time the BrainScript is parsed. Expressions that are never used (e.g. due to a condition) are never evaluated (nor checked for type errors).
 
 ### Expression Patterns
 Below are some common patterns used with BrainScript.
