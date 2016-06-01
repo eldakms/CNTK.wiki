@@ -58,6 +58,7 @@
 * [[Top-level commands]]
 * [[Plot command]]
 * [[ConvertDBN command]]
+
 **Licenses**
 * [CNTK License](../blob/master/LICENSE.md)
 * [CNTK 1bit-SGD License](https://cntk1bitsgd.codeplex.com/license)
