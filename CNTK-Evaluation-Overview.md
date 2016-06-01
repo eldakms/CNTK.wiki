@@ -1,7 +1,9 @@
-** This page is work in progress**
+****This page is work in progress****
+
 This page presents an overview of model evaluation using CNTK.
 
-What is model evaluation
+What is model evaluation?
+
 Evaluating a model using CNTK.exe
 - CPU/GPU capability
 - Eval Command (config file)
