@@ -46,14 +46,15 @@
 * [[LU sequence reader]]
 * [[Image reader]]
 
+**Evaluating CNTK Models**
+* [C# Evaluation Interface](./Managed-Evaluation-Interface)
+* [Evaluating Hidden Layers](./CNTK-Evaluate-Hidden-Layers)
+
 **Advanced topics**
 * [[Command line parsing rules]]
 * [[Top-level commands]]
 * [[Plot command]]
 * [[ConvertDBN command]]
-* [C# Evaluation Interface](./Managed-Evaluation-Interface)
-* [Evaluating Hidden Layers](./CNTK-Evaluate-Hidden-Layers)
-
 **Licenses**
 * [CNTK License](../blob/master/LICENSE.md)
 * [CNTK 1bit-SGD License](https://cntk1bitsgd.codeplex.com/license)
