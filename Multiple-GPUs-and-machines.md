@@ -21,7 +21,6 @@ The second license is specific for the 1-bit Stochastic Gradient Descent (1bit-S
 
 *ModelAveragingSGD* implementation is stored with the main CNTK code and is licensed under the [main CNTK License](https://github.com/Microsoft/CNTK/blob/master/LICENSE.md).
 
-
 # 2. Configuring Parallel Training in CNTK
 
 To enable parallel training in CNTK, it is first necessary to turn on the following switch in
@@ -64,16 +63,52 @@ The name of the sub-block should equal to `parallelizationMethod`. (mandatory)
     
 
 
-##  2.1 Data-Parallel SGD
-[coming soon ... ]
+##  2.1 Data-Parallel Training with 1-bit SGD
 
+CNTK implements the 1-bit SGD technique [1]. This technique allows to distribute each minibatch over `K` workers. The resulting partial gradients are then exchanged and aggregated after each minibatch. "1 bit" refers to a technique developed at Microsoft for reducing the amount of data that is exchanged for each gradient value to a single bit.
 
-##  2.2 Block-Momentum SGD
+### 2.1.1 The "1-bit SGD" Algorithm 
 
-*Block-Momentum SGD* is the implementation of the BMUF (blockwise model update and filtering) algorithm, a.k.a. Block Momentum [3].
+Directly exchanging partial gradients after each minibatch requires prohibitive communication bandwidth.
+To address this, 1-bit SGD aggressively quantizes each gradient value... to a single bit (!) per value. Practically, this means that large gradient values are clipped, while small values are artificially inflated.
+Amazingly, this does not harm convergence if, and only if, a *trick* is used.
+
+The trick is that for each minibatch, the algorithm compares the quantized gradients (that are exchanged between workers) with the original gradient values (that were supposed to be exchanged). The difference between the two (the *quantization error*) is computed and remembered as the *residual*. This residual is then added to the *next* minibatch.
+
+As a consequence, despite the aggressive quantization, each gradient value is eventually exchanged with full accuracy; just at a delay. Experiments show that, as long as this model is combined with a warm start (a seed model trained on a small subset of the training data without parallelization), this technique has shown to lead to no or very small loss of accuracy, while allowing a speed-up not too far from linear (the limiting factor being that GPUs become inefficient when computing on too small sub-batches).
+
+For maximum effeciency, the technique should be combined with *automatic minibatch scaling*, where every now and then, the trainer tries to increase the minibatch size. Evaluating on a small subset of the upcoming epoch of data, the trainer will select the largest minibatch size that does not harm convergence. Here, it comes in handy that CNTK specifies the learning rate and momentum hyperparameters in a minibatch-size agnostic way.
+
+### 2.1.2 Using 1-bit SGD
+
+1-bit SGD itself has no parameter other than enabling it and after which epoch it should commence. In addition, automatic minibatch-scaling should be enabled. These are configured by adding the following parameters to the SGD block:
+
+    SGD = [
+        ...
+        ParallelTrain = [ 
+            DataParallelSGD = [
+                gradientBits = 1
+            ]
+            parallelizationStartEpoch = 2  # "warm start": don't use 1-bit SGD for first epoch
+            AutoAdjust = [
+                autoAdjustMinibatch = true       # enable automatic growing of minibatch sizes
+                minibatchSizeTuningFrequency = 3 # try to enlarge after this many epochs
+            ]
+        ]
+    ]
+
+Section 2.2.3 below shows results of 1-bit SGD on a speech task, comparing with the Block-Momentum SGD method which is described next. Both methods have no or nearly no loss of accuracy at near-linear speed-up.
+
+## 2.2 Block-Momentum SGD
+
+*Block-Momentum SGD* is the implementation of the "blockwise model update and filtering", or BMUF, algorithm, short *Block Momentum* [2].
+
+### 2.2.1 The Block-Momentum SGD Algorithm
 The following figure summarizes the procedure in the Block-Momentum algorithm.
 
 ![bm](figures/bm.jpg)
+
+### 2.2.2 Configuring Block-Momentum SGD
 
 To use Block-Momentum SGD, it is required to have a sub-block named
 `BlockMomentumSGD` in the `SGD` block with the following options: 
@@ -87,7 +122,7 @@ To use Block-Momentum SGD, it is required to have a sub-block named
     the smoothed gradient used in local SGD will be set as 0. 
     The default value of this variable is true. 
 
-3.  `useNesterovMomentum`. This means the Nesterov-style momentum update is applied on the block level. See [3] for more details. The default value of this variable is true. 
+3.  `useNesterovMomentum`. This means the Nesterov-style momentum update is applied on the block level. See [2] for more details. The default value of this variable is true. 
 
 The block momentum and block learning rate are usually automatically set
 according to the number of workers used, i.e., 
@@ -103,9 +138,11 @@ using the following options:
 -   `blockMomentumAsTimeConstant` specifies the time constant of the low-pass filter 
 in block-level model update. It is calculated as:
 
+    ```
     blockMomentumAsTimeConstant = -syncPeriod / log(block_momentum)
     # or inversely 
-    block_momentum= exp(-syncPeriod/blockMomentumAsTimeConstant)
+    block_momentum = exp(-syncPeriod/blockMomentumAsTimeConstant)
+    ```
 
 -  `blockLearningRate` specifies the block learning rate. 
 
@@ -125,7 +162,7 @@ Following is an example of Block-Momentum SGD configuration section:
         ]
     ]
 
-### 2.2.1 Using BlockMomentumSGD
+### 2.2.3 Using Block-Momentum SGD
 
 #### 1. Re-tuning learning parameters
 
@@ -136,7 +173,7 @@ number of workers. This can be achieved by adjusting `minibatchSize` or
 
 - There is no need to adjust the learning rate (unlike Model-Averaging SGD, see below).  
 
-- BlockMomentumSGD converges better if a warm start is used.
+- Block-Momentum SGD converges better if a warm start is used.
 
 #### 2. ASR experiments
 
@@ -180,7 +217,7 @@ The approximation stems from the following facts: (1) Block Momentum is often se
 ##  2.3 Model-Averaging SGD
 
 *Model-Averaging SGD* is an implementation of the model averaging algorithm
-detailed in [1,2] without the use of natural gradient. The idea here is to let
+detailed in [3,4] without the use of natural gradient. The idea here is to let
 each worker processes a subset of data, but averaging the model parameters
 from each worker after a specified period. 
 
@@ -210,7 +247,7 @@ randomization, such as RNNs, some readers require to instead increase
 
 - `learningRatesPerSample`. Our experience indicates that to get similar
 convergence as the standard SGD, it is necessary to increase the
-`learningRatesPerSample` by `n` times. An explanation can be found in [3].
+`learningRatesPerSample` by `n` times. An explanation can be found in [2].
 Since the learning rate is increased, an extra care is needed to make sure the
 training does not diverge--and this is in fact the main caveat of Model-Averaging SGD.
 You can use the `AutoAdjust` settings to
@@ -239,38 +276,42 @@ The following is an example of `ModelAveragingSGD` configuration section:
         ]
     ]
 
-# 3. Using Parallel Training in CNTK
+# 3. Running Parallel Training with CNTK
 
-Parallelization in CNTK is implemented based MPI. Given a configuration
-that has parallel training enabled, the following command can be used
-to start an MPI process (this specific example is for the Microsoft HPC Pack 2012):
+Parallelization in CNTK is implemented with MPI. Given any of the parallel-training configurations above,
+the following command can be used
+to start a parallel MPI job (this specific example is for the Microsoft HPC Pack 2012):
 
--   Parallel training on the same machine: 
+- Parallel training on the same machine: 
     
     ```
     mpiexec  -np %num_worker%  %cntk%  configFile=%config%
     ```
 
--   Parallel training across multiple computing nodes: 
+- Parallel training across multiple computing nodes: 
     
     ```
-    mpiexec --hosts %num_nodes% %name_of_node1% %num_workers_on_node1% ... %cntk% configuration=%config 
+    mpiexec  --hosts %num_nodes% %name_of_node1% %num_workers_on_node1%  ...  %cntk%  configuration=%config
     ```
 
-    For Microsoft HPC, you may need to start SMPD on all the computing nodes. More details can be
-    found from
-    [here](https://technet.microsoft.com/en-us/library/cc947675.aspx)
+where `%cntk%` should refer to the path of the CNTK executable (`%x%` is the Windows shell's way of substituting environment variables, the equivalent of `$x` in the common Linux shells).
+
+When using Microsoft HPC, you may need to start SMPD on all the computing nodes. More details can be found from
+[here](https://technet.microsoft.com/en-us/library/cc947675.aspx).
+For Linux-based MPI installations, consult the documentation of your MPI version.
 
 #  References 
 
-1.  M. Zinkevich, M. Weimer, L. Li, and A. J. Smola, "*Parallelized
-stochastic gradient descent,*" in Proceedings of Advances in NIPS, 2010, pp. 2595–2603.
+[1] F. Seide, Hao Fu, Jasha Droppo, Gang Li, and Dong Yu, "*1-bit stochastic gradient descent and its application to data-parallel distributed training of speech DNNs*," in Proceedings of Interspeech, 2014.
 
-2. D. Povey, X. Zhang, and S. Khudanpur, "*Parallel training
+[2] K. Chen and Q. Huo, "*Scalable training of deep learning
+machines by incremental block training with intra-block
+parallel optimization and blockwise model-update filtering*,"
+in Proceedings of ICASSP, 2016.
+
+[3]  M. Zinkevich, M. Weimer, L. Li, and A. J. Smola, "*Parallelized
+stochastic gradient descent*," in Proceedings of Advances in NIPS, 2010, pp. 2595–2603.
+
+[4] D. Povey, X. Zhang, and S. Khudanpur, "*Parallel training
 of DNNs with natural gradient and parameter averaging*," in Proceedings of the
 International Conference on Learning Representations, 2014. 
-
-3. K. Chen and Q. Huo, "*Scalable training of deep learning
-machines by incremental block training with intra-block
-parallel optimization and blockwise model-update filtering,*"
-in Proceedings of ICASSP, 2016.
