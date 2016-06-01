@@ -73,7 +73,7 @@ Strings are concatenated with `+`. Example: `LoadModel (dir + "/model.dnn")`.
 #### Comparison Operators
 The six comparison operators are `<`, `==`, `>`, and their negations `>=`, `!=`, `<=`. They can be applied to all immediate values as expected; their result is a Boolean.
 
-Comparison operators can also be applied to tensors. In that case
+To apply comparison operators to tensors, one must use built-in functions instead.
 
 #### Unary `-`, `!`
 These denote negation and logical negation, respectively. `!` can currently only be used for scalars.
