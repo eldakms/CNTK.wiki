@@ -1,5 +1,6 @@
 * [What's new](./News)
 * [Frequently Asked Questions (FAQ)](./CNTK-FAQ)
+* [Common Pitfalls](./CNTK-Pitfalls)
 
 **Getting started**
 * [[Home]]
