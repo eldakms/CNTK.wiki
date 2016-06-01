@@ -12,7 +12,7 @@ Today CNTK supports the following algorithms:
 About August 2016 we plan to release CNTK as a library with the Reinforcement Learning pipelines enabled.
 
 #### CNTK config language (NDL) is great, but I want more freedom in creating my network, creating new nodes, or streaming in my unique data format.  Will CNTK support lower level programming, (via Python or other languages)?
-About August 2016 we paln to release the new CNTK APIs supporting both Python and C++ bindings, so you will be able to configure your networks, create new nodes, as well as pro grammatically feed the data from your own Python or C++ programs.
+Around August 2016 we plan to release the new CNTK APIs supporting both Python, C++, and .Net (C#) bindings, so you will be able to configure your networks, create new nodes, as well as programmatically feed the data from your own Python, C++, and .Net programs.
 
 #### Is CNTK only optimized for Speech Recognition Training?
 No. CNTK is used in production for the Speech Recognition as well as Image and Text training.
