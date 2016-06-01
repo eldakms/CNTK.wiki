@@ -7,19 +7,19 @@
 command=Train:Output:dumpNodeInfo:Test
 
 #required...
-modelPath="Models/MC.dnn"	# where to write the model to
-deviceId=-1					# CPU
+modelPath="Models/MC.dnn"   # where to write the model to
+deviceId=-1                 # CPU
 dimension=2                 # input data dimensions
 labelDimension=3
 
 # training config
 Train=[
-	action="train"
-	
-	NDLNetworkBuilder=[
-	
+    action="train"
+    
+    NDLNetworkBuilder=[
+    
     run=ndlLR
-	
+    
     ndlLR=[
       # sample and label dimensions
       SDim=$dimension$
@@ -47,81 +47,77 @@ Train=[
       OutputNodes=(z)
     ]
   ]
-	
-	SGD = [	
-		epochSize=0		                    # =0 means size of the training set
-		minibatchSize=25
-		learningRatesPerMB=0.1	            # learning rates per MB
-		maxEpochs=50
-	]
-	
-	# parameter values for the reader
-	reader = [
-	
-		readerType = "UCIFastReader"
-		file = "Train-3Classes.txt"
-		miniBatchMode = "partial"		
-		verbosity = 1
-		
-		features=[			
-			start = 0
-			dim = $dimension$
-		]
-	
-		labels=[
-			start=$dimension$		      # skip $dimension$ elements before reading the label (i.e. the first two dimensions so we have "x y l" basically)
-			dim = 1		                  # label has 1 dimension
-			labelDim=$labelDimension$	  # there are 3 different labels
-			labelMappingFile = "SimpleMapping-3Classes.txt"
-		]
-	]
+    
+    SGD = [ 
+        epochSize=0                         # =0 means size of the training set
+        minibatchSize=25
+        learningRatesPerMB=0.1              # learning rates per MB
+        maxEpochs=50
+    ]
+    
+    # parameter values for the reader
+    reader = [
+    
+        readerType = "CNTKTextFormatReader"
+        file = "Train-3Classes_cntk_text.txt"
+        
+        input = [
+            features = [
+                dim = $dimension$
+                format = "dense"
+            ]
+            labels = [
+                dim = $labelDimension$     # there are 3 different labels
+                format = "dense"
+            ]
+        ]
+    ]
 ]
 
 # test
 Test=[
 
-	action="test"
-	
-	reader=[
-		readerType="UCIFastReader"
-		file="Test-3Classes.txt"
-		features=[
-			start=0
-			dim=$dimension$			
-		]
-		labels=[
-			start=$dimension$
-			dim=1
-			labelDim=$labelDimension$
-			labelMappingFile="SimpleMapping-3Classes.txt"
-		]
-	]
+    action="test"
+    
+    reader=[
+        readerType="CNTKTextFormatReader"
+        file="Test-3Classes_cntk_text.txt"
+        input = [
+            features = [
+                dim = $dimension$
+                format = "dense"
+            ]
+            labels = [
+                dim = $labelDimension$     # there are 3 different labels
+                format = "dense"
+            ]
+        ]
+    ]
 
 ]
 
 # output the results
 Output=[
 
-	action="write"
-	
-	reader=[
-		readerType="UCIFastReader"
-		file="Test-3Classes.txt"		
-		
-		features=[
-			start=0
-			dim=$dimension$			
-		]
-		
-		labels=[
-			start=$dimension$
-			dim=1
-			labelDim=$labelDimension$
-			labelMappingFile="SimpleMapping-3Classes.txt"
-		]
-	]
-	
-	outputPath = "MC.txt"		# dump the output as text
+    action="write"
+    
+    reader=[
+        readerType="CNTKTextFormatReader"
+        file="Test-3Classes_cntk_text.txt"        
+        
+        input = [
+            features = [
+                dim = $dimension$
+                format = "dense"
+            ]
+            labels = [
+                dim = $labelDimension$     # there are 3 different labels
+                format = "dense"
+            ]
+        ]
+    ]
+    
+    outputPath = "MC.txt"       # dump the output as text
 
 ]
 

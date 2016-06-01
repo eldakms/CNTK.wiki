@@ -39,18 +39,17 @@ The following example is taken form the [Simple2d example](Examples). In that ex
 
         # Parameter values for the reader
         reader = [
-            readerType = "UCIFastReader"
-            file = "$DataDir$/SimpleDataTest.txt"
-            randomize = "none"
-            features = [
-                dim = 2
-                start = 0
-            ]
-            labels = [
-                start = 2
-                dim = 1
-                labelDim = 2
-                labelMappingFile = "$DataDir$/SimpleMapping.txt"
+            readerType = "CNTKTextFormatReader"
+            file = "$DataDir$/SimpleDataTest_cntk_text.txt"
+            input = [
+                features = [
+                    dim = 2        # two-dimensional input data
+                    format = "dense"
+                ]
+                labels = [
+                    dim = 2        # two-dimensional labels
+                    format = "dense"
+                ]
             ]
         ]
     ]
