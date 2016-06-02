@@ -84,20 +84,20 @@ Let's go through them each in turn. Let's go through them each in turn. First, t
     BrainScriptNetworkBuilder = [
 
         # sample and label dimensions
-        SDim = 2       # sample dimension
-        LDim = 1       # label dimension
+        SDim = $dimension$
+        LDim = 1
 
-        features = Input (SDim, 1)
-        labels   = Input (LDim, 1)
+        features = Input (SDim)
+        labels   = Input (LDim)
 
         # parameters to learn
         b = Parameter (LDim, 1)     # bias
         w = Parameter (LDim, SDim)  # weights
 
         # operations
-        p = Sigmoid (w * features + b)
-
-        lr  = Logistic (labels, p)
+        p = Sigmoid (w * features + b)    
+    
+        lr = Logistic (labels, p)
         err = SquareError (labels, p)
 
         # root nodes
@@ -106,7 +106,7 @@ Let's go through them each in turn. Let's go through them each in turn. First, t
         criterionNodes  = (lr)
         evaluationNodes = (err)
         outputNodes     = (p)
-    ]
+    ]   
 
 ##### Input features and labels
 
@@ -263,10 +263,10 @@ This command simply outputs all model parameters in the network. This can be use
 
 The `DumpNodeInfo` command outputs a file called `"LR.dnn.__AllNodes__.txt"` into the `Models` directory. Following the training of our example, that file contains, in addition to lines that represent the model structure, the values of the parameters `w` and `b`:
 
-    b=LearnableParameter [1 x 1]   NeedGradient=true 
-     -6.67130613 
-    w = LearnableParameter [1 x 2]   NeedGradient=true 
-     1.23924482 1.59913719 
+    b=LearnableParameter [1,1]   learningRateMultiplier=1.000000  NeedsGradient=true
+     -12.3975668
+    w=LearnableParameter [1,2]   learningRateMultiplier=1.000000  NeedsGradient=true
+     2.40208364 2.66412568
 
 Let's see how this translates to our decision boundary. Our evidence is *z* = *b* + *x*_1 *w*_1 + *x*_2 *w*_2. If *z* > 0, which is the same as *p* = *sigma*(*z*) > 0.5, then we predict *y* = 1. If *z* < 0, we predict *y* = 0. Therefore, our decision boundary occurs when *z* = 0. Then, 
 
@@ -274,7 +274,7 @@ Let's see how this translates to our decision boundary. Our evidence is *z* = *b
 
 *x*_2 = -*x*_1 (*w*_1 / *w*_2) - (*b* / *w*_2)
 
-The above is just the standard equation of a line *y* = *mx* + *a* with *y* = *x*_2 and *x* = *x*_1, the slope *m* = (-*w*_1 / *w*_2), and the bias *a* = -*b* / *w*_2. If we then plug in the values from the `__AllNodes__` file `b = -6.67130613`, `w_1 = 1.23924482`, and `w_2 = 1.59913719`, we see:
+The above is just the standard equation of a line *y* = *mx* + *a* with *y* = *x*_2 and *x* = *x*_1, the slope *m* = (-*w*_1 / *w*_2), and the bias *a* = -*b* / *w*_2. If we then plug in the values from `"LR.dnn.__AllNodes__.txt"`, `b = -12.3975668`, `w_1 = 2.40208364`, and `w_2 = 2.66412568`, we see:
 
 ![Decision Boundary](./Tutorial/decision_boundary.png)
 
@@ -289,7 +289,7 @@ Optimizing parameters for neural nets is in general not a convex optimization pr
     SGD = [	
         epochSize = 0
         minibatchSize = 25
-        learningRatesPerSample = 0.004
+        learningRatesPerSample = 0.04
         maxEpochs = 50
     ]
 
@@ -299,13 +299,13 @@ The `learningRatesPerPerSample` gives the SGD learning rate. This controls how b
 
 CNTK also allows to specify a learning-rate profile over epochs (typically a descending learning rate) by providing multiple values separated by a `:`. Finally, values can be repeated over multiple epochs by using `*`. For example:
 
-    learningRatesPerMB=0.5:0.2*5:0.1
+    learningRatesPerPerSample = 0.05:0.02*5:0.01
 
 is the same as writing
 
-    learningRatesPerMB=0.5:0.2:0.2:0.2:0.2:0.2:0.1
+    learningRatesPerPerSample = 0.05:0.02:0.02:0.02:0.02:0.02:0.01
 
-and will slowly descend the learning rate per mini batch until it settles at 0.1.
+and will slowly descend the learning rate per mini batch until it settles at 0.01.
 
 Note that CNTK differs from other toolkits in that it uses the sum ove sample gradients, while other toolkits may use the average. If the learning rate is specified by the alternate parameter `learningRatesPerMB`, it will be divided by the specified MB size, emulating averaging behavior.
 
@@ -350,7 +350,7 @@ In our CNTK configuration file, the first line reads `command=Train:Output:DumpN
 
 And that's it! You have now successfully defined a computational network that performs binary classification, learned the parameters, and tested its accuracy. Here is the end of the output from running the above command:
 
-    Final Results: Minibatch[1-1]: err = 0.005790257 * 500; lr = 0.05882774 * 500
+    Final Results: Minibatch[1-1]: err = 0.00688694 * 500
     COMPLETED!
 
 So on our test data (as we would expect given the decision boundary we plotted above), we did quite well. This is about as good as we can possibly do given that the classes slightly overlap.
@@ -366,6 +366,16 @@ This will make CNTK use the GPU for computation. See more on the `deviceId` para
 This shows an important mechanism: Any key-value pair on the command-line parameter of the CNTK executable "patches" an existing configuration (with the exception of the key "configFile" which is always required to set a "base" configuration). Thus, the above is equivalent to having a `deviceId` key *in* the file itself. 
 
 Now let's make things a little more interesting with multi-class classification...
+
+#### Checkpointing and `makeMode`
+
+After each epoch, CNTK will write a *checkpoint* file that allows to restart training in case it gets interrupted.
+This is controlled through the top-level configuration variable `makeMode` which defaults to `true`.
+
+This is the reason that if you run the above command line twice, the second time it will not repeat the training--since CNTK has discovered that all epochs have already been completed.
+To run the sample multiple times from scratch, override `makeMode`, for example:
+
+    cntk  configFile=lr_bs.cntk  makeMode=false
 
 ## Multi-Class Classification
 Let us make our simple problem slightly harder by adding a third class. We can borrow the majority of what we used for the binary classification problem above. However, when using more than two output classes, we must use the *softmax* function instead of the sigmoid. So, let us start with a quick introduction of the softmax before building the computational network for this problem.

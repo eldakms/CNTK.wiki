@@ -12,28 +12,28 @@ deviceId = -1                    # -1 means CPU; use 0 for your first GPU, 1 for
 dimension = 2                    # input data dimensions
 
 # training config
-Train = [
-    action = "train"
+Train = [             # command=Train --> CNTK will look for a parameter named Train
+    action = "train"  # execute CNTK's 'train' routine
         
     # network description
     BrainScriptNetworkBuilder = [
-        
+
         # sample and label dimensions
         SDim = $dimension$
         LDim = 1
-    
-        features = Input (SDim, 1)
-        labels   = Input (LDim, 1)
-    
+
+        features = Input (SDim)
+        labels   = Input (LDim)
+
         # parameters to learn
-        b = Parameter (LDim, 1)
-        w = Parameter (LDim, SDim)
+        b = Parameter (LDim, 1)     # bias
+        w = Parameter (LDim, SDim)  # weights
 
         # operations
-        p = Sigmoid(w * features + b)    
+        p = Sigmoid (w * features + b)    
     
-        lr = Logistic (labels, s)
-        err = SquareError (labels, s)
+        lr = Logistic (labels, p)
+        err = SquareError (labels, p)
 
         # root nodes
         featureNodes    = (features)
@@ -45,9 +45,9 @@ Train = [
 
     # configuration parameters of the SGD procedure
     SGD = [
-        epochSize = 0                    # =0 means size of the training set
+        epochSize = 0                  # =0 means size of the training set
         minibatchSize = 25
-        learningRatesPerSample = 0.004   # gradient contribution from each sample
+        learningRatesPerSample = 0.04  # gradient contribution from each sample
         maxEpochs = 50
     ]
 
@@ -63,7 +63,7 @@ Train = [
                 format = "dense"
             ]
             labels = [
-                dim = 1                       # label has 1 dimension
+                dim = 1
                 format = "dense"
             ]
         ]
@@ -74,41 +74,43 @@ Train = [
 Test = [
     action = "test"
     reader = [
-        readerType = "UCIFastReader"
-        file = "Test.txt"
-        features = [
-            start = 0
-            dim = $dimension$
-        ]
-        labels = [
-            start = $dimension$
-            dim = 1
-            labelType=regression
+        readerType = "CNTKTextFormatReader"
+        file = "Test_cntk_text.txt"
+        input = [
+            features = [
+                dim = $dimension$
+                format = "dense"
+            ]
+            labels = [
+                dim = 1
+                format = "dense"
+            ]
         ]
     ]
 ]
 
 # output the results
-Output=[
+Output = [
     action = "write"
     reader = [
-        readerType = "UCIFastReader"
-        file = "Test.txt"
-        features = [
-            start = 0
-            dim = $dimension$
-        ]
-        labels = [
-            start = $dimension$
-            dim = 1
-            labelType=regression
+        readerType = "CNTKTextFormatReader"
+        file = "Test_cntk_text.txt"
+        input = [
+            features = [
+                dim = $dimension$  # $$ means variable substitution
+                format = "dense"
+            ]
+            labels = [
+                dim = 1            # label has 1 dimension
+                format = "dense"
+            ]
         ]
     ]
-    outputPath = "LR.txt"           # dump the output to this text file
+    outputPath = "LR.txt"  # dump the output to this text file
 ]
 
 # dump parameter values
 DumpNodeInfo = [
-    action = "dumpnode"
+    action = "dumpNode"
     printValues = true
 ]
