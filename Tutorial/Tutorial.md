@@ -1,4 +1,3 @@
-**Table of Contents**
 
 - [CNTK Tutorial: Getting Started](#cntk-tutorial-getting-started)
   - [Installing CNTK](#installing-cntk)
