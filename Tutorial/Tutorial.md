@@ -403,25 +403,25 @@ Armed with what we have already learned about CNTK's network builder, let's buil
 
 Here's our new network:
 
-    BrainScriptNetworkBuilder = [
+    BrainScriptNetworkBuilder=[
 
         # sample and label dimensions
-        SDim = 2
-        LDim = 3
-    
-        features = Input (SDim, 1)
-        labels   = Input (LDim, 1)
+        SDim = $dimension$      # defined as 2 outside
+        LDim = $labelDimension$ # 3
+
+        features = Input (SDim)
+        labels   = Input (LDim)
 
         # parameters to learn
         b = Parameter (LDim, 1)
         w = Parameter (LDim, SDim)
- 
+
         # operations
         z = w * features + b
-    
+
         ce = CrossEntropyWithSoftmax (labels, z)
         errs = ErrorPrediction (labels, z)
-    
+
         # root nodes
         featureNodes    = (features)
         labelNodes      = (labels)
@@ -439,10 +439,10 @@ Similarly to the binary classification problem, the final configuration file is 
 
 And that's it! You have now successfully defined a computational network that performs multi-class classification, learned the parameters, and tested it. Here is the end of the output from running the above command:
 
-    Final Results: Minibatch[1-1]: errs = 8.8% * 500; ce = 0.23359343 * 500
+    Final Results: Minibatch[1-1]: errs = 10.200% * 500; ce = 0.24347000 * 500; perplexity = 1.27566805
     COMPLETED!
 
-So on our test data (as we would expect given the decision boundary we plotted below), we did well: 91.2% accuracy! 
+So on our test data (as we would expect given the decision boundary we plotted below), we did well: 89.8% accuracy! 
 
 ![3 class decision boundaries](./Tutorial/3class_decision.png)
 

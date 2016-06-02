@@ -23,15 +23,15 @@ Train = [
         SDim = $dimension$
         LDim = $labelDimension$
 
-        features = Input (SDim, 1)
-        labels   = Input (LDim, 1)
+        features = Input (SDim)
+        labels   = Input (LDim)
 
         # parameters to learn
         b = Parameter (LDim, 1)
         w = Parameter (LDim, SDim)
 
         # operations
-        z = W * features + b
+        z = w * features + b
 
         ce = CrossEntropyWithSoftmax (labels, z)
         errs = ErrorPrediction (labels, z)
@@ -41,14 +41,14 @@ Train = [
         labelNodes      = (labels)
         criterionNodes  = (ce)
         evaluationNodes = (errs)
-        outputNodes     = (p)
+        outputNodes     = (z)
     ]
 
     # configuration parameters of the SGD procedure
     SGD = [
-        epochSize = 0                    # =0 means size of the training set
+        epochSize = 0                   # =0 means size of the training set
         minibatchSize = 25
-        learningRatesPerSample = 0.004   # gradient contribution from each sample
+        learningRatesPerSample = 0.04   # gradient contribution from each sample
         maxEpochs = 50
     ]
 
@@ -113,6 +113,6 @@ Output = [
 
 # dump parameter values
 DumpNodeInfo = [
-    action = "dumpnode"
+    action = "dumpNode"
     printValues = true
 ]
