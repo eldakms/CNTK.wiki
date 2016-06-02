@@ -348,6 +348,10 @@ In our CNTK configuration file, the first line reads `command=Train:Output:DumpN
 
     cntk  configFile=lr_bs.cntk
 
+If you work on Windows and prefer to run this from inside the Visual Studio debugger, use this debug command line (assuming you copy all files into a root folder called `Tutorial`), and hit `F5`:
+
+    currentDirectory=$(SolutionDir)Tutorial  configFile=lr_bs.cntk
+
 And that's it! You have now successfully defined a computational network that performs binary classification, learned the parameters, and tested its accuracy. Here is the end of the output from running the above command:
 
     Final Results: Minibatch[1-1]: err = 0.005790257 * 500; lr = 0.05882774 * 500
