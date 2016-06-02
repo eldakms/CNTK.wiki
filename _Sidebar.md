@@ -52,6 +52,7 @@
 * [C++ Evaluation Interface](./Native-Evaluation-Interface)
 * [C# Evaluation Interface](./Managed-Evaluation-Interface)
 * [Evaluating Hidden Layers](./CNTK-Evaluate-Hidden-Layers)
+* [C# Image Transforms prior to Evaluation)(./CNTK-Evaluate-Image-Transforms)
 
 **Advanced topics**
 * [[Command line parsing rules]]
