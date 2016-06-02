@@ -34,8 +34,8 @@ To train a model using CNTK you need to provide a configuration file as the firs
  
         # reader configuration   
         reader = [
-            readerType = "UCIFastReader"
-            file = "$DataDir$/Train-28x28.txt"
+            readerType = "CNTKTextFormatReader"
+            file = "$DataDir$/Train-28x28_cntk_text.txt"
             ...
         ]    
     ]
@@ -59,8 +59,8 @@ To evaluate a trained model's accuracy, you use the `eval` or `test` command (se
         minibatchSize = 16
     
         reader = [
-            readerType = "UCIFastReader"
-            file = "$DataDir$/Test-28x28.txt"
+            readerType = "CNTKTextFormatReader"
+            file = "$DataDir$/Test-28x28_cntk_text.txt"
             ...
         ]    
     ]

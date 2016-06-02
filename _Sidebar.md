@@ -1,5 +1,6 @@
 * [What's new](./News)
 * [Frequently Asked Questions (FAQ)](./CNTK-FAQ)
+* [Common Pitfalls](./CNTK-Pitfalls)
 
 **Getting started**
 * [[Home]]
@@ -43,13 +44,18 @@
 * [[LU sequence reader]]
 * [[Image reader]]
 
+**Evaluating CNTK Models**
+* [Overview](./CNTK-Evaluation-Overview)
+* [C++ Evaluation Interface](./Native-Evaluation-Interface)
+* [C# Evaluation Interface](./Managed-Evaluation-Interface)
+* [Evaluating Hidden Layers](./CNTK-Evaluate-Hidden-Layers)
+* [C# Image Transforms for Evaluation](./CNTK-Evaluate-Image-Transforms)
+
 **Advanced topics**
 * [[Command line parsing rules]]
 * [[Top-level commands]]
 * [[Plot command]]
 * [[ConvertDBN command]]
-* [C# Evaluation Interface](./Managed-Evaluation-Interface)
-* [Evaluating Hidden Layers](./CNTK-Evaluate-Hidden-Layers)
 
 **Licenses**
 * [CNTK License](../blob/master/LICENSE.md)

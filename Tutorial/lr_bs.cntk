@@ -54,20 +54,18 @@ Train = [
     # configuration of data reading
     reader = [
 
-        readerType = "UCIFastReader"
-        file = "Train.txt"
-        miniBatchMode = "partial"               
-        verbosity = 1
+        readerType = "CNTKTextFormatReader"
+        file = "Train_cntk_text.txt"
 
-        features = [
-            start = 0
-            dim = $dimension$
-        ]
-
-        labels = [
-            start = $dimension$          # skip $dimension$ elements before reading the label (i.e. the first two dimensions so we have "x1 x2 y" basically)
-            dim = 1                      # label has 1 dimension
-            labelType = "regression"
+        input = [
+            features = [
+                dim = $dimension$
+                format = "dense"
+            ]
+            labels = [
+                dim = 1                       # label has 1 dimension
+                format = "dense"
+            ]
         ]
     ]
 ]

@@ -201,16 +201,17 @@ The `Output` command is defined in our CNTK configuration file as follows:
     Output = [
         action = "write"
         reader = [
-            readerType = "UCIFastReader"
-            file = "Test.txt"
-            features = [
-                dim = $dimension$  # $$ means variable substitution
-                start = 0
-            ]
-            labels = [
-                start = 2
-                dim = 1
-                labelType = "regression"
+            readerType = "CNTKTextFormatReader"
+            file = "Test_cntk_text.txt"
+            input = [
+                features = [
+                    dim = $dimension$  # $$ means variable substitution
+                    format = "dense"
+                ]
+                labels = [
+                    dim = 1
+                    format = "dense"
+                ]
             ]
         ]
         outputPath = "LR.txt"  # dump the output to this text file
@@ -227,16 +228,17 @@ The `Test` command performs the action `test`. It will compute the values of spe
     Test = [
         action = "test"
         reader = [
-            readerType = "UCIFastReader"
-            file = "Test.txt"
-            features = [
-                dim = 2
-                start = 0
-            ]
-            labels = [
-                start = $dimension$
-                dim = 1
-                labelDim = 2
+            readerType = "CNTKTextFormatReader"
+            file = "Test_cntk_text.txt"
+            input = [
+                features = [
+                    dim = $dimension$
+                    format = "dense"
+                ]
+                labels = [
+                    dim = 1
+                    format = "dense"
+                ]
             ]
         ]
     ]
@@ -313,30 +315,28 @@ Finally, `maxEpochs` gives the maximum number of epochs to perform before termin
 Reading and writing data is performed using *Data Readers*. A reader is defined as a sub-block in the configuration file, within a command. The following reader definition is the one used in our example:
 
 	reader = [
-		readerType = "UCIFastReader"
-		file = "Train.txt"
-		features = [
-		    start = 0
-			dim = 2
-		]
-		labels = [
-			start = 2
-			dim = 1
-			labelType = regression
-		]
-	]
+        readerType = "CNTKTextFormatReader"
+        file = "Train_cntk_text.txt"
+        input = [
+            features = [
+                dim = 2
+                format = "dense"
+            ]
+            labels = [
+                dim = 1
+                format = "dense"
+            ]
+        ]
+    ]
 
 In our example we use the following parameters:
 
-- `readerType`: In our example we will use `UCIFastReader`, which is designed to read the [UCI data sets](http://archive.ics.uci.edu/ml/datasets.html) format, which is a simple, tabular text format. Each line describes a sample that has a feature vector and label(s). By default the delimiters used to split columns in the data are either tabs or white spaces. However, one can define custom delimiters as well, e.g. `customDelimiter = ";"`
+- `readerType`: In our example we will use `CNTKTextFormatReader`, which is designed to read the text-based CNTK format, described in detail on [[this page|CNTKTextFormat-Reader]].
 - `file`: the file that contains the dataset
-- `dim`: the dimension of the feature vector or the label vector. Note that each column in the UCI data file represents one dimension of the input data, so `dim` is the number of columns
-- `start`: the start column (zero-based) of the feature vector or the label vector
-- `labelDim`: the number of possible label values. This parameter is required for categorical labels since the dimension of the one-hot label vector is determined by this value
-- `labelMappingFile`: the path to a dictionary file used to map from label values to a numerical label id. The file lists all possible label values, one per line, which might be text or numeric. The line number (starting with 0) is the numeric id that will be used by CNTK to identify that label. It is important that the same label mapping file is used for training and evaluation. This can be done by moving the `labelMappingFile` parameter out of the action block so that it can be shared by both the training and evaluation blocks
-- `labelType`: if the label type is set to `regression`, then there is no need for the label mapping file. In our binary classification problem we use the type `regression` because although we are performing classification, we are only predicting a single label and so in this sense the predictions conform to a regression model (even though we later "squash" the prediction to a probability).
+- `dim`: the dimension of the input vector.
+- `format`: the type of the input vector, can be dense or sparse.
 
-This particular reader is very basic, and most likely your needs will quickly outgrow it. For example, it cannot be used to set up RNN training, as this would require grouping lines into *sequences*. A more sophisticated reader with sequence support is the `CNTKTextFormatReader`. Please check CNTK documentation for available readers. Also stay tuned, since the CNTK team is working hard to add new variants.
+Among other things, this particular reader supports grouping lines into variable length *sequences* and, for example, it can be used to set up RNN training. Please check the reader documentation for additional info.
 
 #### Putting it all together
 

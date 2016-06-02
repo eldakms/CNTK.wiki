@@ -28,17 +28,17 @@ To run CNTK you use a command line similar to `cntk configFile=yourExp.cntk` whe
 
         # reader configuration    
         reader = [
-            readerType = "UCIFastReader"
-            file = "$DataDir$/mnist_train.txt"
-            features = [
-                dim = 784
-                start = 1
-            ]
-            labels = [
-                dim = 1
-                start = 0
-                labelDim = 10
-                labelMappingFile = "$DataDir$/mnistlabels.txt"
+            readerType = "CNTKTextFormatReader"
+            file = "$DataDir$/Train-28x28_cntk_text.txt"
+            input = [
+                features = [
+                    dim = 784
+                    format = "dense"
+                ]
+                labels = [
+                    dim = 10
+                    format = "dense"
+                ]
             ]
         ]
     ]
@@ -47,8 +47,8 @@ In this example, you can notice that all configuration values are specified as a
 
 The top-level configuration parameter `command` determines what command blocks are to be executed and in what order they are executed if more than one command block is specified. In this example, the `mnistTrain` command block will be executed. This command block specifies the action to execute, which is `train` in this case. There are often three parameter blocks associated with the train action: a network builder block, which specifies how to build a network from scratch and how to load a model from an existing model file, a learner block, which specifies what training algorithm to use, and a reader block, which specifies where and how to load features and labels. 
 
-In this specific example, the network builder indicated by the [BrainScriptNetworkBuilder](BrainScript Network Builder) block is used to define the network; the stochastic gradient descent learning algorithm as indicated
-by the [[SGD block]] is used to train the model; and the [UCIFastReader](UCI Fast Reader) is used to load the features and labels from files in UCI format. Note that readers are implemented as separate DLLs, and the name of the reader is also the name of the DLL file that will be loaded to read data.
+In this specific example, the network builder indicated by the [BrainScriptNetworkBuilder](BrainScript Network Builder) block is used to define the network, the stochastic gradient descent learning algorithm as indicated
+by the [[SGD block]] is used to train the model, and the [[CNTK Text Format Reader|CNTKTextFormat-Reader]] is used to load the features and labels from files in CNTK Text format. Note that readers are implemented as separate DLLs, and the name of the reader is also the name of the DLL file that will be loaded to read data.
 
 The most frequently used configuration blocks are:
 * Network Builders
@@ -57,7 +57,8 @@ The most frequently used configuration blocks are:
 * Learners
   * [SGD](SGD block) - uses the stochastic gradient descent algorithm to train the model. It is the desired trainer for most applications.
 * Data Readers
-  * [UCIFastReader](Reader block) - reads the text-based UCI format, which contains labels and features combined in one file.
+  * [CNTKTextFormatReader](Reader block) - reads the text-based CNTK format, which supports multiple inputs combined in the same file.
+  * [UCIFastReader (deprecated)](Reader block) - reads the text-based UCI format, which contains labels and features combined in one file.
   * [HTKMLFReader](Reader block) - reads the HTK/MLF format files, often used in speech recognition applications.
   * [LMSequenceReader](Reader block) - reads text-based files that contain word sequences, for predicting word sequences. This is often used in language modeling.
   * [LUSequenceReader](Reader block) - reads text-based files that contain word sequences and their labels. This is often used for language understanding.

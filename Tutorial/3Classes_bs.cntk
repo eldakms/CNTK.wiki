@@ -31,7 +31,7 @@ Train = [
         w = Parameter (LDim, SDim)
 
         # operations
-         z = W * features + b
+        z = W * features + b
 
         ce = CrossEntropyWithSoftmax (labels, z)
         errs = ErrorPrediction (labels, z)
@@ -54,21 +54,19 @@ Train = [
 
     # configuration of data reading
     reader = [
-        readerType = "UCIFastReader"
-        file = "Train-3Classes.txt"
-        miniBatchMode = "partial"    
-        verbosity = 1
-    
-        features=[        
-            start = 0
-            dim = $dimension$
-        ]
 
-        labels=[
-            start = $dimension$          # skip $dimension$ elements before reading the label (i.e. the first two dimensions so we have "x1 x2 y" basically)
-            dim = 1                      # label occupies 1 column in the UCI file
-            labelDim = $labelDimension$  # there are 3 different labels
-            labelMappingFile = "SimpleMapping-3Classes.txt"
+        readerType = "CNTKTextFormatReader"
+        file = "Train-3Classes_cntk_text.txt"
+        
+        input = [
+            features = [
+                dim = $dimension$
+                format = "dense"
+            ]
+            labels = [
+                dim = $labelDimension$     # there are 3 different labels
+                format = "dense"
+            ]
         ]
     ]
 ]
@@ -77,36 +75,37 @@ Train = [
 Test = [
     action = "test"
     reader = [
-        readerType = "UCIFastReader"
-        file = "Test-3Classes.txt"
-        features = [
-            start = 0
-            dim = $dimension$
-        ]
-        labels = [
-            start = $dimension$
-            dim = 1
-            labelDim = $labelDimension$
-            labelMappingFile = "SimpleMapping-3Classes.txt"
+        readerType="CNTKTextFormatReader"
+        file="Test-3Classes_cntk_text.txt"
+        input = [
+            features = [
+                dim = $dimension$
+                format = "dense"
+            ]
+            labels = [
+                dim = $labelDimension$     # there are 3 different labels
+                format = "dense"
+            ]
         ]
     ]
 ]
 
 # output the results
-Output=[
+Output = [
     action="write"
-    reader = [
-        readerType = "UCIFastReader"
-        file = "Test-3Classes.txt"
-        features = [
-            start = 0
-            dim = $dimension$
-        ]
-        labels = [
-            start = $dimension$
-            dim = 1
-            labelDim = $labelDimension$
-            labelMappingFile = "SimpleMapping-3Classes.txt"
+    reader=[
+        readerType="CNTKTextFormatReader"
+        file="Test-3Classes_cntk_text.txt"        
+        
+        input = [
+            features = [
+                dim = $dimension$
+                format = "dense"
+            ]
+            labels = [
+                dim = $labelDimension$     # there are 3 different labels
+                format = "dense"
+            ]
         ]
     ]
     outputPath = "MC.txt"        # dump the output to this text file
