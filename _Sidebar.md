@@ -20,6 +20,7 @@
 * [[Config file overview]]
 * [[Simple Network Builder]]
 * [[BrainScript Network Builder]]
+	* also see Describing Networks below
 * [[SGD block]]
 * [[Reader block]]
 * [[Train, Test, Eval]]

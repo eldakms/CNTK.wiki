@@ -27,6 +27,7 @@ Here is an example for a Softplus function that takes an optional steepness para
         else [                           # version with steepness: 1/s softplus (s x)
             steepnessAsConstant = Constant (steepness)
             y = Reciprocal (steepnessAsConstant) .* Softplus (steepnessAsConstant .* x)
+            # Note: .* denotes an elementwise product
         ].y
 
 
