@@ -32,10 +32,6 @@
 * [Defining functions](./BS-Functions)
 * [[Full Function Reference]]
 
-**Model Editing Language (MEL)**
-* [[Basic MEL Features]]
-* [[Full MEL Command Reference]]
-
 **Data readers**
 * Text Format Reader
   * [CNTK Text Format Reader](./CNTKTextFormat-Reader)
