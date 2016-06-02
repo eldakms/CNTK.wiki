@@ -29,9 +29,9 @@ This command writes the value of an output node to a file. The related parameter
 * `outputNodeNames`: an array of one or more output node names to be written to a file.
 
 ## Edit Command
-This command executes a model editing language (MEL) script. We will describe MEL in detail in Chapter 4. Here we list the associated parameter blocks. 
-* `editPath`: the path to the MEL script to be executed.
+This command edits a model and saves the modified model to file. This is deprecated. The associated parameters are:
 
+* `editPath`: the path to the MEL script to be executed.
 * `ndlMacros`: the path to the NDL macros file that will be loaded and used in the MEL script.
 
 ## SVD Command
