@@ -94,7 +94,7 @@ This method returns a dictionary of items, with each item mapping the layer name
 
 ***
 
-There are two implementations of this interface available to the manage client:    
+There are two implementations of this interface available to the managed client:    
 `IEvaluateModelManagedF : IEvaluateModelManaged<float>`    (Assumes data elements of type `float`)    
 and    
 `IEvaluateModelManagedD : IEvaluateModelManaged<double>`    (Assumes data elements of type `double`)
