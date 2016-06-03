@@ -1,5 +1,6 @@
 * [What's new](./News)
 * [Frequently Asked Questions (FAQ)](./CNTK-FAQ)
+* [Common Pitfalls](./CNTK-Pitfalls)
 
 **Getting started**
 * [[Home]]
@@ -18,24 +19,18 @@
 **Configuring CNTK**
 * [[Config file overview]]
 * [[Simple Network Builder]]
-* [[NDL Network Builder]]
+* [[BrainScript Network Builder]]
+	* also see Describing Networks below
 * [[SGD block]]
 * [[Reader block]]
 * [[Train, Test, Eval]]
 * [[Top-level configurations]]
 
-**Network Description Language (NDL)**
-* [[NDL Basic concepts]]
-* [[NDL Variables]]
-* [[NDL Functions]]
-* [[NDL Macros]]
-* [[NDL Optional Parameters]]
-* [[NDL Special Nodes]]
-* [[Full NDL Function Reference]]
-
-**Model Editing Language (MEL)**
-* [[Basic MEL Features]]
-* [[Full MEL Command Reference]]
+**Describing Networks**
+* [Basic concepts](./BS-Basic-Concepts)
+* [Expressions](./BS-Expressions)
+* [Defining functions](./BS-Functions)
+* [[Full Function Reference]]
 
 **Data readers**
 * Text Format Reader
@@ -47,14 +42,18 @@
 * [[Image reader]]
 
 **Evaluating CNTK Models**
+* [Overview](./CNTK-Evaluation-Overview)
+* [C++ Evaluation Interface](./Native-Evaluation-Interface)
 * [C# Evaluation Interface](./Managed-Evaluation-Interface)
 * [Evaluating Hidden Layers](./CNTK-Evaluate-Hidden-Layers)
+* [C# Image Transforms for Evaluation](./CNTK-Evaluate-Image-Transforms)
 
 **Advanced topics**
 * [[Command line parsing rules]]
 * [[Top-level commands]]
 * [[Plot command]]
 * [[ConvertDBN command]]
+
 **Licenses**
 * [CNTK License](../blob/master/LICENSE.md)
 * [CNTK 1bit-SGD License](https://cntk1bitsgd.codeplex.com/license)

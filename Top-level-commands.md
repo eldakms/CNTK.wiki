@@ -1,7 +1,7 @@
 The main top-level command `train` and `eval`/`test` are described on the [[Train, Test, Eval]] page. Further top-level commands are detailed below.
 
 ## Adapt Command
-This command adapts an already trained model using KL divergence regularization. It is advised that all other adaptations should be carried out using [MEL](Model Editing Language (MEL)). The adapt command is very similar to the train command except that it carries two more parameters:
+This command adapts an already trained model using KL divergence regularization. It is advised that all other adaptations should be carried out using model editing. The adapt command is very similar to the train command except that it carries two more parameters:
 * `originalModelFileName`: the file name of the model that will be adapted.
 
 * `refNodeName`: the name of the node in the computational network which will be used for KL divergence regularization.
@@ -29,9 +29,9 @@ This command writes the value of an output node to a file. The related parameter
 * `outputNodeNames`: an array of one or more output node names to be written to a file.
 
 ## Edit Command
-This command executes a model editing language (MEL) script. We will describe MEL in detail in Chapter 4. Here we list the associated parameter blocks. 
-* `editPath`: the path to the MEL script to be executed.
+This command edits a model and saves the modified model to file. This is deprecated. The associated parameters are:
 
+* `editPath`: the path to the MEL script to be executed.
 * `ndlMacros`: the path to the NDL macros file that will be loaded and used in the MEL script.
 
 ## SVD Command
