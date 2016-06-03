@@ -15,10 +15,10 @@ These possible transforms are:
 If evaluating images using CNTK.exe along with the ImageReader, then the transforms may be specified in the configuration file for the model. Instead, if the evaluation is taking place with the EvalDll (EvalWrapper), then the images may require some transformation(s) prior to evaluation.
 
 # Programmatic Evaluation
-The EvalDLL (EvalWrapper) provide programmatic evaluation of a model. However, this evaluation engine, DOES NOT perform the required image transformations.
+The EvalDLL (EvalWrapper) provides programmatic evaluation of a model. However, this evaluation engine, DOES NOT perform the required image transformations (when evaluating a model trained with images that were transformed).
 This sections will provide some possible implementations for performing some of these transformations prior to evaluation.
 
-For example a static class named CntkBitmapExtensions could encapsulate the extension methods shown below.
+For example a static class named CntkBitmapExtensions could contain the extension methods shown below.
 
 ## Resize
         /// <summary>
@@ -88,7 +88,7 @@ In the case of CHW the layout would be:
     Height Pos    :  0  0  0  0 ... 0  0  0  0  0 ... 9  9  9  9 ...  9   0 ...   9   0 ...   9
     Width Pos     :  0  1  2  3 ... 9  0  1  2  3 ... 0  1  2  3 ...  9   0 ...   9   0 ...   9
 
-A possible extension method extracting a `Bitmap`'s image data to CHW layout be:
+A possible extension method extracting a `Bitmap`'s image data to CHW layout could be:
 
         /// <summary>
         /// Extracts image pixels in CHW
