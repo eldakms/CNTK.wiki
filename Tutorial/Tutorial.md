@@ -218,7 +218,7 @@ The `Output` command is defined in our CNTK configuration file as follows:
 
 Again, there is nothing special about the name `Output`, while the `action` parameter selects the CNTK `write` procedure, which has the purpose of applying a network to data read, writing the output(s) to a file. For that, we specify the reader (details explained below) and the `outputPath`. The `outputPath` gives the prefix for the file that will be written; the actual file will have the name of the output variable appended to the end.
 
-So, what does this output? The values written are the probabilities that a sample belongs to class `1`. This is our variable `p`, which was declared an output with `outputNodes = (p)`). Our `Output` command will read in our test data "test.txt", run it through the learned model, and output the values for each of the examples into the file `"LR.txt.p"`.
+So, what does this output? The values written are the probabilities that a sample belongs to class `1`. This is our variable `p`, which was declared an output with `outputNodes = (p)`). Our `Output` command will read in our test data "Test_cntk_text.txt", run it through the learned model, and output the values for each of the examples into the file `"LR.txt.p"`.
 
 ##### Command `Test`
 
@@ -431,7 +431,7 @@ Here's our new network:
     ]
 
 ### Putting it all together
-Similarly to the binary classification problem, the final configuration file is [here](./Tutorial/3Classes_bs.cntk) together with [Test](./Tutorial/Test-3Classes.txt), [Train](./Tutorial/Train-3Classes.txt) and [Mapping](./Tutorial/SimpleMapping-3Classes.txt). We run:
+Similarly to the binary classification problem, the final configuration file is [here](./Tutorial/3Classes_bs.cntk) together with [Test](./Tutorial/Test-3Classes_cntk_text.txt) and [Train](./Tutorial/Train-3Classes_cntk_text.txt) sets. We run:
 
     cntk  configFile=3Classes_bs.cntk
 
