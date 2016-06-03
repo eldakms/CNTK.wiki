@@ -34,33 +34,34 @@ def generate(N, mean, cov, diff):
     
     return X,Y
 
-def create_data_files(num_classes, diff, train_filename, test_filename):
+def create_data_files(num_classes, diff, train_filename, test_filename, regression):
     print("Outputting %s and %s"%(train_filename, test_filename))
     mean = np.random.randn(num_classes)
     cov = np.eye(num_classes)      
-      
-    X_train, Y_train = generate(N_train, mean, cov, diff)
-    X_test, Y_test = generate(N_test, mean, cov, diff)
     
-    # output in UCI format
-    with open(train_filename, "w") as training:
-        for i in range(N_train):
-            for d in range(Dim):
-                training.write("%f " % X_train[i,d])
-            training.write("%d\n" % Y_train[i])
-    
-    with open(test_filename, "w") as testing:
-        for i in range(N_test):
-            for d in range(Dim):
-                testing.write("%f " % X_test[i,d])
-            testing.write("%d\n" % Y_test[i])
+    for filename, N in [(train_filename, N_train), (test_filename, N_test)]:
+        X, Y = generate(N, mean, cov, diff)
+        
+        # output in CNTK Text format
+        with open(filename, "w") as dataset:
+            num_labels = int((1 + np.amax(Y)))
+            for i in range(N):
+                dataset.write("|features ")
+                for d in range(Dim):
+                    dataset.write("%f " % X[i,d])
+                if (regression): 
+                    dataset.write("|labels %f\n" % Y[i])
+                else:
+                    labels = ['0'] * num_labels;
+                    labels[int(Y[i])] = '1'
+                    dataset.write("|labels %s\n" % " ".join(labels))
 
 def main():
     # random seed (create the same data)
     np.random.seed(10)
 
-    create_data_files(Dim, [3.0], "Train.txt", "Test.txt")
-    create_data_files(Dim, [[3.0], [3.0, 0.0]], "Train-3Classes.txt", "Test-3Classes.txt")
+    create_data_files(Dim, [3.0], "Train_cntk_text.txt", "Test_cntk_text.txt", True)
+    create_data_files(Dim, [[3.0], [3.0, 0.0]], "Train-3Classes_cntk_text.txt", "Test-3Classes_cntk_text.txt", False)
     
 if __name__ == '__main__':
     main()
