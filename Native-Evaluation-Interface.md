@@ -60,6 +60,8 @@ TBD
 `void Destroy()`     
 Releases resources allocated during network creation.
 
+***
+
 There are two implementations of this interface available to the client:    
 `IEvaluateModelF : IEvaluateModel<float>`    (Assumes data elements of type `float`)    
 and    
