@@ -396,7 +396,7 @@ We want to define a computational network that looks like the one in the figure 
 ![The network with softmax layer for 3-class problem with two input features](./Tutorial/softmax.png)
 
 Armed with what we have already learned about CNTK's network builder, let's build the network that solves our 3-class problem. Actually, we are already almost done, as such a network is very similar to the one we already used for our binary classification problem, but with a few differences:
-- the label dimension is now 3 instead of 2;
+- the label dimension is now 3 instead of 1;
 - we take out the `Sigmoid()` node;
 - we replace the `Logistic()` learning criterion by `CrossEntropyWithSoftmax()` which will add the softmax layer and use cross entropy as the objective function; and
 - we replaced the `SquareError()` evaluation node with `ErrorPrediction()`.
