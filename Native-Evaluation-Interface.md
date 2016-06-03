@@ -2,12 +2,12 @@
 
 There is a native interface available for evaluating models without requiring a data reader or data file(s). This interface is implemented in C++ inside the EvalDLL.DLL library. This library in turn is used by the EvalWrapper assembly (which provides a managed layer.
 
-The native interface name is the following:  
-    `
+The native interface name is the following:    
+
     template <typename ElemType>
     class IEvaluateModel
-    `
-Where `ElemType` is the element type (`float` or `double`)
+
+Where `ElemType` is the element type (`float` or `double`).
 
 This interface provides the following methods:    
 ***
@@ -22,8 +22,8 @@ This method builds the network from either the network description in the config
 
 ***
 
-`void GetNodeDimensions(std::map<std::wstring, size_t>& dimensions, NodeGroup nodeGroup)`
-This method fills a dictionary of dimensions, with each fimension item mapping the layer name (key) to the dimension size. The node group is defined through the `NodeGroup` enumeration:
+`void GetNodeDimensions(std::map<std::wstring, size_t>& dimensions, NodeGroup nodeGroup)`    
+This method fills a dictionary of dimensions, with each fimension item mapping the layer name (key) to the dimension size. The node group is defined through the `NodeGroup` enumeration:    
 
     enum NodeGroup     
     {      
@@ -33,25 +33,38 @@ This method fills a dictionary of dimensions, with each fimension item mapping t
     };    
 ***
 
-`void StartEvaluateMinibatchLoop(const std::wstring& outputNodeName)`
-This methods prepares the network for Evaluate calls.
+`void StartEvaluateMinibatchLoop(const std::wstring& outputNodeName)`    
+This methods prepares the network for Evaluate calls.    
 * `outputNodeName` : the name of the node that will be evaluated
+
 ***
 
-`void Evaluate(std::map<std::wstring, std::vector<ElemType>*>& inputs, std::map<std::wstring, std::vector<ElemType>*>& outputs)`
+`void Evaluate(std::map<std::wstring, std::vector<ElemType>*>& inputs, std::map<std::wstring, std::vector<ElemType>*>& outputs)`    
 This method evaluates the network using the provided input and retrieves multiple output layers.    
 * `inputs`  : the dictionary mapping input layer names to values to use as input to the network.    
 * `outputs` : the dictionary mapping output layer names to values to retrieve from the network.    
+
 ***
 
-`void Evaluate(std::map<std::wstring, std::vector<ElemType>*>& outputs)`
+`void Evaluate(std::map<std::wstring, std::vector<ElemType>*>& outputs)`    
 This method evaluates the network retrieving multiple output layers. The evaluation is a single-forward pass evaluating the output nodes.
-* `outputs` : the dictionary mapping output layer names to values to retrieve from the network. 
+* `outputs` : the dictionary mapping output layer names to values to retrieve from the network.   
+
 ***
 
-`void ResetState()`
+`void ResetState()`    
 TBD
+
 ***
 
-`void Destroy()`
+`void Destroy()`     
 Releases resources allocated during network creation.
+
+There are two implementations of this interface available to the client:    
+`IEvaluateModelF : IEvaluateModel<float>`    (Assumes data elements of type `float`)    
+and    
+`IEvaluateModelD : IEvaluateModel<double>`    (Assumes data elements of type `double`)
+
+
+## Example
+The CPPEvalClient program located in `<cntk>\Extensibility` demonstrates the usage of this evaluation interface.
