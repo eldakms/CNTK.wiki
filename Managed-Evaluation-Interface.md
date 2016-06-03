@@ -9,16 +9,39 @@ The managed interface name (in C#) is the following:
 Where `T` is the element type (`float` or `double`)
 
 This interface provides the following methods:    
-
+***
 `void Init(string config)`    
 This method initializes the evaluation engine with the specified configuration file. The entries from the configuration file are parsed and assigned to evaluation engine, however, the network is not created inside this call. Additionally, this method will default the `numCPUThreads` property to `1`, unless the configuration file contains a different value for this property.
+
+***
 
 `void CreateNetwork(string networkDescription)`    
 This method builds the network from either the network description in the configuration file, or if a model is specified, it loads the model from disk.    
 * `networkDescription` : contains the description of the network, either through a NetworkBuilder entry of a modelPath attribute.
 
+***
+
+`void CreateNetwork(string networkDescription, List<string> outputNodeNames)`    
+This method builds the network from either the network description in the configuration file, or if a model is specified, it loads the model from disk. Additionally, it replaces the list of output nodes from the configuration file, with the list passed in as an argument. This enables the caller to retrieve the output values of other nodes, such as those in the hidden layer(s).   
+* `networkDescription` : contains the description of the network, either through a NetworkBuilder entry of a modelPath attribute.
+* `outputNodeNames`    : list of nodes to be marked as Output, so they can be evaluated.
+
+***
+
 `void CreateNetwork(string networkDescription, int deviceId)` 
 This method builds the network from the network description in the configuration file. It is a merely a convenience method that prepends `deviceId=<deviceId>` to the `networkDescription` text.
+* `networkDescription` : contains the description of the network, either through a NetworkBuilder entry of a modelPath attribute.
+* `deviceId`           : specifies the device Id value to prepend to the network description's `deviceId` property.
+
+***
+
+`void CreateNetwork(string networkDescription, int deviceId, List<string> outputNodeNames)` 
+This method builds the network from the network description in the configuration file. It is a merely a convenience method that prepends `deviceId=<deviceId>` to the `networkDescription` text.
+* `networkDescription` : contains the description of the network, either through a NetworkBuilder entry of a modelPath attribute.
+* `deviceId`           : specifies the device Id value to prepend to the network description's `deviceId` property.
+* `outputNodeNames`    : list of nodes to be marked as Output, so they can be evaluated.
+
+***
 
 `List<T> Evaluate(string outputKey, int outputSize)`    
 This method evaluates the network with a single forward pass (no input) and returns the values associated with the specified layer `outputKey`.    
@@ -26,15 +49,21 @@ This method evaluates the network with a single forward pass (no input) and retu
 * `outputSize` : number of values in the output layer.  
 **This method is deprecated. Instead use the `List<T> Evaluate(string outputKey)` method.**  
 
+***
+
 `List<T> Evaluate(string outputKey)`
 This method evaluates the network with a single forward pass (no input) and returns the values associated with the specified layer `outputKey`.    
 * `outputKey`  : layer name to return the values from.
 Internally the method, determines the required data buffer size for the output and allocates the necessary buffer.
 
+***
+
 `void Evaluate(Dictionary<string, List<T>> inputs, Dictionary<string, List<T>> outputs)`    
 This method evaluates the network using the provided input and retrieves multiple output layers.    
 * `inputs`  : the dictionary mapping input layer names to values to use as input to the network.    
 * `outputs` : the dictionary mapping output layer names to values to retrieve from the network.    
+
+***
 
 `List<T> Evaluate(Dictionary<string, List<T>> inputs, string outputKey, int outputSize)`    
 This method evaluates a network with the provided input and retrieves a single output layer
@@ -43,11 +72,15 @@ This method evaluates a network with the provided input and retrieves a single o
 * `outputSize` : the number of values in the output layer.  
 **This method is deprecated. Instead use the `List<T> Evaluate(Dictionary<string, List<T>> inputs, string outputKey)` method.**    
 
+***
+
 `List<T> Evaluate(Dictionary<string, List<T>> inputs, string outputKey)`    
 This method evaluates a network with the provided input and retrieves a single output layer
 * `inputs`     : the dictionary mapping input layer names to values to use as input to the network.      
 * `outputKey`  : the name of the desired output layer.    
 Internally the method, determines the required data buffer size for the output and allocates the necessary buffer.
+
+***
 
 `Dictionary<string, int> GetNodeDimensions(NodeGroup nodeGroup)`    
 This method returns a dictionary of items, with each item mapping the layer name (key) to the dimension size. The node group is defined through the `NodeGroup` enumeration:
@@ -58,6 +91,8 @@ This method returns a dictionary of items, with each item mapping the layer name
         nodeOutput, // an output node     
         nodeSpecified     
     };     
+
+***
 
 There are two implementations of this interface available to the manage client:    
 `IEvaluateModelManagedF : IEvaluateModelManaged<float>`    (Assumes data elements of type `float`)    
