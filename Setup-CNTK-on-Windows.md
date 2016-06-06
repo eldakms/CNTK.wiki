@@ -13,7 +13,7 @@ And now let's proceed to the setup.
 You need a 64-bit Windows installation to use CNTK.
 
 ### OPTIONAL. Setting all required environment variables in batch mode
-Almost all installation procedures described below involve some manual environment variables setting. In case you accept the default/suggested paths for the required prerequisite components, you may set all required environment variables by creating a batch file with the code below and running it (you need to run this procedure as Administrator). The set of the variables imply that you install all mandatory and optional components for GPU enabled configuration using ACML as Math library. The commands below also create some basic root directories used as example paths at this page. If you do need it at this stage, omit all ```mkdir``` commands.
+Almost all installation procedures described below involve some manual environment variables setting. In case you accept the default/suggested paths for the required prerequisite components, you may set all required environment variables by creating a batch file with the code below and running it (you need to run this procedure as Administrator). The set of the variables imply that you install all mandatory and optional components for GPU enabled configuration using ACML as Math library. The commands below also create some basic root directories used as example paths at this page. If you do not need it at this stage, omit all ```mkdir``` commands.
 ```
 mkdir c:\src
 mkdir c:\local
