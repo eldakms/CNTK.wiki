@@ -277,7 +277,7 @@ Let's see how this translates to our decision boundary. Our evidence is *z* = *b
 
 *x*_2 = -*x*_1 (*w*_1 / *w*_2) - (*b* / *w*_2)
 
-The above is just the standard equation of a line *y* = *mx* + *a* with *y* = *x*_2 and *x* = *x*_1, the slope *m* = (-*w*_1 / *w*_2), and the bias *a* = -*b* / *w*_2. If we then plug in the values from `"LR.dnn.__AllNodes__.txt"`, `b = -12.3975668`, `w_1 = 2.40208364`, and `w_2 = 2.66412568`, we see:
+The above is just the standard equation of a line *y* = *mx* + *a* with *y* = *x*_2 and *x* = *x*\_1, the slope *m* = (-*w*\_1 / *w*\_2), and the bias *a* = -*b* / *w*\_2. If we then plug in the values from `"LR.dnn.__AllNodes__.txt"`, `b = -12.3975668`, `w_1 = 2.40208364`, and `w_2 = 2.66412568`, we see:
 
 ![Decision Boundary](./Tutorial/decision_boundary.png)
 
@@ -350,6 +350,10 @@ The final configuration file is [here](./Tutorial/lr_bs.cntk). (Also ensure that
 In our CNTK configuration file, the first line reads `command=Train:Output:DumpNodeInfo:Test`. So, when we run it through CNTK we will train the model, output the predictions, dump the node info, and finally test the network. For all of this magic to happen, we simply run:
 
     cntk  configFile=lr_bs.cntk
+
+or, if you are self-compiling under Windows, you can run this from inside Visual Studio:
+
+    cntk  currentDirectory=$(SolutionDir)Examples\Tutorial  configFile=lr_bs.cntk
 
 And that's it! You have now successfully defined a computational network that performs binary classification, learned the parameters, and tested its accuracy. Here is the end of the output from running the above command:
 
