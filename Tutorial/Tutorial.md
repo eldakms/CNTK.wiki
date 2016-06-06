@@ -22,7 +22,7 @@ In this tutorial we will walk through several complete CNTK examples, showing
 
 We will start with a simple implementation of binary classification using the linear model Logistic Regression. From there, we will expand to multiclass classification towards the end of this tutorial. Our next tutorial will tackle a more complex multiclass classification problem that will greatly benefit from a deep network architecture.
 
-The input files (data, scripts) can be found inside the CNTK source-code distribution at `[Examples/Tutorial]` [Github link](https://github.com/Microsoft/CNTK/tree/master/Examples/Tutorial)`.
+The input files (data, scripts) can be found inside the CNTK source-code distribution at `Examples/Tutorial` ([Github link](https://github.com/Microsoft/CNTK/tree/master/Examples/Tutorial)) and can be run directly from there.
 
 **Note:** This version of the tutorial requires the current source code version which is not yet reflected in the current downloadable CNTK binary. The updated binary is scheduled to be online on 6/6/2016.
 
