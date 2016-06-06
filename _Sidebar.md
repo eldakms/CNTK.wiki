@@ -53,6 +53,7 @@
 * [[Top-level commands]]
 * [[Plot command]]
 * [[ConvertDBN command]]
+* [[Baseline Metrics]]
 
 **Licenses**
 * [CNTK License](../blob/master/LICENSE.md)
