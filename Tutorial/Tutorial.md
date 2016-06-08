@@ -82,7 +82,7 @@ To describe our Computational Network, we use CNTK's network-description languag
 * the computational operations, and
 * the root nodes (outputs)
 
-Let's go through them each in turn. Let's go through them each in turn. First, though, here is the ```.cntk``` block that describes the our network:
+Let's go through them each in turn. First, though, here is the ```.cntk``` block that describes the our network:
 
     BrainScriptNetworkBuilder = [
 
