@@ -1,4 +1,7 @@
 ## June 2016
+*2016-06-08.* V 1.5 Binary release
+CNTK v.1.5 binaries are on the [CNTK Releases page](https://github.com/Microsoft/CNTK/releases)
+
 *2016-06-01.* An updated version of the network-description language has been made available under the new [BrainScript Network Builder](https://github.com/Microsoft/CNTK/wiki/BrainScript-Network-Builder), which features full expression parsing, recursive functions, and more.
 
 ## May 2016
