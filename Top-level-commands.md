@@ -35,7 +35,7 @@ This command edits a model and saves the modified model to file. This is depreca
 * `ndlMacros`: the path to the NDL macros file that will be loaded and used in the MEL script.
 
 ## SVD Command
-This command conducts SVD decomposition for learnable parameters. For example:
+This command conducts low-rank approximation with SVD decomposition of learnable parameters. The primary motivation is to factorize a weight matrix with two lower-rank matrices to improve inference speed, while preserving accuracy. For example:
 
     svd = [
         action = "SVD"
