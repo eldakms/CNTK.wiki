@@ -351,9 +351,9 @@ In our CNTK configuration file, the first line reads `command=Train:Output:DumpN
 
     cntk  configFile=lr_bs.cntk
 
-or, if you are self-compiling under Windows, you can run this from inside Visual Studio:
+or, if you are self-compiling under Windows, you can run this from inside Visual Studio with these Debugging Command Arguments:
 
-    cntk  currentDirectory=$(SolutionDir)Examples\Tutorial  configFile=lr_bs.cntk
+    currentDirectory=$(SolutionDir)Examples\Tutorial  configFile=lr_bs.cntk
 
 And that's it! You have now successfully defined a computational network that performs binary classification, learned the parameters, and tested its accuracy. Here is the end of the output from running the above command:
 

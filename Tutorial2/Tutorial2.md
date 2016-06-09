@@ -24,7 +24,7 @@
 
 This is the second part of the CNTK tutorial where we will start using CNTK more to its full potential. We will go deep! This tutorial assumes that you have already gone through the [first part](https://github.com/Microsoft/CNTK-Docu-Private/wiki/Tutorial), and thus you are familiar with basic CNTK/ML concepts such as logistic regression and softmax. In the first tutorial we built models to solve simple binary and multi-class classification problems. Though those models achieved good accuracy, they will not perform as well on harder real-world problems. One principal reason is that the decision boundaries between the classes are not typically linear. In this tutorial, we will learn to build more complex models, namely, neural networks and convolutional neural networks. We will build an image classification system using the MNIST dataset as our benchmark.
 
-The data for this tutorial can be found in the source-code distribution under `Examples/Image/MNIST` ([Github link](https://github.com/Microsoft/CNTK/tree/master/Examples/Image/MNIST)).
+The files for this tutorial can be found in the source-code distribution under `Examples/Image/MNIST` ([Github link](https://github.com/Microsoft/CNTK/tree/master/Examples/Image/MNIST)).
 
 # The MNIST Data
 
@@ -38,7 +38,7 @@ CNTK comes with a Python script that fetches and prepares the MNIST data for CNT
 
 # Some Important CNTK Concepts
 
-Before building the neural networks for written digit image recognition using the MNIST dataset, we will go through two important concepts of CNTK: (1) [Functions](../BS-Functions); and (2) model editing.
+Before building the neural networks for written digit image recognition using the MNIST dataset, we will go through two important concepts of CNTK: (1) [Functions](https://github.com/Microsoft/CNTK/wiki/BS-Functions); and (2) model editing.
 
 ## CNTK Functions
 
@@ -127,11 +127,11 @@ Let's get back to the task at hand: classifying images of hand-written digits. T
 
 We saw in the previous tutorial that softmax regression can learn to separate data with more than two classes. However, the separation boundaries are linear. What if those boundaries were trickier? In that case, we could distort the feature space in a way to bring the data closer to being linearly separable, and this is what a hidden layer can do for us. So basically, we take our softmax regression solution and insert in a hidden layer connected to the network's inputs. Such a layer will learn to apply a feature mapping that projects the data into a space where it is (hopefully) linearly separable. Then, the next layer will receive an easier problem to deal with using its linear decision boundaries.
 
-If we run softmax classification (from the previous tutorial) on the MNIST problem, we will get an error rate of *7.5%*. We will show that by adding one hidden layer, the error is reduced to *2.25%*.
+If we apply softmax classification like in the [previous tutorial](https://github.com/Microsoft/CNTK/wiki/Tutorial) to the MNIST problem, we will get an error rate of *7.5%*. We will show that by adding one hidden layer, the error is reduced to *2.25%*.
 
 ## The Network Definition
 
-First, we define our features and labels. Note that we apply a scaling of (1.0 / 256.0) on the features in order to have their values within the range `[0-1]`. Normalization helps SGD to converge faster with better predictive performance. Then, we specify the topology of our network which looks similar to the one we used in Part 1 of the tutorial, except that it has an additional layer, that is, the hidden layer `DNNSigmoidLayer`. The layers are defined in a separate shared BS file, [Shared.bs](https://github.com/Microsoft/CNTK/blob/master/Examples/Image/MNIST/Config/Shared.bs).
+First, we define our features and labels. Note that we apply a scaling of (1.0 / 256.0) on the features in order to have their values within the range 0 to 1. This normalization helps SGD to converge faster with better predictive performance. Then, we specify the topology of our network which looks similar to the one we used in [Part 1 of the tutorial](https://github.com/Microsoft/CNTK/wiki/Tutorial), except that it has an additional layer, that is, the hidden layer `DNNSigmoidLayer`. The layers are defined in a separate shared BS file, [Shared.bs](https://github.com/Microsoft/CNTK/blob/master/Examples/Image/MNIST/Config/Shared.bs).
 
     featDim = 28 * 28                           # number of pixels
     labelDim = 10                               # number of distinct labels
@@ -236,11 +236,11 @@ or you can run it from any folder and specify the Data folder as the `currentDir
 
     cntk  configFile=Config/01_OneHidden.cntk  currentDirectory=Data
 
-And if you are compiling your own version under Windows, you can use this as a debugging command line:
+And if you are compiling your own version under Windows, you can use these Debugging Command Arguments:
 
-    cntk  currentDirectory=$(SolutionDir)Examples\Image\MNIST\Data  configFile=../Config/01_OneHidden.cntk
+    currentDirectory=$(SolutionDir)Examples\Image\MNIST\Data  configFile=../Config/01_OneHidden.cntk
 
-The output folder will be created inside Image/MNIST/, and we get the test results on the console:
+The output folder will be created inside `Image/MNIST/`, and we get the test results on the console:
 
     Final Results: Minibatch[1-625]: errs = 2.250% * 10000; top5errs = 0.040% * 10000
 
@@ -264,17 +264,17 @@ For example, for a `[28 x 28]` image and a 16 elements-deep feature map, the res
 
 ### Activation Function Layer
 
-A non-linear activation function is then applied to each unit output element of the convolutional layer. One of the most commonly used functions is the *Rectified Linear Unit*, or ReLU, which is simply `max(0, x)`. Its advantage over a sigmoid function is that it does not suffer from the vanishing gradient problem, and therefore learning can be more efficient.
+A non-linear activation function is then applied to each unit output element of the convolutional layer. One of the most commonly used functions is the *Rectified Linear Unit*, or ReLU, which is simply _max_(0,_x_). Its practical advantage over a sigmoid function is that it does not suffer from the vanishing gradient problem, and therefore learning can be more efficient.
 
-### MaxPooling Layer
+### Max-Pooling Layer
 
-MaxPooling is a layer placed after the activation function that aims at reducing dimensionality. It divides the input into a set of non-overlapping regions, where for each region it outputs the maximum activation value (independently for each depth slice). By reducing each region into a single point, the image dimension is reduced. What this achieves is two-fold: (1) it reduces the number of parameters and thus helps controlling overfitting; and (2) it selects the salient activation values regardless of their location in the region, which helps training models that are more resilient to things like rotation / translation. Here is an example (from Wikipedia) of max pooling with a window size of `[2 x 2]` (which would reduce a hidden layer of `[28 x 28 x 16]` to `[14 x 14 x 16]`):
+"Max Pooling" is an operation placed after the activation function that aims at reducing dimensionality. It divides the input into a set of non-overlapping regions, where for each region it outputs the maximum activation value (independently for each depth slice). By reducing each region into a single point, the image dimension is reduced. What this achieves is two-fold: (1) it reduces the number of parameters and thus helps controlling overfitting; and (2) it selects the salient activation values regardless of their location in the region, which helps training models that are more resilient to things like rotation / translation. Here is an example (from [Wikipedia](https://en.wikipedia.org/wiki/Convolutional_neural_network#Pooling_layer)) of max pooling with a window size of `[2 x 2]` (which would reduce a hidden layer of `[28 x 28 x 16]` to `[14 x 14 x 16]`):
 
 ![Attribution: By Aphex34 (Own work) [CC BY-SA 4.0 (http://creativecommons.org/licenses/by-sa/4.0)], via Wikimedia Commons](./Tutorial2/Max_pooling.png)
 
 ### Dense Layer
 
-Finally, after cascading several convolutional, activation function, and MaxPooling layers, a CNN will have one or more dense layers. Units in a dense layer have full connections to all activations in the previous layer, similar to regular neural networks.
+Finally, after cascading several convolutional, activation function, and MaxPooling layers, a CNN will have one or more fully connected, or dense, layers. Every unit in a dense layer has connections to all activations of the previous layer, similar to regular neural networks.
 
 ### Softmax Layer
 
@@ -284,7 +284,7 @@ Finally, the softmax layer for classification. We know the softmax from the firs
 
 ## The Network Definition
 
-Our CNN will have a bit more of a complex definition than our previous networks. Starting from the features, you will notice that we define each sample as a `28 x 28` matrix rather than a vector. This is because a CNN exploits local correlations in the image. Thus, we need to preserve this information. Second, in addition to the layer we saw in the previous network, we define a cascade of convolutional and max pooling layers. We have two of each type. The core layer is `ConvReLULayer` which is defined as a function in [Shared.bs](https://github.com/Microsoft/CNTK/blob/master/Examples/Image/MNIST/Config/Shared.bs). Here is what this macro looks like:
+Our CNN will have a bit more of a complex definition than our previous networks. Starting from the features, you will notice that we define each sample as a `28 x 28` matrix rather than a vector. This is because a CNN exploits local correlations in the image. Thus, we need to preserve this information. Second, in addition to the layer we saw in the previous network, we define a cascade of convolutional and max-pooling layers. We have two of each type. The core layer is `ConvReLULayer` which is defined as a function in [Shared.bs](https://github.com/Microsoft/CNTK/blob/master/Examples/Image/MNIST/Config/Shared.bs). Here is what this macro looks like:
 
     ConvReLULayer (inp, outMap, inWCount, kW, kH, hStride, vStride) = [
         convW = Parameter (outMap, inWCount, init="uniform", initValueScale=wScale)
@@ -388,8 +388,7 @@ Finally, here is the full definition of our CNN that will learn to classify imag
 ## Putting it all Together
 
 Here are the configuration files you will need to run this example:
-- [The main configuration file](https://github.com/Microsoft/CNTK/blob/master/Examples/Image/MNIST/Config/02_Convolution.cntk)
-- [The network definition](https://github.com/Microsoft/CNTK/blob/master/Examples/Image/MNIST/Config/02_Convolution.bs)
+- [The main configuration file incl. network definition](https://github.com/Microsoft/CNTK/blob/master/Examples/Image/MNIST/Config/02_Convolution.cntk)
 - [The macros](https://github.com/Microsoft/CNTK/blob/master/Examples/Image/MNIST/Config/Shared.bs)
 
 Similar to the previous example, it runs using the following command:
