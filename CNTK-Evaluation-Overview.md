@@ -10,9 +10,9 @@ Using the CNTK executable for evaluation has the following advantages:
 ###CPU/GPU capability
 Like training, CNTK can leverage the GPU during evaluation. Refer to the [Config File Overview](./Config-file-overview) page for more details.
 ###Readers (and their transformations)    
-Like training, the reader plugins (e.g. ImageReader) may perform some data transforms on the input prior to feeding into the network for training. These transforms are not part of CNTK (per se), but of the readers. In order to feed the same *transformed* data during evaluation, the transformations need to occur prior to feeding. Using the same reader used during training, enables during evaluation to easily and quickly set those transformations. As we will cover later in this page, when using the programmatic approach, these transforms will need to be performed programmatically outside of CNTK prior to submitting the data for evaluation (assuming the model was trained with transformed data).    
+Similar to model training, the reader plugins (e.g. ImageReader) may perform some data transforms on the input data prior to feeding it to the network during training. These transforms are not part of CNTK (per se), but of the readers. In order to feed the same *transformed* data during evaluation, the transformations need to occur prior to feeding. When evaluating using the CNTK executable, the same reader (as used during evaluation) can be used, and thus the same transformation can be applied. As we will cover later in this page, when using the programmatic approach, these transforms will need to be performed programmatically outside of evaluation engine prior to submitting the data for evaluation (assuming the model was trained with transformed data).    
 ###Model tweaking
-When using CNTK for evaluation, there is a possibility of modifying the model's layout using BrainScript. This enables options such as exposing hidden layers for evaluation. Refer to the BrainScript page for further information.    
+When using CNTK for evaluation, there is a possibility of modifying the model's layout using BrainScript. This enables additional capabilities, such as exposing hidden layers for evaluation. Refer to the BrainScript page for more information.    
 
 Using the CNTK executable for evaluation has the following disadvantages:
 ###Process spin-up time
@@ -32,9 +32,9 @@ The usage pattern for this dll is the following:
 4. Evaluate some input against the model and obtain the corresponding output.    
 5. Dispose of the model when done.    
 
-The CNTK source code solution contains a C++ example illustrating the usage pattern above. The sample is located under the Extensibility/CPPEvalClient folder in the source code.
+The CNTK source code solution contains a C++ example (named CPPEvalClient) illustrating the usage pattern above. The sample is located under the Extensibility/CPPEvalClient folder in the source code.
 
-**Note: The Windows C++ project must be compiled in the x64 platform, otherwise some issues arise when calling the EvalDLL library. Refer to the [Common Pitfalls](./CNTK-Pitfalls) page for more information.**
+**Note: The Windows C++ project must be compiled with an x64 target configuration platform, otherwise some issues arise when calling the EvalDLL library. Refer to the [Common Pitfalls](./CNTK-Pitfalls) page for more information.**
 
 For details on the C++ API provided by the EvalDLL.dll, please refer to the [C++ Evaluation Interface](./Native-evaluation-interface) page in this wiki.
 
@@ -66,9 +66,9 @@ The usage pattern for the managed wrapper is simple:
     ...
     }
 
-There are several examples of using programmatic evaluation in C# inside the CSEvalClient project.
+There are several examples of using a programmatic CNTK model evaluation in C# inside the CSEvalClient project.
 
-**Note: The Windows .Net project must be compiled in the x64 platform, otherwise some issues arise when calling the EvalWrapper (and EvalDLL) library. Refer to the [Common Pitfalls](./CNTK-Pitfalls) page for more information.**
+**Note: The Windows .Net project must be compiled with an x64 target configuration platform, otherwise some issues arise when calling the EvalWrapper (and EvalDLL) library. Refer to the [Common Pitfalls](./CNTK-Pitfalls) page for more information.**
 
 ##NuGet Package
 There is currently a NuGet package in development that will provide both the native and managed libraries for Debug and Release for the CNTK evaluation libraries. With the NuGet it will be possible to simply add the CNTK Eval NuGet to a .Net or Win32 project and call the APIs.
@@ -82,8 +82,12 @@ Please refer to the [Evaluate Image Transforms](./CNTK-Evaluate-Image-Transforms
 Although an already trained model has a specific set of output nodes, it is sometimes desirable to obtain the values of other nodes during evaluation (e.g. hidden layers). This is possible using the programmatic interface, please refer to the [Evaluate Hidden Layers](./CNTK-Evaluate-Hidden-Layers) page for more information.
 
 ##Current interface
+The current evaluation interface is described in the following pages:
+* For the C++ API refer to the [C++ Evaluation Interface](./Native-evaluation-interface) page.
+* For the C# (.Net) API refer to the [C# Evaluation Interface](./Managed-evaluation-interface) page.
 
 ##Future 2.0 interface
+We are currently working on more capability exposed through the Evaluation APIs.
 
 ##Current limitations
 - Single threaded evaluation    
