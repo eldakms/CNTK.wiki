@@ -389,7 +389,7 @@ Finally, here is the full definition of our CNN that will learn to classify imag
 
 Here are the configuration files you will need to run this example:
 - [The main configuration file incl. network definition](https://github.com/Microsoft/CNTK/blob/master/Examples/Image/MNIST/Config/02_Convolution.cntk)
-- [The macros](https://github.com/Microsoft/CNTK/blob/master/Examples/Image/MNIST/Config/Shared.bs)
+- [The shared functions](https://github.com/Microsoft/CNTK/blob/master/Examples/Image/MNIST/Config/Shared.bs)
 
 Similar to the previous example, it runs using the following command:
 
@@ -397,9 +397,9 @@ Similar to the previous example, it runs using the following command:
 
 The output folder will be created inside `Image/MNIST/`, and we get the test results on the console:
 
-    Final Results: Minibatch[1-625]: errs = 0.88% * 10000 ; ce = 0.029200574 * 10000
+    Final Results: Minibatch[1-625]: errs = 0.83% * 10000; ce = 0.02825477 * 10000
 
-With an error of *0.88%*, this model (unsurprisingly) greatly outperforms the previous one. It took only 2-3 minutes and 15 epochs to train on a single GPU. It is worth mentioning that with a GPU the results can vary slightly from run to run due to some non-deterministic CUDA functions.​ Let us compare the loss per epoch for the three models, softmax regression, one hidden layer network and CNN. As expected, loss for the CNN drops at a faster rate and reaches lower level than the loss of the other two models.
+With an error of *0.83%*, this model (unsurprisingly) greatly outperforms the previous one. It took only 2-3 minutes and 15 epochs to train on a single GPU. It is worth mentioning that with a GPU the results can vary slightly from run to run due to some non-deterministic CUDA functions. Let us compare the loss per epoch for the three models, softmax regression, one hidden layer network and CNN. As expected, loss for the CNN drops at a faster rate and reaches lower level than the loss of the other two models.
 
 ![Training Loss](./Tutorial2/loss.png)
 
@@ -411,7 +411,7 @@ In this section we will add to our network a widely used technique called Batch 
 
 ## Batch Normalization in a Nutshell
 
-One problem with training deep neural networks is that the distribution of each layer's inputs changes during training because the parameters of the previous layers change. This causes the training to slow down, as upper layers constantly have to adapt themselves to the changed ranges. One common technique to address the problem is called Batch Normalization (BN). BN consists of normalizing layer inputs w.r.t. their zero-mean/unit-variance, and to do so for each training minibatch. BN makes it possible to use much higher learning rates and allows us to be less careful about initialization. For more details, please refer to the paper [here](http://arxiv.org/pdf/1502.03167v3.pdf), and to the following page:[BatchNormalization](https://github.com/Microsoft/CNTK/wiki/BatchNormalization)
+One problem with training deep neural networks is that the distribution of each layer's inputs changes during training because the parameters of the previous layers change. This causes the training to slow down, as upper layers constantly have to adapt themselves to the changed ranges. One common technique to address the problem is called Batch Normalization (BN). BN consists of normalizing layer inputs w.r.t. their zero-mean/unit-variance, and to do so for each training minibatch. BN makes it possible to use much higher learning rates and allows us to be less careful about initialization. For more details, please refer to the paper [here](http://arxiv.org/pdf/1502.03167v3.pdf), and to the description of the [BatchNormalization](https://github.com/Microsoft/CNTK/wiki/BatchNormalization) operation.
 
 Disclaimer: Training with Batch Normalization is currently only supported on GPU (but models can be evaluated using the CPU).
 
@@ -482,8 +482,7 @@ We start from the CNN we just built and add a batch normalization node to each l
 
 Here are the configuration files you need to run this example:
 - [The main configuration file](https://github.com/Microsoft/CNTK/blob/master/Examples/Image/MNIST/Config/03_ConvBatchNorm.cntk)
-- [The network definition](https://github.com/Microsoft/CNTK/blob/master/Examples/Image/MNIST/Config/03_ConvBatchNorm.bs)
-- [The macros](https://github.com/Microsoft/CNTK/blob/master/Examples/Image/MNIST/Config/Shared.bs)
+- [The shared functions](https://github.com/Microsoft/CNTK/blob/master/Examples/Image/MNIST/Config/Shared.bs)
 
 Similar to the previous example, it runs using the following command:
 
