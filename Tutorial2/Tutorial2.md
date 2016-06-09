@@ -295,36 +295,11 @@ Our CNN will have a bit more of a complex definition than our previous networks.
 
 (where `wScale` and `bValue` are expected to be declared outside).
 
-The `Convolution()` built-in function takes the following parameters:
+The `Convolution()` built-in function that convolves (filters) the image with a kernel. If interested, please have a quick look here for the [description](https://github.com/Microsoft/CNTK/wiki/Convolution) of its parameters, before reading on. Likewise, the documentation of 
 
-    Convolution (W, image, kernelWidth, kernelHeight, outputChannels, 
-			horizontalSubsample, verticalSubsample, 
-            # optional parameters:
-			zeroPadding=false, maxTempMemSizeInSamples=0, imageLayout="cudnn" /*or "HWC"*/)
+We will also need the `MaxPooling()` operation. Please find its description [here](https://github.com/Microsoft/CNTK/wiki/Pooling).
 
-- `W`: convolution weight matrix. It has the dimensions of `[outputChannels, kernelWidth * kernelHeight * inputChannels]`. If `W`'s dimensions are not specified (i.e., all are zeroes), they will be automatically set by CNTK using a depth-first traversing pass.
-- `image`: the input image, a rank-3 tensor
-- `kernelWidth`: width of the filter kernel 
-- `kernelHeight`: height of the filter kernel
-- `outputChannels`: number of output channels (depth of feature map)
-- `horizontalSubsample`: subsamples (or stride) in the horizontal direction. In most cases this should be set to 1. 
-- `verticalSubsample`: subsamples (or stride) in the vertical direction. In most cases this should be set to 1. 
-- `zeroPadding`: [optional] specify whether the sides of the image should be padded with zeros. Default is false. If true, the convolution window can move out of the image, the image is padded with zeroes where it does.
-- `maxTempMemSizeInSamples`: [optional] maximum amount of memory (in samples) that should be reserved to do matrix packing. Default is 0 which means the same as the input samples. 
-- `imageLayout`: [optional] the storage format of each image. By default this is `cudnn`, which means each image is stored as `[width x height x channel]`. The alternative, `HWC`, means each image is stored as `[channel x width x height]` in column major, and is used for legacy applications, and may also perform faster when run on the CPU.
-
-`MaxPooling()` is a CNTK built-in function which takes the following parameters:
-
-    MaxPooling (image, windowWidth, windowHeight, stepW, stepH, imageLayout="cudnn" /* or "HWC"*/)
-
-- `image`: input matrix (rank-3 tensor)
-- `windowWidth`: width of the pooling window
-- `windowHeight`: height of the pooling window
-- `stepW`: step (or stride) used in the width direction
-- `stepH`: step (or stride) used in the height direction
-- `imageLayout`: [optional] the storage format of each image, see `Convolution()` above.
-
-Finally, here is the full definition of our CNN that will learn to classify images of hand-written digits:
+This allows us to put together the final network definition of our CNN that will learn to classify images of hand-written digits:
 
     wScale = 10 ; bValue = 1 # in Shared.bs
 
