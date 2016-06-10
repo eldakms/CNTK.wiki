@@ -1,3 +1,5 @@
+Note: Batch normalization relies on cuDNN and is only fully implemented for GPU. Only inference can be done on the CPU.
+
 `BatchNormalization` implements a technique described in paper 
 [Batch Normalization: Accelerating Deep Network Training by Reducing Internal Covariate Shift (Sergey Ioffe, Christian Szegedy)](http://arxiv.org/abs/1502.03167).
 In short, it normalizes layer outputs for every minibatch for each output (feature) independently and applies affine transformation to preserve representation of the layer. That is, for layer `input`:
