@@ -18,12 +18,12 @@ Note that this is merely a short-hand for:
         # insert network description here
     ])
 
-## Legacy `NDLNetworkBuilder`
+### Legacy `NDLNetworkBuilder`
 
 In older versions of CNTK, the network builder was called `NDLNetworkBuilder`. `NDLNetworkBuilder` is now deprecated.
 
 
-### Updating from `NDLNetworkBuilder` to `BrainScriptNetworkBuilder`
+#### Updating from `NDLNetworkBuilder` to `BrainScriptNetworkBuilder`
 
 Converting an existing network definition for the `NDLNetworkBuilder` to `BrainScriptNetworkBuilder` is simple in most cases. The main changes is the surrounding syntax. The core network description itself is largely upwards compatible and likely identical or near-identical if you don't take advantage of the new language features.
 
@@ -147,7 +147,7 @@ BrainScript is largely upwards compatible with NDL. These are the main differenc
 
     This more restricted syntax is still accepted by `NDLNetworkBuilder`, so we recommend to first make these syntactical changes and test them with *NDL*, before actually changing to BrainScript.
 
-### Deprecated  `NDLNetworkBuilder` reference
+#### Deprecated  `NDLNetworkBuilder` reference
 
 The syntax of the deprecated `NDLNetworkBuilder` is:
 
