@@ -1,5 +1,5 @@
 # BrainScript Basic Concepts
-In CNTK, custom networks are described using the CNTK network description language "BrainScript." Likewise, networks descriptions are called brain scripts.
+In CNTK, custom networks are described using the `BrainScriptNetworkBuilder` in the CNTK network description language "BrainScript." Likewise, networks descriptions are called brain scripts.
 
 BrainScript provides a simple way to define a network in a code-like fashion, using expressions, variables, primitive and self-defined functions, nested blocks, and other well understood concepts. It looks similar to a scripting language in syntax.
 
