@@ -1,10 +1,10 @@
 Custom networks are described in CNTK's custom network description language "BrainScript." You need to use the BrainScript network builder which has the parameters listed below. Detailed description on the network description language can be found on the [Basic Concepts](./BS-Basic-concepts) page and the corresponding subpages. There are two forms of using the BrainScript network builder. To describe your network in an external file, specify a block similar to this:
 
-    BrainScriptNetworkBuilder = (new ComputationNetwork
+    BrainScriptNetworkBuilder = (new ComputationNetwork [
         include "yourNetwork.bs"
-    )
+    ])
 
-where `yourNetwork.bs` contains the network described using NDL. In the above form, `yourNetwork.bs` is searched for first in the same directory as the config file, and if not found, in the directory of the CNTK executable. Both absolute and relative pathnames are accepted here. E.g., `bs/yourNetwork.bs` means a file located in a directory `bs` next to your config file (or alternatively in the CNTK executable directory).
+where `yourNetwork.bs` contains the network described using BrainScript. In the above form, `yourNetwork.bs` is searched for first in the same directory as the config file, and if not found, in the directory of the CNTK executable. Both absolute and relative pathnames are accepted here. E.g., `bs/yourNetwork.bs` means a file located in a directory `bs` next to your config file (or alternatively in the CNTK executable directory).
 
 Alternatively, you can define your network inline, inside the config file. This can simplify configuration if you don't plan to share the same brain script across multiple configurations. Use this form:
 
@@ -12,9 +12,140 @@ Alternatively, you can define your network inline, inside the config file. This 
         # insert network description here
     ]
 
-#### Legacy NDLNetworkBuilder
+Note that this is merely a short-hand for:
 
-In older versions of CNTK, the network builder was called `NDLNetworkBuilder`. `NDLNetworkBuilder` is now deprecated. Its syntax is:
+    BrainScriptNetworkBuilder = (new ComputationNetwork [
+        # insert network description here
+    ])
+
+## Legacy `NDLNetworkBuilder`
+
+In older versions of CNTK, the network builder was called `NDLNetworkBuilder`. `NDLNetworkBuilder` is now deprecated.
+
+
+### Updating from `NDLNetworkBuilder` to `BrainScriptNetworkBuilder`
+
+Converting an existing network definition for the `NDLNetworkBuilder` to `BrainScriptNetworkBuilder` is simple in most cases. The main changes is the surrounding syntax. The core network description itself is largely upwards compatible and likely identical or near-identical if you don't take advantage of the new language features.
+
+To convert your descriptions, you must switch the network builder, adapt w.r.t. outer syntax, and possibly make minor adaptations to your network code itself.
+
+**Step 1. Switching the network builder**. Replace the `NDLNetworkBuilder` with the corresponding `BrainScriptNetworkBuilder` block in the CNTK config file. If your network description is in a separate file:
+
+    # change from:
+    NDLNetworkBuilder = [
+        ndlMacros = "shared.ndl"   # (if any)
+        networkDescription = "yourNetwork.ndl"
+    ]
+    # ...to:
+    BrainScriptNetworkBuilder = (new ComputationNetwork [
+        include "shared.bs"        # (if any)
+        include "yourNetwork.bs"
+    ])
+
+(The change of filename extension is not strictly necessary but recommended.)
+
+If your network description is in the `.cntk` config file itself: 
+
+    # change from:
+    NDLNetworkBuilder = [
+        # macros
+        load = [
+            SigmoidNetwork (x, W, b) = Sigmoid (Plus (Times (W, x), b))
+        ]
+        # network description
+        run = [
+            feat = Input (13)
+            ...
+            ce = CrossEntropyWithSoftmax (labels, z, tag="criterion")
+        ]
+    ]
+    # ...to:
+    BrainScriptNetworkBuilder = [
+        # macros are just defined inline
+        SigmoidNetwork (x, W, b) = Sigmoid (Plus (Times (W, x), b))  # or: Sigmoid (W * x + b)
+        # network description
+        feat = Input (13)
+        ...
+        ce = CrossEntropyWithSoftmax (labels, z, tag="criterion")
+    ]
+
+**Step 2. Remove `load` and `run` blocks**. With `BrainScriptNetworkBuilder`, macro/function definitions and main code are combined. The `load` and `run` blocks must simply be removed. For example, this:
+
+    load = ndlMnistMacros
+    run = DNN
+    ndlMnistMacros = [
+        featDim = 784
+        ...
+        labels = InputValue(labelDim)
+    ]
+    DNN = [
+        hiddenDim = 200
+        ...
+        outputNodes = (ol)
+    ]
+
+simply becomes:
+
+    featDim = 784
+    ...
+    labels = InputValue(labelDim)
+    hiddenDim = 200
+    ...
+    outputNodes = (ol)
+
+You may have used the `run` variable to select one of multiple configurations with an external variable, e.g.:
+
+    NDLNetworkBuilder = [
+        run = $whichModel$   # outside parameter selects model, must be either "model1" or "model2"
+        model1 = [ ... (MODEL 1 DEFINITION) ]
+        model2 = [ ... (MODEL 1 DEFINITION) ]
+    ]
+
+This pattern was mostly necessary because NDL did not have conditional expressions. In BrainScript, this would now be written with an `if` expression:
+
+    BrainScriptNetworkBuilder = (new ComputationNetwork
+        if      $whichModel$ == "model1" then [ ... (MODEL 1 DEFINITION) ]
+        else if $whichModel$ == "model2" then [ ... (MODEL 2 DEFINITION) ]
+        else Fail("Invalid model selector value '$whichModel$'")
+    )
+
+However, often, the selected models are very similar, so a better way would be to merge their descriptions and instead use conditionals inside only for where they differ. Here is an example where a parameter is used to choose between a unidirectional and a bidirectional LSTM:
+
+    encoderFunction =
+        if useBidirectionalEncoder
+        then BS.RNNs.RecurrentBirectionalLSTMPStack
+        else BS.RNNs.RecurrentLSTMPStack
+    encoder = encoderFunction (encoderDims, inputEmbedded, inputDim=inputEmbeddingDim)
+
+**Step 3. Adjust your network description**. Regarding the network description (formulas) itself,
+BrainScript is largely upwards compatible with NDL. These are the main differences:
+
+* The return value of macros (functions) is no longer the last variable defined in them, but the entire set of variables. You must explicitly select the output value at the end. For example
+
+    # NDL:
+    f (x) = [
+        x2 = x*x
+        y = x2 + 1
+    ]  # return value defaults to last entry, i.e. y
+    # BrainScript:
+    f (x) = [
+        x2 = x*x
+        y = x2 + 1
+    ].y  # return value y must be explicitly dereferenced
+
+* BrainScript does not allow functions with variable numbers of parameters. This matters primarily for the `Parameter()` function: A vector parameter can no longer be written as `Parameter (N)`, it now has to be explicitly written as a 1-column matrix `Parameter (N, 1)`. Without this change, you will get an error about mismatching number of positional parameters. Alternatively, one can use the tensor form, `ParameterTensor (N)`.
+
+* Some defaults have been updated, primarily the optional `imageLayout` parameter of `Convolution()`, the pooling operations, and `ImageInput()`. For NDL, these defaulted to `legacy`, whereas now the default is `cudnn` which is required to be compatible with the cuDNN convolution primitives. (All code samples explicitly specify this parameter as `cudnn` already.)
+
+* BrainScript's parser is more restrictive:
+
+    - The `=` sign is no longer optional for function definitions.
+    - It is no longer allowed to use curly braces for blocks. Blocks must be enclosed in brackets (`[` and `]`). 
+    - option names must be quoted as strings, e.g. `init="uniform"` rather than `init=uniform` (without the quotes, BrainScript would attempt to look up a variable named `uniform`).
+
+### Deprecated  `NDLNetworkBuilder` reference
+
+The syntax of the deprecated `NDLNetworkBuilder` is:
 
     NDLNetworkBuilder = [
         networkDescription = "yourNetwork.ndl"
