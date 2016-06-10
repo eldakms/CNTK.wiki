@@ -120,28 +120,32 @@ However, often, the selected models are very similar, so a better way would be t
 **Step 3. Adjust your network description**. Regarding the network description (formulas) itself,
 BrainScript is largely upwards compatible with NDL. These are the main differences:
 
-* The return value of macros (functions) is no longer the last variable defined in them, but the entire set of variables. You must explicitly select the output value at the end. For example
+* The return value of macros (functions) is no longer the last variable defined in them, but the entire set of variables. You must explicitly select the output value at the end. For example:
 
-    # NDL:
-    f (x) = [
-        x2 = x*x
-        y = x2 + 1
-    ]  # return value defaults to last entry, i.e. y
-    # BrainScript:
-    f (x) = [
-        x2 = x*x
-        y = x2 + 1
-    ].y  # return value y must be explicitly dereferenced
+        # NDL:  
+        f(x) = [  
+            x2 = x*x  
+            y = x2 + 1  
+        ]  # <-- return value defaults to last entry, i.e. y  
+        # BrainScript:
+        f(x) = [
+            x2 = x*x  
+            y = x2 + 1  
+        ].y  # <-- return value y must be explicitly dereferenced
 
-* BrainScript does not allow functions with variable numbers of parameters. This matters primarily for the `Parameter()` function: A vector parameter can no longer be written as `Parameter (N)`, it now has to be explicitly written as a 1-column matrix `Parameter (N, 1)`. Without this change, you will get an error about mismatching number of positional parameters. Alternatively, one can use the tensor form, `ParameterTensor (N)`.
+    Without this change, the function return value would be the entire record, and the typical error you will get is that a `ComputationNode` was expected where a `ComputationNetwork` was found.
+
+* BrainScript does not allow functions with variable numbers of parameters. This matters primarily for the `Parameter()` function: A vector parameter can no longer be written as `Parameter(N)`, it now has to be explicitly written as a 1-column matrix `Parameter(N, 1)`. Without this change, you will get an error about mismatching number of positional parameters. Alternatively, one can use the tensor form, `ParameterTensor(N)`.
 
 * Some defaults have been updated, primarily the optional `imageLayout` parameter of `Convolution()`, the pooling operations, and `ImageInput()`. For NDL, these defaulted to `legacy`, whereas now the default is `cudnn` which is required to be compatible with the cuDNN convolution primitives. (All code samples explicitly specify this parameter as `cudnn` already.)
 
-* BrainScript's parser is more restrictive:
+*   BrainScript's parser is more restrictive:
 
     - The `=` sign is no longer optional for function definitions.
-    - It is no longer allowed to use curly braces for blocks. Blocks must be enclosed in brackets (`[` and `]`). 
-    - option names must be quoted as strings, e.g. `init="uniform"` rather than `init=uniform` (without the quotes, BrainScript would attempt to look up a variable named `uniform`).
+    - It is no longer allowed to use curly braces for blocks (`{ ... }`), only brackets (`[ ... ]`) are allowed. 
+    - Option labels must be quoted as strings, e.g. `init="uniform"` rather than `init=uniform` (without the quotes, BrainScript would fail with an error message saying that the symbol `uniform` is unknown).
+
+    This more restricted syntax is still accepted by `NDLNetworkBuilder`, so we recommend to first make these syntactical changes and test them with *NDL*, before actually changing to BrainScript.
 
 ### Deprecated  `NDLNetworkBuilder` reference
 
