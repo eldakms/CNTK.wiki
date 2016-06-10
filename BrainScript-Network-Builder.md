@@ -25,7 +25,7 @@ In older versions of CNTK, the network builder was called `NDLNetworkBuilder`. `
 
 #### Updating from `NDLNetworkBuilder` to `BrainScriptNetworkBuilder`
 
-Converting an existing network definition for the `NDLNetworkBuilder` to `BrainScriptNetworkBuilder` is simple in most cases. The main changes is the surrounding syntax. The core network description itself is largely upwards compatible and likely identical or near-identical if you don't take advantage of the new language features.
+Converting an existing network definition for the `NDLNetworkBuilder` to `BrainScriptNetworkBuilder` is simple in most cases. The main changes are the surrounding syntax. The core network description itself is largely upwards compatible and likely identical or near-identical if you don't take advantage of the new language features.
 
 To convert your descriptions, you must switch the network builder, adapt w.r.t. outer syntax, and possibly make minor adaptations to your network code itself.
 
