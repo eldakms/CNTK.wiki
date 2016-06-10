@@ -13,6 +13,7 @@ Here are the current configurations that are used in CNTK team environment for a
 
 ### Math Library
 * AMD ACML 5.3.1 with Intel Fortran
+* Intel® Math Kernel Library 11.3 Update 3
 
 ### NVIDIA Components
 * NVIDIA CUDA 7.5
@@ -40,6 +41,7 @@ Here are the current configurations that are used in CNTK team environment for a
 
 ### Math Library
 * AMD ACML 5.3.1 with Intel Fortran
+* Intel® Math Kernel Library 11.3 Update 3
 
 ### NVIDIA Components
 * NVIDIA CUDA 7.5
