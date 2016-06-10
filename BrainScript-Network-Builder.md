@@ -141,6 +141,9 @@ BrainScript is largely upwards compatible with NDL. These are the main differenc
 
 *   BrainScript's parser is more restrictive:
 
+    - Identifiers are now case-sensitive. Built-in functions use PascalCase (e.g. `RectifiedLinear`), and built-in variables and parameter names use camelCase (e.g. `modelPath`, `criterionNodes`), as do option strings (`init="fixedValue"`, `tag="criterion"`).
+    - Abbreviated names are no longer allowed, such as `Const()` should be `Constant()`, `tag="eval"` should be `tag="evaluation"`.
+    - Some mis-spelled names were corrected: `criteria` is now `criterion` (likewise `criterionNodes`), `defaultHiddenActivity` is now `defaultHiddenActivation`.
     - The `=` sign is no longer optional for function definitions.
     - It is no longer allowed to use curly braces for blocks (`{ ... }`), only brackets (`[ ... ]`) are allowed. 
     - Option labels must be quoted as strings, e.g. `init="uniform"` rather than `init=uniform` (without the quotes, BrainScript would fail with an error message saying that the symbol `uniform` is unknown).
