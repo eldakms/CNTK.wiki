@@ -26,8 +26,8 @@
 * [[Train, Test, Eval]]
 * [[Top-level configurations]]
 
-**Describing Networks**
-* [Basic concepts](./BS-Basic-Concepts)
+**BrainScript: Describing Networks**
+* [BrainScript basic concepts](./BS-Basic-Concepts)
 * [Expressions](./BS-Expressions)
 * [Defining functions](./BS-Functions)
 * [[Full Function Reference]]
