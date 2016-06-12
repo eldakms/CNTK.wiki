@@ -175,7 +175,7 @@ number of workers. This can be achieved by adjusting `minibatchSize` or
 
 - There is no need to adjust the learning rate (unlike Model-Averaging SGD, see below).  
 
-- Block-Momentum SGD converges better if a warm start is used.
+- It is recommended to using Block-Momentum SGD with a warm started model. On our speech recognition tasks, reasonable convergence is achieved when starting from seed models trained on 24 hours (8.6 million samples) to 120 hours (43.2 million samples) data using standard SGD.
 
 #### 2. ASR experiments
 
