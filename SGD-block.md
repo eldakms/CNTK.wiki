@@ -17,14 +17,14 @@ As usual, parameters that are not explicitly specified are left to the default v
 
 * `evalCriterionNodeName`: the name of the evaluation criterion node. If not provided the default evaluation criterion node in the network will be used.
 
-* `epochSize`: epoch size, i.e., the number of samples in each epoch. Often it is the dataset size, but can also be different. An intermediate model and other check point information is saved for each epoch. When set to 0 the whole
+* `epochSize`: epoch size, i.e., the number of samples (tensors along a dynamic ax9s) in each epoch. Often it is the dataset size, but can also be different. An intermediate model and other check point information is saved for each epoch. When set to 0 the whole
 dataset size is used.
 
 * `keepCheckPointFiles`: whether you want to keep the check point file after a new epoch starts. Valid values are `true` and `false` (default).
 
 * `maxEpochs`: maximum number of epochs to run.
 
-* `minibatchSize`: minibatch size for each epoch. Default value is `256`. Can use syntax such as 128*2:1024 which means using minibatch size 128 for 2 epochs and then 1024 for the rest.
+* `minibatchSize`: minibatch size for each epoch, given in *samples* (tensors along a dynamic axis). Default value is `256`. Can use syntax such as 128*2:1024 which means using minibatch size 128 for 2 epochs and then 1024 for the rest. If several inputs are given, tensors are added to the current minibatch until one of the inputs exceeds the minibatchSize.
 
 * `dropoutRate`: dropout rate during the training procedure. Default is `0.0`. Can use syntax such as 0.5*10:0.2 which means using dropout rate 0.5 for 10 epochs and then 0.2 for the rest.
 
