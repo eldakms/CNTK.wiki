@@ -2,7 +2,7 @@ This section provides information on BrainScript built-in functions implemented 
 
 The declarations of all functions can be found in the `CNTK.core.bs` located next to the CNTK binary.
 
-The primitive operations are declared in the global namespace. Additional operations are declared in namespaces.
+The primitive operations are declared in the global namespace. Additional operations are declared in namespaces, and will be given with the respective prefix (e.g. `BS.RNN.LSTMP`).
 
 ### Overview
 
@@ -16,13 +16,22 @@ The primitive operations are declared in the global namespace. Additional operat
 
  - [`EnvironmentInput (propertyName, tag='')`](#EnvironmentInput)  
 
+ - [`MeanVarNorm(feat) = PerDimMeanVarNormalization(feat, Mean (feat), InvStdDev (feat))`](#MeanVarNorm)  
+   `Mean (x, tag='')`, `InvStdDev (x, tag='')`
+   `PerDimMeanVarNormalization (x, mean, invStdDev, tag='')`  
+   `PerDimMeanVarDeNormalization (x, mean, invStdDev, tag='')`  
+
 #### Variables and constants
- - [`ParameterTensor(dims, learningRateMultiplier=1.0, init='uniform'/*|fixedValue|gaussian|fromFile*/, initValueScale=1.0, value=0.0, initFromFilePath='', initFromLiteral='', initOnCPUOnly=true, randomSeed=-1, tag='')`](#parametertensor)  
+ - [`ParameterTensor (dims, learningRateMultiplier=1.0, init='uniform'/*|fixedValue|gaussian|fromFile*/, initValueScale=1.0, value=0.0, initFromFilePath='', initFromLiteral='', initOnCPUOnly=true, randomSeed=-1, tag='')`](#parametertensor)  
    `Parameter (outputDim, inputDim, ...) = ParameterTensor ((outputDim:input), ...)`  
+   `WeightParam (outputDim, inputDim) = Parameter (outputDim, inputDim, init='uniform', initValueScale=1, initOnCPUOnly=true, randomSeed=1)`  
+   `DiagWeightParam (outputDim)       = ParameterTensor ((outputDim), init='uniform', initValueScale=1, initOnCPUOnly=true, randomSeed=1)`  
+   `BiasParam (dim)                   = ParameterTensor ((dim), init='fixedValue', value=0.0)`  
+   `ScalarParam()                     = BiasParam (1)`  
+
  - [`ConstantTensor (scalarVal, shape, tag='')`](#)  
    `Constant (scalarVal, rows=1, cols=1, ...) = ConstantTensor (scalarVal, (rows:cols), ...)`  
  - [`ConstantFromString (literal, tag='')`](#)  
-
 
  - `BS.Constants.Zero`, `BS.Constants.One`  
  - `BS.Constants.True`, `BS.Constants.False`, `BS.Constants.None`  
@@ -30,7 +39,9 @@ The primitive operations are declared in the global namespace. Additional operat
  - `BS.Constants.ZeroSequenceLike (x)`
 
 #### Predefined layers
- - [`BS.RNNs.RecurrentLSTMP (outputDim, cellDim=outputDim, x, inputDim=x.dim, previousHook=BS.RNNs.PreviousHC, augmentInputHook=NoAuxInputHook, augmentInputDim=0, layerIndex=0, enableSelfStabilization=false)`](#RecurrentLSTMP)  
+ - [`BS.RNNs.RecurrentLSTMP (outputDim, cellDim=outputDim, x, inputDim=x.shape, previousHook=BS.RNNs.PreviousHC, augmentInputHook=NoAuxInputHook, augmentInputDim=0, layerIndex=0, enableSelfStabilization=false)`](#RecurrentLSTMP)  
+
+ - [`Embedding (embeddingDim, x, inputDim=x.shape, initFrom='fromFile'/*|gaussian|uniform*/, embeddingPath='', sparseInput=false, learningRateWeight=0.0)`](#Embedding)
 
 #### Predefined stacks of layers
  - [`BS.RNNs.RecurrentLSTMPStack (layerShapes, cellDims=layerShapes, input, inputShape=input.shape, previousHook=PreviousHC, augmentInputHook=NoAuxInputHook, augmentInputShape=0, enableSelfStabilization=false)`](#RecurrentLSTMPStack)  
@@ -38,7 +49,7 @@ The primitive operations are declared in the global namespace. Additional operat
 
 #### Matrix product and convolution
  - [`Times(A, B, outputRank=1, tag='')`](#Times)  
-   `A * B = Times (A, B)`  
+   Note: `A * B` is short for `Times (A, B, outputRank=1)`  
  - [`TransposeTimes(A, B, outputRank=1, tag='')`](#Times)  
 
  - [`Convolution (weights, x, kernelShape, mapCount=(1), stride=(1), sharing=(true), autoPadding=(true), lowerPadding=(0), upperPadding=(0), imageLayout='CHW', maxTempMemSizeInSamples=0, tag='')`](#)  
@@ -53,7 +64,7 @@ The primitive operations are declared in the global namespace. Additional operat
  - `Floor (x, tag='')`  
  - `Log (x, tag='')`  
  - `Negate (x, tag='')`  
-   `-x = Negate (x)`  
+   Note: `-x` is short for `Negate (x)`  
  - `BS.Boolean.Not (b, tag='')`  
  - `Round (x, tag='')`  
  - `Sin (x, tag='')`  
@@ -62,16 +73,16 @@ The primitive operations are declared in the global namespace. Additional operat
 #### Elementwise operations, binary
  - [`ElementDivide (x, y, tag='')`](#)  
  - [`ElementTimes (x, y, tag='')`](#)  
-   `x .* y = ElementTimes (x, y)`  
+   Note: `x .* y` is short for `ElementTimes (x, y)`  
  - [`Minus (x, y, tag='')`](#Plus)  
-   `x - y = Minus (x, y)`  
+   Note: `x - y` is short for `Minus (x, y)`  
  - [`Plus (x, y, tag='')`](#Plus)  
-   `x + y = Plus (x, y)`  
+   Note: `x + y` is short for `Plus (x, y)`  
  - [`LogPlus (x, y, tag='')`](#Plus)  
 
- - [`And (a, b)`](#)  
- - [`Or (a, b)`](#)  
- - [`Xor (a, b)`](#)  
+ - [`BS.Boolean.And (a, b)`](#AndOrXor)  
+ - [`BS.Boolean.Or (a, b)`](#AndOrXor)  
+ - [`BS.Boolean.Xor (a, b)`](#AndOrXor)  
 
 #### Elementwise operations, ternary
  - [`If (condition, thenVal, elseVal)`](#If)  
@@ -91,7 +102,6 @@ The primitive operations are declared in the global namespace. Additional operat
  - `Softmax (x, axis=0, tag='')`  
  - `Tanh (x, tag='')`  
 
- - [`Dropout (x, tag='')`](#Dropout)  
 
 #### Recurrence
  - [`BS.Loop.Previous (x, timeStep=1, defaultHiddenActivation=0, tag='')`](#Previous)  
@@ -99,7 +109,17 @@ The primitive operations are declared in the global namespace. Additional operat
  - [`BS.Loop.Next (x, timeStep=1, defaultHiddenActivation=0, tag='')`](#Next)  
    `FutureValue (shape, x, defaultHiddenActivation=0.1, ...) = Next (0, shape, ...)`  
 
-#### Criterion nodes
+ - `LSTMP (outputDim, cellDim=outputDim, x, inputDim=x.dim, aux=Constants.None, auxDim=aux.dim, prevState, enableSelfStabilization=false)`  
+
+#### Training operations
+ - [`BatchNormalization (input, scale, bias, runMean, runInvStdDev, spatial, normalizationTimeConstant = 0, blendTimeConstant = 0, epsilon = 0.00001, useCntkEngine = true, imageLayout='CHW', tag='')`](#BatchNormalization)
+
+ - [`Dropout (x, tag='')`](#Dropout)  
+
+ - [`Stabilize (x, enabled=true)`](#Stabilize)  
+   `StabilizeElements (x, inputDim=x.dim, enabled=true)`  
+
+#### Criterion operations
  - [`CrossEntropyWithSoftmax (targetDistribution, nonNormalizedLogClassPosteriors, tag='')`](#CrossEntropy)  
    [`CrossEntropy (targetDistribution, classPosteriors, tag='')`](#CrossEntropy)  
  - [`ErrorPrediction (labels, nonNormalizedLogClassPosteriors, tag='')`](#ErrorPrediction)  
@@ -121,8 +141,11 @@ The primitive operations are declared in the global namespace. Additional operat
  - [`Splice (inputs, axis=1)`](#Splice)  
 
 #### Special-purpose operations
+ - [`ClassBasedCrossEntropyWithSoftmax (labelClassDescriptorVectorSequence, mainInputInfo, mainWeight, classLogProbsBeforeSoftmax, tag='')`](#ClassBasedCrossEntropyWithSoftmax)  
 
-TODO:
+ - `BS.Seq2Seq.CreateAugmentWithFixedWindowAttentionHook (attentionDim, attentionSpan, decoderDynamicAxis, encoderOutput, enableSelfStabilization=false)`  
+ - `BS.Seq2Seq.GreedySequenceDecoderFrom (modelAsTrained)`  
+ - `BS.Seq2Seq.BeamSearchSequenceDecoderFrom (modelAsTrained, beamDepth)`  
 
-* PerDimMeanVarNormalization
-* [[BatchNormalization]]
+ - `BS.Network.Load (pathName)`  
+ - `BS.Network.Edit (inputModel, editFunctions, additionalRoots)`  
