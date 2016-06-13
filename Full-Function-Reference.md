@@ -91,6 +91,7 @@ The primitive operations are declared in the global namespace. Additional operat
  - [`ReduceSum (z, axis=0, tag='')`](#ReduceSum)  
  - [`ReduceLogSum (z, tag='')`](#ReduceSum)  
 
+ - [`Hardmax (z, tag='')`](#Hardmax)  
  - [`CosDistance (x, y, tag='')`](#CosDistance)  
 
  - [`SumElements (z, tag='')`](#SumElements)  
@@ -102,14 +103,17 @@ The primitive operations are declared in the global namespace. Additional operat
  - `Softmax (x, axis=0, tag='')`  
  - `Tanh (x, tag='')`  
 
-
 #### Recurrence
  - [`BS.Loop.Previous (x, timeStep=1, defaultHiddenActivation=0, tag='')`](#Previous)  
    `PastValue (shape, x, defaultHiddenActivation=0.1, ...) = Previous (0, shape, ...)`  
  - [`BS.Loop.Next (x, timeStep=1, defaultHiddenActivation=0, tag='')`](#Next)  
    `FutureValue (shape, x, defaultHiddenActivation=0.1, ...) = Next (0, shape, ...)`  
 
- - `LSTMP (outputDim, cellDim=outputDim, x, inputDim=x.dim, aux=Constants.None, auxDim=aux.dim, prevState, enableSelfStabilization=false)`  
+ - `LSTMP (outputDim, cellDim=outputDim, x, inputDim=x.shape, aux=BS.Constants.None, auxDim=aux.shape, prevState, enableSelfStabilization=false)`  
+
+ - `ReconcileDynamicAxis (dataInput, layoutInput, tag='')`  
+
+ - `BS.Boolean.Toggle (clk, initialValue=BS.Constants.False)`
 
 #### Training operations
  - [`BatchNormalization (input, scale, bias, runMean, runInvStdDev, spatial, normalizationTimeConstant = 0, blendTimeConstant = 0, epsilon = 0.00001, useCntkEngine = true, imageLayout='CHW', tag='')`](#BatchNormalization)
@@ -118,6 +122,8 @@ The primitive operations are declared in the global namespace. Additional operat
 
  - [`Stabilize (x, enabled=true)`](#Stabilize)  
    `StabilizeElements (x, inputDim=x.dim, enabled=true)`  
+
+ - `CosDistanceWithNegativeSamples (x, y, numShifts, numNegSamples, tag='')`  
 
 #### Criterion operations
  - [`CrossEntropyWithSoftmax (targetDistribution, nonNormalizedLogClassPosteriors, tag='')`](#CrossEntropy)  
@@ -137,15 +143,28 @@ The primitive operations are declared in the global namespace. Additional operat
    `Transpose (x) = TransposeDimensions (x, 1, 2)`  
 
  - [`Slice (beginIndex, endIndex, input, axis=1, tag='')`](#Slice)  
+   `BS.Sequences.First (x) = Slice (0,  1, x,  axis=-1)`  
+   `BS.Sequences.Last (x)  = Slice (-1, 0, x,  axis=-1)`  
+
+ - `BS.Sequences.Gather (where, x)`  
+   `BS.Sequences.Scatter (where, y)`  
+   `Where (cond, tag='')`  
 
  - [`Splice (inputs, axis=1)`](#Splice)  
 
-#### Special-purpose operations
- - [`ClassBasedCrossEntropyWithSoftmax (labelClassDescriptorVectorSequence, mainInputInfo, mainWeight, classLogProbsBeforeSoftmax, tag='')`](#ClassBasedCrossEntropyWithSoftmax)  
-
+#### Sequence-to-sequence support
  - `BS.Seq2Seq.CreateAugmentWithFixedWindowAttentionHook (attentionDim, attentionSpan, decoderDynamicAxis, encoderOutput, enableSelfStabilization=false)`  
  - `BS.Seq2Seq.GreedySequenceDecoderFrom (modelAsTrained)`  
  - `BS.Seq2Seq.BeamSearchSequenceDecoderFrom (modelAsTrained, beamDepth)`  
 
+#### Special-purpose operations
+ - [`ClassBasedCrossEntropyWithSoftmax (labelClassDescriptorVectorSequence, mainInputInfo, mainWeight, classLogProbsBeforeSoftmax, tag='')`](#ClassBasedCrossEntropyWithSoftmax)  
+
  - `BS.Network.Load (pathName)`  
  - `BS.Network.Edit (inputModel, editFunctions, additionalRoots)`  
+
+ - `Trace (node, say='', logFrequency=traceFrequency, logFirst=10, logGradientToo=false, onlyUpToRow=100000000, onlyUpToT=100000000, format=[], tag='')`
+
+#### Other
+ - `Fail (what)`  
+ - `IsSameObject (a, b)`  
