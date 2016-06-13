@@ -17,7 +17,7 @@ As usual, parameters that are not explicitly specified are left to the default v
 
 * `evalCriterionNodeName`: the name of the evaluation criterion node. If not provided the default evaluation criterion node in the network will be used.
 
-* `epochSize`: epoch size, i.e., the number of samples (tensors along a dynamic ax9s) in each epoch. Often it is the dataset size, but can also be different. An intermediate model and other check point information is saved for each epoch. When set to 0 the whole
+* `epochSize`: epoch size, i.e., the number of samples (tensors along a dynamic axis) in each epoch. Often it is the dataset size, but can also be different. An intermediate model and other check point information is saved for each epoch. When set to 0 the whole
 dataset size is used.
 
 * `keepCheckPointFiles`: whether you want to keep the check point file after a new epoch starts. Valid values are `true` and `false` (default).
