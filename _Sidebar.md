@@ -1,4 +1,5 @@
 * [What's new](./News)
+* [Download](./CNTK-Binary-Download-and-Configuration)
 * [Frequently Asked Questions (FAQ)](./CNTK-FAQ)
 * [Common Pitfalls](./CNTK-Pitfalls)
 
