@@ -18,7 +18,7 @@ Today ```configure``` and ```Makefile``` scripts support only limited set of ins
 Below we list all dependency components required to build CNTK and explain how to install them. We understand that there are many other ways to get the same components. However, if you prefer an alternative way of installation, please ensure that **you get the same thing**, because quite often alternative installation sources, namely network distibution  packagespackages (like Debian, RPM, etc.) contain older versions of the software, miss some libraries, etc. In some sections below we specifically highlight these limitations, but please take it as a general precaution.
 
 #### Using of ```make -j```
-In most of the sections we suggest using ```make -j``` command to invoke parallel build jobs and thus increasing the speed of the build process. However please be aware that on some systems and *especially on virtual machines* using ```make -j``` may result in "Out of memory" errors. In you face this, just use "plain" ```make``` or limit the number of jobs that run simaltenously (two simulatenous jobs usually work for the most of the systems - use the command ```make -j 2```)  
+In most of the sections we suggest using ```make -j``` command to invoke parallel build jobs and thus increasing the speed of the build process. However please be aware that on some systems and *especially on virtual machines* using ```make -j``` may result in "Out of memory" errors. If you face this, just use "plain" ```make``` or limit the number of jobs that run simultaneously (two simultaneous jobs usually work for the most of the systems - use the command ```make -j 2```).
 
 #### Simultaneous installation of different versions of the same development packages
 Be very careful in case you would like to have several installations of some of the development packages mentioned below on the same system. It may result in very hard to debug build errors as you can see in [this post](../pull/93#issuecomment-183302591). 
@@ -63,6 +63,31 @@ sudo ./install-acml-5-3-1-ifort-64bit.sh
 export ACML_FMA=0
 export LD_LIBRARY_PATH=/opt/acml5.3.1/ifort64/lib:/opt/acml5.3.1/ifort64_mp/lib:$LD_LIBRARY_PATH
 ```
+
+###  OPTIONAL. MKL
+
+An alternative to the ACML library is the [Intel Math Kernel Library (Intel MKL)](https://software.intel.com/en-us/intel-mkl/).
+CNTK supports using the Intel MKL via a custom library version ("CNTK custom MKL").
+
+**IMPORTANT**
+You can NOT directly build CNTK using a regular installation of Intel MKL SDK;
+you can however, build your own CNTK custom MKL to link against, see [here](https://github.com/Microsoft/CNTK/tree/Dependencies/CNTKCustomMKL).
+
+* Create a directory on your machine to hold CNTK custom MKL versions, e.g.:
+```
+sudo mkdir /usr/local/CNTKCustomMKL
+```
+* Download the required CNTK custom MKL from the [CNTK web site](https://www.cntk.ai/mkl).
+  Un-tar it into your CNTK MKL path, creating a numbered sub directory within.
+  For example, if you are on latest master, download `CNTKCustomMKL-Linux-1.tgz` and extract its contents to `/usr/local/CNTKCustomMKL/1`:
+```
+wget https://www.cntk.ai/mkl/CNTKCustomMKL-Linux-1.tgz
+sudo tar -xzf CNTKCustomMKL-Linux-1.tar.gz -C /usr/local/CNTKCustomMKL
+```
+  Note: if you want to build other CNTK source versions, you may need to install alternate CNTK custom MKL versions.
+  Check the variable `cntk_custom_mkl_version` in CNTK's configuration script `configure` to determine which.
+
+* When configuring the build (cf. below), specify the option `--with-mkl` or `--with-mkl=<directory>`, e.g., `--with-mkl=/usr/local/CNTKCustomMKL`.
 
 ### Open MPI
 
