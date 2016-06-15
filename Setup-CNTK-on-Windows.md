@@ -93,7 +93,7 @@ CNTK supports using the Intel MKL via a custom library version ("CNTK custom MKL
 
 **IMPORTANT**
 You can NOT directly build CNTK using a regular installation of Intel MKL SDK;
-you can however, build your own CNTK custom MKL to link against, see [here](https://github.com/Microsoft/CNTK/tree/Dependencies/CNTKCustomMKL).
+you can however, build your own CNTK custom MKL to link against, see [here](https://github.com/Microsoft/CNTK/tree/master/Dependencies/CNTKCustomMKL).
 
 * Set the environment variable `CNTK_MKL` to `1` and clear the `ACML_PATH` variable, if you have previously configured it:
 ```
