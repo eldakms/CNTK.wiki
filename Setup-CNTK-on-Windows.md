@@ -92,8 +92,7 @@ An alternative to the ACML library is the [Intel Math Kernel Library (Intel MKL)
 CNTK supports using the Intel MKL via a custom library version ("CNTK custom MKL").
 
 **IMPORTANT**
-You can NOT directly build CNTK using a regular installation of Intel MKL SDK;
-you can however, build your own CNTK custom MKL to link against, see [here](https://github.com/Microsoft/CNTK/tree/master/Dependencies/CNTKCustomMKL).
+You can NOT directly build CNTK using a regular installed Intel MKL SDK, the build is configured to work with a custom generated MKL-link-library. This way you don't need to go through the process of installing the complete SDK. You can obtain the custom version if you follow the steps below. If you need to build your own custom version, you can find the needed information [here](https://github.com/Microsoft/CNTK/tree/master/Dependencies/CNTKCustomMKL).
 
 * Set the environment variable `CNTK_MKL` to `1` and clear the `ACML_PATH` variable, if you have previously configured it:
 ```
