@@ -13,7 +13,7 @@ And now let's proceed to the setup.
 You need a 64-bit Windows installation to use CNTK.
 
 ### OPTIONAL. Setting all required environment variables in batch mode
-Almost all installation procedures described below involve some manual environment variables setting. In case you accept the default/suggested paths for the required prerequisite components, you may set all required environment variables by creating a batch file with the code below and running it (you need to run this procedure as Administrator). The set of the variables imply that you install all mandatory and optional components for GPU enabled configuration using ACML as Math library. The commands below also create some basic root directories used as example paths at this page. If you do not need it at this stage, omit all ```mkdir``` commands.
+Almost all installation procedures described below involve some manual environment variables setting. In case you accept the default/suggested paths for the required prerequisite components, you may set all required environment variables by creating a batch file with the code below and running it (you need to run this procedure as Administrator). The set of the variables imply that you install all mandatory and optional components for GPU enabled configuration using ACML as Math library. The commands below also create some basic root directories used as example paths at this page. If you do not need it at this stage, omit all `mkdir` commands.
 ```
 mkdir c:\src
 mkdir c:\local
@@ -35,7 +35,7 @@ Depending on your configuration, you may also need these:
 setx ACML_FMA 0
 setx CNTK_ENABLE_1BitSGD true
 ```
-You may verify that the required ```PATH``` environment variables were set by running the following set of commands:
+You may verify that the required `PATH` environment variables were set by running the following set of commands:
 
 ```
 dir "%CUDA_PATH%"
@@ -61,7 +61,6 @@ After installation install the latest update available. At the time of this guid
 
 **IMPORTANT** Today CNTK is designed to be compiled with Visual Studio 2013. Though it is possible to compile with other Visual Studio versions, it may require extra debugging and configuration work. Also in case of GPU configurations be aware, that NVIDIA CUDA 7.5 does NOT support Visual Studio versions higher, than 2013.
 
-
 ### Git
 
 You need to have *Git* installed to work with the CNTK code base. You may use the following methods:
@@ -73,10 +72,9 @@ You may also consider the following Git packages:
 * [Git for Windows](https://git-scm.com/download/win])
 * [GitHub Desktop client](https://desktop.github.com/)
 
-
 ### ACML
 Install the AMD Core Math Library (ACML):
-* Get the file ```acml5.3.1-ifort64.exe``` from   http://developer.amd.com/tools-and-sdks/archive/amd-core-math-library-acml/acml-downloads-resources/
+* Get the file `acml5.3.1-ifort64.exe` from http://developer.amd.com/tools-and-sdks/archive/amd-core-math-library-acml/acml-downloads-resources/
 * Run the installation file
 * Add the following environment variable (the example below is based on the default installation path):
 ```
@@ -90,32 +88,53 @@ setx ACML_FMA 0
 
 ###  OPTIONAL. MKL
 
-An alternative to the ACML library are the <a href="https://software.intel.com/en-us/intel-math-kernel-library-evaluation-options" target="_blank">Intel MKL libraries</a>.
+An alternative to the ACML library is the [Intel Math Kernel Library (Intel MKL)](https://software.intel.com/en-us/intel-mkl/).
+CNTK supports using the Intel MKL via a custom library version ("CNTK custom MKL").
 
-To use MKL you have to specify ```USE_MKL``` in the ```Math``` project by opening Project Properties and then going to Configuration Properties -> C/C++ -> All Options -> Preprocessor Definitions. MKL is faster and more reliable on Intel chips, but it might require a license.
+**IMPORTANT**
+You can NOT directly build CNTK using a regular installed Intel MKL SDK, the build is configured to work with a custom generated CNTK custom MKL library (This way you don't need to go through the process of installing the complete Intel MKL SDK). You can obtain the CNTK custom MKL library if you follow the steps below. If you need to build your own custom version, you can find the needed information [here](https://github.com/Microsoft/CNTK/tree/master/Dependencies/CNTKCustomMKL).
 
+Installing the CNTK custom MKL library: 
+
+* Set the environment variable `CNTK_MKL` to `1` and clear the `ACML_PATH` variable, if you have previously configured it:
+```
+setx CNTK_MKL 1
+setx ACML_PATH ""
+```
+* Create a directory on your machine to hold CNTK custom MKL versions, e.g.:
+```
+mkdir CNTK_MKL_PATH c:\local\CNTKCustomMKL
+```
+* Set the environment variable `CNTK_MKL_PATH` to point to this directory:
+```
+setx CNTK_MKL_PATH c:\local\CNTKCustomMKL
+```
+* Download the required CNTK custom MKL from the [CNTK web site](https://www.cntk.ai/mkl).
+  Unzip it into your CNTK MKL path, creating a numbered sub directory within.
+  For example, if you are on latest master, download [CNTKCustomMKL-Windows-1.zip](https://www.cntk.ai/mkl/CNTKCustomMKL-Windows-1.zip) and extract its contents to `c:\local\CNTKCustomMKL\1`.
+
+  Note: if you want to build other CNTK source versions, you may need to install alternate CNTK custom MKL versions.
+  Check the tag `<CNTKCustomMKLVersion>` in the CNTK build properties file `CNTK.Cpp.props` to determine which.
 
 ### MS-MPI
 
 Install the latest version of [Microsoft MPI (MS-MPI)](https://msdn.microsoft.com/en-us/library/windows/desktop/bb524831(v=vs.85).aspx), a Microsoft implementation of the Message Passing Interface standard. CNTK requires at least **Version 7**.
 
-**IMPORTANT!** You need to download and install **both Run-time and SDK** (files ```msmpisdk.msi``` and ```MSMpiSetup.exe```).
-
+**IMPORTANT!** You need to download and install **both Run-time and SDK** (files `msmpisdk.msi` and `MSMpiSetup.exe``).
 
 ### Boost Library
 
 We are using the [Boost Library](http://www.boost.org/) for unit tests. We are probably going to incorporate the Boost library into CNTK code in the future. But today you are required to install it manually:
-* Download and install boost version 1.59 (you need ```msvc-12.0``` binaries) from <a href="http://sourceforge.net/projects/boost/files/boost-binaries/1.59.0/boost_1_59_0-msvc-12.0-64.exe/download" target="_blank">Sourceforge</a>.
-* Set the environment variable ```BOOST_INCLUDE PATH``` to your boost installation, e.g.:
+* Download and install Boost version 1.59 (you need `msvc-12.0` binaries) from <a href="http://sourceforge.net/projects/boost/files/boost-binaries/1.59.0/boost_1_59_0-msvc-12.0-64.exe/download" target="_blank">Sourceforge</a>.
+* Set the environment variable `BOOST_INCLUDE PATH` to your Boost installation, e.g.:
 ```
 setx BOOST_INCLUDE_PATH c:\local\boost_1_59_0
 ```
-* Set the environment variable ```BOOST_LIB_PATH``` to the boost libraries, e.g.:
+* Set the environment variable `BOOST_LIB_PATH` to the Boost libraries, e.g.:
 ```
 setx BOOST_LIB_PATH c:\local\boost_1_59_0\lib64-msvc-12.0
 ```
 * To integrate Boost into the Visual Studio Test Framework you can install a runner for Boost tests in Visual Studio from the <a href="https://visualstudiogallery.msdn.microsoft.com/5f4ae1bd-b769-410e-8238-fb30beda987f" target="_blank">Visual Studio Gallery</a>.
-
 
 ----------
 ### GPU Specific Packages
@@ -128,11 +147,9 @@ You need a [CUDA](https://developer.nvidia.com/cuda-zone)-compatible graphic car
 
 **IMPORTANT!** Do NOT update your GPU card driver at this step because with the high probability it will be replaced by the CUDA installation procedure. **This will be the case even if your system contains the driver newer, than the one included in the CUDA installation.** This guide will instruct you to update the driver at a later step.
 
-
 #### CUDA 7.5
 
 **IMPORTANT.** Currently CNTK is set to be built with CUDA 7.5. Building it with higher versions of CUDA may result in build errors.
-
 
 Download and install the NVIDIA CUDA 7.5 Toolkit:
 * Download the required package from [here](https://developer.nvidia.com/cuda-downloads)
@@ -148,9 +165,8 @@ CUDA_PATH_V7_5="C:\Program Files\NVIDIA GPU Computing Toolkit\CUDA\v7.5"
 
 #### Latest GPU card driver
 Now install the latest driver for your GPU card:
-* Select your card and download the driver pack from [here](http://www.nvidia.com/Download/index.aspx?lang=en-us) 
+* Select your card and download the driver pack from [here](http://www.nvidia.com/Download/index.aspx?lang=en-us)
 * Run the driver installation procedure
-
 
 #### CUB
 
@@ -159,12 +175,11 @@ Get and install [NVIDIA CUB](http://nvlabs.github.io/cub/).
 **IMPORTANT!** Install NVIDIA CUB using the exact version specified below. This is necessary because it is expected by the CNTK build configuration program.
 
 * Download [NVIDIA CUB v.1.4.1](https://github.com/NVlabs/cub/archive/1.4.1.zip)
-* Extract the archive to a folder on your local disk and set the environment variable ```CUB_PATH``` pointing to that location, e.g.:
+* Extract the archive to a folder on your local disk and set the environment variable `CUB_PATH` pointing to that location, e.g.:
 ```
 setx CUB_PATH c:\src\cub-1.4.1\
 ```
 * Quick installation check. If you followed the instruction above and used the same paths, you should have the file `cub.cuh` at `C:\src\cub-1.4.1\cub`
-
 
 #### cuDNN
 Install [NVIDIA CUDA Deep Neural Network library (cuDNN)](https://developer.nvidia.com/cuDNN).
@@ -172,7 +187,7 @@ Install [NVIDIA CUDA Deep Neural Network library (cuDNN)](https://developer.nvid
 **IMPORTANT!** Install cuDNN using the exact version specified below. This is necessary because it is expected by the CNTK build configuration program.
 
 * Download the Windows version of cuDNN v4 using the following [link](http://developer.download.nvidia.com/compute/redist/cudnn/v4/cudnn-7.0-win-x64-v4.0-prod.zip)
-* Extract the archive to a folder on your local disk, e.g. to ```c:\NVIDIA\cudnn-4.0``` and set the environment variable ```CUDNN_PATH``` pointing to that location, e.g.:
+* Extract the archive to a folder on your local disk, e.g. to `c:\NVIDIA\cudnn-4.0` and set the environment variable `CUDNN_PATH` pointing to that location, e.g.:
 ```
 setx CUDNN_PATH C:\NVIDIA\cudnn-4.0\cuda
 ```
@@ -191,7 +206,7 @@ If you want to build the **CNTK Image Reader**, you need to install [Open Source
 
 Download and install [version 3.0 for Windows](http://sourceforge.net/projects/opencvlibrary/files/opencv-win/3.0.0/opencv-3.0.0.exe/download).
 
-Set the environment variable ```OPENCV_PATH``` pointing to the OpenCV build folder, e.g.
+Set the environment variable `OPENCV_PATH` pointing to the OpenCV build folder, e.g.
 ```
 setx OPENCV_PATH C:\src\opencv\build
 ```
@@ -205,18 +220,18 @@ Please note, that you also need to install **OpenCV** to build CNTK Image Reader
 *(The process described below is somewhat tedious and cumbersome. We currently are working on providing an easier option of enabling zlib and libzip and will publish it soon)*<sup>[*](#zlibfootnote1)</sup>
 
 We use the following installation paths in our instructions:
-* zlib sources: ```c:\zlib```
-* libzip sources: ```c:\libzip```
-* Build directory for zlib and libzip binaries: ```c:\zip```
+* zlib sources: `c:\zlib`
+* libzip sources: `c:\libzip`
+* Build directory for zlib and libzip binaries: `c:\zip`
 
-You can use any paths you like, but note the remark on target folder for binaries below 
+You can use any paths you like, but note the remark on target folder for binaries below
 
-* Install [CMake](https://cmake.org/download/). Include CMake binaries folder to your ```PATH```
-* Download [zlib source code](http://zlib.net/) and unpack it to ```c:\zlib```
-* Download [libzip source code](http://nih.at/libzip/) and unpack to ```c:\libzip```
+* Install [CMake](https://cmake.org/download/). Include CMake binaries folder to your `PATH`
+* Download [zlib source code](http://zlib.net/) and unpack it to `c:\zlib`
+* Download [libzip source code](http://nih.at/libzip/) and unpack to `c:\libzip`
 
 **IMPORTANT!** The following two aspects are important:
-* Build commands for zlib and libzip should use *the same* target folder for binaries (specified via ```-DCMAKE_INSTALL_PREFIX``` parameter in ```cmake``` command below)
+* Build commands for zlib and libzip should use *the same* target folder for binaries (specified via `-DCMAKE_INSTALL_PREFIX` parameter in `cmake` command below)
 * Build order is important. You should *build zlib first* because libzip is dependent on it.
 
 #### Command prompt environment for build
@@ -250,16 +265,16 @@ cmake -DBUILD_TYPE=Release -P cmake_install.cmake
 ```
 MSBuild command above may generate some warnings. It is expected and may be ignored.
 
-The last ```cmake``` command from the list above will generate the following error:
+The last `cmake` command from the list above will generate the following error:
 ```
 CMake Error at src/cmake_install.cmake:34 (file):
   file INSTALL cannot find "C:/libzip/build/src/Release/zipcmp.exe".
 ```
-It is expected and may be ignored - all required binaries (```zip.dll``` and ```zlib.dll```) should be already in ```C:\zip\bin```
+It is expected and may be ignored - all required binaries (`zip.dll` and `zlib.dll`) should be already in `C:\zip\bin`
 
 #### Preparing the environment
 
-* Go to ```C:\zip\bin``` and rename ```zlib.dll``` to ```zlib1.dll``` (see Question 2 in [zlib DLL FAQ](http://www.zlib.net/DLL_FAQ.txt) for details)
+* Go to `C:\zip\bin` and rename `zlib.dll` to `zlib1.dll` (see Question 2 in [zlib DLL FAQ](http://www.zlib.net/DLL_FAQ.txt) for details)
 * Set the following environment variable:
 ```
 setx ZLIB_PATH c:\zip
@@ -267,15 +282,13 @@ setx ZLIB_PATH c:\zip
 
 <a name="zlibfootnote1">*</a>: Build instructions in this section are based on the information from [this post](http://stackoverflow.com/questions/10507893/libzip-with-visual-studio-2010)
 
-
-
 ### Getting CNTK Source code
 
 Before proceeding further, please note, that if you plan on making modifications to the CNTK code you should read the information on [[Developing and Testing]] in this Wiki.
 
 Use [Git](./Setup-CNTK-on-Windows#git) to clone the CNTK Repository and access the source code.
 
-* If you use a standalone client, open Git command prompt, go to your source code folder (we use ```c:\src``` for examples at this page) and execute the following command:
+* If you use a standalone client, open Git command prompt, go to your source code folder (we use `c:\src` for examples at this page) and execute the following command:
 ```
 git clone https://github.com/Microsoft/cntk
 ```
@@ -286,26 +299,23 @@ https://github.com/Microsoft/cntk
 
 **IMPORTANT!** The procedure above does not provide you with the access to 1-bit Stochastic Gradient Descent (1bit-SGD) and [BlockMomentumSGD](./Multiple-GPUs-and-machines#23-blockmomentumsgd) components. If you want to build CNTK with this functionality enabled, please read the instructions on [this page](./Enabling-1bit-SGD) and then proceed with  the installation.
 
-
 ### Building CNTK
 
 Open the CNTK solution and select the desired configuration:
-* Right-click the CNTK Solution in Solution Explorer and select ```Properties```
-* In the appeared window select ```Configuration Properties``` and press ```Configuration Manager...``` button
+* Right-click the CNTK Solution in Solution Explorer and select `Properties`
+* In the appeared window select `Configuration Properties` and press `Configuration Manager...` button
 * In Configuration Manager select the desired configuration:
  * Debug or Release
- * GPU or CPU-only. CPU-only configurations are explicitly named. All other configurations imply GPU usage (i.e. ```Release``` means *Release. GPU enabled mode*)
+ * GPU or CPU-only. CPU-only configurations are explicitly named. All other configurations imply GPU usage (i.e. `Release` means *Release. GPU enabled mode*)
  * You should always select CPU-only configurations if you have NOT installed the [components required for GPU configurations](./Setup-CNTK-on-Windows#gpu-specific-packages)
 
-  
 Build the CNTK solution.
-
 
 ### Quick test of CNTK build functionality
 
 To ensure that CNTK is working properly in your system, you can quickly run [Simple2d example](../blob/master/Examples/Other/Simple2d/README.md) from [CNTK Examples set](./Examples). This example trains a simple network and can be directed to use either CPU or GPU, which helps quickly ensure that CNTK is functioning properly.
 
-Below we assume that the CNTK repository is cloned to ```c:\Repos\cntk``` and ```build\x64\release``` was used as a sub-directory for the build.
+Below we assume that the CNTK repository is cloned to `c:\Repos\cntk` and `build\x64\release` was used as a sub-directory for the build.
 
 * Open Command Prompt
 * Provide the path to the CNTK binaries (via Environment Variable or for Command Prompt session using the first command below) and switch to the Simple2d directory:
@@ -316,7 +326,7 @@ cd C:\src\cntk\Examples\Other\Simple2d\Data
 First try the example (note UNIX-style slashes in the config file path):
 ```
 cntk configFile=../Config/Simple.cntk
-``` 
+```
 If the sample runs, i.e. if there are no error messages, you will get an output related first to reading the configuration, followed by the output of the actual network training. Running the command a second time will report that the model has already been trained. To perform the training again, you must first remove the existing models by using the following command:
 ```
 del ..\Output\Models\*.*
@@ -328,7 +338,7 @@ If you perform the following command:
 ```
 cntk configFile=../Config/Simple.cntk 1> out.txt 2>&1
 ```
-and look for the string ```Builder Using``` in the resulting file ```out.txt```  you should be able to find this line
+and look for the string `Builder Using` in the resulting file `out.txt`  you should be able to find this line
 ```
 SimpleNetworkBuilder Using CPU
 ```
@@ -340,15 +350,14 @@ If you built CNTK for GPU usage, try using GPU by executing the following comman
 ```
 cntk configFile=../Config/Simple.cntk deviceId=auto 1> out.txt 2>&1
 ```
-Look for the string ```Builder Using``` in the resulting file ```out.txt```. In this case you should see:
+Look for the string `Builder Using` in the resulting file `out.txt`. In this case you should see:
 ```
 SimpleNetworkBuilder Using GPU 0
 ```
-Note that GPU id may be different. ```deviceId``` parameter defines what processor to use for Network Builder:
-* ```deviceId=-1``` means use CPU. Default value
-* ```deviceId=X``` where X is an integer >=0 means use GPU X, i.e. ```deviceId=0``` means GPU 0, etc.
-* ```deviceId=auto``` means use GPU, select GPU automatically
-
+Note that GPU id may be different. `deviceId` parameter defines what processor to use for Network Builder:
+* `deviceId=-1` means use CPU. Default value
+* `deviceId=X` where X is an integer >=0 means use GPU X, i.e. `deviceId=0` means GPU 0, etc.
+* `deviceId=auto` means use GPU, select GPU automatically
 
 ### Contributing to CNTK code
 

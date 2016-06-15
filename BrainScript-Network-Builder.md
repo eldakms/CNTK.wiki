@@ -137,6 +137,8 @@ BrainScript is largely upwards compatible with NDL. These are the main differenc
 
 * BrainScript does not allow functions with variable numbers of parameters. This matters primarily for the `Parameter()` function: A vector parameter can no longer be written as `Parameter(N)`, it now has to be explicitly written as a 1-column matrix `Parameter(N, 1)`. Without this change, you will get an error about mismatching number of positional parameters. Alternatively, one can use the tensor form, `ParameterTensor(N)`.
 
+  It also matters for the `RowStack()` function, which in BrainScript takes a single parameter that is an array of inputs. The inputs must be separated by a colon (`:`) instead of a comma, e.g. `RowStack (a:b:c)` instead of `RowStack (a, b, c)`.
+
 * Some defaults have been updated, primarily the optional `imageLayout` parameter of `Convolution()`, the pooling operations, and `ImageInput()`. For NDL, these defaulted to `legacy`, whereas now the default is `cudnn` which is required to be compatible with the cuDNN convolution primitives. (All code samples explicitly specify this parameter as `cudnn` already.)
 
 *   BrainScript's parser is more restrictive:
