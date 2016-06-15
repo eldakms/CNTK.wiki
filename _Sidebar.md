@@ -48,6 +48,7 @@
 * [C++ Evaluation Interface](./Native-Evaluation-Interface)
 * [C# Evaluation Interface](./Managed-Evaluation-Interface)
 * [Evaluating Hidden Layers](./CNTK-Evaluate-Hidden-Layers)
+* [Evaluating Models using Batches](./CNTK-Evaluate-Batches)
 * [C# Image Transforms for Evaluation](./CNTK-Evaluate-Image-Transforms)
 
 **Advanced topics**
