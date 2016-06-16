@@ -152,7 +152,7 @@ BrainScript is largely upwards compatible with NDL. These are the main differenc
 
     This more restricted syntax is still accepted by `NDLNetworkBuilder`, so we recommend to first make these syntactical changes and test them with *NDL*, before actually changing to BrainScript.
 
-**Step 4. Remove `NDLNetworkBuilder` from "write" and "test" sections**. Please review your "write" and "test" sections for `NDLNetworkBuilder` sections, and remove them. Some examples have them. They are in error and used to be ignored. With the BrainScript update, however, defining a new network in these sections now has a meaning (model editing), so they are no longer ignored and therefore should be removed.
+**Step 4. Remove `NDLNetworkBuilder` from "write" and "test" sections**. Please review your "write" and "test" sections for `NDLNetworkBuilder` sections, and remove them. Some examples have extraneous `NDLNetworkBuilder` sections that should not be there, and used to be ignored. With the BrainScript update, however, defining a new network in these sections now has a meaning (model editing), so they are no longer ignored and therefore should be removed.
 
 #### Deprecated  `NDLNetworkBuilder` reference
 
