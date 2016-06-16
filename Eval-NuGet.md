@@ -10,7 +10,7 @@ Open the Configuration Manager and first add an x64 configuration based on the A
 
 Open the solution NuGet package manager, search for the CNTK Nuget Package in the Nuget.org repository and install it.
 
-Once installed, add the code below to the body of the Main method:  
+Once installed, insert the code below into the body of the Main method:  
 
             try
             {
