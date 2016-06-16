@@ -71,8 +71,8 @@ There are several examples of using a programmatic CNTK model evaluation in C# i
 **Note: The Windows .Net project must be compiled with an x64 target configuration platform, otherwise some issues arise when calling the EvalWrapper (and EvalDLL) library. Refer to the [Common Pitfalls](./CNTK-Pitfalls) page for more information.**
 
 ##NuGet Package
-There is currently a NuGet package in development that will provide both the native and managed libraries for Debug and Release for the CNTK evaluation libraries. With the NuGet it will be possible to simply add the CNTK Eval NuGet to a .Net or Win32 project and call the APIs.
-Please keep posted on this page, or refer to future binary releases for more information about the CNTK Eval NuGet package.
+There is currently a NuGet package at Nuget.org (search for CNTK) that provides both the native and managed versions for Debug and Release for the CNTK evaluation libraries (CPU only using ACML). With the NuGet it is possible to simply add the CNTK Eval NuGet to a .Net or Win32 project and call the APIs.
+Please refer to the [NuGet Package](./Eval-NuGet) page for details on how to get started with CNTK and NuGet.
 
 ##Evaluating different data types and layers
 Currently the Eval library supports vectors for input and output. That means that the input vector must match the input nodes in the model (features). Some models are trained with images (e.g. CIFAR-10) however, these images are vectorized first then fed into the network. For example, the CIFAR-10 data set is composed of small images (32 pixels by 32 pixels) or RGB values. Although each is a 3 dimensional coordinate (width, height, color), the data is vectorized into a 1-dimensional vector. It is important thus, to convert the raw data to the vector format prior to evaluation. This conversion *should* be done in the same manner as when fed to the network for training.
