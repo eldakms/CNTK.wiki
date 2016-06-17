@@ -103,7 +103,7 @@ setx ACML_PATH ""
 ```
 * Create a directory on your machine to hold CNTK custom MKL versions, e.g.:
 ```
-mkdir CNTK_MKL_PATH c:\local\CNTKCustomMKL
+mkdir c:\local\CNTKCustomMKL
 ```
 * Set the environment variable `CNTK_MKL_PATH` to point to this directory:
 ```
