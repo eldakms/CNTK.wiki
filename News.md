@@ -1,4 +1,7 @@
 ## June 2016
+*2016-06-16.* V 1.5 Binary release. NuGet Package with CNTK Model Evaluation Libraries. 
+NuGet Package is added to CNTK v.1.5 binaries. See [CNTK Releases page](https://github.com/Microsoft/CNTK/releases) and [NuGet Package description](https://github.com/Microsoft/CNTK/wiki/Nuget-Package-for-Evaluation).
+
 *2016-06-15.*  CNTK now supports building against a custom Intel® Math Kernel Library (MKL).
 See [setup instructions](https://github.com/Microsoft/CNTK/wiki/Setup-CNTK-on-your-machine) on how to set this up for your platform.
 
