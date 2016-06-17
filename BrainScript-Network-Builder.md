@@ -18,14 +18,14 @@ Note that this is merely a short-hand for:
         # insert network description here
     ])
 
-## Legacy `NDLNetworkBuilder`
+### Legacy `NDLNetworkBuilder`
 
 In older versions of CNTK, the network builder was called `NDLNetworkBuilder`. `NDLNetworkBuilder` is now deprecated.
 
 
-### Updating from `NDLNetworkBuilder` to `BrainScriptNetworkBuilder`
+#### Updating from `NDLNetworkBuilder` to `BrainScriptNetworkBuilder`
 
-Converting an existing network definition for the `NDLNetworkBuilder` to `BrainScriptNetworkBuilder` is simple in most cases. The main changes is the surrounding syntax. The core network description itself is largely upwards compatible and likely identical or near-identical if you don't take advantage of the new language features.
+Converting an existing network definition for the `NDLNetworkBuilder` to `BrainScriptNetworkBuilder` is simple in most cases. The main changes are the surrounding syntax. The core network description itself is largely upwards compatible and likely identical or near-identical if you don't take advantage of the new language features.
 
 To convert your descriptions, you must switch the network builder, adapt w.r.t. outer syntax, and possibly make minor adaptations to your network code itself.
 
@@ -141,13 +141,16 @@ BrainScript is largely upwards compatible with NDL. These are the main differenc
 
 *   BrainScript's parser is more restrictive:
 
+    - Identifiers are now case-sensitive. Built-in functions use PascalCase (e.g. `RectifiedLinear`), and built-in variables and parameter names use camelCase (e.g. `modelPath`, `criterionNodes`), as do option strings (`init="fixedValue"`, `tag="criterion"`).
+    - Abbreviated alternative names are no longer allowed, such as `Const()` should be `Constant()`, `tag="eval"` should be `tag="evaluation"`.
+    - Some mis-spelled names were corrected: `criteria` is now `criterion` (likewise `criterionNodes`), `defaultHiddenActivity` is now `defaultHiddenActivation`.
     - The `=` sign is no longer optional for function definitions.
     - It is no longer allowed to use curly braces for blocks (`{ ... }`), only brackets (`[ ... ]`) are allowed. 
     - Option labels must be quoted as strings, e.g. `init="uniform"` rather than `init=uniform` (without the quotes, BrainScript would fail with an error message saying that the symbol `uniform` is unknown).
 
     This more restricted syntax is still accepted by `NDLNetworkBuilder`, so we recommend to first make these syntactical changes and test them with *NDL*, before actually changing to BrainScript.
 
-### Deprecated  `NDLNetworkBuilder` reference
+#### Deprecated  `NDLNetworkBuilder` reference
 
 The syntax of the deprecated `NDLNetworkBuilder` is:
 
