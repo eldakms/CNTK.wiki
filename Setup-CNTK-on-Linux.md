@@ -18,7 +18,7 @@ Today ```configure``` and ```Makefile``` scripts support only limited set of ins
 Below we list all dependency components required to build CNTK and explain how to install them. We understand that there are many other ways to get the same components. However, if you prefer an alternative way of installation, please ensure that **you get the same thing**, because quite often alternative installation sources, namely network distibution  packagespackages (like Debian, RPM, etc.) contain older versions of the software, miss some libraries, etc. In some sections below we specifically highlight these limitations, but please take it as a general precaution.
 
 #### Using of ```make -j```
-In most of the sections we suggest using ```make -j``` command to invoke parallel build jobs and thus increasing the speed of the build process. However please be aware that on some systems and *especially on virtual machines* using ```make -j``` may result in "Out of memory" errors. In you face this, just use "plain" ```make``` or limit the number of jobs that run simaltenously (two simulatenous jobs usually work for the most of the systems - use the command ```make -j 2```)  
+In most of the sections we suggest using ```make -j``` command to invoke parallel build jobs and thus increasing the speed of the build process. However please be aware that on some systems and *especially on virtual machines* using ```make -j``` may result in "Out of memory" errors. If you face this, just use "plain" ```make``` or limit the number of jobs that run simultaneously (two simultaneous jobs usually work for the most of the systems - use the command ```make -j 2```).
 
 #### Simultaneous installation of different versions of the same development packages
 Be very careful in case you would like to have several installations of some of the development packages mentioned below on the same system. It may result in very hard to debug build errors as you can see in [this post](../pull/93#issuecomment-183302591). 
@@ -64,6 +64,32 @@ export ACML_FMA=0
 export LD_LIBRARY_PATH=/opt/acml5.3.1/ifort64/lib:/opt/acml5.3.1/ifort64_mp/lib:$LD_LIBRARY_PATH
 ```
 
+###  OPTIONAL. MKL
+
+An alternative to the ACML library is the [Intel Math Kernel Library (Intel MKL)](https://software.intel.com/en-us/intel-mkl/).
+CNTK supports using the Intel MKL via a custom library version ("CNTK custom MKL").
+
+**IMPORTANT**
+You can NOT directly build CNTK using a regular installed Intel MKL SDK, the build is configured to work with a custom generated CNTK custom MKL library (This way you don't need to go through the process of installing the complete Intel MKL SDK). You can obtain the CNTK custom MKL library if you follow the steps below. If you need to build your own custom version, you can find the needed information [here](https://github.com/Microsoft/CNTK/tree/master/Dependencies/CNTKCustomMKL).
+
+Installing the CNTK custom MKL library: 
+
+* Create a directory on your machine to hold CNTK custom MKL versions, e.g.:
+```
+sudo mkdir /usr/local/CNTKCustomMKL
+```
+* Download the required CNTK custom MKL from the [CNTK web site](https://www.cntk.ai/mkl).
+  Un-tar it into your CNTK MKL path, creating a numbered sub directory within.
+  For example, if you are on latest master, download `CNTKCustomMKL-Linux-1.tgz` and extract its contents to `/usr/local/CNTKCustomMKL/1`:
+```
+wget https://www.cntk.ai/mkl/CNTKCustomMKL-Linux-1.tgz
+sudo tar -xzf CNTKCustomMKL-Linux-1.tar.gz -C /usr/local/CNTKCustomMKL
+```
+  Note: if you want to build other CNTK source versions, you may need to install alternate CNTK custom MKL versions.
+  Check the variable `cntk_custom_mkl_version` in CNTK's configuration script `configure` to determine which.
+
+* When configuring the build (cf. below), specify the option `--with-mkl` or `--with-mkl=<directory>`, e.g., `--with-mkl=/usr/local/CNTKCustomMKL`.
+
 ### Open MPI
 
 Install [Open Message Passing Interface Library (Open MPI)](http://www.open-mpi.org/).
@@ -95,6 +121,8 @@ If you do NOT intend to use any GPUs with CNTK and will rely on the CPU only, yo
 
 #### Checking your GPU compatibility and getting the latest driver
 You need a [CUDA](https://developer.nvidia.com/cuda-zone)-compatible graphic card available to use CNTK GPU capabilities. You can check whether your card is CUDA-compatible [here](https://developer.nvidia.com/cuda-gpus) and [here (for older cards)](https://developer.nvidia.com/cuda-legacy-gpus).
+
+**IMPORTANT.** CNTK uses cuDNN library for GPU acceleration. Because of this your GPU card [Compute Capability (CC)](http://docs.nvidia.com/cuda/cuda-c-programming-guide/index.html#compute-capability) should be 3.0 or more. Using cards with lesser CC revision will very likely result in the incorrect processing results (like described in [this issue](https://github.com/Microsoft/CNTK/issues/591) - see Question 3 in the initial post). You may check the CC revision of your cards using links to compatibility pages from the previous paragraph.
 
 If you have the required card, install the latest driver:
 * Select your card and download the driver pack from [here](http://www.nvidia.com/Download/index.aspx?lang=en-us) (usually available as ```.run``` file)

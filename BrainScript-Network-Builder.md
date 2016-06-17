@@ -137,6 +137,8 @@ BrainScript is largely upwards compatible with NDL. These are the main differenc
 
 * BrainScript does not allow functions with variable numbers of parameters. This matters primarily for the `Parameter()` function: A vector parameter can no longer be written as `Parameter(N)`, it now has to be explicitly written as a 1-column matrix `Parameter(N, 1)`. Without this change, you will get an error about mismatching number of positional parameters. This notation also works with NDL, so you can make this change first and test it with *NDL* before converting. This is also a good opportunity to rename any uses of the legacy name `LearnableParameter()` to `Parameter()`.
 
+  It also matters for the `RowStack()` function, which in BrainScript takes a single parameter that is an array of inputs. The inputs must be separated by a colon (`:`) instead of a comma, e.g. `RowStack (a:b:c)` instead of `RowStack (a, b, c)`.
+
 * Some defaults have been updated, primarily the optional `imageLayout` parameter of `Convolution()`, the pooling operations, and `ImageInput()`. For NDL, these defaulted to `legacy`, whereas now the default is `cudnn` which is required to be compatible with the cuDNN convolution primitives. (All code samples explicitly specify this parameter as `cudnn` already.)
 
 *   BrainScript's parser is more restrictive:
@@ -149,6 +151,8 @@ BrainScript is largely upwards compatible with NDL. These are the main differenc
     - Option labels must be quoted as strings, e.g. `init="uniform"` rather than `init=uniform` (without the quotes, BrainScript would fail with an error message saying that the symbol `uniform` is unknown).
 
     This more restricted syntax is still accepted by `NDLNetworkBuilder`, so we recommend to first make these syntactical changes and test them with *NDL*, before actually changing to BrainScript.
+
+**Step 4. Remove `NDLNetworkBuilder` from "write" and "test" sections**. Please review your "write" and "test" sections for `NDLNetworkBuilder` sections, and remove them. Some of our stock examples have extraneous `NDLNetworkBuilder` sections that should not be there. If your configuration is based on one of these examples, you may have such sections as well. They used to be ignored. But with the BrainScript update, defining a new network in these sections now has a meaning (model editing), so they are no longer ignored and therefore should be removed.
 
 #### Deprecated  `NDLNetworkBuilder` reference
 

@@ -1,4 +1,5 @@
 * [What's new](./News)
+* [Download](./CNTK-Binary-Download-and-Configuration)
 * [Frequently Asked Questions (FAQ)](./CNTK-FAQ)
 * [Common Pitfalls](./CNTK-Pitfalls)
 
@@ -44,6 +45,7 @@
 
 **Evaluating CNTK Models**
 * [Overview](./CNTK-Evaluation-Overview)
+* [Nuget Package for Evaluation](./Eval-Nuget)
 * [C++ Evaluation Interface](./Native-Evaluation-Interface)
 * [C# Evaluation Interface](./Managed-Evaluation-Interface)
 * [Evaluating Hidden Layers](./CNTK-Evaluate-Hidden-Layers)
