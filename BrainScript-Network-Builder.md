@@ -135,7 +135,7 @@ BrainScript is largely upwards compatible with NDL. These are the main differenc
 
     Without this change, the function return value would be the entire record, and the typical error you will get is that a `ComputationNode` was expected where a `ComputationNetwork` was found.
 
-* BrainScript does not allow functions with variable numbers of parameters. This matters primarily for the `Parameter()` function: A vector parameter can no longer be written as `Parameter(N)`, it now has to be explicitly written as a 1-column matrix `Parameter(N, 1)`. Without this change, you will get an error about mismatching number of positional parameters. Alternatively, one can use the tensor form, `ParameterTensor(N)`.
+* BrainScript does not allow functions with variable numbers of parameters. This matters primarily for the `Parameter()` function: A vector parameter can no longer be written as `Parameter(N)`, it now has to be explicitly written as a 1-column matrix `Parameter(N, 1)`. Without this change, you will get an error about mismatching number of positional parameters. This notation also works with NDL, so you can make this change first and test it with *NDL* before converting. This is also a good opportunity to rename any uses of the legacy name `LearnableParameter()` to `Parameter()`.
 
 * Some defaults have been updated, primarily the optional `imageLayout` parameter of `Convolution()`, the pooling operations, and `ImageInput()`. For NDL, these defaulted to `legacy`, whereas now the default is `cudnn` which is required to be compatible with the cuDNN convolution primitives. (All code samples explicitly specify this parameter as `cudnn` already.)
 
