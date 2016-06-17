@@ -122,6 +122,8 @@ If you do NOT intend to use any GPUs with CNTK and will rely on the CPU only, yo
 #### Checking your GPU compatibility and getting the latest driver
 You need a [CUDA](https://developer.nvidia.com/cuda-zone)-compatible graphic card available to use CNTK GPU capabilities. You can check whether your card is CUDA-compatible [here](https://developer.nvidia.com/cuda-gpus) and [here (for older cards)](https://developer.nvidia.com/cuda-legacy-gpus).
 
+**IMPORTANT.** CNTK uses cuDNN library for GPU acceleration. Because of this your GPU card [Compute Capability (CC)](http://docs.nvidia.com/cuda/cuda-c-programming-guide/index.html#compute-capability) should be 3.0 or more. Using cards with lesser CC revision will very likely result in the incorrect processing results (like described in [this issue](https://github.com/Microsoft/CNTK/issues/591) - see Question 3 in the initial post. You may check the CC revision of your cards using links to compatibility pages from the previous paragraph.
+
 If you have the required card, install the latest driver:
 * Select your card and download the driver pack from [here](http://www.nvidia.com/Download/index.aspx?lang=en-us) (usually available as ```.run``` file)
 * If your X Windows manager is running, the driver installation will likely fail. Open a remote terminal session to your machine and stop the X Windows manager. Refer to your platform documentation for the exact commands.
