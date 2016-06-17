@@ -1,27 +1,29 @@
 This section provides information on BrainScript built-in functions implemented by today.
 
-The declarations of all functions can be found in the `CNTK.core.bs` located next to the CNTK binary.
+The declarations of all functions can be found in the [`CNTK.core.bs`](https://github.com/Microsoft/CNTK/tree/master/Source/CNTK/BrainScript/CNTKCoreLib) located next to the CNTK binary.
 
 The primitive operations are declared in the global namespace. Additional operations are declared in namespaces, and will be given with the respective prefix (e.g. `BS.RNN.LSTMP`).
 
-### Overview
-
 #### Inputs
- - `Input (shape, dynamicAxis='', tag='feature')`  
- - `SparseInput (shape, dynamicAxis='', tag='feature')`  
- - `ImageInput (imageWidth, imageHeight, imageChannels, imageLayout='CHW', dynamicAxis='', tag='feature')`  
- - `SparseImageInput (imageWidth, imageHeight, imageChannels, imageLayout='CHW', dynamicAxis='', tag='feature')`  
-
  - `DynamicAxis (tag='')`
+
+ - `Input (shape, dynamicAxis='', tag='feature')`  
+   `SparseInput (shape, dynamicAxis='', tag='feature')`  
+   `ImageInput (imageWidth, imageHeight, imageChannels, imageLayout='CHW', dynamicAxis='', tag='feature')`  
+   `SparseImageInput (imageWidth, imageHeight, imageChannels, imageLayout='CHW', dynamicAxis='', tag='feature')`  
 
  - `EnvironmentInput (propertyName, tag='')`  
 
  - `MeanVarNorm(feat) = PerDimMeanVarNormalization(feat, Mean (feat), InvStdDev (feat))`  
-   `Mean (x, tag='')`, `InvStdDev (x, tag='')`
-   `PerDimMeanVarNormalization (x, mean, invStdDev, tag='')`  
-   `PerDimMeanVarDeNormalization (x, mean, invStdDev, tag='')`  
+   `Mean (x, tag='')`, `InvStdDev (x, tag='')`  
+   `PerDimMeanVarNormalization (x, mean, invStdDev, tag='')`,
+   `PerDimMeanVarDeNormalization (x, mean, invStdDev, tag='')`    
 
 #### Variables and constants
+ - `ConstantTensor (scalarVal, shape, tag='')`  
+   `Constant (scalarVal, rows=1, cols=1, ...) = ConstantTensor (scalarVal, (rows:cols), ...)`  
+   `ConstantFromString (literal, tag='')`  
+
  - `ParameterTensor (dims, learningRateMultiplier=1.0, init='uniform'/*|fixedValue|gaussian|fromFile*/, initValueScale=1.0, value=0.0, initFromFilePath='', initFromLiteral='', initOnCPUOnly=true, randomSeed=-1, tag='')`  
    `Parameter (outputDim, inputDim, ...) = ParameterTensor ((outputDim:input), ...)`  
    `WeightParam (outputDim, inputDim) = Parameter (outputDim, inputDim, init='uniform', initValueScale=1, initOnCPUOnly=true, randomSeed=1)`  
@@ -29,12 +31,8 @@ The primitive operations are declared in the global namespace. Additional operat
    `BiasParam (dim)                   = ParameterTensor ((dim), init='fixedValue', value=0.0)`  
    `ScalarParam()                     = BiasParam (1)`  
 
- - `ConstantTensor (scalarVal, shape, tag='')`  
-   `Constant (scalarVal, rows=1, cols=1, ...) = ConstantTensor (scalarVal, (rows:cols), ...)`  
- - `ConstantFromString (literal, tag='')`  
-
  - `BS.Constants.Zero`, `BS.Constants.One`  
- - `BS.Constants.True`, `BS.Constants.False`, `BS.Constants.None`  
+   `BS.Constants.True`, `BS.Constants.False`, `BS.Constants.None`  
  - `BS.Constants.OnesTensor (shape)`  
  - `BS.Constants.ZeroSequenceLike (x)`
 
@@ -82,15 +80,15 @@ The primitive operations are declared in the global namespace. Additional operat
  - `LogPlus (x, y, tag='')`  
 
  - `BS.Boolean.And (a, b)`  
- - `BS.Boolean.Or (a, b)`  
- - `BS.Boolean.Xor (a, b)`  
+   `BS.Boolean.Or (a, b)`  
+   `BS.Boolean.Xor (a, b)`  
 
 #### Elementwise operations, ternary
  - `If (condition, thenVal, elseVal)`  
 
 #### Reductions
  - `ReduceSum (z, axis=0, tag='')`  
- - `ReduceLogSum (z, tag='')`  
+   `ReduceLogSum (z, tag='')`  
 
  - `Hardmax (z, tag='')`  
  - `CosDistance (x, y, tag='')`  
@@ -106,9 +104,9 @@ The primitive operations are declared in the global namespace. Additional operat
 
 #### Recurrence
  - `BS.Loop.Previous (x, timeStep=1, defaultHiddenActivation=0, tag='')`  
-   `PastValue (shape, x, defaultHiddenActivation=0.1, ...) = Previous (0, shape, ...)`  
+   `PastValue (shape, x, defaultHiddenActivation=0.1, ...) = BS.Loop.Previous (0, shape, ...)`  
  - `BS.Loop.Next (x, timeStep=1, defaultHiddenActivation=0, tag='')`  
-   `FutureValue (shape, x, defaultHiddenActivation=0.1, ...) = Next (0, shape, ...)`  
+   `FutureValue (shape, x, defaultHiddenActivation=0.1, ...) = BS.Loop.Next (0, shape, ...)`  
 
  - `LSTMP (outputDim, cellDim=outputDim, x, inputDim=x.shape, aux=BS.Constants.None, auxDim=aux.shape, prevState, enableSelfStabilization=false)`  
 
@@ -119,12 +117,12 @@ The primitive operations are declared in the global namespace. Additional operat
 #### Training operations
  - [`BatchNormalization (input, scale, bias, runMean, runInvStdDev, spatial, normalizationTimeConstant = 0, blendTimeConstant = 0, epsilon = 0.00001, useCntkEngine = true, imageLayout='CHW', tag='')`](./BatchNormalization)  
 
+ - `CosDistanceWithNegativeSamples (x, y, numShifts, numNegSamples, tag='')`  
+
  - `Dropout (x, tag='')`  
 
  - `Stabilize (x, enabled=true)`  
    `StabilizeElements (x, inputDim=x.dim, enabled=true)`  
-
- - `CosDistanceWithNegativeSamples (x, y, numShifts, numNegSamples, tag='')`  
 
 #### Criterion operations
  - `CrossEntropyWithSoftmax (targetDistribution, nonNormalizedLogClassPosteriors, tag='')`  
@@ -143,23 +141,22 @@ The primitive operations are declared in the global namespace. Additional operat
    `FlattenDimensions (x, axis, num) = CNTK2.Reshape (x, 0, beginAxis=axis, endAxis=axis + num)`  
    `SplitDimension (x, axis, N) = ReshapeDimension (x, axis, 0:N)`  
 
- - `TransposeDimensions (x, axis1, axis2, tag='')`  
-   `Transpose (x) = TransposeDimensions (x, 1, 2)`  
-
  - `Slice (beginIndex, endIndex, input, axis=1, tag='')`  
    `BS.Sequences.First (x) = Slice (0,  1, x,  axis=-1)`  
    `BS.Sequences.Last (x)  = Slice (-1, 0, x,  axis=-1)`  
 
  - `Splice (inputs, axis=1)`  
 
+ - `TransposeDimensions (x, axis1, axis2, tag='')`  
+   `Transpose (x) = TransposeDimensions (x, 1, 2)`  
+
+ - `BS.Sequences.BroadcastSequenceAs (type, data1)`  
+
  - `BS.Sequences.Gather (where, x)`  
    `BS.Sequences.Scatter (where, y)`  
    `Where (cond, tag='')`  
-
- - `IsFirst (x)`  
+   `IsFirst (x)`  
    `IsLast (x)`  
-
- - `BS.Sequences.BroadcastSequenceAs (type, data1)`  
 
 #### Sequence-to-sequence support
  - `BS.Seq2Seq.CreateAugmentWithFixedWindowAttentionHook (attentionDim, attentionSpan, decoderDynamicAxis, encoderOutput, enableSelfStabilization=false)`  
@@ -172,11 +169,10 @@ The primitive operations are declared in the global namespace. Additional operat
  - `BS.Network.Load (pathName)`  
  - `BS.Network.Edit (inputModel, editFunctions, additionalRoots)`  
 
- - `Trace (node, say='', logFrequency=traceFrequency, logFirst=10, logGradientToo=false, onlyUpToRow=100000000, onlyUpToT=100000000, format=[], tag='')`
-
 #### Other
  - `Fail (what)`  
  - `IsSameObject (a, b)`  
+ - `Trace (node, say='', logFrequency=traceFrequency, logFirst=10, logGradientToo=false, onlyUpToRow=100000000, onlyUpToT=100000000, format=[], tag='')`
 
 #### Deprecated
  - `ColumnElementTimes (...) = ElementTimes (...)`  
