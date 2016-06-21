@@ -45,7 +45,7 @@
 
 **Evaluating CNTK Models**
 * [Overview](./CNTK-Evaluation-Overview)
-* [Nuget Package for Evaluation](./Eval-Nuget)
+* [Nuget Package for Evaluation](./NuGet-Package)
 * [C++ Evaluation Interface](./Native-Evaluation-Interface)
 * [C# Evaluation Interface](./Managed-Evaluation-Interface)
 * [Evaluating Hidden Layers](./CNTK-Evaluate-Hidden-Layers)
