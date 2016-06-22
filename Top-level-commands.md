@@ -66,6 +66,8 @@ This command dumps the information of node(s) to an output file, which can also 
 
 * `nodeName`: the name of the node to be written to a file. If not specified all nodes will be dumped.
 
+* `nodeNameRegex`: the regular expression for the names of the nodes to be written to a file. If specified, the `nodeName` parameter is ignored. 
+
 * `outputFile`: the path to the output file. If not specified a file name will be automatically generated based on the modelPath.
 
 * `printValues`: determines whether to print the values associated with a node if the node’s values are persisted in the model. Default is true.
