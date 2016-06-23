@@ -12,6 +12,8 @@ As some image datasets can be pretty large (e.g. millions of images), it is some
 ```
 Note that you can mix-and-match containers and files, however, it is recommended to limit the number of containers for the better performance i.e. put all images into a single (or few) .zip files.
 
+Please also note that in Windows environment Unicode characters in file names are **not** supported (all characters should be standard ASCII). This limitation comes from OpenCV library that Image reader relies on. 
+
 The following example demonstrates usage of `ImageReader`:
 ```
     reader=[
