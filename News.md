@@ -1,4 +1,7 @@
 ## June 2016
+*2016-06-23.* New License Terms for CNTK 1bit-SGD and related components.  
+Effective immediately the License Terms for CNTK 1bit-SGD and related components have changed. The new Terms provide more flexibility and enable new usage scenarios, especially in commercial environments. Read the new Terms at the [standard location](https://cntk1bitsgd.codeplex.com/license). Please note, that while the new Terms are significantly more flexible comparing to the previous ones, they are still **more restrictive** than the main CNTK License. Consequently everything described in [Enabling 1bit-SGD](https://github.com/Microsoft/CNTK/wiki/Enabling-1bit-SGD) section of the Wiki remains valid.
+
 *2016-06-20.* A [post](http://itpeernetwork.intel.com/accelerating-the-computational-network-tool-kit-with-intel-mkl/) on Intel MKL and CNTK is published in the [Intel IT Peer Network](http://itpeernetwork.intel.com/accelerating-the-computational-network-tool-kit-with-intel-mkl/)
 
 *2016-06-16.* V 1.5 Binary release. NuGet Package with CNTK Model Evaluation Libraries.  
@@ -9,7 +12,7 @@ See [setup instructions](https://github.com/Microsoft/CNTK/wiki/Setup-CNTK-on-yo
 
 *2016-06-10.* See CNTK v.1.5 binary release announcement in the official [Microsoft Research Blog](https://blogs.msdn.microsoft.com/msr_er/2016/06/10/microsoft-improves-programming-flexibility-of-its-ai-toolkit/)
 
-*2016-06-08.* V 1.5 Binary release
+*2016-06-08.* V 1.5 Binary release  
 CNTK v.1.5 binaries are on the [CNTK Releases page](https://github.com/Microsoft/CNTK/releases)
 
 *2016-06-01.* An updated version of the network-description language has been made available under the new [BrainScript Network Builder](https://github.com/Microsoft/CNTK/wiki/BrainScript-Network-Builder), which features full expression parsing, recursive functions, and more.
@@ -21,44 +24,44 @@ CNTK v.1.5 binaries are on the [CNTK Releases page](https://github.com/Microsoft
 
 *2016-05-16.* CNTK Wiki now has [FAQ Page](https://github.com/Microsoft/CNTK/wiki/CNTK-FAQ)
 
-*2016-05-05.* CNTK now supports *BlockMomentum* Stochastic Gradient Descent (SGD) algorithm. 
+*2016-05-05.* CNTK now supports *BlockMomentum* Stochastic Gradient Descent (SGD) algorithm.  
 See the details in the [Multiple GPUs and machines Wiki section](https://github.com/Microsoft/CNTK/wiki/Multiple-GPUs-and-machines)
 
-*2016-05-03.* New transformations are implemented for **Image Reader**. 
+*2016-05-03.* New transformations are implemented for **Image Reader**.  
 See the description in the [Image Reader Wiki section](https://github.com/Microsoft/CNTK/wiki/Image-reader)
 
 
 ## April 2016
-*2016-04-25.* V 1.1 Binary release
+*2016-04-25.* V 1.1 Binary release  
 CNTK v.1.1 binaries are on the [CNTK Releases page](../releases)
 
 *2016-04-12.* CNTK is available as [Azure Virtual Machines](https://github.com/Microsoft/CNTK/wiki/CNTK-on-Azure) and [Docker Containers](https://github.com/Microsoft/CNTK/wiki/CNTK-Docker-Containers)
 
 
-*2016-04-12.* Added support for ND convolution and ND pooling and CPU support for `cudnn` layout in convolution, pooling and batch normalization nodes.
+*2016-04-12.* Added support for ND convolution and ND pooling and CPU support for `cudnn` layout in convolution, pooling and batch normalization nodes.  
 Read [documentation](https://github.com/Microsoft/CNTK/wiki/Full-NDL-Function-Reference) on convolution, pooling and batch normalization nodes.
 
 *2016-04-05.* CUDA7.5 support for Windows Build: Windows project files have been updated to automatically utilize CUDA 7.5 if present
 
 ## March 2016
-*2016-03-24.* New Text Reader (CNTKTextFormatReader) is available
+*2016-03-24.* New Text Reader (CNTKTextFormatReader) is available  
 Read description here https://github.com/Microsoft/CNTK/wiki/CNTKTextFormat-Reader
 
 ## February 2016
-*2016-02-29.* Added ZIP files support to the ImageReader
-Examples: https://github.com/Microsoft/CNTK/wiki/Image-reader
+*2016-02-29.* Added ZIP files support to the ImageReader  
+Examples: https://github.com/Microsoft/CNTK/wiki/Image-reader  
 Updated build steps at https://github.com/Microsoft/CNTK/wiki/Setup-CNTK-on-your-machine
      
 *2016-02-29.* Added documentation for the ImageReader
 https://github.com/Microsoft/CNTK/wiki/Image-reader
 
-*2016-02-17.* CNTK Contribution Guidelines are published
+*2016-02-17.* CNTK Contribution Guidelines are published  
 Check it out here: https://github.com/Microsoft/CNTK/wiki/Contributing-to-CNTK
 
-*2016-02-15.* The first part of CNTK tutorial is published.
+*2016-02-15.* The first part of CNTK tutorial is published.  
 You can find it here: https://github.com/Microsoft/CNTK/wiki/Tutorial
 
-*2016-02-10.* Binary release
+*2016-02-10.* Binary release  
 Most up-to-date binaries are on the [CNTK Releases page](../releases)
 
 ## January 2016
