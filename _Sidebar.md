@@ -50,6 +50,7 @@
 * [C# Evaluation Interface](./Managed-Evaluation-Interface)
 * [Evaluating Hidden Layers](./CNTK-Evaluate-Hidden-Layers)
 * [C# Image Transforms for Evaluation](./CNTK-Evaluate-Image-Transforms)
+* [C# Multi-model Evaluation](./CNTK-Evaluate-Multiple-Models)
 
 **Advanced topics**
 * [[Command line parsing rules]]
