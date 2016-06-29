@@ -50,7 +50,7 @@ dataset size is used.
     * `learnRateIncreaseFactor`: the learning rate increase factor. Default value is `1.382`.
     * `loadBestModel`: weather to load the best model if the current model decreases the performance. Valid values are `true` (default) and `false`.
     * `learnRateAdjustInterval`: determine the frequency of applying the learning rate adjustment check. Default is `1` epoch. If this value is set to a value larger than 1 the learning rate adjustment will be based on the average criterion computed from the last `learnRateAdjustInterval` epochs.
-    * `useEvalCriterionControlLR`: use evaluation criterion instead of the training criterion to control the learning rate.
+    * `useEvalCriterionControlLR`: use evaluation criterion instead of the training criterion to control the learning rate. By default it's false.
 
   * When used in the `SearchBeforeEpoch` mode.
     * `numMiniBatch4LRSearch`: the number of minibatches used to search the learning rate. Default value is `500`. It’s typically set to 10-20% of the total minibatches in an epoch.
