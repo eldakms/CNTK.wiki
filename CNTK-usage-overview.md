@@ -72,9 +72,11 @@ The `MNISTtest` block uses `action = "test"`. For the `test` action you need to 
 
 ## Using a trained model in your own code
 
-A trained CNTK model can be used in your own code from C++ and C#. From C++, use the [EvalDll](https://github.com/Microsoft/CNTK/tree/master/Source/EvalDll) (it has the same name under Windows and Linux), which is demonstrated in the example [CPPEvalClient](https://github.com/Microsoft/CNTK/tree/master/Source/CPPEvalClient). From C#, use the [EvalWrapper](https://github.com/Microsoft/CNTK/tree/master/Source/EvalWrapper), cf. [CSEvalClient](https://github.com/Microsoft/CNTK/tree/master/Source/CSEvalClient). You can also wrap the EvalDll to call it from other languages.
+Below we provide a very brief overview of how to use a trained model from C#. The section [Evaluating CNTK Models](https://github.com/Microsoft/CNTK/wiki/CNTK-Evaluation-Overview) (see sidebar) has many details including evaluation using C++/C#/nugget, evaluating hidden layers and evaluating multiple models.
 
-The following example shows how to use the trained MNIST `01_OneHidden` model to classify an image in C#. The following code snippet is taken from `Program.cs` in [Source/Extensibility/CSEvalClient](https://github.com/Microsoft/CNTK/tree/master/Source/Extensibility/CSEvalClient).
+A trained CNTK model can be used in your own code from C++ and C#. From C++, use the [EvalDll](https://github.com/Microsoft/CNTK/tree/master/Source/EvalDll) (it has the same name under Windows and Linux), which is demonstrated in the example [CPPEvalClient](https://github.com/Microsoft/CNTK/tree/master/Examples/Evaluation/CPPEvalClient). From C#, use the [EvalWrapper](https://github.com/Microsoft/CNTK/tree/master/Source/Extensibility/EvalWrapper), cf. [CSEvalClient](https://github.com/Microsoft/CNTK/tree/master/Examples/Evaluation/CSEvalClient). You can also wrap the EvalDll to call it from other languages.
+
+The following example shows how to use the trained MNIST `01_OneHidden` model to classify an image in C#. The following code snippet is taken from `Program.cs` in [Source/Examples/Evaluation/CSEvalClient](https://github.com/Microsoft/CNTK/tree/master/Examples/Evaluation/CSEvalClient).
 
     ...
     Dictionary<string, List<float>> outputs;
@@ -101,6 +103,7 @@ The following example shows how to use the trained MNIST `01_OneHidden` model to
 (Note: If this example fails with an exception `Cannot move externally owned matrices to the preferred device.` then please specify `deviceId=-1` in the config file, which restricts evaluation to the CPU.)
 
 **Next steps**
+* [Model Evaluation Detailed](https://github.com/Microsoft/CNTK/wiki/CNTK-Evaluation-Overview)
 * [[Examples]]
 * [[Config file overview]]
 * [[Command line parsing rules]]
