@@ -38,7 +38,7 @@ The CNTK source code solution contains a C++ example (named CPPEvalClient) illus
 
 For details on the C++ API provided by the EvalDLL.dll, please refer to the [C++ Evaluation Interface](./Native-evaluation-interface) page in this wiki.
 
-##Evaluating a model programmatically using C#    
+##Evaluating a model programmatically using C#
 CNTK provides a managed (.Net) library wrapper named EvalWrapper.dll. This library wraps the native EvalDLL library and exposes a managed interface. This interface provides the same functionality as the native interface, with the addition of some convenience methods.    
 Alike its native counterpart, this library can only perform evaluations using the CPU (no GPU used). The library is written in CLI/C++ and thus forms the bridge between .Net (e.g. C#) and the native C++ side.
 
@@ -71,7 +71,7 @@ There are several examples of using a programmatic CNTK model evaluation in C# i
 **Note: The Windows .Net project must be compiled with an x64 target configuration platform, otherwise some issues arise when calling the EvalWrapper (and EvalDLL) library. Refer to the [Common Pitfalls](./CNTK-Pitfalls) page for more information.**
 
 ##NuGet Package
-There is currently a NuGet package at Nuget.org (search for CNTK) that provides both the native and managed versions for Debug and Release for the CNTK evaluation libraries (CPU only using ACML). With the NuGet it is possible to simply add the CNTK Eval NuGet to a .Net or Win32 project and call the APIs.
+There is currently a NuGet package at Nuget.org (search for CNTK) that provides both the native and managed versions for Debug and Release for the CNTK evaluation libraries (CPU only using MKL). With the NuGet it is possible to simply add the CNTK Eval NuGet to a .Net or Win32 project and call the APIs.
 Please refer to the [NuGet Package](./Eval-NuGet) page for details on how to get started with CNTK and NuGet.
 
 ##Evaluating different data types and layers

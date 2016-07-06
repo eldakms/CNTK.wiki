@@ -8,7 +8,7 @@ From Visual Studio (2013 or 2015) create a new C# Console Application
 
 Open the Configuration Manager and first add an x64 configuration based on the AnyCPU configuration, then remove the AnyCPU configuration.
 
-Open the solution NuGet package manager, search for the CNTK Nuget Package in the Nuget.org repository and install it. (You can also visit [Package page at nuget.org](https://www.nuget.org/packages/Microsoft.Research.CNTK.CpuEval-acml))
+Open the solution NuGet package manager, search for the CNTK Nuget Package in the Nuget.org repository and install it. (You can also visit [Package page at nuget.org](https://www.nuget.org/packages/Microsoft.Research.CNTK.CpuEval-mkl))
 
 Once installed, insert the code below into the body of the Main method:  
 

@@ -12,7 +12,6 @@ Here are the current configurations that are used in CNTK team environment for a
 * Microsoft MPI v. 7.0
 
 ### Math Library
-* AMD ACML 5.3.1 with Intel Fortran
 * Intel® Math Kernel Library 11.3 Update 3
 
 ### NVIDIA Components
@@ -40,7 +39,6 @@ Here are the current configurations that are used in CNTK team environment for a
 * Open MPI v. 1.10.3
 
 ### Math Library
-* AMD ACML 5.3.1 with Intel Fortran
 * Intel® Math Kernel Library 11.3 Update 3
 
 ### NVIDIA Components

@@ -4,7 +4,8 @@ The CNTK Eval NuGet package is a NuGet package containing the necessary librarie
 ##Installation
 The package may be obtained through the NuGet Package Manager inside Visual Studio by searching for "CNTK", or downloaded directly from NuGet:
 
-[https://www.nuget.org/packages/Microsoft.Research.CNTK.CpuEval-acml/](https://www.nuget.org/packages/Microsoft.Research.CNTK.CpuEval-acml/)
+TODO not there yet:
+[https://www.nuget.org/packages/Microsoft.Research.CNTK.CpuEval-mkl/](https://www.nuget.org/packages/Microsoft.Research.CNTK.CpuEval-mkl/)
 
 The CNTK Eval NuGet package may be installed on a Visual C++ or .Net project (C#, VB.Net, F#, ...). Once installed the project will contain a reference to the EvalWrapper.dll (for .Net), or the Eval.h (for C++) and the required binary libraries will be copied to the output directory.
 

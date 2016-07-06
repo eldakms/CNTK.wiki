@@ -22,12 +22,7 @@ Ensure that the following prerequisites are installed on your system (you will f
 * [Microsoft MPI](https://msdn.microsoft.com/en-us/library/windows/desktop/bb524831(v=vs.85).aspx) of version 7 or later. Note, that you need **run-time** (file ```MSMpiSetup.exe```) and **not** SDK.
 * For GPU systems ensure that you have the [latest NVIDIA driver](http://www.nvidia.com/drivers)
 
-For correct work of ACML library, set the following environment variable:
-```
-ACML_FMA=0
-```
 No further prerequisites are required, but you may want to get yourself familiar with [Developer setup for CNTK on Windows](./Setup-CNTK-on-Windows)
-
 
 To quickly verify the correctness of installation use [this procedure](./Setup-CNTK-on-Windows#quick-test-of-cntk-build-functionality).
 
@@ -59,9 +54,6 @@ After extracting the archive and installing prerequisites set the following envi
 ```
 export PATH=/home/username/cntk/cntk/bin:$PATH
 export LD_LIBRARY_PATH=/home/username/cntk/cntk/lib:/home/username/cntk/cntk/dependencies/lib:$LD_LIBRARY_PATH
-export ACML_FMA=0
 ```
-(```ACML_FMA``` is set to ensure the correct work of ACML library)
-
 
 To quickly verify the correctness of installation use [this procedure](./Setup-CNTK-on-Linux#quick-test-of-cntk-build-functionality).

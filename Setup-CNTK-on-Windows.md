@@ -13,7 +13,7 @@ And now let's proceed to the setup.
 You need a 64-bit Windows installation to use CNTK.
 
 ### OPTIONAL. Setting all required environment variables in batch mode
-Almost all installation procedures described below involve some manual environment variables setting. In case you accept the default/suggested paths for the required prerequisite components, you may set all required environment variables by creating a batch file with the code below and running it (you need to run this procedure as Administrator). The set of the variables imply that you install all mandatory and optional components for GPU enabled configuration using ACML as Math library. The commands below also create some basic root directories used as example paths at this page. If you do not need it at this stage, omit all `mkdir` commands.
+Almost all installation procedures described below involve some manual environment variables setting. In case you accept the default/suggested paths for the required prerequisite components, you may set all required environment variables by creating a batch file with the code below and running it (you need to run this procedure as Administrator). The set of the variables imply that you install all mandatory and optional components for GPU enabled configuration using MKL as Math library. The commands below also create some basic root directories used as example paths at this page. If you do not need it at this stage, omit all `mkdir` commands.
 ```
 mkdir c:\src
 mkdir c:\local
@@ -26,13 +26,12 @@ setx            CUB_PATH c:\src\cub-1.4.1\
 setx          CUDNN_PATH C:\NVIDIA\cudnn-4.0\cuda
 setx  BOOST_INCLUDE_PATH c:\local\boost_1_59_0
 setx      BOOST_LIB_PATH c:\local\boost_1_59_0\lib64-msvc-12.0
-setx           ACML_PATH C:\AMD\acml5.3.1\ifort64_mp
+setx       CNTK_MKL_PATH c:\local\CNTKCustomMKL
 setx     OPENCV_PATH_V31 C:\src\opencv\build
 setx           ZLIB_PATH C:\zip
 ```
 Depending on your configuration, you may also need these:
 ```
-setx ACML_FMA 0
 setx CNTK_ENABLE_1BitSGD true
 ```
 You may verify that the required `PATH` environment variables were set by running the following set of commands:
@@ -44,7 +43,7 @@ dir %CUB_PATH%
 dir %CUDNN_PATH%
 dir %BOOST_INCLUDE_PATH%
 dir %BOOST_LIB_PATH%
-dir %ACML_PATH%
+dir %CNTK_MKL_PATH%
 dir %OPENCV_PATH_V31%
 dir %ZLIB_PATH%
 ```
@@ -72,23 +71,9 @@ You may also consider the following Git packages:
 * [Git for Windows](https://git-scm.com/download/win])
 * [GitHub Desktop client](https://desktop.github.com/)
 
-### ACML
-Install the AMD Core Math Library (ACML):
-* Get the file `acml5.3.1-ifort64.exe` from http://developer.amd.com/tools-and-sdks/archive/amd-core-math-library-acml/acml-downloads-resources/
-* Run the installation file
-* Add the following environment variable (the example below is based on the default installation path):
-```
-setx ACML_PATH C:\AMD\acml5.3.1\ifort64_mp
-```
-* If you are using an Intel processor with FMA3 support, it may be required
-to add the following environment variable to work around a known bug in this version of the ACML library:
-```
-setx ACML_FMA 0
-```
+###  MKL
 
-###  OPTIONAL. MKL
-
-An alternative to the ACML library is the [Intel Math Kernel Library (Intel MKL)](https://software.intel.com/en-us/intel-mkl/).
+The default CNTK math library is the [Intel Math Kernel Library (Intel MKL)](https://software.intel.com/en-us/intel-mkl/).
 CNTK supports using the Intel MKL via a custom library version ("CNTK custom MKL").
 
 **IMPORTANT**
@@ -96,10 +81,11 @@ You can NOT directly build CNTK using a regular installed Intel MKL SDK, the bui
 
 Installing the CNTK custom MKL library: 
 
-* Set the environment variable `CNTK_MKL` to `1` and clear the `ACML_PATH` variable, if you have previously configured it:
+TODO need to change CNTK.cpp.props
+
+* Set the environment variable `CNTK_MKL` to `1`:
 ```
 setx CNTK_MKL 1
-setx ACML_PATH ""
 ```
 * Create a directory on your machine to hold CNTK custom MKL versions, e.g.:
 ```
@@ -115,6 +101,25 @@ setx CNTK_MKL_PATH c:\local\CNTKCustomMKL
 
   Note: if you want to build other CNTK source versions, you may need to install alternate CNTK custom MKL versions.
   Check the tag `<CNTKCustomMKLVersion>` in the CNTK build properties file `CNTK.Cpp.props` to determine which.
+
+### DEPRECATED. ACML
+
+Note:
+Starting with CNTK release 1.6, we switch to MKL as preferred and tested math library.
+For now you may still continue to use ACML as a math library by following the steps below.
+
+Install the AMD Core Math Library (ACML):
+* Get the file `acml5.3.1-ifort64.exe` from http://developer.amd.com/tools-and-sdks/archive/amd-core-math-library-acml/acml-downloads-resources/
+* Run the installation file
+* Add the following environment variable (the example below is based on the default installation path):
+```
+setx ACML_PATH C:\AMD\acml5.3.1\ifort64_mp
+```
+* If you are using an Intel processor with FMA3 support, it may be required
+to add the following environment variable to work around a known bug in this version of the ACML library:
+```
+setx ACML_FMA 0
+```
 
 ### MS-MPI
 

@@ -48,25 +48,11 @@ sudo apt-get install g++
 
 Install Git on your system as described <a href="https://git-scm.com/download/linux" target="_blank">here</a>.
 
-### ACML
+###  MKL
 
-Install the AMD Core Math Library (ACML):
-* Get the file ```acml-5-3-1-ifort-64bit.tgz``` from   http://developer.amd.com/tools-and-sdks/archive/amd-core-math-library-acml/acml-downloads-resources/
-* Install ACML with the following commands:
-```
-tar -xzvf ./acml-5-3-1-ifort-64bit.tgz
-sudo ./install-acml-5-3-1-ifort-64bit.sh
-```
-* Accept the default installation path
-* Add the following environment variable to your current session and your ```.bashrc``` profile:
-```
-export ACML_FMA=0
-export LD_LIBRARY_PATH=/opt/acml5.3.1/ifort64/lib:/opt/acml5.3.1/ifort64_mp/lib:$LD_LIBRARY_PATH
-```
+TODO ensure MKL is default / preferred in configure script / CNTK.cpp.props
 
-###  OPTIONAL. MKL
-
-An alternative to the ACML library is the [Intel Math Kernel Library (Intel MKL)](https://software.intel.com/en-us/intel-mkl/).
+The default CNTK math library is the [Intel Math Kernel Library (Intel MKL)](https://software.intel.com/en-us/intel-mkl/).
 CNTK supports using the Intel MKL via a custom library version ("CNTK custom MKL").
 
 **IMPORTANT**
@@ -89,6 +75,26 @@ sudo tar -xzf CNTKCustomMKL-Linux-1.tar.gz -C /usr/local/CNTKCustomMKL
   Check the variable `cntk_custom_mkl_version` in CNTK's configuration script `configure` to determine which.
 
 * When configuring the build (cf. below), specify the option `--with-mkl` or `--with-mkl=<directory>`, e.g., `--with-mkl=/usr/local/CNTKCustomMKL`.
+
+### DEPRECATED. ACML
+
+Note:
+Starting with CNTK release 1.6, we switch to MKL as preferred and tested math library.
+For now you may still continue to use ACML as a math library by following the steps below.
+
+Install the AMD Core Math Library (ACML):
+* Get the file ```acml-5-3-1-ifort-64bit.tgz``` from   http://developer.amd.com/tools-and-sdks/archive/amd-core-math-library-acml/acml-downloads-resources/
+* Install ACML with the following commands:
+```
+tar -xzvf ./acml-5-3-1-ifort-64bit.tgz
+sudo ./install-acml-5-3-1-ifort-64bit.sh
+```
+* Accept the default installation path
+* Add the following environment variable to your current session and your ```.bashrc``` profile:
+```
+export ACML_FMA=0
+export LD_LIBRARY_PATH=/opt/acml5.3.1/ifort64/lib:/opt/acml5.3.1/ifort64_mp/lib:$LD_LIBRARY_PATH
+```
 
 ### Open MPI
 
