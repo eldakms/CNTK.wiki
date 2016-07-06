@@ -21,7 +21,7 @@ Here are the current configurations that are used in CNTK team environment for a
 * NVIDIA CUB 1.4.1
 
 ### OpenCV
-* OpenCV v.3.0.0
+* OpenCV v.3.1.0
 
 ### zlib Library
 * zlib v.1.2.8

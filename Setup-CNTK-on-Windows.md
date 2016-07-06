@@ -27,7 +27,7 @@ setx          CUDNN_PATH C:\NVIDIA\cudnn-4.0\cuda
 setx  BOOST_INCLUDE_PATH c:\local\boost_1_59_0
 setx      BOOST_LIB_PATH c:\local\boost_1_59_0\lib64-msvc-12.0
 setx           ACML_PATH C:\AMD\acml5.3.1\ifort64_mp
-setx         OPENCV_PATH C:\src\opencv\build
+setx     OPENCV_PATH_V31 C:\src\opencv\build
 setx           ZLIB_PATH C:\zip
 ```
 Depending on your configuration, you may also need these:
@@ -45,7 +45,7 @@ dir %CUDNN_PATH%
 dir %BOOST_INCLUDE_PATH%
 dir %BOOST_LIB_PATH%
 dir %ACML_PATH%
-dir %OPENCV_PATH%
+dir %OPENCV_PATH_V31%
 dir %ZLIB_PATH%
 ```
 You may also run the commands above at the end of the component installation to ensure all paths contain the required files.
@@ -206,11 +206,11 @@ If you want to build the **CNTK Image Reader**, you need to install [Open Source
 
 (See also the next section if you want the Image Reader to support *ZIP file format*)
 
-Download and install [version 3.0 for Windows](http://sourceforge.net/projects/opencvlibrary/files/opencv-win/3.0.0/opencv-3.0.0.exe/download).
+Download and install [version 3.1 for Windows](http://sourceforge.net/projects/opencvlibrary/files/opencv-win/3.1.0/opencv-3.1.0.exe/download).
 
-Set the environment variable `OPENCV_PATH` pointing to the OpenCV build folder, e.g.
+Set the environment variable `OPENCV_PATH_V31` pointing to the OpenCV build folder, e.g.
 ```
-setx OPENCV_PATH C:\src\opencv\build
+setx OPENCV_PATH_V31 C:\src\opencv\build
 ```
 
 ### OPTIONAL. zlib and libzip

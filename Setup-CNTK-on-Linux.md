@@ -326,13 +326,15 @@ If you want to build the **CNTK Image Reader**, you need to install [Open Source
 Some aspects to consider:
 * OpenCV requires at least 5.5 GB of free disk space
 * Building OpenCV is a lengthy process and can take a couple of hours or even more
-* If you plan to use both CUDA and OpenCV, [install CUDA first](./Setup-CNTK-on-Linu#cuda-70)
+* If you plan to use both CUDA and OpenCV, [install CUDA first](./Setup-CNTK-on-Linux#cuda-75)
 
-OpenCV can have many interfaces and options. In this section we cover only parts necessary to build CNTK. Read more about installing OpenCV [here](http://docs.opencv.org/2.4/doc/tutorials/introduction/linux_install/linux_install.html#linux-installation) and more generally [here](http://docs.opencv.org/2.4/doc/tutorials/introduction/table_of_content_introduction/table_of_content_introduction.html).
+OpenCV can have many interfaces and options.
+In this section we cover only parts necessary to build CNTK.
+Read more about installing OpenCV [here](http://docs.opencv.org/3.1.0/d7/d9f/tutorial_linux_install.html) and more generally [here](http://docs.opencv.org/3.1.0/df/d65/tutorial_table_of_content_introduction.html).
 
 **IMPORTANT!** Install OpenCV using the exact version and target path as specified below. This is necessary because it is expected by the CNTK build configuration program.
 
-* Install OpenCV prerequisites. See [OpenCV installation instructions](http://docs.opencv.org/2.4/doc/tutorials/introduction/linux_install/linux_install.html#linux-installation) for the full package list and explanations. See your platform documentation on how to install the packages. 
+* Install OpenCV prerequisites. See [OpenCV installation instructions](http://docs.opencv.org/3.1.0/d7/d9f/tutorial_linux_install.html) for the full package list and explanations. See your platform documentation on how to install the packages. 
 
 Example: for Ubuntu use the following command:
 ```
@@ -340,12 +342,12 @@ sudo apt-get install cmake libgtk2.0-dev pkg-config libavcodec-dev libavformat-d
 ```
 * Get OpenCV and install it. Use the following commands:
 ```
-wget https://github.com/Itseez/opencv/archive/3.0.0.zip
-unzip 3.0.0.zip
-cd opencv-3.0.0
+wget https://github.com/Itseez/opencv/archive/3.1.0.zip
+unzip 3.1.0.zip
+cd opencv-3.1.0
 mkdir release
 cd release
-cmake -D CMAKE_BUILD_TYPE=RELEASE -D CMAKE_INSTALL_PREFIX=/usr/local/opencv-3.0.0 ..
+cmake -D CMAKE_BUILD_TYPE=RELEASE -D CMAKE_INSTALL_PREFIX=/usr/local/opencv-3.1.0 ..
 make all
 sudo make install
 ```
