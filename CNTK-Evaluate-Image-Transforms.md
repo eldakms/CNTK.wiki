@@ -1,6 +1,4 @@
-****This page is work in progress****
-
-This page describes some possible implementations for transforming images prior to evaluating them on a CNTK model that was trained with data fed with the ImageReader.
+This page describes some possible implementations for transforming images prior to evaluating them on a CNTK model that was trained with data fed with the ImageReader. A working example is provided as part of the `CSEvalClient` example program, in particular refer to the `EvaluateImageClassificationModel` method.
 
 # Overview
 The CNTK ImageReader plugin enables feeding image data to the CNTK model for training, testing, and evaluation. The ImageReader has some configurable capabilities that when enabled, perform some on-the-fly transforms to the image data.
@@ -16,7 +14,7 @@ If evaluating images using CNTK.exe along with the ImageReader, then the transfo
 
 # Programmatic Evaluation
 The EvalDLL (EvalWrapper) provides programmatic evaluation of a model. However, this evaluation engine, DOES NOT perform the required image transformations (when evaluating a model trained with images that were transformed).
-This sections will provide some possible implementations for performing some of these transformations prior to evaluation.
+This section provides some possible implementations for performing some of these transformations prior to evaluation.
 
 For example a static class named CntkBitmapExtensions could contain the extension methods shown below.
 
@@ -66,7 +64,7 @@ In this case a possible invocation could be:
 
      var testBitmap = new Bitmap(Bitmap.FromFile(@"C:\rocket.bmp")).Resize(224, 224, true);
 
-This command would resize the `C:\rocket.bmp` image to a size of 224 x 224 pixels using a high quality resize.
+This command would resize the `C:\rocket.bmp` image to a size of 224 x 224 pixels maintaining a high quality image.
 
 ## Layout conversion from HWC to CHW
 There are primarily two layout types used in CNTK: HWC and CHW.
@@ -117,7 +115,8 @@ A possible extension method extracting a `Bitmap`'s image data to CHW layout cou
 
 The `Bitmap.GetPixel` method takes care of some of the memory layout nuances, allowing us to focus on the transformation itself.
 
-This method can now be used in our image transformation prior to evaluation. Assuming the same bitmap as in Resize, we could extract it's data in CHW layout with the following implementation:
+This method can now be used in our image transformation prior to evaluation. Assuming the same bitmap as in Resize, we could extract its data in CHW layout with the following invocation:
 
-    var list = testBitmap.ExtractCHW();
+    var features = testBitmap.ExtractCHW();
 
+The `features` vector can now be used as a layer input into the image classification model. A working example is provided as part of the `CSEvalClient` example program, in particular refer to the `EvaluateImageClassificationModel` method.
