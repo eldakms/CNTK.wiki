@@ -37,7 +37,7 @@ Here are the current configurations that are used in CNTK team environment for a
 * GNU C++ 4.8.4
 
 ### MPI
-* Open MPI v. 1.10.2
+* Open MPI v. 1.10.3
 
 ### Math Library
 * AMD ACML 5.3.1 with Intel Fortran
