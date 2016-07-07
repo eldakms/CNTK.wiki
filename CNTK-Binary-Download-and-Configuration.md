@@ -20,7 +20,7 @@ Ensure that the following prerequisites are installed on your system (you will f
 * [Visual C++ Redistributable Package for Visual Studio 2013](https://www.microsoft.com/en-ie/download/details.aspx?id=40784)
 * [Visual C++ Redistributable Package for Visual Studio 2012](https://www.microsoft.com/en-us/download/details.aspx?id=30679) 
 * [Microsoft MPI](https://msdn.microsoft.com/en-us/library/windows/desktop/bb524831(v=vs.85).aspx) of version 7 or later. Note, that you need **run-time** (file ```MSMpiSetup.exe```) and **not** SDK.
-* For GPU systems ensure that you have the [latest NVIDIA driver](http://www.nvidia.com/Download/index.aspx?lang=en-us)
+* For GPU systems ensure that you have the [latest NVIDIA driver](http://www.nvidia.com/drivers)
 
 For correct work of ACML library, set the following environment variable:
 ```
@@ -50,6 +50,7 @@ You need to install the following prerequisites:
 * [C++ Compiler](./Setup-CNTK-on-Linux#c-compiler)
 * [Open MPI](./Setup-CNTK-on-Linux#open-mpi)
 **IMPORTANT!** We strongly recommend to follow Open MPI installation procedure described by the link above to ensure the correct work of CNTK.
+* For GPU systems ensure that you have the [latest NVIDIA driver](http://www.nvidia.com/drivers)
 
 ##### Installation
 
