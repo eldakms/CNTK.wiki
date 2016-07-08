@@ -1,9 +1,7 @@
 This page presents an overview of model evaluation using CNTK.
 
 ##CNTK model evaluation methods
-Aside from training a model, CNTK also provides two different ways of evaluating the model. The first method is using the CNTK executable itself (similar to the training process), but instead of using the "train" command, the "eval" command is placed in the configuration file. The alternate method for evaluating a CNTK model is to use the EvalDLL library in Windows. The CNTK source repository has several examples consuming this library (from C# and C++).
-
-**Note: The Linux library and examples for consuming it are not yet available. Please revisit this page or future binary release notes for further updates.**
+Aside from training a model, CNTK also provides two different ways of evaluating the model. The first method is using the CNTK executable itself (similar to the training process), but instead of using the "train" command, the "eval" command is placed in the configuration file. The alternate method for evaluating a CNTK model is to use the evluation library, which is currently available as C++ and C# library in Windows and C++ library in Linux. The CNTK source repository has several examples consuming this library (from C# and C++).
 
 ##Evaluating a model using CNTK.exe
 Using the CNTK executable for evaluation has the following advantages:
@@ -22,7 +20,7 @@ The CNTK executable reads the input data from file(s) and writes the output data
 
 **Note: If you do go the route of evaluating a CNTK model with the CNTK executable, make sure your parameters are adequate for the evaluation. In particular specifying an appropriate size for the MiniBatchSize. Please refer to the [Common Pitfalls](./CNTK-Pitfalls) page for more information.**
 
-##Evaluating a model programmatically using C++
+##Evaluating a model programmatically using C++ in Windows
 The EvalDLL.dll is a Windows dll that enables programmatic model evaluation. The dll can only be used in CPU only mode (no GPU is used).  
 The usage pattern for this dll is the following:   
        
@@ -38,7 +36,7 @@ The CNTK source code solution contains a C++ example (named CPPEvalClient) illus
 
 For details on the C++ API provided by the EvalDLL.dll, please refer to the [C++ Evaluation Interface](./Native-evaluation-interface) page in this wiki.
 
-##Evaluating a model programmatically using C#
+##Evaluating a model programmatically using C# in Windows
 CNTK provides a managed (.Net) library wrapper named EvalWrapper.dll. This library wraps the native EvalDLL library and exposes a managed interface. This interface provides the same functionality as the native interface, with the addition of some convenience methods.    
 Alike its native counterpart, this library can only perform evaluations using the CPU (no GPU used). The library is written in CLI/C++ and thus forms the bridge between .Net (e.g. C#) and the native C++ side.
 
@@ -73,6 +71,22 @@ There are several examples of using a programmatic CNTK model evaluation in C# i
 ##NuGet Package
 There is currently a NuGet package at Nuget.org (search for CNTK) that provides both the native and managed versions for Debug and Release for the CNTK evaluation libraries (CPU only using MKL). With the NuGet it is possible to simply add the CNTK Eval NuGet to a .Net or Win32 project and call the APIs.
 Please refer to the [NuGet Package](./Eval-NuGet) page for details on how to get started with CNTK and NuGet.
+
+##Evaluating a model programmatically using C++ in Linux
+The libeval.so is the library for model evaluation in Linux.
+
+The usage pattern of libeval.so is the following: 
+   
+1. Get an instance of the evaluation engine either using GetEvalF() (for the `float` data type) or GetEvalD() (for the `double` data type).    
+2. Load the model (or create the network) in the evaluation engine.    
+3. Evaluate some input against the model and obtain the corresponding output.    
+4. Dispose of the model when done.    
+
+Any program using the evaluation library needs to link libeval.so and libcntkmath.so when compiling the program, for example by specifying "-leval -lcntkmath" as well as appropriate search path for both libraries. 
+
+The C++ example CPPEvalClient, availble in the CNTK source code under the Examples/Evaluation/CPPEvalClient folder illustrates the usage pattern in Linux. The Makefile under the root folder in the source code contains the target EVAL_SAMPLE_CLIENT showing how to build the example.
+
+For details on the C++ API provided by the libeval.so, please refer to the [C++ Evaluation Interface](./Native-evaluation-interface) page in this wiki.
 
 ##Evaluating different data types and layers
 Currently the Eval library supports vectors for input and output. That means that the input vector must match the input nodes in the model (features). Some models are trained with images (e.g. CIFAR-10) however, these images are vectorized first then fed into the network. For example, the CIFAR-10 data set is composed of small images (32 pixels by 32 pixels) or RGB values. Although each is a 3 dimensional coordinate (width, height, color), the data is vectorized into a 1-dimensional vector. It is important thus, to convert the raw data to the vector format prior to evaluation. This conversion *should* be done in the same manner as when fed to the network for training.

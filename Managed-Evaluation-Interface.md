@@ -101,4 +101,4 @@ and
 
 
 ## Example
-The CSEvalClient program located in `<cntk>\Extensibility` demonstrates the usage of this evaluation interface.
+The CSEvalClient program located in `<cntk>\Examples\Evaluation\` demonstrates the usage of this evaluation interface.
