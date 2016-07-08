@@ -3,7 +3,7 @@ At this page we present the answers to some of the most common questions we get 
 #### What is the CNTK?
 CNTK, the Computational Network Toolkit, is a framework for deep learning. Although intended for neural networks, the learning machines are arbitrary in that the logic of the machine is described by a series of computational steps in a Computational Network. A Computational Network defines the function to be learned as a directed graph where each leaf node consists of an input value or parameter, and each non-leaf node represents a matrix or tensor operation upon its children. The beauty of CNTK is that once a computational network has been described, all the computation required to learn the network parameters is taken care of automatically. There is no need to derive gradients analytically or to code the interactions between variables for backpropagation.
 
-#### Why did Microsoft develop the Bot Framework?
+#### Why did Microsoft develop CNTK?
 We first created CNTK for ourselves.  CNTK was developed for the fastest training on the biggest data sets.  Many of Microsoft's critical services run on models trained with CNTK. The results were so positive, we wanted to share our toolkit with the world.
 
 #### Training deep learning models can be time intensive, can CNTK help with this?
