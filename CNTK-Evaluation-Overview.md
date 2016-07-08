@@ -84,7 +84,7 @@ The usage pattern of libeval.so is the following:
 
 Any program using the evaluation library needs to link libeval.so and libcntkmath.so when compiling the program, for example by specifying "-leval -lcntkmath" as well as appropriate search path for both libraries. 
 
-The C++ example CPPEvalClient, availble in the CNTK source code under the Examples/Evaluation/CPPEvalClient folder illustrates the usage pattern in Linux. The Makefile under the root folder in the source code contains the target EVAL_SAMPLE_CLIENT showing how to build the example.
+The C++ example CPPEvalClient, availble in the CNTK source code under the Examples/Evaluation/CPPEvalClient folder, illustrates the usage pattern in Linux. The Makefile under the root folder in the source code contains the target EVAL_SAMPLE_CLIENT showing how to build the example.
 
 For details on the C++ API provided by the libeval.so, please refer to the [C++ Evaluation Interface](./Native-evaluation-interface) page in this wiki.
 
