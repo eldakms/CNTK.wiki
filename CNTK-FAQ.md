@@ -21,7 +21,7 @@ Today CNTK supports the following algorithms:
 * Sequence-to-Sequence.
 
 #### Who are the people behind the CNTK?
-CNTK is developed by Microsoft's Technology and Research division.  Additionally, CNTK gets major contributions nearly all of Microsoft production teams.
+CNTK is developed by Microsoft's Technology and Research division.  Additionally, CNTK gets major contributions from nearly all of Microsoft production teams.
 
 #### When did work begin on the CNTK?
 The development of CNTK has been underway since late 2014.
