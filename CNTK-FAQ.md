@@ -1,7 +1,7 @@
 At this page we present the answers to some of the most common questions we get about CNTK and related Subjects.
 
 #### What is the CNTK from Microsoft?
-CNTK, the Computational Network Toolkit, is a highly flexible tool for deep learning. Arbitrary computation graphs are easy to create from a high-level description language and most training parameters are easily configurable. Popular network types are fully supported with state of the art parallel training performance and full suite of training algorithms are built into the toolkit. You can easily experiment with a wide range of architectures and training recipes with no long compilation cycles involved.
+CNTK, the Computational Network Toolkit, is a framework for deep learning. Although intended for neural networks, the learning machines are arbitrary in that the logic of the machine is described by a series of computational steps in a Computational Network. A Computational Network defines the function to be learned as a directed graph where each leaf node consists of an input value or parameter, and each non-leaf node represents a matrix or tensor operation upon its children. The beauty of CNTK is that once a computational network has been described, all the computation required to learn the network parameters is taken care of automatically. There is no need to derive gradients analytically or to code the interactions between variables for backpropagation.
 
 #### Training deep learning models can be time intensive, can CNTK help with this?
 For mission critical AI research, we believe efficiency and performance are important criteria. CNTK was designed for peak performance for not only CPUs but also single-GPU, multi-GPU, and multi-machine-multi-GPU scenarios. Additionally, Microsoft’s 1-bit compression technique or Block momentum technique dramatically reduced communication costs -- enabling highly scalable parallel training on a large number of GPUs spanning multiple machines.
@@ -25,3 +25,7 @@ September 2016 we plan to release the new CNTK APIs supporting both Python, C++,
 
 #### Is CNTK only optimized for Speech Recognition Training?
 No. CNTK is used in production for the Speech Recognition as well as Image and Text training.
+
+
+#### How can I use CNTK?
+Using CNTK is easy and straightforward.  Here are some tutorials.
