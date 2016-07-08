@@ -1,7 +1,7 @@
 This page presents an overview of model evaluation using CNTK.
 
 ##CNTK model evaluation methods
-Aside from training a model, CNTK also provides two different ways of evaluating the model. The first method is using the CNTK executable itself (similar to the training process), but instead of using the "train" command, the "eval" command is placed in the configuration file. The alternate method for evaluating a CNTK model is to use the evluation library, which is currently available as C++ and C# library in Windows and C++ library in Linux. The CNTK source repository has several examples consuming this library (from C# and C++).
+Aside from training a model, CNTK also provides two different ways of evaluating the model. The first method is using the CNTK executable itself (similar to the training process), but instead of using the "train" command, the "eval" command is placed in the configuration file. The alternate method for evaluating a CNTK model is to use the evaluation library, which is currently available as C++ library (in Windows and Linux) and C# library (only in Windows). The CNTK source repository has several examples consuming this library (from C# and C++).
 
 ##Evaluating a model using CNTK.exe
 Using the CNTK executable for evaluation has the following advantages:
@@ -20,7 +20,10 @@ The CNTK executable reads the input data from file(s) and writes the output data
 
 **Note: If you do go the route of evaluating a CNTK model with the CNTK executable, make sure your parameters are adequate for the evaluation. In particular specifying an appropriate size for the MiniBatchSize. Please refer to the [Common Pitfalls](./CNTK-Pitfalls) page for more information.**
 
-##Evaluating a model programmatically using C++ in Windows
+##Evaluating a model programmatically in Windows
+The CNTK evaluation library in Windows is provided both as C++ and C# library. A Nuget package is also available at Nuget.org.
+
+### Using the C++ evaluation library
 The EvalDLL.dll is a Windows dll that enables programmatic model evaluation. The dll can only be used in CPU only mode (no GPU is used).  
 The usage pattern for this dll is the following:   
        
@@ -36,7 +39,7 @@ The CNTK source code solution contains a C++ example (named CPPEvalClient) illus
 
 For details on the C++ API provided by the EvalDLL.dll, please refer to the [C++ Evaluation Interface](./Native-evaluation-interface) page in this wiki.
 
-##Evaluating a model programmatically using C# in Windows
+### Using the C# library 
 CNTK provides a managed (.Net) library wrapper named EvalWrapper.dll. This library wraps the native EvalDLL library and exposes a managed interface. This interface provides the same functionality as the native interface, with the addition of some convenience methods.    
 Alike its native counterpart, this library can only perform evaluations using the CPU (no GPU used). The library is written in CLI/C++ and thus forms the bridge between .Net (e.g. C#) and the native C++ side.
 
@@ -68,7 +71,7 @@ There are several examples of using a programmatic CNTK model evaluation in C# i
 
 **Note: The Windows .Net project must be compiled with an x64 target configuration platform, otherwise some issues arise when calling the EvalWrapper (and EvalDLL) library. Refer to the [Common Pitfalls](./CNTK-Pitfalls) page for more information.**
 
-##NuGet Package
+###NuGet Package
 There is currently a NuGet package at Nuget.org (search for CNTK) that provides both the native and managed versions for Debug and Release for the CNTK evaluation libraries (CPU only using MKL). With the NuGet it is possible to simply add the CNTK Eval NuGet to a .Net or Win32 project and call the APIs.
 Please refer to the [NuGet Package](./Eval-NuGet) page for details on how to get started with CNTK and NuGet.
 
@@ -84,7 +87,7 @@ The usage pattern of libeval.so is the following:
 
 Any program using the evaluation library needs to link libeval.so and libcntkmath.so when compiling the program, for example by specifying "-leval -lcntkmath" as well as appropriate search path for both libraries. 
 
-The C++ example CPPEvalClient, availble in the CNTK source code under the Examples/Evaluation/CPPEvalClient folder, illustrates the usage pattern in Linux. The Makefile under the root folder in the source code contains the target EVAL_SAMPLE_CLIENT showing how to build the example.
+The C++ example CPPEvalClient, availble in the CNTK source code under the link:../blob/master/Examples/Evaluation/CPPEvalClient[Examples/Evaluation/CPPEvalClient] folder, illustrates the usage pattern in Linux. The link:../blob/master/Makefile[Makefile] under the root folder in the source code contains the target EVAL_SAMPLE_CLIENT showing how to build the example.
 
 For details on the C++ API provided by the libeval.so, please refer to the [C++ Evaluation Interface](./Native-evaluation-interface) page in this wiki.
 
