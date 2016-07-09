@@ -85,9 +85,9 @@ The usage pattern of libeval.so is the following:
 3. Evaluate some input against the model and obtain the corresponding output.    
 4. Dispose of the model when done.    
 
-Any program using the evaluation library needs to link libeval.so and libcntkmath.so when compiling the program, for example by specifying "-leval -lcntkmath" as well as appropriate search path for both libraries. 
+Any program using the evaluation library needs to link libeval.so and libcntkmath.so when compiling the program, for example by specifying "-leval -lcntkmath" as well as appropriate search path for both libraries. The libeval.so can be found under cntk\lib in the CNTK binary package. If you build CNTK from source code, the libeval.so is available in the lib folder of the build directory. 
 
-The C++ example CPPEvalClient, availble in the CNTK source code under the link:../blob/master/Examples/Evaluation/CPPEvalClient[Examples/Evaluation/CPPEvalClient] folder, illustrates the usage pattern in Linux. The link:../blob/master/Makefile[Makefile] under the root folder in the source code contains the target EVAL_SAMPLE_CLIENT showing how to build the example.
+The C++ example CPPEvalClient, availble in the CNTK source code under the [Examples/Evaluation/CPPEvalClient](https://github.com/Microsoft/CNTK/blob/master/Examples/Evaluation/CPPEvalClient[Examples/Evaluation/CPPEvalClient) folder, illustrates the usage pattern in Linux. The link:../blob/master/Makefile[Makefile] under the root folder in the source code contains the target EVAL_SAMPLE_CLIENT showing how to build the example.
 
 For details on the C++ API provided by the libeval.so, please refer to the [C++ Evaluation Interface](./Native-evaluation-interface) page in this wiki.
 
