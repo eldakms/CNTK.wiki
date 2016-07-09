@@ -101,4 +101,4 @@ and
 
 
 ## Example
-The CSEvalClient program located in `<cntk>\Examples\Evaluation\` demonstrates the usage of this evaluation interface.
+The CSEvalClient program located [here](https://github.com/Microsoft/CNTK/blob/master/Examples/Evaluation/CSEvalClient) demonstrates the usage of this evaluation interface.
