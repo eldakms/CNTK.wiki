@@ -72,6 +72,8 @@ The first, HWC is the default format used in CNTK. The second, CHW, is the forma
 
 **Note, the actual *file* layout *may* be different. We are looking at the memory representation, not the file content**
 
+**Note, the descriptions above refer to the commonly used _row-major_ notation where the fastest moving dimension comes last. CNTK usually uses _column-major_ notation that uses the fastest moving dimension first and where the below would be expressed as "CWH" and "WHC", respectively.**
+
 This means that assuming a bitmap with HWC format of size 10x10 using RGB bytes, the memory space would correspond to:
 
     Offset (byte) :  0  1  2  3  4  5  6  7  8 ...29 30 31 32 33 34 35 36 37 ...
