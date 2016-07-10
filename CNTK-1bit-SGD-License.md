@@ -5,3 +5,5 @@ This license is applicable to any organization or user and explains the rights o
 
 **[CNTK 1bit-SGD Non-Commercial Usage License](https://cntk1bitsgd.codeplex.com/SourceControl/latest#LICENSE-NON-COMMERCIAL.md)**  
 This license is valid for Non-Commercial usage of CNTK only. It provides more flexible usage rights, and specifies the Terms for contributing to CNTK 1bit-SGD part.
+
+(**IMPORTANT!** When using the links above please ensure that you select *master* in *"Browsing changes in"* menu at CNTK 1bit-SGD Source Code web page)
