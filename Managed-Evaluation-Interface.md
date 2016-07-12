@@ -16,13 +16,13 @@ This method initializes the evaluation engine with the specified configuration f
 ***
 
 `void CreateNetwork(string networkDescription)`    
-This method builds the network from either the network description in the configuration file, or if a model is specified, it loads the model from disk.    
+This method builds the network from either the network description in the configuration file, or if the `modelPath` attribute is specified, it loads the model from disk.    
 * `networkDescription` : contains the description of the network, either through a NetworkBuilder entry of a modelPath attribute.
 
 ***
 
 `void CreateNetwork(string networkDescription, List<string> outputNodeNames)`    
-This method builds the network from either the network description in the configuration file, or if a model is specified, it loads the model from disk. Additionally, it replaces the list of output nodes from the configuration file, with the list passed in as an argument. This enables the caller to retrieve the output values of other nodes, such as those in the hidden layer(s).   
+This method builds the network from either the network description in the configuration file, or if the `modelPath` attribute is specified, it loads the model from disk. Additionally, it replaces the list of output nodes from the configuration file, with the list passed in as an argument. This enables the caller to retrieve the output values of other nodes, such as those in the hidden layer(s).   
 * `networkDescription` : contains the description of the network, either through a NetworkBuilder entry of a modelPath attribute.
 * `outputNodeNames`    : list of nodes to be marked as Output, so they can be evaluated.
 
@@ -30,7 +30,7 @@ This method builds the network from either the network description in the config
 
 `void CreateNetwork(string networkDescription, int deviceId)` 
 This method builds the network from the network description in the configuration file. It is a merely a convenience method that prepends `deviceId=<deviceId>` to the `networkDescription` text.
-* `networkDescription` : contains the description of the network, either through a NetworkBuilder entry of a modelPath attribute.
+* `networkDescription` : contains the description of the network, either through a `NetworkBuilder` property or a `modelPath` attribute.
 * `deviceId`           : specifies the device Id value to prepend to the network description's `deviceId` property.
 
 ***
