@@ -38,7 +38,7 @@ The CNTK source code solution contains a C++ example (named CPPEvalClient) illus
 
 For details on the C++ API provided by the EvalDLL.dll, please refer to the [C++ Evaluation Interface](./Native-evaluation-interface) page in this wiki.
 
-##Evaluating a model programmatically using C#
+##Evaluating a model programmatically using C#    
 CNTK provides a managed (.Net) library wrapper named EvalWrapper.dll. This library wraps the native EvalDLL library and exposes a managed interface. This interface provides the same functionality as the native interface, with the addition of some convenience methods.    
 Alike its native counterpart, this library can only perform evaluations using the CPU (no GPU used). The library is written in CLI/C++ and thus forms the bridge between .Net (e.g. C#) and the native C++ side.
 
@@ -91,4 +91,4 @@ We are currently working on more capability exposed through the Evaluation APIs.
 
 ##Current limitations
 - Single threaded evaluation    
-The CNTK EvalDLL library (and by extension the managed EvalWrapper library) is single threaded. That means that a single model can only be evaluated by a single thread at a time. However, it is possible to load multiple models in the same process and query each model using a single thread.
+The CNTK EvalDLL library (and by extension the managed EvalWrapper library) is single threaded. That means that a single model can only be evaluated by a single thread at a time. However, it is possible to load multiple models in the same process and query each model using a single thread. Refer to the [CSEvalClient](https://github.com/Microsoft/CNTK/blob/master/Examples/Evaluation/CSEvalClient/Program.cs) for an example.
