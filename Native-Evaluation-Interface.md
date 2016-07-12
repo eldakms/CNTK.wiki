@@ -17,7 +17,7 @@ This method initializes the evaluation engine with the specified configuration f
 ***
 
 `void CreateNetwork(const std::string& networkDescription)`    
-This method builds the network from either the network description in the configuration file, or if a model is specified, it loads the model from disk.    
+This method builds the network from either the network description in the configuration file, or if the `modelPath` attribute is specified, it loads the model from disk.    
 * `networkDescription` : contains the description of the network, either through a NetworkBuilder entry of a modelPath attribute.
 
 ***
