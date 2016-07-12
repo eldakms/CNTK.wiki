@@ -69,4 +69,4 @@ and
 
 
 ## Example
-The CPPEvalClient program located in `<cntk>\Extensibility` demonstrates the usage of this evaluation interface.
+The [CPPEvalClient](https://github.com/Microsoft/CNTK/tree/master/Examples/Evaluation/CPPEvalClient) program located in  demonstrates the usage of this evaluation interface.
