@@ -61,4 +61,4 @@
 
 **Licenses**
 * [CNTK License](../blob/master/LICENSE.md)
-* [CNTK 1bit-SGD License](https://cntk1bitsgd.codeplex.com/license)
+* [CNTK 1bit-SGD License](https://github.com/microsoft/cntk/wiki/CNTK-1bit-SGD-License)
