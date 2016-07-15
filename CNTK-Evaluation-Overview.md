@@ -27,11 +27,12 @@ The CNTK evaluation library in Windows is provided both as C++ and C# library. A
 The EvalDLL.dll is a Windows dll that enables programmatic model evaluation. The dll can only be used in CPU only mode (no GPU is used).  
 The usage pattern for this dll is the following:   
        
-1. Load the EvalDLL.dll library into the process.    
-2. Get an instance of the evaluation engine specific for the model's data type (`float` or `double`).    
-3. Load the model (or create the network) in the evaluation engine.    
-4. Evaluate some input against the model and obtain the corresponding output.    
-5. Dispose the model when done.    
+1. Link the EvalDLL.lib import library into the application.
+2. Include the evaluation header file "Eval.h"    
+3. Get an instance of the evaluation engine specific for the model's data type (`float` or `double`).    
+4. Load the model (or create the network) in the evaluation engine.    
+5. Evaluate some input against the model and obtain the corresponding output.    
+6. Dispose the model when done.    
 
 The CNTK source code solution contains a C++ example (named [CPPEvalClient](https://github.com/Microsoft/CNTK/blob/master/Examples/Evaluation/CPPEvalClient)) illustrating the usage pattern above. The sample is located under the Examples/Evaluation/CPPEvalClient folder in the source code.
 
