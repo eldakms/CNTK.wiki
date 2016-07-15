@@ -50,8 +50,6 @@ Install Git on your system as described <a href="https://git-scm.com/download/li
 
 ###  MKL
 
-TODO ensure MKL is default / preferred in configure script / CNTK.cpp.props
-
 The default CNTK math library is the [Intel Math Kernel Library (Intel MKL)](https://software.intel.com/en-us/intel-mkl/).
 CNTK supports using the Intel MKL via a custom library version ("CNTK custom MKL").
 

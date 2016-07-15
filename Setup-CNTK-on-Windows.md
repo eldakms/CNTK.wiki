@@ -81,7 +81,6 @@ You can NOT directly build CNTK using a regular installed Intel MKL SDK, the bui
 
 Installing the CNTK custom MKL library: 
 
-TODO need to change CNTK.cpp.props
 
 * Set the environment variable `CNTK_MKL` to `1`:
 ```
