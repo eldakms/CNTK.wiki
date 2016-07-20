@@ -44,3 +44,6 @@ Using CNTK is easy and straightforward.  Here are some ways to get started.
 * [[Examples]]
 * [[CNTK usage overview]]
 * [How to contribute to CNTK](./Contributing-to-CNTK)
+
+### When I compile newest CNTK using VS2013 on my desktop, I see a compiler error, what is wrong?
+You must upgrade VS2013 to "update 5".
