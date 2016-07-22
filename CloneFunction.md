@@ -11,7 +11,7 @@ The section to be copied is defined by its input and output nodes. Imagine a net
     CloneFunction (inputNodes, outputNodes, parameters="learnable" /*|"constant"|"shared"*/)
 
 Where:
-* `inputNodes` is an array of 1 or more inputs. When calling the resulting BrainScript function, the cloned function's parameters get substituted for these nodes.
+* `inputNodes` is an array of 1 or more inputs. It lists the nodes of the originating network that are the inputs of the function to be extracted. When calling the resulting BrainScript function, the cloned function's parameters get substituted for these nodes.
 * `outputNodes` is either a single output node or a record of multiple output nodes. These denote what the BraunScript function should return.
 * `parameters` determines how learnable parameters inside the cloned section should be treated. The following values are understood:
   * `"learnable"`: Every learnable parameter in the cloned function will get its own copy, which is henceforth updated by training like any other parameter. This is the default.
