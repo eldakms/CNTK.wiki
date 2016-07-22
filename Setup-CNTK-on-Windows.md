@@ -184,7 +184,7 @@ Get and install [NVIDIA CUB](http://nvlabs.github.io/cub/).
 ```
 setx CUB_PATH c:\src\cub-1.4.1\
 ```
-* Quick installation check. If you followed the instruction above and used the same paths, you should have the file `cub.cuh` at `C:\src\cub-1.4.1\cub`
+* Quick installation check. If you followed the instruction above and used the same paths, this command `dir C:\src\cub-1.4.1\cub\cub.cuh` should succeed.
 
 #### cuDNN
 Install [NVIDIA CUDA Deep Neural Network library (cuDNN)](https://developer.nvidia.com/cuDNN).
