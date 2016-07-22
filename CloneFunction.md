@@ -29,7 +29,7 @@ Example use cases:
 
 Example:
 
-    # create a BS function by copying a piece of network
+    # create a BS function by copying a piece of some existing network
     net = CloneFunction (network.features, network.logP)
     # apply the copy to a new input
     out = net (myFeatures)
