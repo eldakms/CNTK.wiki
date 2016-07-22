@@ -75,7 +75,7 @@ You may also consider the following Git packages:
 
 ###  MKL
 
-The default CNTK math library is the Intel Math Kernel Library (Intel MKL) [link](https://software.intel.com/en-us/intel-mkl/).
+The default CNTK math library is the Intel Math Kernel Library (Intel MKL) [(link)](https://software.intel.com/en-us/intel-mkl/).
 CNTK supports using the Intel MKL via a custom library version ("CNTK custom MKL").
 
 **IMPORTANT**
@@ -95,7 +95,7 @@ mkdir c:\local\CNTKCustomMKL
 ```
 setx CNTK_MKL_PATH c:\local\CNTKCustomMKL
 ```
-* Download the required CNTK custom MKL [CNTKCustomMKL-Windows-1.zip](https://www.cntk.ai/mkl/CNTKCustomMKL-Windows-1.zip). Unzip it into your CNTK MKL path, creating a numbered sub directory within. For example, if you are on latest master, download  and extract its contents to `c:\local\CNTKCustomMKL\1` (the top-level folder inside the ZIP archive is called `1`). For more information, see the [CNTK web site](https://www.cntk.ai/mkl).
+* Download this file: [CNTKCustomMKL-Windows-1.zip](https://www.cntk.ai/mkl/CNTKCustomMKL-Windows-1.zip). Unzip it into your CNTK MKL path, creating a numbered sub directory within. For example, if you are on latest master, download  and extract its contents to `c:\local\CNTKCustomMKL\1` (the top-level folder inside the ZIP archive is called `1`). For more information, see the [CNTK web site](https://www.cntk.ai/mkl).
 
   Note: if you want to build other CNTK source versions, you may need to install alternate CNTK custom MKL versions.
   Check the tag `<CNTKCustomMKLVersion>` in the CNTK build properties file `CNTK.Cpp.props` to determine which.
