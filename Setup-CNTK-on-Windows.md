@@ -196,7 +196,7 @@ Install [NVIDIA CUDA Deep Neural Network library (cuDNN)](https://developer.nvid
 ```
 setx CUDNN_PATH C:\NVIDIA\cudnn-4.0\cuda
 ```
-* Quick installation check. If you followed the instruction above and used the same paths, you should have the file `cudnn.h` at `C:\NVIDIA\cudnn-4.0\cuda\include`
+* Quick installation check. If you followed the instruction above and used the same paths, the command `dir C:\NVIDIA\cudnn-4.0\cuda\include\cudnn.h` should succeed.
 
 ----------
 
