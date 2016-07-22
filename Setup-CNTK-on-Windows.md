@@ -34,7 +34,7 @@ Depending on your configuration, you may also need these:
 ```
 setx CNTK_ENABLE_1BitSGD true
 ```
-You may verify that the required `PATH` environment variables were set by running the following set of commands:
+After completing the installation steps below, you may verify that the required `PATH` environment variables were set by running the following set of commands:
 
 ```
 dir "%CUDA_PATH%"
