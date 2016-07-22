@@ -166,8 +166,10 @@ The primitive operations are declared in the global namespace. Additional operat
 #### Special-purpose operations
  - `ClassBasedCrossEntropyWithSoftmax (labelClassDescriptorVectorSequence, mainInputInfo, mainWeight, classLogProbsBeforeSoftmax, tag='')`  
 
+#### Model editing
  - `BS.Network.Load (pathName)`  
  - `BS.Network.Edit (inputModel, editFunctions, additionalRoots)`  
+ - [`BS.Network.CloneFunction (inputNodes, outputNodes, parameters="learnable" /*|"constant"|"shared"*/)`](./CloneFunction)
 
 #### Other
  - `Fail (what)`  
