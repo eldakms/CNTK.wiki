@@ -121,7 +121,7 @@ setx ACML_FMA 0
 
 ### MS-MPI
 
-Install the latest version of Microsoft MPI (MS-MPI), a Microsoft implementation of the Message Passing Interface standard, from [this download page](https://msdn.microsoft.com/en-us/library/windows/desktop/bb524831(v=vs.85).aspx). Look for "MS-MPI downloads", click on `MS-MPI v7.x`, and on the resulting page select both `msmpisdk.msi` and `MSMpiSetup.exe`. CNTK requires at least **Version 7**.
+Install the latest version of Microsoft MPI (MS-MPI), a Microsoft implementation of the Message Passing Interface standard, from [this download page](https://msdn.microsoft.com/en-us/library/windows/desktop/bb524831(v=vs.85).aspx). Look for "MS-MPI downloads", click on `MS-MPI v7.x`, click on the red Download button, and then select both `msmpisdk.msi` and `MSMpiSetup.exe`. CNTK requires at least **Version 7**.
 
 **IMPORTANT!** You need to download and install **both Run-time and SDK** (files `msmpisdk.msi` and `MSMpiSetup.exe``).
 
