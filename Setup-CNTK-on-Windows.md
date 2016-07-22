@@ -20,6 +20,7 @@ mkdir c:\local
 mkdir c:\AMD
 mkdir c:\NVIDIA\cudnn-4.0
 mkdir c:\zip
+mkdir c:\local\CNTKCustomMKL
 setx           CUDA_PATH "C:\Program Files\NVIDIA GPU Computing Toolkit\CUDA\v7.5"
 setx      CUDA_PATH_V7_5 "C:\Program Files\NVIDIA GPU Computing Toolkit\CUDA\v7.5"
 setx            CUB_PATH c:\src\cub-1.4.1\
@@ -29,8 +30,9 @@ setx      BOOST_LIB_PATH c:\local\boost_1_59_0\lib64-msvc-12.0
 setx       CNTK_MKL_PATH c:\local\CNTKCustomMKL
 setx     OPENCV_PATH_V31 C:\src\opencv\build
 setx           ZLIB_PATH C:\zip
+setx            CNTK_MKL 1
 ```
-Depending on your configuration, you may also need these:
+Depending on your configuration, you may also need this:
 ```
 setx CNTK_ENABLE_1BitSGD true
 ```
@@ -43,7 +45,7 @@ dir %CUB_PATH%
 dir %CUDNN_PATH%
 dir %BOOST_INCLUDE_PATH%
 dir %BOOST_LIB_PATH%
-dir %CNTK_MKL_PATH%
+dir %CNTK_MKL_PATH%\1
 dir %OPENCV_PATH_V31%
 dir %ZLIB_PATH%
 ```
