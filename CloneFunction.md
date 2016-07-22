@@ -1,3 +1,5 @@
+This is currently under development in branch `fseide/clonebs`.
+
 `CloneFunction()` is a function for editing and creating models. It copies a part of a model's network into a BrainScript function, so that this part of the network can be reused. The result is a BrainScript function that can be used as if this section of the network had been defined inside a regular BrainScript function.
 
 The originating network can be a separate network. This allows to import (part of) an external network that was trained on different data. `CloneFunction()` allows to freeze the model parameters of the clone. This allows an external network to be used as a fixed feature extractor, or to act as a regularizer in an adaptation setting.
@@ -16,6 +18,7 @@ Where:
 * `parameters` determines how learnable parameters inside the cloned section should be treated. The following values are understood:
   * `"learnable"`: Every learnable parameter in the cloned function will get its own copy, which is henceforth updated by training like any other parameter. This is the default.
   * `"constant"`: Learnable parameters are copied, but then frozen. The cloned function will not get any updates during subsequent training, e.g. if you want to use a feature extractor trained on a large standard training set in a subsequent training on a smaller custom set.
+  * `"shared"`: The original learnable parameters will continue to be used in a shared fashion. They will be updated during subsequent training from both their original use and the cloned use. If the BrainScript function returned by `CloneFunction()` is invoked multiple times, all clones will share parameters.
 
 Example use cases:
 
