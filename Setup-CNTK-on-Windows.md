@@ -121,14 +121,14 @@ setx ACML_FMA 0
 
 ### MS-MPI
 
-Install the latest version of [Microsoft MPI (MS-MPI)](https://msdn.microsoft.com/en-us/library/windows/desktop/bb524831(v=vs.85).aspx), a Microsoft implementation of the Message Passing Interface standard. CNTK requires at least **Version 7**.
+Install the latest version of Microsoft MPI (MS-MPI) from [this download page](https://msdn.microsoft.com/en-us/library/windows/desktop/bb524831(v=vs.85).aspx), a Microsoft implementation of the Message Passing Interface standard. CNTK requires at least **Version 7**.
 
 **IMPORTANT!** You need to download and install **both Run-time and SDK** (files `msmpisdk.msi` and `MSMpiSetup.exe``).
 
 ### Boost Library
 
 We are using the [Boost Library](http://www.boost.org/) for unit tests. We are probably going to incorporate the Boost library into CNTK code in the future. But today you are required to install it manually:
-* Download and install Boost version 1.59 (you need `msvc-12.0` binaries) from <a href="http://sourceforge.net/projects/boost/files/boost-binaries/1.59.0/boost_1_59_0-msvc-12.0-64.exe/download" target="_blank">Sourceforge</a>.
+* Download and install Boost version 1.59 (you need `msvc-12.0` binaries) from this <a href="http://sourceforge.net/projects/boost/files/boost-binaries/1.59.0/boost_1_59_0-msvc-12.0-64.exe/download" target="_blank">download location</a> on Sourceforge.
 * Set the environment variable `BOOST_INCLUDE PATH` to your Boost installation, e.g.:
 ```
 setx BOOST_INCLUDE_PATH c:\local\boost_1_59_0
@@ -157,7 +157,7 @@ You need a [CUDA](https://developer.nvidia.com/cuda-zone)-compatible graphic car
 **IMPORTANT.** Currently CNTK is set to be built with CUDA 7.5. Building it with higher versions of CUDA may result in build errors.
 
 Download and install the NVIDIA CUDA 7.5 Toolkit:
-* Download the required package from [here](https://developer.nvidia.com/cuda-downloads)
+* Download the required package from [this download page](https://developer.nvidia.com/cuda-downloads)
 * Run the installation procedure
 
 **IMPORTANT!** CUDA installation will propose to install a certain version of the Graphics Driver. Accept this selection **even if you have a newer driver installed**. Otherwise the *GPU Deployment Kit* component required by CNTK will NOT be installed. You will install the latest Graphics Driver in the next section.
@@ -170,7 +170,7 @@ CUDA_PATH_V7_5="C:\Program Files\NVIDIA GPU Computing Toolkit\CUDA\v7.5"
 
 #### Latest GPU card driver
 Now install the latest driver for your GPU card:
-* Select your card and download the driver pack from [here](http://www.nvidia.com/Download/index.aspx?lang=en-us)
+* Select your card and download the driver pack from [this download location](http://www.nvidia.com/Download/index.aspx?lang=en-us)
 * Run the driver installation procedure
 
 #### CUB
@@ -179,7 +179,7 @@ Get and install [NVIDIA CUB](http://nvlabs.github.io/cub/).
 
 **IMPORTANT!** Install NVIDIA CUB using the exact version specified below. This is necessary because it is expected by the CNTK build configuration program.
 
-* Download [NVIDIA CUB v.1.4.1](https://github.com/NVlabs/cub/archive/1.4.1.zip)
+* Download NVIDIA CUB v.1.4.1 [from this download link](https://github.com/NVlabs/cub/archive/1.4.1.zip)
 * Extract the archive to a folder on your local disk and set the environment variable `CUB_PATH` pointing to that location, e.g.:
 ```
 setx CUB_PATH c:\src\cub-1.4.1\
@@ -191,7 +191,7 @@ Install [NVIDIA CUDA Deep Neural Network library (cuDNN)](https://developer.nvid
 
 **IMPORTANT!** Install cuDNN using the exact version specified below. This is necessary because it is expected by the CNTK build configuration program.
 
-* Download the Windows version of cuDNN v4 using the following [link](http://developer.download.nvidia.com/compute/redist/cudnn/v4/cudnn-7.0-win-x64-v4.0-prod.zip)
+* Download the Windows version of cuDNN v4 using [this download link](http://developer.download.nvidia.com/compute/redist/cudnn/v4/cudnn-7.0-win-x64-v4.0-prod.zip)
 * Extract the archive to a folder on your local disk, e.g. to `c:\NVIDIA\cudnn-4.0` and set the environment variable `CUDNN_PATH` pointing to that location, e.g.:
 ```
 setx CUDNN_PATH C:\NVIDIA\cudnn-4.0\cuda
@@ -209,7 +209,7 @@ If you want to build the **CNTK Image Reader**, you need to install [Open Source
 
 (See also the next section if you want the Image Reader to support *ZIP file format*)
 
-Download and install [version 3.1 for Windows](http://sourceforge.net/projects/opencvlibrary/files/opencv-win/3.1.0/opencv-3.1.0.exe/download).
+Download and install version 3.1 for Windows from [this download location](http://sourceforge.net/projects/opencvlibrary/files/opencv-win/3.1.0/opencv-3.1.0.exe/download).
 
 Set the environment variable `OPENCV_PATH_V31` pointing to the OpenCV build folder, e.g.
 ```
