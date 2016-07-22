@@ -75,14 +75,13 @@ You may also consider the following Git packages:
 
 ###  MKL
 
-The default CNTK math library is the [Intel Math Kernel Library (Intel MKL)](https://software.intel.com/en-us/intel-mkl/).
+The default CNTK math library is the Intel Math Kernel Library (Intel MKL) [link](https://software.intel.com/en-us/intel-mkl/).
 CNTK supports using the Intel MKL via a custom library version ("CNTK custom MKL").
 
 **IMPORTANT**
 You can NOT directly build CNTK using a regular installed Intel MKL SDK, the build is configured to work with a custom generated CNTK custom MKL library (This way you don't need to go through the process of installing the complete Intel MKL SDK). You can obtain the CNTK custom MKL library if you follow the steps below. If you need to build your own custom version, you can find the needed information [here](https://github.com/Microsoft/CNTK/tree/master/Dependencies/CNTKCustomMKL).
 
 Installing the CNTK custom MKL library: 
-
 
 * Set the environment variable `CNTK_MKL` to `1`:
 ```
@@ -96,9 +95,7 @@ mkdir c:\local\CNTKCustomMKL
 ```
 setx CNTK_MKL_PATH c:\local\CNTKCustomMKL
 ```
-* Download the required CNTK custom MKL from the [CNTK web site](https://www.cntk.ai/mkl).
-  Unzip it into your CNTK MKL path, creating a numbered sub directory within.
-  For example, if you are on latest master, download [CNTKCustomMKL-Windows-1.zip](https://www.cntk.ai/mkl/CNTKCustomMKL-Windows-1.zip) and extract its contents to `c:\local\CNTKCustomMKL\1`.
+* Download the required CNTK custom MKL [CNTKCustomMKL-Windows-1.zip](https://www.cntk.ai/mkl/CNTKCustomMKL-Windows-1.zip). Unzip it into your CNTK MKL path, creating a numbered sub directory within. For example, if you are on latest master, download  and extract its contents to `c:\local\CNTKCustomMKL\1` (the top-level folder inside the ZIP archive is called `1`). For more information, see the [CNTK web site](https://www.cntk.ai/mkl).
 
   Note: if you want to build other CNTK source versions, you may need to install alternate CNTK custom MKL versions.
   Check the tag `<CNTKCustomMKLVersion>` in the CNTK build properties file `CNTK.Cpp.props` to determine which.
