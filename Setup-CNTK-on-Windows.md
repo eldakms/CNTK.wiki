@@ -70,7 +70,7 @@ You need to have *Git* installed to work with the CNTK code base. You may use th
 
 You may also consider the following Git packages:
 
-* [Git for Windows](https://git-scm.com/download/win])
+* [Git for Windows](https://git-scm.com/download/win]). At the "Configuring line endings" prompt, choose "Checkout Windows-style, commit UNIX-style line endings."
 * [GitHub Desktop client](https://desktop.github.com/)
 
 ###  MKL
