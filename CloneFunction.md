@@ -70,7 +70,7 @@ A specific example: Adapting a network, while using the original network as a re
     # and the posteriors produced by the reference network.
     refWeight = 0.9
     kldLabels = labels * (1-refWeight) + Softmax (zRef) * refWeight  # interpolate with ref output
-    ce = CrossEntropyWithSoftmax (z, kldLabels) # the CE criterion is taken against these interpolated soft labels
-    errs = ErrorPrediction (z, labels)          # errors are of course still counted against the actual labels 
+    ce = CrossEntropyWithSoftmax (kldLabels, z) # the CE criterion is taken against these interpolated soft labels
+    errs = ErrorPrediction (labels, z)          # errors are of course still counted against the actual labels 
     criterionNodes = (ce)
     evaluationNodes = (errs)
