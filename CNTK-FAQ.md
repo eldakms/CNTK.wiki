@@ -50,3 +50,6 @@ You must upgrade VS2013 to "update 5". [Setting up CNTK on Windows](./Setup-CNTK
 
 #### Do eval libs get produced for GPU?
 Unlike training, eval is currently CPU only.
+
+#### I enabled Image Reader with zip support and get "Plugin not found: 'ImageReader.dll'" when running Image Reader unit tests or trying to use the reader. What might be wrong?
+Check that you have correctly installed [zlib and libzip](https://github.com/Microsoft/CNTK/wiki/Setup-CNTK-on-Windows#optional-zlib-and-libzip), especially that you have not forgotten to [rename `zlib.dll` to `zlib1.dll`](https://github.com/Microsoft/CNTK/wiki/Setup-CNTK-on-Windows#preparing-the-environment).
