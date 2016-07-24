@@ -19,7 +19,7 @@ For your convenience the same instructions are presented below at this page.
 Ensure that the following prerequisites are installed on your system (you will find all required distribution packages, except for NVIDIA drivers in the ```prerequisites``` folder of the archive; you may also use the links below):
 * [Visual C++ Redistributable Package for Visual Studio 2013](https://www.microsoft.com/en-ie/download/details.aspx?id=40784)
 * [Visual C++ Redistributable Package for Visual Studio 2012](https://www.microsoft.com/en-us/download/details.aspx?id=30679) 
-* [Microsoft MPI](https://msdn.microsoft.com/en-us/library/windows/desktop/bb524831(v=vs.85).aspx) of version 7 or later. Note, that you need **run-time** (file ```MSMpiSetup.exe```) and **not** SDK.
+* [Microsoft MPI](https://www.microsoft.com/en-us/download/details.aspx?id=49926) of version 7 (7.0.12437.6). Note, that you need **run-time** (file ```MSMpiSetup.exe```) and **not** SDK. Also note, that CNTK is currently tested with **version 7 (7.0.12437.6)**. Using Version 7.1 may result in different compile and run-time errors
 * For GPU systems ensure that you have the [latest NVIDIA driver](http://www.nvidia.com/drivers)
 
 No further prerequisites are required, but you may want to get yourself familiar with [Developer setup for CNTK on Windows](./Setup-CNTK-on-Windows)

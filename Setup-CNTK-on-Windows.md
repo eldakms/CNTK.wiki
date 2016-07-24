@@ -121,9 +121,11 @@ setx ACML_FMA 0
 
 ### MS-MPI
 
-Install the latest version of Microsoft MPI (MS-MPI), a Microsoft implementation of the Message Passing Interface standard, from [this download page](https://msdn.microsoft.com/en-us/library/windows/desktop/bb524831(v=vs.85).aspx). Look for "MS-MPI downloads", click on `MS-MPI v7.x`, click on the red Download button, and then select both `msmpisdk.msi` and `MSMpiSetup.exe`. CNTK requires at least **Version 7**.
+Install version 7 (7.0) of Microsoft MPI (MS-MPI), a Microsoft implementation of the Message Passing Interface standard, from [this download page](https://www.microsoft.com/en-us/download/details.aspx?id=49926). Click on the red Download button, and then select both `msmpisdk.msi` and `MSMpiSetup.exe`.
 
-**IMPORTANT!** You need to download and install **both Run-time and SDK** (files `msmpisdk.msi` and `MSMpiSetup.exe``).
+**IMPORTANT!**
+* You need to download and install **both Run-time and SDK** (files `msmpisdk.msi` and `MSMpiSetup.exe``)
+* Currently CNTK requires **version 7.0.12437.6 (marked simply as "Version 7" in the title of the [correspondent download page](https://www.microsoft.com/en-us/download/details.aspx?id=49926))**. Version 7.1 is not yet fully tested and may results in different compile and run-time errors.
 
 ### Boost Library
 
