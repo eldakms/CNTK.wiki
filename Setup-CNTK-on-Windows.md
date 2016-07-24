@@ -237,9 +237,10 @@ You can use any paths you like, but note the remark on target folder for binarie
 * Download [zlib source code](http://zlib.net/) and unpack it to `c:\zlib`
 * Download [libzip source code](http://nih.at/libzip/) and unpack to `c:\libzip`
 
-**IMPORTANT!** The following two aspects are important:
+**IMPORTANT!** The following aspects are important:
 * Build commands for zlib and libzip should use *the same* target folder for binaries (specified via `-DCMAKE_INSTALL_PREFIX` parameter in `cmake` command below)
-* Build order is important. You should *build zlib first* because libzip is dependent on it.
+* Build order is important. You should *build zlib first* because libzip is dependent on it
+* At the end of this section there will be instructions about renaming `zlib.dll` to `zlib1.dll`. Do NOT skip this step, otherwise you can get errors like described in [this FAQ](https://github.com/Microsoft/CNTK/wiki/CNTK-FAQ#i-enabled-image-reader-with-zip-support-and-get-plugin-not-found-imagereaderdll-error-when-running-image-reader-unit-tests-or-trying-to-use-the-reader-what-might-be-wrong)
 
 #### Command prompt environment for build
 Use **VS2013 x64 Native Tools Command Prompt** for executing all commands described below. You will find the correspondent shortcut in
