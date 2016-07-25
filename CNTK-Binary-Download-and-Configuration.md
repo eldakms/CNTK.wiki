@@ -24,7 +24,20 @@ Ensure that the following prerequisites are installed on your system (you will f
 
 No further prerequisites are required, but you may want to get yourself familiar with [Developer setup for CNTK on Windows](./Setup-CNTK-on-Windows)
 
-To quickly verify the correctness of installation use [this procedure](./Setup-CNTK-on-Windows#quick-test-of-cntk-build-functionality).
+To ensure that CNTK is working properly in your system, you can quickly run [Simple2d example](../blob/master/Examples/Other/Simple2d/README.md) from [CNTK Examples set](./Examples). This example trains a simple network and can be directed to use either CPU or GPU, which helps quickly ensure that CNTK is functioning properly:
+
+The following assumes that you extracted the CNTK binaries into the directoriy `c:\testcntk`. So the c:\testcntk directory will have subdirectories like `Examples` and `license`, and the directory `c:\testcntk\cntk` will contain CNTK.EXE and the other requires CNTK executable files.
+
+* Open Command Prompt
+* Change into the directory c:\testcntk\Examples\other\simple2d\data and execute the sample from inside that directory with the command below
+```
+cd \testcntk\Examples\other\simple2d\data
+\testcntk\cntk\CNTK.exe configfile=../config/Simple.cntk
+```
+If the sample runs, i.e. if there are no error messages, you will get an output related first to reading the configuration, followed by the output of the actual network training. Running the command a second time will report that the model has already been trained. To perform the training again, you have to specify the ```makeMode``` option.
+```
+\testcntk\cntk\CNTK.exe configfile=../config/Simple.cntk makeMode=false
+```
 
 ---------------
  
