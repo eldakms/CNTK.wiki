@@ -20,6 +20,8 @@ Where:
   * `"constant"`: Learnable parameters are copied, but then frozen. The cloned function will not get any updates during subsequent training, e.g. if you want to use a feature extractor trained on a large standard training set in a subsequent training on a smaller custom set.
   * `"shared"`: The original learnable parameters will continue to be used in a shared fashion. They will be updated during subsequent training from both their original use and the cloned use. If the BrainScript function returned by `CloneFunction()` is invoked multiple times, all clones will share parameters.
 
+  It is also possible to denote learnable parameters as `inputNodes`. In this case, you can substitute new parameters as arguments to the BrainScript function that `CloneFunction()` creates. Do this if you want to copy a function but learn the parameters from scratch. In this case, it is also possible to change dimensions.
+
 Example use cases:
 
  - adaptation (KL): a frozen read-only copy of the starting model is used as a KL-regularizer
