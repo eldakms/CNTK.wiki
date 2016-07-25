@@ -24,11 +24,9 @@ We will start with a simple implementation of binary classification using the li
 
 The input files (data, scripts) can be found inside the CNTK source-code distribution at `Examples/Tutorial` ([Github link](https://github.com/Microsoft/CNTK/tree/master/Examples/Tutorial)) and can be run directly from there.
 
-**Note:** This version of the tutorial requires the current source code version which is not yet reflected in the current downloadable CNTK binary. The updated binary is scheduled to be online on 6/6/2016.
-
 ## Installing CNTK
 
-Before starting, please follow the instructions [here](https://github.com/Microsoft/CNTK/wiki/Setup-CNTK-on-your-machine) to setup CNTK on your machine.
+For the scope of this tutorial it is sufficient to install the CNTK binaries as it is described [here](https://github.com/Microsoft/CNTK/wiki/CNTK-Binary-Download-and-Configuration). As an alternative you can install the CNTK source code and create the binaries yourself. This more complex procedure is described [here](https://github.com/Microsoft/CNTK/wiki/Setup-CNTK-on-your-machine).
 
 ## Logistic Regression
 
@@ -82,12 +80,12 @@ To describe our Computational Network, we use CNTK's network-description languag
 * the computational operations, and
 * the root nodes (outputs)
 
-Let's go through them each in turn. First, though, here is the ```.cntk``` block that describes the our network:
+Let's go through them each in turn. First, though, here is the ```.cntk``` block that describes our network:
 
     BrainScriptNetworkBuilder = [
 
         # sample and label dimensions
-        SDim = $dimension$
+        SDim = $dimension$      defined as 2 outside
         LDim = 1
 
         features = Input (SDim)
@@ -141,7 +139,7 @@ Next, we want to describe the criteria that are used to learn the parameters. Th
 
     lr = Logistic (labels, p)
 
-sets up a criterion node that is used for learning the parameters that are involved in any related computation. Here, we are specifying that CNTK should run the Logistic loss function with the correct answers `labels` and the current predictions `s`. The function `Logistic()` is built-in to CNTK and computes the loss for each sample as ```-(l' log(p) + (1-l)' log(1-p))```, where `l` denotes the one-hot label vector for the sample, `log()` is taken element-wise, and ' indicates transposition.
+sets up a criterion node that is used for learning the parameters that are involved in any related computation. Here, we are specifying that CNTK should run the Logistic loss function with the correct answers `labels` and the current predictions `p`. The function `Logistic()` is built-in to CNTK and computes the loss for each sample as ```-(l' log(p) + (1-l)' log(1-p))```, where `l` denotes the one-hot label vector for the sample, `log()` is taken element-wise, and ' indicates transposition.
 
 In fact, it is possible to write your own loss function. For example, the above logistic loss can be written directly in the configuration file:
 
@@ -298,7 +296,7 @@ Optimizing parameters for neural nets is in general not a convex optimization pr
 
 The `epochSize` determines how many examples will be examined per *epoch*. If it is set to 0 then that means all of the training data will be examined for every epoch (also can be thought of as *iteration*). Within each iteration, *minibatches* of samples (in this case 25) are examined together and their gradients are computed. At the end of the mini-batch, the sum over all 25 gradients is used to alter the parameters.
 
-The `learningRatesPerPerSample` gives the SGD learning rate. This controls how big of a step to take in the direction of the gradient for each parameter update. Here, we use a constant learning rate of 0.004, which means that every gradient contributes by being weighted with 0.004 and then subtracted from the model parameters.
+The `learningRatesPerPerSample` gives the SGD learning rate. This controls how big of a step to take in the direction of the gradient for each parameter update. Here, we use a constant learning rate of 0.04, which means that every gradient contributes by being weighted with 0.04 and then subtracted from the model parameters.
 
 CNTK also allows to specify a learning-rate profile over epochs (typically a descending learning rate) by providing multiple values separated by a `:`. Finally, values can be repeated over multiple epochs by using `*`. For example:
 
@@ -415,7 +413,7 @@ Here's our new network:
 
         # sample and label dimensions
         SDim = $dimension$      # defined as 2 outside
-        LDim = $labelDimension$ # 3
+        LDim = $labelDimension$ # defined as 3 outside
 
         features = Input (SDim)
         labels   = Input (LDim)
