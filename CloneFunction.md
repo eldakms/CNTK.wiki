@@ -76,3 +76,5 @@ A specific example: Adapting a network, while using the original network as a re
     errs = ErrorPrediction (labels, z)          # errors are of course still counted against the actual labels 
     criterionNodes = (ce)
     evaluationNodes = (errs)
+
+Implementation note: `CloneFunction()` does not actually create BrainScript code under the hood. Instead, it creates a C++ object that behaves like a BrainScript function. `CloneFunction()` itself also does not clone the originating network. It only holds a reference. The actual cloning happens when the function that `CloneFunction()` returns is called.
