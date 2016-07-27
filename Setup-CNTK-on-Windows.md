@@ -53,14 +53,14 @@ You may also run the commands above at the end of the component installation to 
 
 ### Visual Studio 2013
 
-Install [Microsoft Visual Studio 2013](https://www.visualstudio.com/downloads/download-visual-studio-vs). You may use any edition.
+Install Microsoft Visual Studio 2013 (not 2015) with Update 5 [from this link](https://www.visualstudio.com/downloads/download-visual-studio-vs). You may use any edition.
 
-After installation install the latest update available. At the time of this guide writing this is *Update 5*. You may install it using any of the following methods:
+If you already have VS 2013 installed, make sure you have Upgrade 5. Help->About will show Upgrade 5 as part of the version number. Without Upgrade 5, compilation will have errors related to initializer lists for `std::array`. If you don't have it yet, you may install it using any of the following methods:
 
 * Start Visual Studio and go the following Menu: Tools -> Extensions and Updates -> Updates -> Product Updates -> Visual Studio 2013 Update 5.
 * Download the Update 5 for your edition of Visual Studio from the [Visual Studio page](https://www.visualstudio.com/downloads/download-visual-studio-vs), select "Visual Studio 2013" on the left, then the last entry "Visual Studio 2013 Update 5," and then the purple Download button which will download the installer EXE.
 
-**IMPORTANT** Today CNTK is designed to be compiled with Visual Studio 2013. Though it is possible to compile with other Visual Studio versions, it may require extra debugging and configuration work. Also in case of GPU configurations be aware that NVIDIA CUDA 7.5 does NOT support Visual Studio versions higher than 2013.
+**IMPORTANT** Today CNTK is designed to be compiled with Visual Studio 2013. Though it is possible to compile with other Visual Studio versions, it may require extra debugging and configuration work. Also in case of GPU configurations be aware that NVidia CUDA 7.5 does NOT support Visual Studio versions higher than 2013.
 
 ### Git
 
