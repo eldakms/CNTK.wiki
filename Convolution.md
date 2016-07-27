@@ -7,8 +7,9 @@ The 2D convolution syntax is:
                 zeroPadding=false, maxTempMemSizeInSamples=0, imageLayout="cudnn" /* or "HWC"*/ )
 
 where:
-* `w` - convolution weight matrix, it has the dimensions of `[outputChannels, kernelWidth * kernelHeight * inputChannels]`.
+* `w` - convolution weight matrix, it has the dimensions of `[mapCount, kernelWidth * kernelHeight * inputChannels]`.
 * `image` - the input image.
+* `mapCount` - depth of output feature map (number of output channels)
 * `kernelWidth` - width of the kernel
 * `kernelHeight` - height of the kernel
 * `horizontalStride` - stride in horizontal direction
