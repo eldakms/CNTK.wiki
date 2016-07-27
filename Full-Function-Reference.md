@@ -50,7 +50,7 @@ The primitive operations are declared in the global namespace. Additional operat
    Note: `A * B` is short for `Times (A, B, outputRank=1)`  
  - `TransposeTimes(A, B, outputRank=1, tag='')`  
 
- - [`Convolution (weights, x, kernelShape, mapCount=(1), stride=(1), sharing=(true), autoPadding=(true), lowerPadding=(0), upperPadding=(0), imageLayout='CHW', maxTempMemSizeInSamples=0, tag='')`](./Convolution)  
+ - [`Convolution (weights, x, kernelShape, mapCount=(0), stride=(1), sharing=(true), autoPadding=(true), lowerPadding=(0), upperPadding=(0), imageLayout='CHW', maxTempMemSizeInSamples=0, tag='')`](./Convolution)  
  - [`Pooling (x, poolKind/*'max'|'average'*/, kernelShape, stride=(1), autoPadding=(true), lowerPadding=(0), upperPadding=(0), imageLayout='CHW', tag='')`](./Pooling)  
 
 #### Elementwise operations, unary
