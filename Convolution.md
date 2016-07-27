@@ -46,9 +46,10 @@ Convolution(w, input,
             imageLayout = "cudnn")
 ```
 Where:
-* `w` - convolution weight matrix, it has the dimensions of `[kernelCount, kernelDimensionsProduct]`.
+* `w` - convolution weight matrix, it has the dimensions of `[mapCount, kernelDimensionsProduct]`.
 * `input` - convolution input
 * `kernel dimensions` - dimensions of the kernel
+* `mapCount` - [named, optional, default is 0] depth of feature map. 0 means use the row dimension of `w`
 * `stride` - [named, optional, default is 1] stride dimensions
 * `sharing` - [named, optional, default is true] sharing flags for each input dimension
 * `autoPadding` - [named, optional, default is true] automatic padding flags for each input dimension
