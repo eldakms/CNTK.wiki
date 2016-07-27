@@ -60,7 +60,7 @@ If you already have VS 2013 installed, make sure you have Upgrade 5. Help->About
 * Start Visual Studio and go the following Menu: Tools -> Extensions and Updates -> Updates -> Product Updates -> Visual Studio 2013 Update 5.
 * Download the Update 5 for your edition of Visual Studio from the [Visual Studio page](https://www.visualstudio.com/downloads/download-visual-studio-vs), select "Visual Studio 2013" on the left, then the last entry "Visual Studio 2013 Update 5," and then the purple Download button which will download the installer EXE.
 
-**IMPORTANT** Today CNTK is designed to be compiled with Visual Studio 2013. Though it is possible to compile with other Visual Studio versions, it may require extra debugging and configuration work. Also in case of GPU configurations be aware that NVidia CUDA 7.5 does NOT support Visual Studio versions higher than 2013.
+**IMPORTANT** Today CNTK is designed to be compiled with Visual Studio 2013 with Upgrade 5. Though it is possible to compile with other Visual Studio versions, it may require extra debugging and configuration work. Also in case of GPU configurations be aware that NVidia CUDA 7.5 does NOT support Visual Studio versions higher than 2013.
 
 ### Git
 
