@@ -27,7 +27,7 @@ Where:
 
 All values of the form `{...}` must actually be given as a colon-separated sequence of values, e.g. `(5:5)` for the kernel dimensions. (If you use the deprecated `NDLNetworkBuilder`, these must be comma-separated and enclosed in `{ }` instead.)
 
-**Example (ConvReLULayer NDL macro):**
+*Example:*
 
     ConvReLULayer(inp, outMap, inMap, kW, kH, hStride, vStride, wScale, bValue) =
     [
