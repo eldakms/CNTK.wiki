@@ -14,7 +14,7 @@ Convolution(w, input,
             imageLayout = "cudnn")
 ```
 Where:
-* `w` - convolution weight matrix, it has the dimensions of `[mapCount, kernelDimensionsProduct]`.
+* `w` - convolution weight matrix, it has the dimensions of `[mapCount, kernelDimensionsProduct]`, where `kernelDimensionsProduct` must be the product of the kernel dimensions (e.g. `75` for kernel dimensions `(5:5:3)`).
 * `input` - convolution input
 * `kernel dimensions` - dimensions of the kernel
 * `mapCount` - [named, optional, default is 0] depth of feature map. 0 means use the row dimension of `w`
@@ -29,11 +29,11 @@ All values of the form `{...}` must actually be given as a colon-separated seque
 
 **Example (ConvReLULayer NDL macro):**
 
-    ConvReLULayer(inp, outMap, inWCount, kW, kH, hStride, vStride, wScale, bValue) =
+    ConvReLULayer(inp, outMap, inMap, kW, kH, hStride, vStride, wScale, bValue) =
     [
-        W = LearnableParameter (outMap, inWCount, init="gaussian", initValueScale=wScale)
-        b = ImageParameter (1, 1, outMap, init="fixedValue", value=bValue)
-        c = Convolution (W, inp, (kW:kH), stride=(hStride:vStride), autoPadding=true)
+        W = Parameter (outMap, inMap * kW * kH, init="gaussian", initValueScale=wScale)
+        b = Parameter (outMap, 1, init="fixedValue", value=bValue)
+        c = Convolution (W, inp, (kW:kH:inMap), stride=(hStride:vStride), autoPadding=true)
         y = RectifiedLinear (c + b)
     ].y
 
