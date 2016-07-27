@@ -20,8 +20,9 @@ Note that this is merely a short-hand for:
 
 ### Legacy `NDLNetworkBuilder`
 
-In older versions of CNTK, the network builder was called `NDLNetworkBuilder`. `NDLNetworkBuilder` is now deprecated.
+In older versions of CNTK, the network builder was called `NDLNetworkBuilder`. Its definition language is a subset of BrainScript. The old parser was less capable, but also more forgiving. There are also other small differences.
 
+`NDLNetworkBuilder` is now deprecated, but due to the similarity, it is not difficult to upgrade to `BrainScriptNetworkBuilder`. The following is a guide on how convert `NDLNetworkBuilder` network descriptions to `BrainScriptNetworkBuilder`'s.
 
 #### Updating from `NDLNetworkBuilder` to `BrainScriptNetworkBuilder`
 
