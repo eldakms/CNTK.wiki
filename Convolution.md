@@ -44,7 +44,7 @@ Note: If you are using the deprecated `NDLNetworkBuilder`, there should be no tr
 The now deprecated NDL language provided a simplified 2D variant of `Convolution()`:
 
     Convolution(w, image, 
-                kernelWidth, kernelHeight,
+                mapCount, kernelWidth, kernelHeight,
                 horizontalStride, verticalStride,
                 zeroPadding=false, maxTempMemSizeInSamples=0, imageLayout="cudnn" /* or "HWC"*/ )
 
