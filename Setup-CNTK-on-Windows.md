@@ -51,7 +51,7 @@ dir %ZLIB_PATH%
 ```
 You may also run the commands above at the end of the component installation to ensure all paths contain the required files.
 
-### Visual Studio 2013
+### Visual Studio 2013 with Upgrade 5
 
 Install Microsoft Visual Studio 2013 (not 2015) with Update 5 [from this link](https://www.visualstudio.com/downloads/download-visual-studio-vs). You may use any edition.
 
