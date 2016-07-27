@@ -41,7 +41,7 @@ Note: If you are using the deprecated `NDLNetworkBuilder`, there should be no tr
 
 ### Simplified 2D Convolution (deprecated NDL only)
 
-The 2D convolution syntax is:
+The now deprecated NDL language provided a simplified 2D variant of `Convolution()`:
 
     Convolution(w, image, 
                 kernelWidth, kernelHeight,
