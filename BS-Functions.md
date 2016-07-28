@@ -1,4 +1,3 @@
-# Functions
 Functions are BrainScript's way of creating reusable modules. Functions are parameterized expressions, and can be defined in a straight-forward manner, e.g.:
 
     Sqr (x) = x * x
