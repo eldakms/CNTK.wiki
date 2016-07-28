@@ -22,12 +22,12 @@ Let us assume with a very simple starting model
         ce = CrossEntropyWithSoftmax (labels, z, tag=‘criterion’)
     ]
 
-Let us train thsi model and save under "model.1.dnn". Now we create a new model which contains the first layer as follows:
+Let us train this model and save under "model.1.dnn". Next we want to train a model with two hidden layers, where the first hidden layer is initialized from the values trained above. To do so, we create a separate training action that creates a new model, but reusing parts of the previous one, as follows:
 
     BrainScriptNetworkBuilder = [
         # STEP 1: load 1-hidden-layer model
         inModel = BS.Network.Load ("model.1.dnn")
-        # get its h1 variable and its dimension
+        # get its h1 variable --and also recover its dimension
         h1 = inModel.h1
         H = h1.dim
         # also recover the number of output classes
@@ -44,7 +44,9 @@ First, STEP 1 uses `Load()` to load the network into a BrainScript variable. The
 
 Note that constants are not stored in models, so neither `N` nor `M` are available from the model. It is, however, possible to reconstruct them from the loaded model. For that purpose, computation nodes also behave like BrainScript records and expose a `dim` property.
 
-Next, STEP 2 constructs the rest of the new network using regular BrainScript. Note that this new section simply uses the node `h1` from the input model as an input, like it would use any other node. Note that the output layer is constructed anew. This way, its model parameters will get freshly created. (To not do that and instead reuse the existing parameters, one could use `inModel.Wout`, but note that does not make sense from the network design point of view in this particular example.)
+Next, STEP 2 constructs the rest of the new network using regular BrainScript. Note that this new section simply uses the node `h1` from the input model as an input, like it would use any other node. Referencing a node from the input network will automatically make all nodes that this node depends on also part of the newly created network. For example, the input node `x` will automatically become part of the new network.
+
+Also note that the output layer is constructed anew. This way, its model parameters will get freshly created. (To not do that and instead reuse the existing parameters, one could use `inModel.Wout`, but note that does not make sense from the network design point of view in this particular example.)
 
 #### Example: Using a pre-trained model
 
