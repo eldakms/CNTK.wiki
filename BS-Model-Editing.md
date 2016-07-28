@@ -36,6 +36,7 @@ Let us train this model and save under "model.1.dnn". Next we want to train a mo
         # STEP 2: create the rest of the extended network as usual
         W2   = Parameter (H, H); b2   = Parameter (H)
         Wout = Parameter (M, H); bout = Parameter (M)
+        h2 = Sigmoid (W2 * h1  + b2)
         z  = Wout * h2 + bout
         ce = CrossEntropyWithSoftmax (labels, z, tag=‘criterion’)
     ]
