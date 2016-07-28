@@ -18,10 +18,10 @@ Where:
 * `input` - convolution input
 * `kernel dimensions` - dimensions of the kernel
 * `mapCount` - [named, optional, default is 0] depth of feature map. 0 means use the row dimension of `w`
-* `stride` - [named, optional, default is 1] stride dimensions
+* `stride` - [named, optional, default is 1] stride dimensions. A stride > 1 means that only pixel positions that are multiples of the stride value are computed. For example, a stride of 2 will lead to a halving of the dimensions.
 * `sharing` - [named, optional, default is true] sharing flags for each input dimension
-* `autoPadding` - [named, optional, default is true] automatic padding flags for each input dimension
-* `lowerPad` - [named, optional, default is 0] precise lower padding for each input dimension
+* `autoPadding` - [named, optional, default is true] automatic padding flags for each input dimension. Padding means that the convolution kernel is applied to all pixel positions, where all pixels outside the area are assumed zero ("padded with zeroes"). Without padding, the kernels are only shifted over positions where all inputs to the kernel still fall inside the area. In this case, the output dimension will be less than the input dimension.
+* `lowerPad` - [named, optional, default is 0] precise lower padding for each input dimension.
 * `upperPad` - [named, optional, default is 0] precise upper padding for each input dimension
 * `maxTempMemSizeInSamples` - [named optional] maximum amount of auxiliary memory (in samples) that should be reserved to perform convolution operations. Some convolution engines (e.g. cuDNN and GEMM-based engines) can benefit from using workspace as it may improve performance. However, sometimes this may lead to higher memory utilization. Default is 0 which means the same as the input samples.
 
