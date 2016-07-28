@@ -6,7 +6,47 @@ CNTK allows models to be edited after the fact. This is done by creating a new m
 
 The editing operation is not a separate step. Rather, a command that should work off a modified model would not specify a `modelPath` to load the model from, but rather a `BrainScriptNetworkBuilder` section that loads the model inside and constructs a new model off the loaded one.
 
-#### Using a pre-trained model
+#### Example: Discriminative pre-training
+
+Discriminative pre-training is a technique where a deep network is created by training a sequence of shallower networks. Start with a 1-hidden layer network, train to partial convergence, then remove the output layer, add a new hidden layer, and add a new output layer. Repeat until the desired number of hidden layers is reached.
+
+Let us assume with a very simple starting model
+
+    BrainScriptNetworkBuilder = [
+        N = 40; M = 9000; H = 512
+        W1   = Parameter (H, N); b1   = Parameter (H)
+        Wout = Parameter (M, H); bout = Parameter (M)
+        x = Input (N, tag=‘feature’) ; labels = Input (M, tag=‘labels’)
+        h1 = Sigmoid (W1 * x  + b1)
+        z  = Wout * h1 + bout
+        ce = CrossEntropyWithSoftmax (labels, z, tag=‘criterion’)
+    ]
+
+Let us train thsi model and save under "model.1.dnn". Now we create a new model which contains the first layer as follows:
+
+    BrainScriptNetworkBuilder = [
+        # STEP 1: load 1-hidden-layer model
+        inModel = BS.Network.Load ("model.1.dnn")
+        # get its h1 variable and its dimension
+        h1 = inModel.h1
+        H = h1.dim
+        # also recover the number of output classes
+        M = inModel.z.dim
+
+        # STEP 2: create the rest of the extended network as usual
+        W2   = Parameter (H, H); b2   = Parameter (H)
+        Wout = Parameter (M, H); bout = Parameter (M)
+        z  = Wout * h2 + bout
+        ce = CrossEntropyWithSoftmax (labels, z, tag=‘criterion’)
+    ]
+
+First, STEP 1 uses `Load()` to load the network into a BrainScript variable. The network behaves like a BrainScript record, where all top-level nodes (all nodes that do not contain a `.` or `[` in their node names) are accessible through record syntax. A new network can reference any node in a loaded network. In this example, the loaded network contains a node `h1` which is the output of the first hidden layer, and a node `z` which is the unnormalized log posterior probability of the output classes (input to the Softmax function). Both nodes can be accessed from BrainScript through dot syntax, e.g. `inModel.h1` and `inModel.z`.
+
+Note that constants are not stored in models, so neither `N` nor `M` are available from the model. It is, however, possible to reconstruct them from the loaded model. For that purpose, computation nodes also behave like BrainScript records and expose a `dim` property.
+
+Next, STEP 2 constructs the rest of the new network using regular BrainScript. Note that this new section simply uses the node `h1` from the input model as an input, like it would use any other node. Note that the output layer is constructed anew. This way, its model parameters will get freshly created. (To not do that and instead reuse the existing parameters, one could use `inModel.Wout`, but note that does not make sense from the network design point of view in this particular example.)
+
+#### Example: Using a pre-trained model
 
 The following is an example of using a pre-trained model (from file `"./featext.dnn"`) as a feature extractor:
 
@@ -33,7 +73,7 @@ The following is an example of using a pre-trained model (from file `"./featext.
         criterionNodes = (ce)
     ]
 
-STEP 1 uses `Load()` to load the network into a BrainScript variable. The network behaves like a BrainScript record, where all top-level nodes (all nodes that do not contain a `.` or `[` in their node names) are accessible through record syntax. A new network can reference any node in a loaded network. In this example, the loaded network contains a node `feat` which is the desired feature computed from another node called `input`. Both nodes can be accessed from BrainScript through dot syntax, e.g. `featExtNetwork.input`.
+STEP 1 uses `Load()` to load the network into a BrainScript variable.
 
 STEP 2 uses `CloneFunction()` to clone the feature-extraction related section from the loaded network, which is the sub-graph that connects `featExtNetwork.input` to `featExtNetwork.feat`. Since we specified `parameters="constant"`, all parameters that `featExtNetwork.feat` depends on are also cloned and made read-only.
 
