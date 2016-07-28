@@ -12,25 +12,26 @@
   * [How to contribute to CNTK](./Contributing-to-CNTK)
 * [Tutorial](./Tutorial/Tutorial)
 * [Tutorial II](./Tutorial2/Tutorial2)
-* [[CNTK usage overview]]
+* [[CNTK Usage Overview]]
 * [[Examples]]
 * [[Presentations]]
-* [[Multiple GPUs and machines]]
+* [[Multiple GPUs and Machines]]
 
 **Configuring CNTK**
-* [[Config file overview]]
+* [[Config File Overview]]
 * [[Simple Network Builder]]
 * [[BrainScript Network Builder]]
 	* also see Describing Networks below
-* [[SGD block]]
-* [[Reader block]]
+* [[SGD Block]]
+* [[Reader Block]]
 * [[Train, Test, Eval]]
-* [[Top-level configurations]]
+* [[Top-level Configurations]]
 
 **Describing Networks with BrainScript**
-* [BrainScript basic concepts](./BS-Basic-Concepts)
+* [BrainScript Basic Concepts](./BS-Basic-Concepts)
 * [Expressions](./BS-Expressions)
 * [Defining functions](./BS-Functions)
+* [Model Editing](./BS-Model-Editing)
 * [[Full Function Reference]]
 
 **Data readers**
@@ -38,9 +39,9 @@
   * [CNTK Text Format Reader](./CNTKTextFormat-Reader)
   * [UCI Fast Reader (deprecated)](./UCI-Fast-Reader)
 * [[HTKMLF Reader]]
-* [[LM sequence reader]]
-* [[LU sequence reader]]
-* [[Image reader]]
+* [[LM Sequence Reader]]
+* [[LU Sequence Reader]]
+* [[Image Reader]]
 * [Deserializers and Transforms](./Deserializers-and-Transforms)
 
 **Evaluating CNTK Models**
@@ -53,10 +54,10 @@
 * [C# Multi-model Evaluation](./CNTK-Evaluate-Multiple-Models)
 
 **Advanced topics**
-* [[Command line parsing rules]]
-* [[Top-level commands]]
-* [[Plot command]]
-* [[ConvertDBN command]]
+* [[Command Line Parsing Rules]]
+* [[Top-level Commands]]
+* [[Plot Command]]
+* [[ConvertDBN Command]]
 * [[Baseline Metrics]]
 
 **Licenses**
