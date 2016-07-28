@@ -1,5 +1,3 @@
-This is currently pending code review in branch `fseide/clonebs`, and will be available in master as soon as this is completed.
-
 `CloneFunction()` is a function for editing and creating models. It copies a part of a model's network into a BrainScript function, so that this part of the network can be reused. The result is a BrainScript function that can be used as if this section of the network had been defined inside a regular BrainScript function.
 
 The originating network can be a separate network. This allows to import (part of) an external network that was trained on different data. `CloneFunction()` allows to freeze the model parameters of the clone. This allows an external network to be used as a fixed feature extractor, or to act as a regularizer in an adaptation setting.
