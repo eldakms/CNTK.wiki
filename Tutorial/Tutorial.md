@@ -296,19 +296,19 @@ Optimizing parameters for neural nets is in general not a convex optimization pr
 
 The `epochSize` determines how many examples will be examined per *epoch*. If it is set to 0 then that means all of the training data will be examined for every epoch (also can be thought of as *iteration*). Within each iteration, *minibatches* of samples (in this case 25) are examined together and their gradients are computed. At the end of the mini-batch, the sum over all 25 gradients is used to alter the parameters.
 
-The `learningRatesPerPerSample` gives the SGD learning rate. This controls how big of a step to take in the direction of the gradient for each parameter update. Here, we use a constant learning rate of 0.04, which means that every gradient contributes by being weighted with 0.04 and then subtracted from the model parameters.
+The `learningRatesPerSample` gives the SGD learning rate. This controls how big of a step to take in the direction of the gradient for each parameter update. Here, we use a constant learning rate of 0.04, which means that every gradient contributes by being weighted with 0.04 and then subtracted from the model parameters.
 
 CNTK also allows to specify a learning-rate profile over epochs (typically a descending learning rate) by providing multiple values separated by a `:`. Finally, values can be repeated over multiple epochs by using `*`. For example:
 
-    learningRatesPerPerSample = 0.05:0.02*5:0.01
+    learningRatesPerSample = 0.05:0.02*5:0.01
 
 is the same as writing
 
-    learningRatesPerPerSample = 0.05:0.02:0.02:0.02:0.02:0.02:0.01
+    learningRatesPerSample = 0.05:0.02:0.02:0.02:0.02:0.02:0.01
 
 and will slowly descend the learning rate per mini batch until it settles at 0.01.
 
-Note that CNTK differs from other toolkits in that it uses the sum ove sample gradients, while other toolkits may use the average. If the learning rate is specified by the alternate parameter `learningRatesPerMB`, it will be divided by the specified MB size, emulating averaging behavior.
+Note that CNTK differs from other toolkits in that it uses the sum over sample gradients, while other toolkits may use the average. If the learning rate is specified by the alternate parameter `learningRatesPerMB`, it will be divided by the specified MB size, emulating averaging behavior.
 
 Finally, `maxEpochs` gives the maximum number of epochs to perform before terminating the algorithm. In this case, we will run SGD for exactly 50 epochs because there are no other stopping criteria specified. CNTK allows to specify early stopping criteria that would stop learning once the error reaches some threshold. CNTK also supports other forms of early stopping, momentum (don't diverge too far from a previous update's direction), and other advanced gradient descent features. They will be covered in a later tutorial.
 
@@ -343,7 +343,7 @@ Among other things, this particular reader supports grouping lines into variable
 
 In the previous several sections, we have explained how to describe the computational network, how to read in data, and how to setup the learning that will be done over the network. Here, let's put it all together into a single CNTK configuration file.
 
-The final configuration file is [here](https://github.com/Microsoft/CNTK/raw/master/Examples/Tutorial/lr_bs.cntk). (Also ensure that [Test_cntk_text](https://github.com/Microsoft/CNTK/raw/master/Examples/Tutorial/Train_cntk_text.txt) and [Train_cntk_text](https://github.com/Microsoft/CNTK/raw/master/Examples/Tutorial/Train_cntk_text.txt) files are present in your working directory.) The order of defining commands is not important. For example, we can have `command=Train:Test` and then define `Test` first, followed by `Train`. What matters is the order of the commands within the `command=` line.
+The final configuration file is [here](https://github.com/Microsoft/CNTK/raw/master/Examples/Tutorial/lr_bs.cntk). (Also ensure that [Test_cntk_text](https://github.com/Microsoft/CNTK/raw/master/Examples/Tutorial/Test_cntk_text.txt) and [Train_cntk_text](https://github.com/Microsoft/CNTK/raw/master/Examples/Tutorial/Train_cntk_text.txt) files are present in your working directory.) The order of defining commands is not important. For example, we can have `command=Train:Test` and then define `Test` first, followed by `Train`. What matters is the order of the commands within the `command=` line.
 
 In our CNTK configuration file, the first line reads `command=Train:Output:DumpNodeInfo:Test`. So, when we run it through CNTK we will train the model, output the predictions, dump the node info, and finally test the network. For all of this magic to happen, we simply run:
 
