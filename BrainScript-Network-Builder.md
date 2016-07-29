@@ -147,11 +147,11 @@ BrainScript is largely upwards compatible with NDL. These are the main differenc
     - Identifiers are now case-sensitive. Built-in functions use PascalCase (e.g. `RectifiedLinear`), and built-in variables and parameter names use camelCase (e.g. `modelPath`, `criterionNodes`), as do option strings (`init="fixedValue"`, `tag="criterion"`).
       Specifically, if you don't update the 'special nodes' definitions, they will be ignored. The correct spelling for those is now:
 
-            featureNodes = (features)
-            labelNodes = (labels)
-            criterionNodes = (ce)
-            evaluationNodes = (errs)
-            outputNodes = (ol)
+            featureNodes = ...
+            labelNodes = ...
+            criterionNodes = ...
+            evaluationNodes = ...
+            outputNodes = ...
 
     - Abbreviated alternative names are no longer allowed, such as `Const()` should be `Constant()`, `tag="eval"` should be `tag="evaluation"`, and `evalNodes` is now `evaluationNodes`.
     - Some mis-spelled names were corrected: `criteria` is now `criterion` (likewise `criterionNodes`), `defaultHiddenActivity` is now `defaultHiddenActivation`.
