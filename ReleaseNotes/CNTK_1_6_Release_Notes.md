@@ -2,6 +2,14 @@
 
 This is a summary on what's new in CNTK 1.6 Binary Release. Apart from many bug fixes we have the following new features.
 
+### "With 1bit-SGD: no" message in cntk.exe output on Windows for 1bit-SGD edition
+
+1bit-SGD on Windows edition of CNTK v.1.6 produces the message "With 1bit-SGD: no" in the "Build info" section of the output (usually the first section of the console output). The easiest way to produce this output is to call cntk.exe from Windows command prompt without supplying any additional parameters.
+
+IMPACT: There is NO impact on CNTK 1bit-SGD functionality. That means, that 1bit-SGD edition should function as expected with all 1bit-SGD and related functionality enabled.
+
+The reason of the message is some misconfiguration in the CNTK internal build system. It affects only the console output described above and does NOT affect any other functionality. The wrong output message will be fixed in the next release of CNTK.
+
 ### MKL Support
 
 Intel Math Kernel Library (MKL) is now the main Math library for CNTK. Starting from v1.6 CNTK binary releases are MKL-based. 
