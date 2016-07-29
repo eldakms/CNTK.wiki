@@ -11,6 +11,14 @@ output = gamma * input_norm + beta
 ```
 where `gamma` and `beta` are trainable parameters (represented as [[Parameter]]).
 
+`mean` and `variance` are estimated from training data. In the simplest case, they are the mean and variance
+of the current minibatch during training. In inference, a long-term estimate is used instead.
+The long-term estimates are a low-pass-filtered version of the minibatch statistics, with the time constant
+(in samples) given by the `normalizationTimeConstant` parameter.
+(CNTK also allows to use a MAP estimate during training, taking the running long-term estimate as a prior.
+The weight of the prior is controlled by the `blendTimeConstant` parameter.
+However, this has not been found useful so far in our experiments.)
+
 `BatchNormalization` has the following syntax:
 ```
 BatchNormalization(input, scale, bias, runMean, runInvStdDev, spatial,
