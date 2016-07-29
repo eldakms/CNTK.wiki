@@ -11,6 +11,8 @@ Here are a few pages to get started:
 * [[CNTK usage overview]]
 * [How to contribute to CNTK](./Contributing-to-CNTK)
 
+Note to search the pages of this wiki, in the search box, type: Language:Markdown yourSearchText 
+
 For a general introduction to computational networks and the core algorithms, or to cite the work, please refer to the Microsoft Technical Report MSR-TR-2014-112: ["An Introduction to Computational Networks and the Computational Network Toolkit"](http://research.microsoft.com/apps/pubs/?id=226641), whose source files are contained in the CNTK repository in the folder [Documentation/CNTK-TechReport/lyx](https://github.com/Microsoft/CNTK/tree/master/Documentation/CNTK-TechReport/lyx). **Please refer to the wiki for the most updated information on features and user guidelines. The book will be less frequently edited**.
 
 # What's New
