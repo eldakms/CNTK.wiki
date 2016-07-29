@@ -316,6 +316,7 @@ Open the CNTK solution and select the desired configuration:
  * Debug or Release
  * GPU or CPU-only. CPU-only configurations are explicitly named. All other configurations imply GPU usage (i.e. `Release` means *Release. GPU enabled mode*)
  * You should always select CPU-only configurations if you have NOT installed the [components required for GPU configurations](./Setup-CNTK-on-Windows#gpu-specific-packages)
+ * **IMPORTANT!** When you open CNTK Solution *for the 1st time* ```Debug_CpuOnly``` build configuration is selected by default. If you do NOT perform the steps above and just build the solution, you will get a debug build, and your GPU will **not** be used
 
 Build the CNTK solution.
 
