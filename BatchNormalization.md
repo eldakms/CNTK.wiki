@@ -16,7 +16,7 @@ where `gamma` and `beta` are trainable parameters (represented as [[Parameter]])
 BatchNormalization(input, scale, bias, runMean, runInvStdDev, spatial,
                    normalizationTimeConstant = 0, blendTimeConstant = 0,
                    epsilon = 0.00001,
-                   useCntkEngine = true, imageLayout='cudnn', tag='')
+                   useCntkEngine = true, tag='')
 ```
 Where:
 * `input` is the input of the batch normalization node
@@ -26,10 +26,9 @@ Where:
 * `runInvStdDev` is the running inverse square root of variance (so `InvStdDev = 1 / sqrt(var + epsilon)`). It is represented as a [[Parameter]] with the same dimensions as `scale` and `bias`.
 * `spatial` is a flag that specifies whether to compute mean/var for each feature in a minibatch independently or, in case of convolutional layers, per feature map.
 * `normalizationTimeConstant` is the time constant which is used to compute running average of mean and variance. Value `0` (default) means there will be no exponential smoothing and running mean/variance will always have values computed for the last seen minibatch. Value `1#INF` (infinity) means running values are "frozen" (i.e. will not be updated). Depending on the dataset and network configuration, different values can be used. For example, for MNIST dataset you can set it to 1024 and for speech datasets to number of frames corresponding to 24 hour period. The constant can also be set globally (in .cntk config file) using `batchNormalizationTimeConstant` parameter, for example: `batchNormalizationTimeConstant=0:1024`
-* `blendTimeConstant` is the time constant which allows to specify how much of running mean/var should be "blended" into mean/var of the current minibatch. Value `0` (default) means no blending will happen and only the current minibatch statistics will be used. Value `1#INF` (infinity) means only running mean/var will be used (this is used, for example, in evaluation phase). For example, you can start with 0, then set it to half of the size of minibatch and then set it to infinity after several epochs. This can be done using .cntk (config) file `batchNormalizationBlendTimeConstant` option: `batchNormalizationBlendTimeConstant=0:32*10:1#INF`
+* `blendTimeConstant` is the time constant which allows to specify how much of running mean/var should be "blended" into mean/var of the current minibatch. Value `0` (default) means no blending will happen and only the current minibatch statistics will be used. Value `1#INF` (infinity) means only running mean/var will be used (this is used, for example, in evaluation phase). For example, you can start with 0, then set it to half of the size of minibatch and then set it to infinity after several epochs. This can be done using .cntk (config) file `batchNormalizationBlendTimeConstant` option: `batchNormalizationBlendTimeConstant=0:32*10:1#INF`. Note that the cuDNN engine (cf. `useCntkEngine`) only supports 0 and 1#INF.
 * `epsilon` is a conditioner constant used in computing `InvStdDev`
-* `useCntkEngine` is a boolean flag that specifies which batch normalization implementation to use: CNTK or cuDNN-based.
-* `imageLayout` is the image layout. Only `cudnn` is supported.
+* `useCntkEngine` is a boolean flag that specifies which batch normalization implementation to use: CNTK or cuDNN-based. Certain options are only supported for the CNTK engine, but the cuDNN engine is more performant.
 
 For more information about time constants and exponential smoothing: https://en.wikipedia.org/wiki/Exponential_smoothing#Time_Constant
 
