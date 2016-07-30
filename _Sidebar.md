@@ -11,10 +11,7 @@
   * [CNTK Production Test Configurations](./Test-Configurations)
   * [How to contribute to CNTK](./Contributing-to-CNTK)
 * [[Tutorials, Examples, etc..]]
-* [Tutorial](./Tutorial/Tutorial)
-* [Tutorial II](./Tutorial2/Tutorial2)
 * [[CNTK Usage Overview]]
-* [[Examples]]
 * [[Presentations]]
 * [[Multiple GPUs and Machines]]
 
