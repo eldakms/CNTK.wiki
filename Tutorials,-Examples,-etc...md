@@ -1,5 +1,3 @@
-[[Tutorials]]
-
-[[Examples]]
-
-[[Articles]]
+* [[Tutorials]]
+* [[Examples]]
+* [[Articles]]
