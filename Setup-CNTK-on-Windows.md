@@ -36,7 +36,7 @@ Depending on your configuration, you may also need this:
 ```
 setx CNTK_ENABLE_1BitSGD true
 ```
-Note that if you forget to set CNTK_MKL, when you compile, you will see errors like: cannot open include file mpi.h and cannot open include file cblas.h.
+If Visual Studio is currently open, please close it and open it again so it picks up your new environment variables. Note that if you forget to set CNTK_MKL, when you compile, you will see errors like: cannot open include file mpi.h and cannot open include file cblas.h.
 
 After completing the installation steps below, you may verify that the required `PATH` environment variables were set by running the following set of commands:
 
