@@ -36,6 +36,8 @@ dataset size is used.
 
 * `learningRatesPerSample`: learning rates per sample. Useful when you want to keep the learning rates per sample constant, i.e., automatically increases effective learning rate for the minibatch when the minibatch size is increased. Can use syntax such as 0.008*10:0.002 which means using the learning rate 0.008 for 10 epochs and then 0.002 for the rest. `learningRatesPerSample` may be missing, for example, when `learningRatesPerMB` is provided or the automatic learning rate determination algorithm is used.
 
+* `minLearningRatePerSample`: minimum learning rate per sample. When the learning rate per sample is smaller than this value the training process will terminate. This is often used to control early stopping when automatic learning rate adjustment is enabled. Default is 1e-9.
+
 * `momentumPerMB`: momentum per minibatch. Default is 0.9. Can use syntax such as 0.1*2:0.9 which means using momentum 0.1 for 2 epochs and then 0.9 for the rest.
 
 * `momentumPerSample`: momentum per sample. Useful when you want to keep the momentum per sample constant, i.e., automatically scales effective momentum for the minibatch when the minibatch size is changed. Can use syntax such as 0.9996*10:0.998 which means using the per sample momentum 0.9996 for 10 epochs and then 0.998 for the rest. `momentumPerSample` may be missing, for example, when `momentumPerMB` is provided.
