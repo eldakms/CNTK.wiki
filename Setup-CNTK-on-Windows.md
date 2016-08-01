@@ -32,6 +32,7 @@ setx     OPENCV_PATH_V31 C:\src\opencv\build
 setx           ZLIB_PATH C:\zip
 setx            CNTK_MKL 1
 ```
+Note that if you forget to set CNTK_MKL, when you compile, you will see erroros like: canntin find mpi.h and connot find cbals.h.
 Depending on your configuration, you may also need this:
 ```
 setx CNTK_ENABLE_1BitSGD true
