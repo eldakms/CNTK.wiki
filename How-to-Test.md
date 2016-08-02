@@ -61,9 +61,12 @@ To run all tests from the nightly builds execute
 "Install from Internet" (default selection).
 IMPORTANT: At Select Packages screen type "yaml" in the search field and expand 
 the Python section. Select "python-yaml: Python Lib YAML bindings" 
-(NOT "python3-yaml"). Then finish installation.
+(NOT "python3-yaml"). Similarly, type "python-setuptools" in the search field, expand the Python section, and select "python-setuptools" for installation. Then finish installation.
 3. Make sure you have Microsoft MPI installed (there should be an environment 
 variable named MSMPI_BIN. For this you need to download and run the **exe** and not the msi)
+4. Launch a Cygwin Bash shell.
+5. Run "easy_install-2.7 pip"
+6. Run "pip install six"
 
 Note: Some tests require an environment variable named 
 CNTK_EXTERNAL_TESTDATA_SOURCE_DIRECTORY pointing to where the data resides. 
