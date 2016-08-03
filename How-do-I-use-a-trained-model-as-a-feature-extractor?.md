@@ -31,7 +31,7 @@ To achieve this, define the new network that should use the feature extraction, 
 
 A key parameter is `parameters="constant"`, which will lock all learnable parameters (setting `learningRateMultiplier=0`) inside so that they won't get updated during further training. It also locks potentially used `BatchNormalization()` operations by placing them into inference mode.
 
-#### How to know the precise node name
+#### How to know the precise node names
 
 CNTK automatically generates node names, which are attempted to be as close as possible to the original BrainScript expressions that generated them (it is not always possible). If the above fails because it cannot find the node name you used, please consult the log output generated from loading the model. You will see lines like this:
 
