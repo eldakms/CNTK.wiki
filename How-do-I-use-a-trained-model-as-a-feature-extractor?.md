@@ -30,3 +30,11 @@ To achieve this, define the new network that should use the feature extraction, 
     criterionNodes = (ce)
 
 A key parameter is `parameters="constant"`, which will lock all learnable parameters (setting `learningRateMultiplier=0`) inside so that they won't get updated during further training. It also locks potentially used `BatchNormalization()` operations by placing them into inference mode.
+
+#### Workaround: Referencing nodes with `.` or `[` in them
+
+The above approach currently has a problem if the `input` or `feat` node you try to use contains a `.` or a `[` in the node name. This will lead to "unknown record member" error. To work around this problem, please replace all `.`, `[`, and `]` into underscores `_`.
+
+Say in the pre-trained model, the feature output is named `L4.y`. Saying `featExtNetwork.L4.y` will fail as `network` is currently not traversed correctly, since the nodes inside a network are no longer true BrainScript records.
+
+To solve this, use `featExtNetwork.L4_y` instead.
