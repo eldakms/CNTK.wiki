@@ -1,13 +1,12 @@
-* [[Home]]
 * [What's new](./News)
 * [Binary Download](./CNTK-Binary-Download-and-Configuration)
-* [[How do I...]]
 * [Frequently Asked Questions (FAQ)](./CNTK-FAQ)
 * [Common Pitfalls](./CNTK-Pitfalls)
 
 **Getting started**
+* [[Home]]
 * [Setting up CNTK for Use](./Setup-CNTK-on-your-machine)
-  * [[CNTK Binary Download and Configuration]](Binary Install)
+  * [Binary Download](./CNTK-Binary-Download-and-Configuration)
 * Tutorials, Examples, etc..
   * [[CNTK Usage Overview]]
   * [[Tutorials]]
@@ -63,7 +62,7 @@
 * [CNTK License](../blob/master/LICENSE.md)
 * [CNTK 1bit-SGD License](https://github.com/microsoft/cntk/wiki/CNTK-1bit-SGD-License)
 
-**Source Code & Development**
+**Development**
   * [Setup for Windows](./Setup-CNTK-on-Windows)
   * [Setup for Linux](./Setup-CNTK-on-Linux)
   * [[Developing and Testing]]
