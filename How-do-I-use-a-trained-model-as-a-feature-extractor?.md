@@ -1,4 +1,4 @@
-(thanks to @zpbappi, Issue #672)
+(thanks to @zpbappi, [Issue #672](https://github.com/Microsoft/CNTK/issues/672))
 
 Consider you train a deep auto-encoder, which is symmetric around the bottleneck ("input --> network --> input" model). Now you would like to use the first half of the network as a constant feature extractor.
 
