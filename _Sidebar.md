@@ -17,7 +17,7 @@
   * [[Presentations]]
 * [[Multiple GPUs and Machines]]
 
-**Configuring CNTK**
+**CNTK Configuration Reference**
 * [[Config File Overview]]
 * [[Simple Network Builder]]
 * [[BrainScript Network Builder]]
@@ -27,14 +27,14 @@
 * [[Train, Test, Eval]]
 * [[Top-level Configurations]]
 
-**Describing Networks with BrainScript**
+**Network Description Reference**
 * [BrainScript Basic Concepts](./BS-Basic-Concepts)
 * [Expressions](./BS-Expressions)
 * [Defining functions](./BS-Functions)
 * [Model Editing](./BS-Model-Editing)
 * [[Full Function Reference]]
 
-**Data readers**
+**Data Readers Reference**
 * Text Format Reader
   * [CNTK Text Format Reader](./CNTKTextFormat-Reader)
   * [UCI Fast Reader (deprecated)](./UCI-Fast-Reader)
@@ -44,7 +44,7 @@
 * [[Image Reader]]
 * [Deserializers and Transforms](./Deserializers-and-Transforms)
 
-**Evaluating CNTK Models**
+**Evaluating CNTK Models Reference**
 * [Overview](./CNTK-Evaluation-Overview)
 * [Nuget Package for Evaluation](./NuGet-Package)
 * [C++ Evaluation Interface](./Native-Evaluation-Interface)
