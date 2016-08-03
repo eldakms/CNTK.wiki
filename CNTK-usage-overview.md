@@ -9,11 +9,11 @@ In addition there are other tasks that CNTK supports such as **edit** existing m
 
 ## Training a model using CNTK
 
-Training a model involves three components that must be configured:
+Training a neural network with CNTK involves three components that must be configured:
 
-* *network*: the neural network, including its structure/formula, model parameters. Training criteria and evaluation metric are also included here.
-* *reader*: how training data is read
-* *SGD*: the hyper-parameters of the stochastic-gradient process
+* **network**: the neural network, including its structure/formula, model parameters. Training criteria and evaluation metric are also included here.
+* **reader**: how training data is read
+* **SGD**: the hyper-parameters of the stochastic-gradient process
 
 You need to provide this information through a configuration file as the first argument when calling the CNTK executable. The configuration file uses a specific syntax. Please see [[Config file overview]] for details on config files.
 
