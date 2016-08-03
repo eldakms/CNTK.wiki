@@ -36,7 +36,7 @@
 * [[Full Function Reference]]
 
 **Data Readers Reference**
-* Text Format Reader
+* Text-Format Readers
   * [CNTK Text Format Reader](./CNTKTextFormat-Reader)
   * [UCI Fast Reader (deprecated)](./UCI-Fast-Reader)
 * [[HTKMLF Reader]]
