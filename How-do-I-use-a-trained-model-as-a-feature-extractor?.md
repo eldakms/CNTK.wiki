@@ -31,10 +31,19 @@ To achieve this, define the new network that should use the feature extraction, 
 
 A key parameter is `parameters="constant"`, which will lock all learnable parameters (setting `learningRateMultiplier=0`) inside so that they won't get updated during further training. It also locks potentially used `BatchNormalization()` operations by placing them into inference mode.
 
-#### Workaround: Referencing nodes with `.` or `[` in them
+#### How to know the precise node name
 
-The above approach currently has a problem if the `input` or `feat` node you try to use contains a `.` or a `[` in the node name. This will lead to "unknown record member" error. To work around this problem, please replace all `.`, `[`, and `]` into underscores `_`.
+CNTK automatically generates node names, which are attempted to be as close as possible to the original BrainScript expressions that generated them (it is not always possible). If the above fails because it cannot find the node name you used, please consult the log output generated from loading the model. You will see lines like this:
 
-Say in the pre-trained model, the feature output is named `L4.y`. Saying `featExtNetwork.L4.y` will fail as `network` is currently not traversed correctly, since the nodes inside a network are no longer true BrainScript records.
+    Validating --> features = InputValue() :  -> [1640 x 1 x *1]
+    Validating --> L4.y = RectifiedLinear (L4.o) : [2048 x 1 x *1] -> [2048 x 1 x *1]
 
-To solve this, use `featExtNetwork.L4_y` instead.
+The precise node names in these two examples are `features` and `L4.y`. E.g. to refer to the former, say `featExtNetwork.features`
+
+#### Workaround: Referencing nodes with names containing `.` or `[`
+
+The above approach currently has a known bug if the `input` or `feat` node you try to use contains a `.` or a `[` in the node name. This will lead to "unknown record member" error. To work around this problem, please replace all `.`, `[`, and `]` into underscores `_`.
+
+In the above example, the desired feature output is named `L4.y`. Saying `featExtNetwork.L4.y` will fail with a message like `Unknown record member L4`. This is nodes inside a network loaded from file are no longer true BrainScript records.
+
+The workaround is to use `featExtNetwork.L4_y` instead.
