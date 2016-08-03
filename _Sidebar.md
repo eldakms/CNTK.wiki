@@ -6,8 +6,7 @@
 **Getting started**
 * [[Home]]
 * [Setting up CNTK for Use](./Setup-CNTK-on-your-machine)
-  * [Setup for Windows](./Setup-CNTK-on-Windows)
-  * [Setup for Linux](./Setup-CNTK-on-Linux)
+
 * Tutorials, Examples, etc..
   * [[CNTK Usage Overview]]
   * [[Tutorials]]
@@ -64,6 +63,8 @@
 * [CNTK 1bit-SGD License](https://github.com/microsoft/cntk/wiki/CNTK-1bit-SGD-License)
 
 **Development**
+  * [Setup for Windows](./Setup-CNTK-on-Windows)
+  * [Setup for Linux](./Setup-CNTK-on-Linux)
   * [[Developing and Testing]]
   * [[Enabling 1bit SGD]]
   * [CNTK Production Test Configurations](./Test-Configurations)
