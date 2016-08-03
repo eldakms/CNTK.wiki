@@ -42,8 +42,8 @@ The precise node names in these two examples are `features` and `L4.y`. E.g. to 
 
 #### Workaround: Referencing nodes with names containing `.` or `[`
 
-The above approach currently has a known bug if the `input` or `feat` node you try to use contains a `.` or a `[` in the node name. This will lead to "unknown record member" error. To work around this problem, please replace all `.`, `[`, and `]` into underscores `_`.
+The above approach currently has a known bug if the `input` or `feat` node you try to use contains a `.` or a `[` in the node name. This will lead to an "unknown identifier" error. To work around this problem, please replace all `.`, `[`, and `]` into underscores `_`.
 
-In the above example, the desired feature output is named `L4.y`. Saying `featExtNetwork.L4.y` will fail with a message like `Unknown record member L4`. This is nodes inside a network loaded from file are no longer true BrainScript records.
+In the above example, the desired feature output is named `L4.y`. Saying `featExtNetwork.L4.y` will fail with a message like `unknown identifier 'L4'`. This is because nodes inside a network loaded from file are no longer true BrainScript records.
 
 The workaround is to use `featExtNetwork.L4_y` instead.
