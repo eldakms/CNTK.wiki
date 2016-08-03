@@ -14,8 +14,8 @@
   * [[Presentations]]
 * [[Multiple GPUs and Machines]]
 * Development
-  * [Getting Source for Windows](./Setup-CNTK-on-Windows)
-  * [Getting Source for Linux](./Setup-CNTK-on-Linux)
+  * [Setup for Windows](./Setup-CNTK-on-Windows)
+  * [Setup for Linux](./Setup-CNTK-on-Linux)
   * [[Developing and Testing]]
   * [[Enabling 1bit SGD]]
   * [CNTK Production Test Configurations](./Test-Configurations)
