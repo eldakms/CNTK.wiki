@@ -5,7 +5,7 @@
 
 **Getting started**
 * [[Home]]
-* [Setting up CNTK on Your Machine](./Setup-CNTK-on-your-machine)
+* [Setting up CNTK](./Setup-CNTK-on-your-machine)
 * Tutorials, Examples, etc..
   * [[CNTK Usage Overview]]
   * [[Tutorials]]
@@ -14,6 +14,8 @@
   * [[Presentations]]
 * [[Multiple GPUs and Machines]]
 * Development
+  * [Getting Source for Windows](./Setup-CNTK-on-Windows)
+  * [Getting Source for Linux](./Setup-CNTK-on-Linux)
   * [[Developing and Testing]]
   * [[Enabling 1bit SGD]]
   * [CNTK Production Test Configurations](./Test-Configurations)
