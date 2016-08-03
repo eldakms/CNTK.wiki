@@ -35,10 +35,10 @@ A key parameter is `parameters="constant"`, which will lock all learnable parame
 
 CNTK automatically generates node names, which are attempted to be as close as possible to the original BrainScript expressions that generated them (it is not always possible). If the above fails because it cannot find the node name you used, please consult the log output generated from loading the model. You will see lines like this:
 
-    Validating --> features = InputValue() :  -> [1640 x 1 x *1]
+    Validating --> input = InputValue() :  -> [1640 x 1 x *1]
     Validating --> L4.y = RectifiedLinear (L4.o) : [2048 x 1 x *1] -> [2048 x 1 x *1]
 
-The precise node names in these two examples are `features` and `L4.y`. E.g. to refer to the former, say `featExtNetwork.features`
+The precise node names in these two examples are `features` and `L4.y`. E.g. to refer to the former, say `featExtNetwork.input`.
 
 #### Workaround: Referencing nodes with names containing `.` or `[`
 
