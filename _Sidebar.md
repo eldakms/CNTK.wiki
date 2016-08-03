@@ -20,13 +20,13 @@
 
 **CNTK Configuration Reference**
 * [[Config File Overview]]
+* [[Train, Test, Eval]]
+* [[Top-level Configurations]]
 * [[Simple Network Builder]]
 * [[BrainScript Network Builder]]
 	* also see Describing Networks below
 * [[SGD Block]]
 * [[Reader Block]]
-* [[Train, Test, Eval]]
-* [[Top-level Configurations]]
 
 **Network Description Reference**
 * [BrainScript Basic Concepts](./BS-Basic-Concepts)
