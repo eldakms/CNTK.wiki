@@ -9,9 +9,17 @@ In addition there are other tasks that CNTK supports such as **edit** existing m
 
 ## Training a model using CNTK
 
+Training a model involves three components that must be configured:
+
+* *network*: the neural network, including its structure/formula, model parameters. Training criteria and evaluation metric are also included here.
+* *reader*: how training data is read
+* *SGD*: the hyper-parameters of the stochastic-gradient process
+
+You need to provide this information through a configuration file as the first argument when calling the CNTK executable. The configuration file uses a specific syntax. Please see [[Config file overview]] for details on config files.
+
 In the following we use the CNTK configuration and results from the MNIST example, in particular the configuration '01_OneHidden.cntk' (see [Image/MNIST](https://github.com/Microsoft/CNTK/blob/master/Examples/Image/MNIST/README.md) and [01_OneHidden.cntk](https://github.com/Microsoft/CNTK/blob/master/Examples/Image/MNIST/Config/01_OneHidden.cntk) for full details).
 
-To train a model using CNTK you need to provide a configuration file as the first argument when calling the CNTK executable in a specific syntax, e.g. `cntk  configFile=01_OneHidden.cntk` in our example. Please see [[Config file overview]] for more details on config files. The following snippet provides an overview of the config file contents that are relevant for training.
+The CNTK command line for this example is `cntk  configFile=01_OneHidden.cntk`. The following snippet provides an overview of the config file contents that are relevant for training.
 
     modelDir = "$OutputDir$/Models"
     deviceId = 0
