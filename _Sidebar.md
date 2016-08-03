@@ -6,7 +6,6 @@
 **Getting started**
 * [[Home]]
 * [Setting up CNTK for Use](./Setup-CNTK-on-your-machine)
-
 * Tutorials, Examples, etc..
   * [[CNTK Usage Overview]]
   * [[Tutorials]]
