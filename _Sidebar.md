@@ -15,11 +15,6 @@
   * [[Articles]]
   * [[Presentations]]
 * [[Multiple GPUs and Machines]]
-* Development
-  * [[Developing and Testing]]
-  * [[Enabling 1bit SGD]]
-  * [CNTK Production Test Configurations](./Test-Configurations)
-  * [How to contribute to CNTK](./Contributing-to-CNTK)
 
 **Configuring CNTK**
 * [[Config File Overview]]
@@ -67,3 +62,9 @@
 **Licenses**
 * [CNTK License](../blob/master/LICENSE.md)
 * [CNTK 1bit-SGD License](https://github.com/microsoft/cntk/wiki/CNTK-1bit-SGD-License)
+
+**Development**
+  * [[Developing and Testing]]
+  * [[Enabling 1bit SGD]]
+  * [CNTK Production Test Configurations](./Test-Configurations)
+  * [How to contribute to CNTK](./Contributing-to-CNTK)
