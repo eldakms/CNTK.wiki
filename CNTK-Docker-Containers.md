@@ -9,34 +9,35 @@ execute
 ```
 docker build dockercntk
 ```
-If you receive errors that say
- ```
- Could not resolve 'archive.ubuntu.com'
- ```
- you will need to modify the file `/etc/default/docker`. First find
- the IP addresses of your DNS servers using, for example, the command
- ```
- nm-tool
- ```
- Then edit `/etc/default/docker` so that the line
- ```
- #DOCKER_OPTS="--dns 8.8.8.8 --dns 8.8.4.4"
- ```
+If you receive errors that say `Could not resolve 'archive.ubuntu.com'`
+you will need to modify the file `/etc/default/docker`. First find
+the IP addresses of your DNS servers using, for example, the command
+```
+nm-tool
+```
+Then edit `/etc/default/docker` so that the line
+```
+#DOCKER_OPTS="--dns 8.8.8.8 --dns 8.8.4.4"
+```
  is uncommented and contains the IP addresses of your DNS servers.
  Note that some companies block public DNS servers such as 8.8.8.8
  and 8.8.4.4. You can try using them but if the problem persists
  you should try to use the DNS server IP addresses reported by `nm-tool`.
  
- Restart the docker daemon via 
- ```
- sudo service docker restart
- ```
- and delete any docker images that where created with the wrong DNS settings.
- To delete all docker images do
- ```
- docker rmi $(docker images -q)
- ```
- To delete all docker containers do
- ```
- docker rm $(docker ps -a -q)
- ```
+Restart the docker daemon via 
+```
+sudo service docker restart
+```
+and delete any docker images that where created with the wrong DNS settings.
+To delete all docker images do
+```
+docker rmi $(docker images -q)
+```
+To delete all docker containers do
+```
+docker rm $(docker ps -a -q)
+```
+Now try again 
+```
+docker build dockercntk
+```
