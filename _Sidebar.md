@@ -5,12 +5,9 @@
 
 **Getting started**
 * [[Home]]
-* Setup and Development
+* Setup
   * [Setting up CNTK on Your Machine](./Setup-CNTK-on-your-machine)
   * [[Enabling 1bit SGD]]
-  * [[Developing and Testing]]
-  * [CNTK Production Test Configurations](./Test-Configurations)
-  * [How to contribute to CNTK](./Contributing-to-CNTK)
 * Tutorials, Examples, etc..
   * [[CNTK Usage Overview]]
   * [[Tutorials]]
@@ -18,6 +15,10 @@
   * [[Articles]]
   * [[Presentations]]
 * [[Multiple GPUs and Machines]]
+* Development
+  * [[Developing and Testing]]
+  * [CNTK Production Test Configurations](./Test-Configurations)
+  * [How to contribute to CNTK](./Contributing-to-CNTK)
 
 **Configuring CNTK**
 * [[Config File Overview]]
