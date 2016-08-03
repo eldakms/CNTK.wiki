@@ -6,7 +6,7 @@
 **Getting started**
 * [[Home]]
 * Setup and Development
-  * [[Setting up CNTK on Your Machine]](./Setup-CNTK-on-your-machine)
+  * [Setting up CNTK on Your Machine](./Setup-CNTK-on-your-machine)
   * [[Enabling 1bit SGD]]
   * [[Developing and Testing]]
   * [CNTK Production Test Configurations](./Test-Configurations)
