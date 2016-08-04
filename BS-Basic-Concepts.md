@@ -128,21 +128,28 @@ This is much harder to read, and, more importantly, will not allow to use the sa
 #### Inputs
 *Inputs* into the network are defined by the sample data and the labels associated with the samples:
 
-    features = Input (SDim, tag='feature')
-    labels   = Input (LDim, tag='label')
+    features = Input (SDim)
+    labels   = Input (LDim)
 
-In this example, the `features` input will have the dimensions of the sample data, and the `labels` input will have the dimensions of the labels. The `tag` declares these two variables to be of a special type that receives input from outside the network, from the reader. The variable names are expected to match corresponding entries in the reader definition.    
+`Input()` creates a special variable that receives input from outside the network: from the reader. The argument of `Input()` is the data dimension. Here, the `features` input will have the dimensions of the sample data, and the `labels` input will have the dimensions of the labels. The variable names are expected to match corresponding entries in the reader definition.
 
-#### Network Outputs
-The *Outputs* of the network normally include a probability (such as the posterior probability of a class given its input; note that the unnormalized log posterior `z` can often be used for classification directly). Outputs also include the criteria for supervised learning and error counting.
+#### Training Criteria and Network Outputs
+Now we want to declare how the network's output interacts with the world.
+Our model function computes logit values (non-normalized log probabilities).
+These logit values can be used to
+
+* define the training criterion,
+* measure accuracy, and
+* compute the probability over output classes given an input, to base a classification decision on (note that the unnormalized log posterior `z` can often be used for classification directly).
 
 The example network uses category labels, which are represented as one-hot vectors. For the MNIST example these will appear as an array of 10 floating point values, all of which are zero except for the proper label category which is *1.0*.
+Classification tasks like ours commonly use the `SoftMax()` function to obtain the probabilities for each label. The network is then optimized to maximize the log probability of the correct class (cross-entropy), and minimize that of all other classes. This is our *training criterion*, or *loss function*. In CNTK these two actions are typically combined in one function for efficiency:
 
     ce = CrossEntropyWithSoftmax (labels, z)
 
-Classification tasks like ours commonly use the `SoftMax()` function to obtain the probabilities for each label. The error between the actual true label and the probability is then computed using `CrossEntropy()`. In CNTK these two actions can be combined in one function for efficiency. `CrossEntropyWithSoftmax()` function takes the input, computes the `SoftMax()` function, calculates the error from the actual value using cross-entropy, and that error signal is used to update the parameters in the network via back propagation. Hence, in the example above, `P` is not used during training; but will be needed for using the network (in many cases, `z` is sufficient for classification; in that case, `z` itself should be tagged as an `output`).
+`CrossEntropyWithSoftmax()` function takes the input, computes the `SoftMax()` function, calculates the error from the actual value using cross-entropy, and that error signal is used to update the parameters in the network via back propagation. Hence, in the example above, the normalized `Softmax()` value, which we computed as `P`, is not used during training. It will, however, be needed for *using* the network (again note that in many cases, `z` is often sufficient for classification; in that case, `z` itself would be the output).
 
-CNTK uses *Stochastic Gradient Descent (SGD)* as the learning algorithm. SGD needs to compute the gradient of the objective function with respect to all model parameters. However, CNTK does not require users to specify those gradients. Rather, each built-in function in CNTK also has a derivative counterpart function, and the system automatically performs the back propagation update of the network parameters. This is not visible to the user.
+CNTK uses *Stochastic Gradient Descent (SGD)* as the learning algorithm. SGD needs to compute the gradient of the objective function with respect to all model parameters. Importantly, CNTK does not require users to specify those gradients. Rather, each built-in function in CNTK also has a derivative counterpart function, and the system automatically performs the back propagation update of the network parameters. This is not visible to the user. Users never have to be concerned with gradients. Ever.
 
 In addition to the training criterion, predicted error rates are often computed during the training phase to validate improvement of the system as the training is going further. This is handled in CNTK using the following function:
 
