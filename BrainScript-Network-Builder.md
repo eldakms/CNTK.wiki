@@ -20,6 +20,26 @@ Note that this is merely a short-hand for:
         # insert network description here
     ])
 
+XXX
+
+
+The primary purpose of BrainScript, creating a computation network, at some point involves a BrainScript expression as follows:
+
+    new ComputationNetwork [
+        /*network definition*/
+    ]
+
+If you define your network using the bracket form `BrainScriptNetworkBuilder = [ /*network definition*/ ]` then `/*network definition*/` then the system will automatically prepend `new ComputationNetwork`, while `/*network definition*/` consists of the member assignments of the record that is passed to construct the internal `ComputationNetwork` C++ object.
+
+However, if you use the parenthesis form
+
+    BrainScriptNetworkBuilder = (
+        /*full BrainScript expression*/
+    )
+
+(round parentheses), you must provide a full BrainScript expression that evaluates to a C++ object of type `ComputationNetwork`, for example `BrainScriptNetworkBuilder = (new ComputationNetwork [ /*network definition*/ ])`. Parenthesis form *must* be used if your network is constructed in any other way, such as through a model-editing operation or as a result of a BrainScript function invocation.
+
+
 Next: [BrainScript Basic Concepts](./BS-Basic-concepts).
 
 ### Legacy `NDLNetworkBuilder`
