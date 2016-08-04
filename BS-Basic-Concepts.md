@@ -157,10 +157,8 @@ In addition to the training criterion, predicted error rates are often computed 
 
 The probabilities produced by the network are compared to the actual label and the error rate is computed. This is generally displayed by the system. Though this is useful, it is not mandatory to use `ErrorPrediction`.
 
-#### Special Nodes
-Special nodes have additional "magic" semantics understood by the system. These are denoted by the optional `tag` parameter, in our example `features` and `labels` for inputs, `output` for the probability, and `criterion` and `evaluation` for our criteria.
-
-An alternative to the `tag` syntax is to define the following 5 variables, which allow multiple nodes of each type. The values are arrays, the values should be separated by a colon. For example,
+#### Communicating Inputs, Outputs, and Criteria to the System
+Now that all variables are defined, we must tell the system which of the variables it should treat as inputs, outputs, and criteria. This is done by defining 5 special variables which must have exactly these names:
 
     featureNodes    = (features)
     labelNodes      = (labels)
@@ -168,7 +166,7 @@ An alternative to the `tag` syntax is to define the following 5 variables, which
     evaluationNodes = (errs)
     outputNodes     = (z:P)
 
-would declare both `z` and `P` as outputs.
+The values are arrays, where the values should be separated by a colon (the colon `:` is a BrainScript operator that forms an array by concatenating two values or arrays). This is shown above for `outputNodes`, which declares both `z` and `P` as outputs.
 
 (Note: The deprecated `NDLNetworkBuilder` required the array elements to be separated by commas instead.)
 
