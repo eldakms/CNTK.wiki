@@ -21,9 +21,9 @@
   * [[Train, Test, Eval]]
   * [[Top-level Configurations]]
   * [[Multiple GPUs and Machines]]
-* [[Simple Network Builder]]
+* [SimpleNetworkBuilder](./Simple-Network-Builder)
 * Network Definition with BrainScript
-  * [[BrainScript Network Builder]]
+  * [BrainScriptNetworkBuilder](./BrainScript-Network-Builder)
   * [BrainScript Basic Concepts](./BS-Basic-Concepts)
   * [Expressions](./BS-Expressions)
   * [Defining functions](./BS-Functions)
