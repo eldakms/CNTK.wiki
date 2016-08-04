@@ -12,6 +12,9 @@ Every brain script is an expression, which in turn consists of expressions assig
 * function expressions (lambdas)
 * built-in C++ object construction
 
+We intentionally kept the syntax for each of these as close as possible to popular languages,
+so much of what you find below will look very familiar.
+
 ## Concepts
 Before describing the individual kinds of expression, first some basic concepts.
 
