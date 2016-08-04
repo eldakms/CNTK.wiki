@@ -1,5 +1,5 @@
 # BrainScript expressions
-This section describes BrainScript expressions in more detail.
+This section is the specification of expressions, although we intentionally use informal language to keep it readable and accessible.
 
 Every brain script is an expression, which in turn consists of expressions assigned to record member variables. The outermost level of a network description is an implied record expression. BrainScript has the following kinds of expressions:
 
