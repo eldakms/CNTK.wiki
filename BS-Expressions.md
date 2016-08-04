@@ -189,7 +189,8 @@ The lambda syntax is currently limited to functions with a single parameter.
 #### Constructing Built-in C++ CNTK Objects
 Ultimately, all BrainScript values are C++ objects. The special BrainScript operator `new` is used for interfacing with the underlying CNTK C++ objects. It has the form `new TYPE ARGRECORD` where `TYPE` is one of a hard-coded set of the predefined C++ objects exposed to BrainScript, and `ARGRECORD` is a record expression that is passed to the C++ constructor.
 
-You will likely ever only get to see this form if you are using the parenthesis form of `BrainScriptNetworkBuilder`, i.e. `BrainScriptNetworkBuilder = (...)`. Please [see here](./BrainScript-Network-Builder) for more information.
+You will likely ever only get to see this form if you are using the parenthesis form of `BrainScriptNetworkBuilder`, i.e. `BrainScriptNetworkBuilder = (new ComputationNetwork [ ... ])`, as [described here](./BrainScript-Network-Builder).
+But now you know what it means: `new ComputationNetwork` creates a new C++ object of type `ComputationNetwork`, where `[ ... ]` simply defines a record that is passed to the C++ constructor of the internal `ComputationNetwork` C++ object, which will then look for 5 specific members `featureNodes`, `labelNodes`, `criterionNodes`, `evaluationNodes`, and `outputNodes`, as [explained here](./BS-Basic-Concepts#summary-of-special-names).
 
 Under the hood, all built-in functions are really `new` expressions that construct objects of the CNTK C++ class `ComputationNode`. For illustration, see how the `Tanh()` built-in is actually defined as creating a C++ object:
 ```
