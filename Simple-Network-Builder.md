@@ -45,3 +45,5 @@ For recurrent neural networks (RNNs), there are additional parameters.
   * `LBLM`: the log-bilinear neural network.
   * `LSTM`: the long short-term memory neural network.
   * `CLASSLSTM`: the class-based long short-term memory neural network. It uses sparse input, sparse parameter and sparse output. This is often used for language modeling tasks.
+
+Next: Define your own complex networks with [`BrainScriptNetworkBuilder`](./BrainScript-Network-Builder).
