@@ -5,8 +5,6 @@ In CNTK, custom networks are defined using the [`BrainScriptNetworkBuilder`](./B
 
 BrainScript provides a simple way to define a network in a code-like fashion, using expressions, variables, primitive and self-defined functions, nested blocks, and other well understood concepts. It looks similar to a scripting language in syntax.
 
-See further network-description Wiki pages for more details.
-
 ## General BrainScript Syntax
 BrainScript uses a simple syntax that is aimed at allowing to express neural networks in a way that looks like math formulas.
 
