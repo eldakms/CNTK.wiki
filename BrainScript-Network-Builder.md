@@ -14,22 +14,11 @@ Alternatively, you can define your network inline, inside the config file. This 
         # insert network description here
     ]
 
-Note that this is merely a short-hand for:
+which is merely a short-hand for:
 
     BrainScriptNetworkBuilder = (new ComputationNetwork [
         # insert network description here
     ])
-
-i.e. if you define your network using the bracket form `BrainScriptNetworkBuilder = [ /*network definition*/ ]` then the system will automatically prepend `new ComputationNetwork`, while `/*network definition*/` consists of the member assignments of the record that is passed to construct the internal `ComputationNetwork` C++ object.
-
-If you use the parenthesis form
-
-    BrainScriptNetworkBuilder = (
-        /*full BrainScript expression*/
-    )
-
-(round parentheses), you must provide a full BrainScript expression that evaluates to a C++ object of type `ComputationNetwork`, for example `BrainScriptNetworkBuilder = (new ComputationNetwork [ /*network definition*/ ])`. Parenthesis form *must* be used if your network is constructed in any other way, such as through a model-editing operation or as a result of a BrainScript function invocation.
-
 
 Next: [BrainScript Basic Concepts](./BS-Basic-concepts).
 
