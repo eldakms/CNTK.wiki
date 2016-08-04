@@ -6,15 +6,15 @@ There are two forms of using the BrainScript network builder, one using parenthe
         include "yourNetwork.bs"
     ])
 
-where `yourNetwork.bs` contains the network described using BrainScript. In the above form, `yourNetwork.bs` is searched for first in the same directory as the config file, and if not found, in the directory of the CNTK executable. Both absolute and relative pathnames are accepted here. E.g., `bs/yourNetwork.bs` means a file located in a directory `bs` next to your config file (or alternatively in the CNTK executable directory).
+where `yourNetwork.bs` contains the network described using BrainScript. The file `yourNetwork.bs` is look for first in the same directory as the config file, and if not found, in the directory of the CNTK executable. Both absolute and relative pathnames are accepted here. E.g., `bs/yourNetwork.bs` means a file located in a directory `bs` next to your config file (or alternatively a directory `bs` inside the CNTK executable directory).
 
-Alternatively, you can define your network inline, inside the config file. This can simplify configuration if you don't plan to share the same brain script across multiple configurations. Use this form:
+Alternatively, you can define your network inline, directly inside the config file. This can simplify configuration if you don't plan to share the same brain script across multiple configurations. Use this form:
 
     BrainScriptNetworkBuilder = [
         # insert network description here
     ]
 
-which is merely a short-hand for:
+This is really just a short-hand for this:
 
     BrainScriptNetworkBuilder = (new ComputationNetwork [
         # insert network description here
