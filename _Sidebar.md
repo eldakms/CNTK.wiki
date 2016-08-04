@@ -1,7 +1,7 @@
 * [[Home]]
 * [What's new](./News)
 * [Binary Download](./CNTK-Binary-Download-and-Configuration)
-* [Frequently Asked Questions (FAQ)](./CNTK-FAQ)
+* [FAQ](./CNTK-FAQ)
 * [[How do I...]]
 * [Common Pitfalls](./CNTK-Pitfalls)
 
