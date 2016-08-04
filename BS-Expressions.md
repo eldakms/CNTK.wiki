@@ -46,7 +46,7 @@ Expressions between an immediate scalar and a deferred tensor must explicitly co
 ## Expression Types
 
 ### Literals
-Literals are numeric, Boolean, or string constants. Examples:
+Literals are numeric, Boolean, or string constants, as you would expect. Examples:
 * `13`, `42`, `3.1415926538`, `1e30`
 * `true`, `false`
 * `"my_model.dnn"`, `'single quotes'`
