@@ -9,6 +9,8 @@ OK, let's get our feet wet with a complete BrainScript example!
 
 ## A Complete BrainScript Example Network Definition
 The following example shows the network description of a simple Neural Network with one hidden layer and one classification layer. We will explain concepts along this example.
+Before you move on, maybe spend a few minutes with the example and try to guess what it means.
+You may find, as you read on, that you guessed most of it correctly.
 
     BrainScriptNetworkBuilder = [   # (we are inside the train section of the CNTK config file)
 
