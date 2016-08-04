@@ -113,7 +113,7 @@ BrainScript has three kinds of [functions](./BS-Functions): built-in primitives 
 
 Some functions accept optional parameters. Optional parameters are passed as named parameters, for example `f (arg1, arg2, option1=..., option2=...)`.
 
-Functions can be called recursively:
+Functions can be invoked recursively, for example:
 
     DNNLayerStack (x, numLayers) =
         if numLayers == 1
