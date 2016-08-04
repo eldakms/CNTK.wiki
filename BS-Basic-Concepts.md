@@ -33,18 +33,26 @@ The following example shows the network description of a simple Neural Network w
     HDim = 256   # hidden dimension
     LDim = 10    # number of classes
 
+    # define the model function
+    model (features) = [
+        # model parameters
+        W0 = Parameter (HDim, SDim) ; b0 = Parameter (HDim, 1)  
+        W1 = Parameter (LDim, HDim) ; b1 = Parameter (LDim, 1)
+
+        # model formula
+        r = RectifiedLinear (W0 * features + b0)
+        z = W1 * r + b1 
+    ].z
+
+    # connect to SGD and Eval, and define criteria and final outputs
     features = Input (SDim, tag='feature') 
     labels   = Input (LDim, tag='label') 
 
-    W0 = Parameter (HDim, SDim) ; b0 = Parameter (HDim, 1)  
-    W1 = Parameter (LDim, HDim) ; b1 = Parameter (LDim, 1)
+    z = model (features)   # apply model to features
 
-    r = RectifiedLinear (W0 * features + b0)
-    z = W1 * r + b1 
- 
-    P    = Softmax (z, tag='output')
-    ce   = CrossEntropyWithSoftmax (labels, z, tag='criterion')
-    errs = ErrorPrediction         (labels, z, tag='evaluation')
+    ce   = CrossEntropyWithSoftmax (labels, z, tag='criterion')  # criterion (loss)
+    errs = ErrorPrediction         (labels, z, tag='evaluation') # additional metric
+    P    = Softmax (z, tag='output')  # actual model usage uses this
 
 ## Expressions
 [BrainScript expressions](./BS-Expressions) are written math-like in a syntax similar to popular programming languages. The simplest expressions are literals, e.g. numbers and strings. A math-like example is `W1 * r + b`, where `*` refers to a scalar, matrix, or tensor product depending on the type of the variables. Another common kind of expression is the function invocation, e.g. `RectifiedLinear (.)`.
