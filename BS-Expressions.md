@@ -109,7 +109,7 @@ Conditionals in BrainScript are expressions, like the C++ `?` operator. The Brai
 (The `if` operator only works for immediate scalar values. To implement conditionals for deferred objects, use the built-in function `If()`, which allows to select a value from one of two tensors based on a flag tensor. It has the form `If (cond, tval, eval)`.)
 
 #### Function Invocations
-BrainScript has two kinds of [functions](./BS-Functions): built-in and user-defined. Examples of built-in functions are `Sigmoid()` and ``. Both kinds are invoked, similarly to math and common languages, using the form `f (arg1, arg2, ...)`.
+BrainScript has three kinds of [functions](./BS-Functions): built-in primitives (with C++ implementations), library functions (written in BrainScript), and user-defined (BrainScript). Examples of built-in functions are `Sigmoid()` and `MaxPooling()`. Library and user-defined functions are mechanically the same, just saved in different source files. All kinds are invoked, similarly to math and common languages, using the form `f (arg1, arg2, ...)`.
 
 Some functions accept optional parameters. Optional parameters are passed as named parameters, for example `f (arg1, arg2, option1=..., option2=...)`.
 
