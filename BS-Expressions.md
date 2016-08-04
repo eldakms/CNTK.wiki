@@ -240,7 +240,7 @@ This pattern is often used for making NN layers with built-in parameters more re
 
 Here, `h` can be thought of the 'return value' of this function.
 
-Next: [Defining BrainScript Functions](./BS-Functions)
+Next: Learn about [Defining BrainScript Functions](./BS-Functions)
 
 ### NDLNetworkBuilder (Deprecated)
 Earlier versions of CNTK used the now deprecated `NDLNetworkBuilder` instead of `BrainScriptNetworkBuilder`. `NDLNetworkBuilder` implemented a much reduced version of BrainScript. It had the following restrictions:
