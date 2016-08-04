@@ -16,24 +16,22 @@
   * [[Examples]]
   * [[Articles]]
   * [[Presentations]]
-* [[Multiple GPUs and Machines]]
 
 **CNTK Configuration Reference**
 * [[Config File Overview]]
 * [[Train, Test, Eval]]
 * [[Top-level Configurations]]
+* [[Multiple GPUs and Machines]]
 * [[Simple Network Builder]]
-* [[BrainScript Network Builder]]
-	* also see Describing Networks below
-* [[SGD Block]]
-* [[Reader Block]]
-
-**Network Description Reference**
-* [BrainScript Basic Concepts](./BS-Basic-Concepts)
-* [Expressions](./BS-Expressions)
-* [Defining functions](./BS-Functions)
-* [Model Editing](./BS-Model-Editing)
-* [[Full Function Reference]]
+* Network Definition with BrainScript
+  * [[BrainScript Network Builder]]
+  * [BrainScript Basic Concepts](./BS-Basic-Concepts)
+  * [Expressions](./BS-Expressions)
+  * [Defining functions](./BS-Functions)
+  * [Model Editing](./BS-Model-Editing)
+  * [[Full Function Reference]]
+* [[Reader Configuration]]
+* [[SGD Configuration]]
 
 **Data Readers Reference**
 * Text-Format Readers
