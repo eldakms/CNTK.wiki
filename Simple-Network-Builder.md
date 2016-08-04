@@ -1,12 +1,14 @@
-The behavior of the simple network builder is controlled by the `SimpleNetworkBuilder` block of the options. When an option is omitted the default value is assumed. We first provide a concise example and list all control parameters and options below.
+The `SimpleNetworkBuilder` allows to use simple standard network types with few lines of configuration. Only a limited set of configuration options is supported. More complex networks can be defined using the [`BrainScriptNetworkBuilder`](./BrainScript-Network-Builder) instead.
+
+To use `SimpleNetworkBuilder`, include a configuration block of the same name in your training configuration. When an option is omitted the default value is assumed. We first provide a concise example and list all control parameters and options below.
 
     SimpleNetworkBuilder = [
         # 2 inputs, 2 hidden layers with 50 element nodes each, 2 outputs
-        layerSizes = 2:50*2:2
+        layerSizes        = 2:50*2:2
         trainingCriterion = "CrossEntropyWithSoftmax"
-        evalCriterion = "ErrorPrediction"
-        layerTypes = "Sigmoid"
-        applyMeanVarNorm = true
+        evalCriterion     = "ErrorPrediction"
+        layerTypes        = "Sigmoid"
+        applyMeanVarNorm  = true
     ]
 
 In the above example 'trainingCriterion' and 'layerTypes' could be omitted since they are using the default values. The following parameters are available:
