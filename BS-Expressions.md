@@ -124,15 +124,18 @@ Functions can be invoked recursively, for example:
 Note how the `if` operator is used to end the recursion.
 
 #### Records and Record-Member Access
-Records are defined as assignments inside angle brackets, for example:
+Record expressions are assignments surrounded by angle brackets. For example:
 
     [
         x = 13
         y = x * factorParameter
-		f (z) = y + z
+        f (z) = y + z
     ]
 
-Inside the record, record members are referenced just by their name, like `x` is accessed above in the assignment of `y`. Unlike many languages however, record entries can be declared in *any order*. E.g. `x` could be declared after `y`. This is to facilitate definition of recurrent networks. Any record member is accessible from any other record member's expression. This is different from, say, Python; and similar to F#'s `let rec`. Cyclic references are forbidden, with the special exception of the `PastValue()` and `FutureValue()` operations.
+This expression defines a record with three members, `x`, `y`, and `f` which is a function.
+Inside the record, expressions can reference other record members just by their name, like `x` is accessed above in the assignment of `y`.
+
+Unlike many languages however, record entries can be declared in *any order*. E.g. `x` could be declared after `y`. This is to facilitate definition of recurrent networks. Any record member is accessible from any other record member's expression. This is different from, say, Python; and similar to F#'s `let rec`. Cyclic references are forbidden, with the special exception of the `PastValue()` and `FutureValue()` operations.
 
 When records are nested (record expressions used inside other records), then record members are looked up through the entire hierarchy of enclosing scopes. In fact, *every* variable assignment is part of a record: The outer level of a BrainScript is an implied record as well. In the above example, `factorParameter` would have to be assigned as a record member of an enclosing scope.
 
