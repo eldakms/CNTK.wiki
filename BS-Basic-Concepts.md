@@ -175,8 +175,8 @@ As we saw above, there are 7 special names we must be aware of, which carry "mag
 
 * `Parameter()`: Declares and initializes a learnable parameter.
 * `Input()`: Declares a variable that gets connected and fed from a data reader.
-* `featureNodes`, `labelNodes`, 'criterionNodes`, `evaluationNodes`, and `outputNodes`: Declares to the system which of our variables to use as inputs, outputs, and criteria.
+* `featureNodes`, `labelNodes`, `criterionNodes`, `evaluationNodes`, and `outputNodes`: Declares to the system which of our variables to use as inputs, outputs, and criteria.
 
-Any other predefined name is a function, either a built-in primitive function such as `Sigmoid()` or `Convolution()` with a C++ implementation, or a predefined library function realized in BrainScript, such as `LSTMP()`. See [[Full-Function-Reference]] for a full list.
+Any other predefined name is either a built-in primitive function such as `Sigmoid()` or `Convolution()` with a C++ implementation, a predefined library function realized in BrainScript such as `BS.RNNs.LSTMP()`, or a record that acts as a namespace for library functions (e.g. `BS.RNNs`). See [[Full-Function-Reference]] for a full list.
 
 Next: [BrainScript Expressions](./BS-Expressions)
