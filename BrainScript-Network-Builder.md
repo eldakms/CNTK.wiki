@@ -20,6 +20,15 @@ which is merely a short-hand for:
         # insert network description here
     ])
 
+Lastly, as an advanced use, the `(...)` form is not limited to use `new`. Rather, any BrainScript expression that evaluates to an object of `ComputationNetwork` is allowed inside the parentheses. For example:
+
+    BrainScriptNetworkBuilder = ([
+        include "myNetworks.bs"
+        network = CreateMyNetworkOfType42()
+    ].network)
+
+This is an advanced use that also sometimes occurs in the context of model-editing.
+
 Next: [BrainScript Basic Concepts](./BS-Basic-concepts).
 
 ### Legacy `NDLNetworkBuilder`
