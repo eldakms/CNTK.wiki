@@ -14,7 +14,10 @@ Alternatively, you can define your network inline, directly inside the config fi
         # insert network description here
     ]
 
-This is really just a short-hand for this:
+So what does the BrainScript code look like that goes into the brackets? To find out, jump right ahead to [BrainScript Basic Concepts](./BS-Basic-concepts).
+
+Or stay on this page and read on about some less frequently needed details for you.
+The `[...]` form above is really just a short-hand for this:
 
     BrainScriptNetworkBuilder = (new ComputationNetwork [
         # insert network description here
