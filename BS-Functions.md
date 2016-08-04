@@ -104,7 +104,7 @@ which could be used like this:
 
 This is the same as the initial example in [Basic Concepts](./BS-Basic-Concepts.md), but using functions.
 
-Next: [Model Editing](./BS-Model-Editing)
+Next: [Model Editing](./BS-Model-Editing), [[Full Function Reference]]
 
 ## NDLNetworkBuilder (Deprecated)
 Earlier versions of CNTK used the now deprecated `NDLNetworkBuilder` instead of `BrainScriptNetworkBuilder`. `NDLNetworkBuilder`'s function definition differed in a few ways. The following definition is valid in `NDLNetworkBuilder`:
