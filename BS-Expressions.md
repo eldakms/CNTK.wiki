@@ -132,7 +132,7 @@ Record expressions are assignments surrounded by angle brackets. For example:
         f (z) = y + z
     ]
 
-This expression defines a record with three members, `x`, `y`, and `f` which is a function.
+This expression defines a record with three members, `x`, `y`, and `f`, where `f` is a function.
 Inside the record, expressions can reference other record members just by their name, like `x` is accessed above in the assignment of `y`.
 
 Unlike many languages however, record entries can be declared in *any order*. E.g. `x` could be declared after `y`. This is to facilitate definition of recurrent networks. Any record member is accessible from any other record member's expression. This is different from, say, Python; and similar to F#'s `let rec`. Cyclic references are forbidden, with the special exception of the `PastValue()` and `FutureValue()` operations.
