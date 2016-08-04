@@ -31,8 +31,7 @@
   * [Defining functions](./BS-Functions)
   * [Model Editing](./BS-Model-Editing)
   * [[Full Function Reference]]
-* [[Reader Configuration]]
-* Text-Format Readers
+* [Reader Configuration](./Reader-Block)
   * [CNTK Text Format Reader](./CNTKTextFormat-Reader)
   * [[HTKMLF Reader]]
   * [[LM Sequence Reader]]
@@ -40,8 +39,7 @@
   * [[Image Reader]]
   * [Deserializers and Transforms](./Deserializers-and-Transforms)
   * [UCI Fast Reader (deprecated)](./UCI-Fast-Reader)
-* [[SGD Configuration]]
-
+* [SGD Configuration](./SGD-Block)
 
 **Evaluating CNTK Models Reference**
 * [Overview](./CNTK-Evaluation-Overview)
