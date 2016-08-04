@@ -60,7 +60,7 @@ String literals may use single or double quotes, but have no way of escaping quo
                                                                  0 0 1')
 
 ### Infix and Unary Operations
-BrainScript supports the following operators. They really do what one would expect, with the exception of `.*` (element-wise product), `*` (matrix product), and special broadcasting semantics of element-wise operators.
+BrainScript supports the following operators. They really do what one would expect, with the exception of `.*` (element-wise product), `*` (matrix product), and special broadcasting semantics of element-wise operations.
 
 #### Numeric Infix Operators `+`, `-`, `*`, `/`, `.*`
 * `+`, `-`, and `*` apply to scalars, matrices, and tensors.
