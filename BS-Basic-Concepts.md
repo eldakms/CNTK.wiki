@@ -128,3 +128,5 @@ An alternative to the `tag` syntax is to define the following 5 variables, which
 would declare both `z` and `P` as outputs.
 
 (Note: The deprecated `NDLNetworkBuilder` required the array elements to be separated by commas instead.)
+
+Next: [BrainScript Expressions](./BS-Expressions)
