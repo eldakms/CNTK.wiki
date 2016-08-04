@@ -5,7 +5,50 @@ In CNTK, custom networks are defined using the [`BrainScriptNetworkBuilder`](./B
 
 BrainScript provides a simple way to define a network in a code-like fashion, using expressions, variables, primitive and self-defined functions, nested blocks, and other well understood concepts. It looks similar to a scripting language in syntax.
 
+OK, let's get our feet wet with a complete BrainScript example!
+
+## A Complete BrainScript Example Network Definition
+The following example shows the network description of a simple Neural Network with one hidden layer and one classification layer. We will explain concepts along this example.
+
+    BrainScriptNetworkBuilder = [   # (we are inside the trainer section of the CNTK config file)
+
+        SDim = 28*28 # feature dimension
+        HDim = 256   # hidden dimension
+        LDim = 10    # number of classes
+
+        # define the model function. We choose to name it 'model()'.
+        model (features) = [
+            # model parameters
+            W0 = Parameter (HDim, SDim) ; b0 = Parameter (HDim, 1)  
+            W1 = Parameter (LDim, HDim) ; b1 = Parameter (LDim, 1)
+
+            # model formula
+            r = RectifiedLinear (W0 * features + b0) # hidden layer
+            z = W1 * r + b1                          # unnormalized softmax
+        ].z
+
+        # define inputs
+        features = Input (SDim)
+        labels   = Input (LDim) 
+
+        # apply model to features
+        z = model (features)
+
+        # define criteria and output(s)
+        ce   = CrossEntropyWithSoftmax (labels, z)  # criterion (loss)
+        errs = ErrorPrediction         (labels, z)  # additional metric
+        P    = Softmax (z)     # actual model usage uses this
+
+        # connect to the system. These five variables must be named exactly like this.
+        featureNodes    = (features)
+        inputNodes      = (labels)
+        criterionNodes  = (ce)
+        evaluationNodes = (errs)
+        outputNodes     = (P)
+    ]
+
 ## General BrainScript Syntax
+Before we dig right in, a few general notes about BrainScript's syntax.
 BrainScript uses a simple syntax that is aimed at allowing to express neural networks in a way that looks like math formulas.
 
 The fundamental syntactical unit is the assignment, which assigns expressions to variables/record members. For example:
@@ -23,45 +66,6 @@ BrainScript understands line-end comments using both Python style `#` and C++-st
 For BrainScript embedded in CNTK config files (as opposed to BrainScript read from a separate file through an `include` directive), due to an interaction with the config parser, there is the (somewhat strange) additional restriction that any parentheses, curly braces, or brackets must be balanced inside C/C++ style comments and string literals. Hence, no smileys in C/C++-style comments!
 
 An `include "PATH"` directive may be used at any place to insert the content of a file at the point of the statement. Here, `PATH` can be an absolute or a relative relative path (with or without subdirectories). If it is a relative path, the following locations are searched in order: current working directory; directory(s) containing outer including files if any; directory(s) containing the config file(s); and lastly the directory containing the CNTK executable. All built-in BrainScript functions are included this way from a file called `CNTK.core.bs` which is located next to the CNTK executable.
-
-Enough preliminaries... Let us start with an BrainScript example!
-
-## Example Network Definition
-The following example shows the network description of a simple Neural Network with one hidden layer and one classification layer. We will explain concepts along this example.
-
-    SDim = 28*28 # feature dimension
-    HDim = 256   # hidden dimension
-    LDim = 10    # number of classes
-
-    # define the model function. We choose to name it 'model()'.
-    model (features) = [
-        # model parameters
-        W0 = Parameter (HDim, SDim) ; b0 = Parameter (HDim, 1)  
-        W1 = Parameter (LDim, HDim) ; b1 = Parameter (LDim, 1)
-
-        # model formula
-        r = RectifiedLinear (W0 * features + b0) # hidden layer
-        z = W1 * r + b1                          # unnormalized softmax
-    ].z
-
-    # define inputs
-    features = Input (SDim)
-    labels   = Input (LDim) 
-
-    # apply model to features
-    z = model (features)
-
-    # define criteria and output(s)
-    ce   = CrossEntropyWithSoftmax (labels, z)  # criterion (loss)
-    errs = ErrorPrediction         (labels, z)  # additional metric
-    P    = Softmax (z)     # actual model usage uses this
-
-    # connect to the system. These five variables must be named exactly like this.
-    featureNodes    = (features)
-    inputNodes      = (labels)
-    criterionNodes  = (ce)
-    evaluationNodes = (errs)
-    outputNodes     = (P)
 
 ## Expressions
 [BrainScript expressions](./BS-Expressions) are written math-like in a syntax similar to popular programming languages. The simplest expressions are literals, e.g. numbers and strings. A math-like example is `W1 * r + b`, where `*` refers to a scalar, matrix, or tensor product depending on the type of the variables. Another common kind of expression is the function invocation, e.g. `RectifiedLinear (.)`.
