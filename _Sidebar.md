@@ -5,7 +5,7 @@
 * [[How do I...]]
 * [Common Pitfalls](./CNTK-Pitfalls)
 
-**Getting started**
+**Getting Started**
 * [Setting up CNTK for Use](./Setup-CNTK-on-your-machine)
   * [Binary Install](./CNTK-Binary-Download-and-Configuration)
   * [Use with Docker](./CNTK Docker Containers)
