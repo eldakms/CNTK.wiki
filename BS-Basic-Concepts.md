@@ -115,7 +115,7 @@ Now, the actual model function of our example above is a bit more complex:
         z = W1 * r + b1                          # unnormalized softmax
     ].z
 
-The `[ ... ]` and that final `.z` deserves some explanation. The brackets `[ ... ]` and their content actually define a record with 6 record members (`W0`, `b0`, `W1`, `b1`, `r`, and `z`). However, the model function's value is just `z`; all others are internal to the function. Hence, we use `.z` to select the record member we care to return. This way, the other record members are not accessible from outside. But they continue to exist as part of the expression to compute `z`.
+The `[ ... ]` and that final `.z` deserves some explanation. The brackets `[ ... ]` and their content actually define a record with 6 record members (`W0`, `b0`, `W1`, `b1`, `r`, and `z`). However, the model function's value is just `z`; all others are internal to the function. Hence, we use `.z` to select the record member we care to return. This is just the dot syntax for accessing record members. This way, the other record members are not accessible from outside. But they continue to exist as part of the expression to compute `z`.
 The `[ ... ; x = ... ].x` pattern is a way of using local variables.
 
 Note that the record syntax is not necessary. Alternatively, `model(features)` could also have been declared without the detour via the record, as a single expression:
