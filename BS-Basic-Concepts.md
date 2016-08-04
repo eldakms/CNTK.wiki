@@ -10,7 +10,7 @@ OK, let's get our feet wet with a complete BrainScript example!
 ## A Complete BrainScript Example Network Definition
 The following example shows the network description of a simple Neural Network with one hidden layer and one classification layer. We will explain concepts along this example.
 
-    BrainScriptNetworkBuilder = [   # (we are inside the trainer section of the CNTK config file)
+    BrainScriptNetworkBuilder = [   # (we are inside the train section of the CNTK config file)
 
         SDim = 28*28 # feature dimension
         HDim = 256   # hidden dimension
