@@ -51,9 +51,9 @@ You may find, as you read on, that you guessed most of it correctly.
 
 ## BrainScript Syntax Basics
 Before we dig right in, a few general notes about BrainScript's syntax.
-BrainScript uses a simple syntax that is aimed at allowing to express neural networks in a way that looks like math formulas.
 
-The fundamental syntactical unit is the assignment, which assigns expressions to variables/record members. For example:
+BrainScript uses a simple syntax that is aimed at allowing to express neural networks in a way that looks like math formulas.
+Hence, the fundamental syntactical unit is the assignment. For example:
 
     h = Sigmoid (W * v + b)
 
