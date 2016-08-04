@@ -26,7 +26,7 @@
   * [BrainScriptNetworkBuilder](./BrainScript-Network-Builder)
   * [BrainScript Basic Concepts](./BS-Basic-Concepts)
   * [Expressions](./BS-Expressions)
-  * [Defining functions](./BS-Functions)
+  * [Defining Functions](./BS-Functions)
   * [Model Editing](./BS-Model-Editing)
   * [[Full Function Reference]]
 * [Reader Configuration](./Reader-Block)
