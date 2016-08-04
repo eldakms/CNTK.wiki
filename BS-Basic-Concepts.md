@@ -99,7 +99,7 @@ The *model function* contains the actual network formulas and the respective mod
     W0 = Parameter (HDim, SDim)
     b0 = Parameter (HDim, 1)  
 
-In this case, `W0` is the weight matrix and `b0` is the bias vector. The `Parameter()` primitive instantiates a matrix, and has two dimension parameters. A vector can be declared as a matrix with 1 column. Alternatively, parameter tensors of arbitrary-rank are instantiated using `ParameterTensor()`. By default, Parameters are initialized with uniform random numbers, but other options exist (see [Function Reference](./Full-Function-reference)).
+In this case, `W0` is the weight matrix and `b0` is the bias vector. `Parameter()` denotes a special CNTK primitive, which instantiates a matrix, and takes two dimension parameters. A vector can be declared as a matrix with 1 column. (Alternatively, parameter tensors of arbitrary-rank are instantiated using `ParameterTensor()`.) By default, Parameters are initialized with uniform random numbers, but other options exist (see [Function Reference](./Full-Function-reference)).
 
 This is then all wrapped into a BrainScript function. BrainScript functions are declared in the form `f(x) = an expression of x`. For example, `Sqr (x) = x * x` is a valid BrainScript function declaration. Could not be much simpler and direct, right?
 
@@ -131,10 +131,10 @@ This is much harder to read, and, more importantly, will not allow to use the sa
     features = Input (SDim)
     labels   = Input (LDim)
 
-`Input()` creates a special variable that receives input from outside the network: from the reader. The argument of `Input()` is the data dimension. Here, the `features` input will have the dimensions of the sample data, and the `labels` input will have the dimensions of the labels. The variable names are expected to match corresponding entries in the reader definition.
+`Input()` is the second special CNTK primitive needed for model definition (the first being `Parameter()`). It creates a variable that receives input from outside the network: from the reader. The argument of `Input()` is the data dimension. In this example, the `features` input will have the dimensions of the sample data (which we defined in variable `SDim`), and the `labels` input will have the dimensions of the labels. The variable names of the inputs are expected to match corresponding entries in the reader definition.
 
 #### Training Criteria and Network Outputs
-Now we want to declare how the network's output interacts with the world.
+We still need to declare how the network's output interacts with the world.
 Our model function computes logit values (non-normalized log probabilities).
 These logit values can be used to
 
