@@ -209,7 +209,7 @@ All built-in functions are really `new` expressions that construct objects of th
 ### Expression Evaluation Semantics
 BrainScript expressions are evaluated upon first use. Since the primary purpose of BrainScript is to describe the network, the value of an expression is often a node in a computation graph for deferred computation. For example, from the BrainScript angle, `W1 * r + b1` in the example above 'evaluates' to a `ComputationNode` object rather than a numerical value; whereas the actual numerical values involved will get computed by the graph execution engine. Only BrainScript expressions of scalars (e.g. `28*28`) are 'computed' at the time the BrainScript is parsed. Expressions that are never used (e.g. due to a condition) are never evaluated (nor checked for type errors).
 
-### Expression Patterns
+### Common Usage Patterns of Expressions
 Below are some common patterns used with BrainScript.
 
 #### Namespaces for Functions
@@ -240,6 +240,7 @@ This pattern is often used for making NN layers with built-in parameters more re
 
 Here, `h` can be thought of the 'return value' of this function.
 
+Next: [Defining BrainScript Functions](./BS-Functions)
 
 ### NDLNetworkBuilder (Deprecated)
 Earlier versions of CNTK used the now deprecated `NDLNetworkBuilder` instead of `BrainScriptNetworkBuilder`. `NDLNetworkBuilder` implemented a much reduced version of BrainScript. It had the following restrictions:
