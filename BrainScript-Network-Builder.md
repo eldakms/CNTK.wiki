@@ -1,6 +1,6 @@
 Custom networks are described in CNTK's custom network description language "BrainScript." To define a custom network, include a section named `BrainScriptNetworkBuilder` in your training configuration. Detailed description on the network description language can be found on the [Basic Concepts](./BS-Basic-concepts) page and the corresponding sub-pages.
 
-There are two forms of using the BrainScript network builder. To describe your network in an external file, specify a block similar to this:
+There are two forms of using the BrainScript network builder, one using parentheses `(...)`, and a short-hand form using brackets `[...]`. To describe your network in an external file, specify a block similar to this:
 
     BrainScriptNetworkBuilder = (new ComputationNetwork [
         include "yourNetwork.bs"
@@ -20,18 +20,9 @@ Note that this is merely a short-hand for:
         # insert network description here
     ])
 
-XXX
+i.e. if you define your network using the bracket form `BrainScriptNetworkBuilder = [ /*network definition*/ ]` then the system will automatically prepend `new ComputationNetwork`, while `/*network definition*/` consists of the member assignments of the record that is passed to construct the internal `ComputationNetwork` C++ object.
 
-
-The primary purpose of BrainScript, creating a computation network, at some point involves a BrainScript expression as follows:
-
-    new ComputationNetwork [
-        /*network definition*/
-    ]
-
-If you define your network using the bracket form `BrainScriptNetworkBuilder = [ /*network definition*/ ]` then `/*network definition*/` then the system will automatically prepend `new ComputationNetwork`, while `/*network definition*/` consists of the member assignments of the record that is passed to construct the internal `ComputationNetwork` C++ object.
-
-However, if you use the parenthesis form
+If you use the parenthesis form
 
     BrainScriptNetworkBuilder = (
         /*full BrainScript expression*/
