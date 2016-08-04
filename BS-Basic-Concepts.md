@@ -86,7 +86,46 @@ Here the *variables* are set to scalar numeric values that are used as parameter
 Most variables are record members (the outer BrainScript block is implicitly a record). In addition, variables can be function arguments or stored as arrays elements.
 
 ## Defining the Network
-A network is primarily described by formulae of how the network's outputs are computed from the inputs. In addition, the user must declare the *network inputs*, *model parameters*, and the network's *outputs*.
+A network is primarily described by formulae of how the network's outputs are computed from the inputs. We call this the *model function*, which is often defined as an actual function in BrainScript. As part of the model function, the user must declare the *model parameters*. Lastly, one must define the network's *inputs*, and *criteria/outputs*. All of these are defined as variables. The input and criteria/output variables must then be communicated to the system.
+
+#### The Network's Model Function and Model Parameters
+The *model function* contains the actual network formulas and the respective model parameters. Our example uses matrix product and addition, and the 'primitive' (built-in) function for the energy function `RectifiedLinear()`, so the core of the network function consists of these equations:
+
+    r = RectifiedLinear (W0 * features + b0)
+    z = W1 * r + b1 
+
+*Model parameters* are matrices, bias vectors, or any other tensor that constitute the learned model upon completion of training. The model-parameter tensors are used in transforming the input sample data into the desired output, and are updated by the learning process. The example network above contains the following matrix parameters:
+
+    W0 = Parameter (HDim, SDim)
+    b0 = Parameter (HDim, 1)  
+
+In this case, `W0` is the weight matrix and `b0` is the bias vector. The `Parameter()` primitive instantiates a matrix, and has two dimension parameters. A vector can be declared as a matrix with 1 column. Alternatively, parameter tensors of arbitrary-rank are instantiated using `ParameterTensor()`. By default, Parameters are initialized with uniform random numbers, but other options exist (see [Function Reference](./Full-Function-reference)).
+
+This is then all wrapped into a BrainScript function. BrainScript functions are declared in the form `f(x) = an expression of x`, for example:
+
+    Sqr (x) = x * x
+
+The actual model function of our example above is a bit more complex:
+
+    model (features) = [
+        # model parameters
+        W0 = Parameter (HDim, SDim) ; b0 = Parameter (HDim, 1)  
+        W1 = Parameter (LDim, HDim) ; b1 = Parameter (LDim, 1)
+
+        # model formula
+        r = RectifiedLinear (W0 * features + b0) # hidden layer
+        z = W1 * r + b1                          # unnormalized softmax
+    ].z
+
+The `[ ... ]` and that final `.z` deserves some explanation. The brackets `[ ... ]` and their content actually define a record with 6 record members (`W0`, `b0`, `W1`, `b1`, `r`, and `z`). However, the model function's value is just `z`; all others are internal to the function. Hence, we use `.z` to select the record member we care to return. This way, the other record members are not accessible from outside. But they continue to exist as part of the expression to compute `z`.
+The `[ ... ; x = ... ].x` pattern is a way of using local variables.
+
+Note that the record syntax is not necessary. Alternatively, `model(features)` could also have been declared without the detour via the record, as a single expression:
+
+    model (features) = Parameter (LDim, HDim) * (RectifiedLinear (Parameter (HDim, SDim)
+                       * features + Parameter (HDim, 1))) + Parameter (LDim, 1)
+
+This is much harder to read, and, more importantly, will not allow to use the same parameter at multiple places in the formula.
 
 #### Inputs
 *Inputs* into the network are defined by the sample data and the labels associated with the samples:
@@ -95,24 +134,6 @@ A network is primarily described by formulae of how the network's outputs are co
     labels   = Input (LDim, tag='label')
 
 In this example, the `features` input will have the dimensions of the sample data, and the `labels` input will have the dimensions of the labels. The `tag` declares these two variables to be of a special type that receives input from outside the network, from the reader. The variable names are expected to match corresponding entries in the reader definition.    
-
-#### Model Parameters
-*Model parameters* are matrices, bias vectors, or any other tensor that constitute the learned model upon completion of training. The model-parameter tensors are used in transforming the input sample data into the desired output, and are updated by the learning process. The example network above contains the following matrix parameters:
-
-    W0 = Parameter (HDim, SDim)
-    b0 = Parameter (HDim, 1)  
-
-In this case, `W0` is the weight matrix and `b0` is the bias vector. The `Parameter()` primitive instantiates a matrix, and has two dimension parameters. A vector can be declared as a matrix with 1 column. Alternatively, parameter tensors of arbitrary-rank are instantiated using `ParameterTensor()`.
-
-By default, Parameters are initialized with uniform random numbers, but other options exist (see [Function Reference](./Full-Function-reference)).
-
-#### Computation (The Network Formula)
-The *Computation* portion describes the actual network formulas. Our example uses matrix product and addition, and the 'primitive' (built-in) function for the energy function `RectifiedLinear()`:
-
-    r = RectifiedLinear (W0 * features + b0)
-    z = W1 * r + b1 
-
-Another example of an energy function is `Sigmoid()`, see [Function Reference](./Full-Function-reference).
 
 #### Network Outputs
 The *Outputs* of the network normally include a probability (such as the posterior probability of a class given its input; note that the unnormalized log posterior `z` can often be used for classification directly). Outputs also include the criteria for supervised learning and error counting.
