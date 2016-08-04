@@ -41,7 +41,7 @@
   * [UCI Fast Reader (deprecated)](./UCI-Fast-Reader)
 * [SGD Configuration](./SGD-Block)
 
-**Using CNTK Models from Your Own Code**
+**Using CNTK Models from Your Code**
 * [Overview](./CNTK-Evaluation-Overview)
 * [Nuget Package for Evaluation](./NuGet-Package)
 * [C++ Evaluation Interface](./Native-Evaluation-Interface)
