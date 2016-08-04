@@ -74,7 +74,7 @@ BrainScript expressions are evaluated upon first use. The primary purpose of Bra
 
 Note: The now deprecated `NDLNetworkBuilder` version only supported function-invocation syntax; e.g., one would have to write `Plus (Times (W1, r), b1)`.
 
-### Variables
+## Variables
 Variables can hold the value of any BrainScript expression (number, string, record, array, lambda, CNTK C++ object), and are substituted when used in an expression. Variables are immutable, i.e. assigned only once. For example, the network definition above begins with:
 
     SDim = 28*28  
