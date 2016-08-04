@@ -12,11 +12,11 @@
   * [Use on Azure](./CNTK-on-Azure)
 * [[CNTK Usage Overview]]
 * [[Tutorials]]
-* [[Examples]]
 
 **Additional Documentation**
-  * [[Articles]]
-  * [[Presentations]]
+* [[Examples]]
+* [[Articles]]
+* [[Presentations]]
 
 **CNTK Configuration Reference**
 * [[Config File Overview]]
