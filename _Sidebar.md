@@ -7,9 +7,6 @@
 
 **Getting Started**
 * [Setting up CNTK for Use](./Setup-CNTK-on-your-machine)
-  * [Binary Install](./CNTK-Binary-Download-and-Configuration)
-  * [Use with Docker](./CNTK Docker Containers)
-  * [Use on Azure](./CNTK-on-Azure)
 * [[CNTK Usage Overview]]
 * [[Tutorials]]
 
