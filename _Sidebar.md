@@ -10,10 +10,11 @@
   * [Binary Install](./CNTK-Binary-Download-and-Configuration)
   * [Use with Docker](./CNTK Docker Containers)
   * [Use on Azure](./CNTK-on-Azure)
-* Tutorials, Examples, etc..
-  * [[CNTK Usage Overview]]
-  * [[Tutorials]]
-  * [[Examples]]
+* [[CNTK Usage Overview]]
+* [[Tutorials]]
+* [[Examples]]
+
+**Additional Documentation**
   * [[Articles]]
   * [[Presentations]]
 
@@ -31,17 +32,16 @@
   * [Model Editing](./BS-Model-Editing)
   * [[Full Function Reference]]
 * [[Reader Configuration]]
-* [[SGD Configuration]]
-
-**Data Readers Reference**
 * Text-Format Readers
   * [CNTK Text Format Reader](./CNTKTextFormat-Reader)
+  * [[HTKMLF Reader]]
+  * [[LM Sequence Reader]]
+  * [[LU Sequence Reader]]
+  * [[Image Reader]]
+  * [Deserializers and Transforms](./Deserializers-and-Transforms)
   * [UCI Fast Reader (deprecated)](./UCI-Fast-Reader)
-* [[HTKMLF Reader]]
-* [[LM Sequence Reader]]
-* [[LU Sequence Reader]]
-* [[Image Reader]]
-* [Deserializers and Transforms](./Deserializers-and-Transforms)
+* [[SGD Configuration]]
+
 
 **Evaluating CNTK Models Reference**
 * [Overview](./CNTK-Evaluation-Overview)
