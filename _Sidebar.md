@@ -19,8 +19,8 @@
 * [[Presentations]]
 
 **CNTK Configuration Reference**
-* Config File
-  * [[Config File Overview]]
+* CNTK Configuration File
+  * [Overview](./Config-File-Overview)
   * [[Train, Test, Eval]]
   * [[Top-level Configurations]]
   * [[Multiple GPUs and Machines]]
@@ -42,7 +42,7 @@
   * [UCI Fast Reader (deprecated)](./UCI-Fast-Reader)
 * [SGD Configuration](./SGD-Block)
 
-**Using CNTK Models from Your Code**
+**Using CNTK Models in Your Code**
 * [Overview](./CNTK-Evaluation-Overview)
 * [Nuget Package for Evaluation](./NuGet-Package)
 * [C++ Evaluation Interface](./Native-Evaluation-Interface)
