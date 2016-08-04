@@ -20,7 +20,7 @@ Note that this is merely a short-hand for:
         # insert network description here
     ])
 
-Please continue to read about [BrainScript Basic Concepts](./BS-Basic-concepts).
+Next: [BrainScript Basic Concepts](./BS-Basic-concepts).
 
 ### Legacy `NDLNetworkBuilder`
 
