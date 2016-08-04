@@ -53,9 +53,10 @@ You may find, as you read on, that you guessed most of it correctly.
 Before we dig right in, a few general notes about BrainScript's syntax.
 
 BrainScript uses a simple syntax that is aimed at allowing to express neural networks in a way that looks like math formulas.
-Hence, the fundamental syntactical unit is the assignment. For example:
+Hence, the fundamental syntactical unit is the assignment, which is used in both variable assignments and function definitions. For example:
 
-    h = Sigmoid (W * v + b)
+    Softplus (x) = Log (1 + Exp (x))
+    h = Softplus (W * v + b)
 
 #### Lines, Comments, Include
 Although an assignment is typically written on a single line, expressions can span multiple lines. To put multiple assignments on a single line, however, you must separate them by a semicolon. For example:
