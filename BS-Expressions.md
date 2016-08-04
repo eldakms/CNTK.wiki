@@ -189,23 +189,9 @@ The lambda syntax is currently limited to functions with a single parameter.
 #### Constructing Built-in C++ CNTK Objects
 Ultimately, all BrainScript values are C++ objects. The special BrainScript operator `new` is used for interfacing with the underlying CNTK C++ objects. It has the form `new TYPE ARGRECORD` where `TYPE` is one of a hard-coded set of the predefined C++ objects exposed to BrainScript, and `ARGRECORD` is a record expression that is passed to the C++ constructor.
 
-You will likely ever only get to see this form if you are using the parenthesis form of `BrainScriptNetworkBuilder`, i.e. `BrainScriptNetworkBuilder = (...)`. The primary purpose of BrainScript, creating a computation network, at some point involves a BrainScript expression as follows:
+You will likely ever only get to see this form if you are using the parenthesis form of `BrainScriptNetworkBuilder`, i.e. `BrainScriptNetworkBuilder = (...)`. Please [see here](./BrainScript-Network-Builder) for more information.
 
-    new ComputationNetwork [
-        /*network definition*/
-    ]
-
-If you define your network using the bracket form `BrainScriptNetworkBuilder = [ /*network definition*/ ]` then `/*network definition*/` then the system will automatically prepend `new ComputationNetwork`, while `/*network definition*/` consists of the member assignments of the record that is passed to construct the internal `ComputationNetwork` C++ object.
-
-However, if you use the parenthesis form
-
-    BrainScriptNetworkBuilder = (
-        /*full BrainScript expression*/
-    )
-
-(round parentheses), you must provide a full BrainScript expression that evaluates to a C++ object of type `ComputationNetwork`, for example `BrainScriptNetworkBuilder = (new ComputationNetwork [ /*network definition*/ ])`. Parenthesis form *must* be used if your network is constructed in any other way, such as through a model-editing operation or as a result of a BrainScript function invocation.
-
-All built-in functions are really `new` expressions that construct objects of the CNTK C++ class `ComputationNode`. For illustration, see how the `Tanh()` built-in is actually defined as creating a C++ object:
+Under the hood, all built-in functions are really `new` expressions that construct objects of the CNTK C++ class `ComputationNode`. For illustration, see how the `Tanh()` built-in is actually defined as creating a C++ object:
 ```
    Tanh (z, tag='') = new ComputationNode [ operation = 'Tanh' ; inputs = z /*plus the function args*/ ]
 ```
