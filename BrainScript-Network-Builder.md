@@ -1,4 +1,6 @@
-Custom networks are described in CNTK's custom network description language "BrainScript." You need to use the BrainScript network builder which has the parameters listed below. Detailed description on the network description language can be found on the [Basic Concepts](./BS-Basic-concepts) page and the corresponding subpages. There are two forms of using the BrainScript network builder. To describe your network in an external file, specify a block similar to this:
+Custom networks are described in CNTK's custom network description language "BrainScript." To define a custom network, include a section named `BrainScriptNetworkBuilder` in your training configuration. Detailed description on the network description language can be found on the [Basic Concepts](./BS-Basic-concepts) page and the corresponding sub-pages.
+
+There are two forms of using the BrainScript network builder. To describe your network in an external file, specify a block similar to this:
 
     BrainScriptNetworkBuilder = (new ComputationNetwork [
         include "yourNetwork.bs"
@@ -17,6 +19,8 @@ Note that this is merely a short-hand for:
     BrainScriptNetworkBuilder = (new ComputationNetwork [
         # insert network description here
     ])
+
+Please continue to read about [Basic Concepts](./BS-Basic-concepts).
 
 ### Legacy `NDLNetworkBuilder`
 
