@@ -83,7 +83,7 @@ Variables can hold the value of any BrainScript expression (number, string, reco
 
 Here the *variables* are set to scalar numeric values that are used as parameters in subsequent expressions. These values are the dimensions of the data samples, hidden layers, and labels used in training. This particular example setup is for the [MNIST dataset](http://yann.lecun.com/exdb/mnist/), which is a collection of `[28 x 28]`-pixel images. Each image is a handwritten digit (0-9), so there are 10 possible labels that can be applied to each image. The hidden activation dimension `HDim` is a user choice.
 
-Variables are always record members (the outer BrainScript block is a record); record members behave the same as variables.
+Most variables are record members (the outer BrainScript block is implicitly a record). In addition, variables can be function arguments or stored as arrays elements.
 
 ## Defining the Network
 A network is primarily described by formulae of how the network's outputs are computed from the inputs. In addition, the user must declare the *network inputs*, *model parameters*, and the network's *outputs*.
