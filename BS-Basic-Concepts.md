@@ -47,7 +47,7 @@ The following example shows the network description of a simple Neural Network w
         outputNodes     = (P)
     ]
 
-## General BrainScript Syntax
+## BrainScript Syntax Basics
 Before we dig right in, a few general notes about BrainScript's syntax.
 BrainScript uses a simple syntax that is aimed at allowing to express neural networks in a way that looks like math formulas.
 
@@ -55,7 +55,8 @@ The fundamental syntactical unit is the assignment, which assigns expressions to
 
     h = Sigmoid (W * v + b)
 
-Although an assignment is typically written on a single line, expressions can span multiple lines. To put multiple assignments on a single line, however, you must be separated by a semicolon. For example:
+#### Lines, Comments, Include
+Although an assignment is typically written on a single line, expressions can span multiple lines. To put multiple assignments on a single line, however, you must separate them by a semicolon. For example:
 
     SDim = 28*28 ; HDim = 256 ; LDim = 10    # feature, hidden, and label dimension
 
@@ -67,8 +68,10 @@ For BrainScript embedded in CNTK config files (as opposed to BrainScript read fr
 
 An `include "PATH"` directive may be used at any place to insert the content of a file at the point of the statement. Here, `PATH` can be an absolute or a relative relative path (with or without subdirectories). If it is a relative path, the following locations are searched in order: current working directory; directory(s) containing outer including files if any; directory(s) containing the config file(s); and lastly the directory containing the CNTK executable. All built-in BrainScript functions are included this way from a file called `CNTK.core.bs` which is located next to the CNTK executable.
 
-## Expressions
-[BrainScript expressions](./BS-Expressions) are written math-like in a syntax similar to popular programming languages. The simplest expressions are literals, e.g. numbers and strings. A math-like example is `W1 * r + b`, where `*` refers to a scalar, matrix, or tensor product depending on the type of the variables. Another common kind of expression is the function invocation, e.g. `RectifiedLinear (.)`.
+#### Expressions
+Next, you need to know about BrainScript expressions--the formulas that describe your network.
+[BrainScript expressions](./BS-Expressions) 
+are written math-like in a syntax similar to popular programming languages. The simplest expressions are literals, e.g. numbers and strings. A math-like example is `W1 * r + b`, where `*` refers to a scalar, matrix, or tensor product depending on the type of the variables. Another common kind of expression is the function invocation, e.g. `RectifiedLinear (.)`.
 
 BrainScript is a dynamically-typed language. An important expression type is the *record*, defined using the `[ ]` syntax, and accessed through the dot syntax. For example, `r = [ x = 13 ; y = 42 ]` assigns a record with two members to `r`, where the first member can be accessed as `r.x`.
 
@@ -78,7 +81,7 @@ BrainScript expressions are evaluated upon first use. The primary purpose of Bra
 
 Note: The now deprecated `NDLNetworkBuilder` version only supported function-invocation syntax; e.g., one would have to write `Plus (Times (W1, r), b1)`.
 
-## Variables
+#### Variables
 Variables can hold the value of any BrainScript expression (number, string, record, array, lambda, CNTK C++ object), and are substituted when used in an expression. Variables are immutable, i.e. assigned only once. For example, the network definition above begins with:
 
     SDim = 28*28  
@@ -88,6 +91,8 @@ Variables can hold the value of any BrainScript expression (number, string, reco
 Here the *variables* are set to scalar numeric values that are used as parameters in subsequent expressions. These values are the dimensions of the data samples, hidden layers, and labels used in training. This particular example setup is for the [MNIST dataset](http://yann.lecun.com/exdb/mnist/), which is a collection of `[28 x 28]`-pixel images. Each image is a handwritten digit (0-9), so there are 10 possible labels that can be applied to each image. The hidden activation dimension `HDim` is a user choice.
 
 Most variables are record members (the outer BrainScript block is implicitly a record). In addition, variables can be function arguments or stored as arrays elements.
+
+OK, ready to go through the model definition.
 
 ## Defining the Network
 A network is primarily described by formulae of how the network's outputs are computed from the inputs. We call this the *model function*, which is often defined as an actual function in BrainScript. As part of the model function, the user must declare the *model parameters*. Lastly, one must define the network's *inputs*, and *criteria/outputs*. All of these are defined as variables. The input and criteria/output variables must then be communicated to the system.
