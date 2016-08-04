@@ -101,11 +101,9 @@ The *model function* contains the actual network formulas and the respective mod
 
 In this case, `W0` is the weight matrix and `b0` is the bias vector. The `Parameter()` primitive instantiates a matrix, and has two dimension parameters. A vector can be declared as a matrix with 1 column. Alternatively, parameter tensors of arbitrary-rank are instantiated using `ParameterTensor()`. By default, Parameters are initialized with uniform random numbers, but other options exist (see [Function Reference](./Full-Function-reference)).
 
-This is then all wrapped into a BrainScript function. BrainScript functions are declared in the form `f(x) = an expression of x`, for example:
+This is then all wrapped into a BrainScript function. BrainScript functions are declared in the form `f(x) = an expression of x`. For example, `Sqr (x) = x * x` is a valid BrainScript function declaration. Could not be much simpler and direct, right?
 
-    Sqr (x) = x * x
-
-The actual model function of our example above is a bit more complex:
+Now, the actual model function of our example above is a bit more complex:
 
     model (features) = [
         # model parameters
