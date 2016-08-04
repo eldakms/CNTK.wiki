@@ -81,7 +81,7 @@ To apply comparison operators to tensors, one must use built-in functions instea
 #### Unary `-`, `!`
 These denote negation and logical negation, respectively. `!` can currently only be used for scalars.
 
-#### Elementwise Operations and Broadcasting 
+#### Elementwise Operations and Broadcasting Semantics
 When applied to matrices/tensors, `+`, `-`, and `.*` are applied element-wise.
 
 All element-wise operations support *broadcasting semantics*. Broadcasting means that any dimension that is specified as 1 will automatically repeated to match any dimension.
