@@ -60,7 +60,7 @@ String literals may use single or double quotes, but have no way of escaping quo
                                                                  0 0 1')
 
 ### Infix and Unary Operations
-BrainScript supports the following operators:
+BrainScript supports the following operators. They really do what one would expect, with the exception of `.*` (element-wise product), `*` (matrix product), and special broadcasting semantics of element-wise operators.
 
 #### Numeric Infix Operators `+`, `-`, `*`, `/`, `.*`
 * `+`, `-`, and `*` apply to scalars, matrices, and tensors.
@@ -80,8 +80,6 @@ To apply comparison operators to tensors, one must use built-in functions instea
 
 #### Unary `-`, `!`
 These denote negation and logical negation, respectively. `!` can currently only be used for scalars.
-
-Note: Due to a known precedence bug, the unary `-` followed by a function name currently requires an extra pair of parentheses, e.g. `-(f(x))`.
 
 #### Elementwise Operations and Broadcasting 
 When applied to matrices/tensors, `+`, `-`, and `.*` are applied element-wise.
