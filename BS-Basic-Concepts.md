@@ -162,12 +162,21 @@ Now that all variables are defined, we must tell the system which of the variabl
 
     featureNodes    = (features)
     labelNodes      = (labels)
-    criteriaNodes   = (ce)
+    criterionNodes  = (ce)
     evaluationNodes = (errs)
     outputNodes     = (z:P)
 
 The values are arrays, where the values should be separated by a colon (the colon `:` is a BrainScript operator that forms an array by concatenating two values or arrays). This is shown above for `outputNodes`, which declares both `z` and `P` as outputs.
 
 (Note: The deprecated `NDLNetworkBuilder` required the array elements to be separated by commas instead.)
+
+## Summary of Special Names
+As we saw above, there are 7 special names we must be aware of, which carry "magic" properties:
+
+* `Parameter()`: Declares and initializes a learnable parameter.
+* `Input()`: Declares a variable that gets connected and fed from a data reader.
+* `featureNodes`, `labelNodes`, 'criterionNodes`, `evaluationNodes`, and `outputNodes`: Declares to the system which of our variables to use as inputs, outputs, and criteria.
+
+Any other predefined name is a function, either a built-in primitive function such as `Sigmoid()` or `Convolution()` with a C++ implementation, or a predefined library function realized in BrainScript, such as `LSTMP()`. See [Full-Function-Reference] for a full list.
 
 Next: [BrainScript Expressions](./BS-Expressions)
