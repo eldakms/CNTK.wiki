@@ -24,7 +24,7 @@
 * [SimpleNetworkBuilder](./Simple-Network-Builder)
 * Network Definition with BrainScript
   * [BrainScriptNetworkBuilder](./BrainScript-Network-Builder)
-  * [BrainScript Basic Concepts](./BS-Basic-Concepts)
+  * [BrainScript Walkthrough](./BS-Basic-Concepts)
   * [Expressions](./BS-Expressions)
   * [Defining Functions](./BS-Functions)
   * [Model Editing](./BS-Model-Editing)
