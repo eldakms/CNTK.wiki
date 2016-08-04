@@ -19,10 +19,11 @@
 * [[Presentations]]
 
 **CNTK Configuration Reference**
-* [[Config File Overview]]
-* [[Train, Test, Eval]]
-* [[Top-level Configurations]]
-* [[Multiple GPUs and Machines]]
+* Config File
+  * [[Config File Overview]]
+  * [[Train, Test, Eval]]
+  * [[Top-level Configurations]]
+  * [[Multiple GPUs and Machines]]
 * [[Simple Network Builder]]
 * Network Definition with BrainScript
   * [[BrainScript Network Builder]]
