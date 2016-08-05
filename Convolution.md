@@ -1,14 +1,14 @@
 
-    Convolution(w, input,
-                {kernel dimensions}, 
-                mapCount = {map dimensions}, 
-                stride = {stride dimensions}, 
-                sharing = {sharing flags},
-                autoPadding = {padding flags (boolean)},
-                lowerPad = {lower padding (int)},
-                upperPad = {upper padding (int)},
-                transpose=false,
-                maxTempMemSizeInSamples = 0)
+    Convolution (w, input,
+                 {kernel dimensions}, 
+                 mapCount = {map dimensions}, 
+                 stride = {stride dimensions}, 
+                 sharing = {sharing flags},
+                 autoPadding = {padding flags (boolean)},
+                 lowerPad = {lower padding (int)},
+                 upperPad = {upper padding (int)},
+                 transpose=false,
+                 maxTempMemSizeInSamples = 0)
 
 `Convolution()` computes the convolution of a weight matrix with an image or tensor. This operation is used in image-processing applications and language processing. It supports any dimensions, stride, sharing or padding.
 
@@ -43,17 +43,17 @@ Note: If you are using the deprecated `NDLNetworkBuilder`, there should be no tr
 
 The now deprecated NDL language provided a simplified 2D variant of `Convolution()`:
 
-    Convolution(w, image, 
-                kernelWidth, kernelHeight, mapCount, 
-                horizontalStride, verticalStride,
-                zeroPadding=false, maxTempMemSizeInSamples=0, imageLayout="cudnn" /* or "HWC"*/ )
+    Convolution (w, image, 
+                 kernelWidth, kernelHeight, mapCount, 
+                 horizontalStride, verticalStride,
+                 zeroPadding=false, maxTempMemSizeInSamples=0, imageLayout="cudnn" /* or "HWC"*/ )
 
 where:
 * `w` - convolution weight matrix, it has the dimensions of `[mapCount, kernelWidth * kernelHeight * inputChannels]`.
 * `image` - the input image.
-* `mapCount` - depth of output feature map (number of output channels)
 * `kernelWidth` - width of the kernel
 * `kernelHeight` - height of the kernel
+* `mapCount` - depth of output feature map (number of output channels)
 * `horizontalStride` - stride in horizontal direction
 * `verticalStride` - stride in vertical direction
 * `zeroPadding` - [named optional] specifies whether the sides of the image should be padded with zeros. Default is false.
