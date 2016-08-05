@@ -95,6 +95,8 @@ The `A * B` operation denotes the matrix product. It can also be applied to spar
 
 The matrix product and its tensor extension are described in detail [here](./Times-and-TransposeTimes).
 
+Python users be advised that `numpy` uses the `*` operator for the *element-wise* product, not the matrix product. CNTK's `*` operator corresponds to `numpy`'s `dot()`, while CNTK's equivalent to Python's `*` operator for `numpy` arrays is `.*`.
+
 #### The Conditional Operator `if`
 Conditionals in BrainScript are expressions, like the C++ `?` operator. The BrainScript syntax is `if COND then TVAL else EVAL`, where `COND` must be an immediate Boolean expression, and the result of the expression is `TVAL` if `COND` is true, and `EVAL` otherwise. The `if` expression is useful for implementing multiple similar flag-parameterized configurations in the same BrainScript, and also for recursion.
 
