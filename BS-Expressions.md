@@ -95,6 +95,8 @@ The `A * B` operation denotes the matrix product. It can also be applied to spar
 
 The matrix product and its tensor extension are described in detail [here](./Times-and-TransposeTimes).
 
+Note: To multiply with a scalar, use the element-wise product `.*`.
+
 Python users be advised that `numpy` uses the `*` operator for the *element-wise* product, not the matrix product. CNTK's `*` operator corresponds to `numpy`'s `dot()`, while CNTK's equivalent to Python's `*` operator for `numpy` arrays is `.*`.
 
 #### The Conditional Operator `if`
