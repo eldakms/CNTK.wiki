@@ -17,9 +17,10 @@ Note: If `A` is a time sequence, the operation is not efficient, as it will laun
 #### Sparse support
 `Times()` and `TransposeTimes()` support sparse matrix. The result is a dense matrix unless both are sparse. The two most important use cases are:
 
-* `B` being a one-hot representation of an input word. Then, `A * B` denotes a word embedding, where the columns of `A` are the embedding vectors of the words. The following is a function that embeds a word vector:
+* `B` being a one-hot representation of an input word (or, more commonly, an entire sequence of one-hot vectors). Then, `A * B` denotes a word embedding, where the columns of `A` are the embedding vectors of the words. The following is the recommended way of realizing embeddings in CNTK:
 
-      Embedding (x, dim) = Parameter (dim, 0) * x
+      Embedding (x, dim) = Parameter (dim, 0/*inferred*/) * x
+      e = Embedding (input, 300)
 
 * `A` being a one-hot representation of an label word. The popular `ce` criterion and the error counter can be written using `TransposeTimes()` as follows, respectively, where `z` is the input to the top-level Softmax() classifier, and `L` the label sequence which may be sparse:
 
