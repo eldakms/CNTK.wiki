@@ -7,6 +7,8 @@ The `Times()` function implements the matrix product, with extensions for tensor
 
 If `A` and `B` are matrices (rank-2 tensor) or column vectors (rank-1 tensor), `A * B` will compute the common matrix product, just as one would expect.
 
+To compute the matrix product `A^T * B` (with `^T` denoting transposition), you could use `Transpose (A) * B`, but the special function `TransposeTimes (A, B)` is more efficient (but there is no corresponding efficient version of `A * Transpose (B)`).
+
 #### Time sequences
 Both `A` and `B` can be either single matrices or time sequences. A common case for recurrent networks is that `A` is a weight matrix, while `B` is a sequence of inputs.
 
@@ -30,8 +32,6 @@ The matrix product can *not* be used to multiply a matrix with a scalar. You wil
     z = Constant (alpha) .* x + Constant (1-alpha) .* y
 
 #### Extended interpretation of matrix product for tensors of rank > 2
-To compute the matrix product `A^T * B` (with `^T` denoting transposition), you could use `Transpose (A) * B`, but the special function `TransposeTimes (A, B)` is more efficient (but there is no corresponding efficient version of `A * Transpose (B)`).
-
 If `A` and/or `B` are tensors of higher rank, the `*` operation denotes a generalized matrix product where all but the first dimension of `A` must match with the leading dimensions of `B`, and are interpreted by flattening. For example a product of a `[I x J x K]` and a `[J x K x L]` tensor (which we will abbreviate henceforth as  `[I x J x K] * [J x K x L]`) gets reinterpreted by reshaping the two tensors as matrices as `[I x (J * K)] * [(J * K) x L]`, for which the matrix product is defined and yields a result of dimension `[I x L]`. This makes sense if one considers the rows of a weight matrix to be patterns that activation vectors are matched against. The above generalization allows these patterns themselves to be multi-dimensional, such as images or running windows of speech features.
 
 It is also possible to have more than one non-matched dimension in `B`. For example `[I x J] * [J x K x L]` is interpreted as this matrix product: `[I x J] * [J x (K * L)]` which thereby yields a result of dimensions `[I x K x L]`. For example, this allows to apply a matrix to all vectors inside a rolling window of `L` speech features of dimension `J`.
