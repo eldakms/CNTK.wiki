@@ -18,7 +18,7 @@ You may use CNTK via Microsoft Azure Virtual Machine offering (Windows and Linux
 
 #### Installation of the CNTK codebase
 
-If you want to take a look at the CNTK codebase, compile CNTK yourself, make changes to the CNTK codebase and contribute these changes back to the community, these are the pages for you:
+If you want to take a look at the CNTK source code, compile CNTK yourself, make changes to the CNTK codebase, and contribute these changes back to the community, these are the pages for you:
 
 * [Setting up CNTK on Windows](./Setup-CNTK-on-Windows)
 * [Setting up CNTK on Linux](./Setup-CNTK-on-Linux)
