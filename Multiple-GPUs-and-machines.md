@@ -4,7 +4,7 @@ CNTK currently supports three parallel SGD algorithms:
 
 1.  [DataParallelSGD](#21-data-parallel-training-with-1-bit-sgd)
 2.  [BlockMomentumSGD](#22-block-momentum-sgd)
-3.  [ModelAveragingSGD](#23-modelaveragingsgd) 
+3.  [ModelAveragingSGD](#23-model-averaging-sgd) 
 
 ##### Notes on SGD Algorithm implementations location and licensing.
 
