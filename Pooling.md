@@ -1,38 +1,15 @@
-Pooling() computes a new matrix by selecting the maximum (max pooling) or average value in the pooling input. There is a simplified syntax for 2D pooling and more advanced for N-dimensional pooling. 2D pooling syntax is:
+    Pooling(input,
+            poolKind,
+            {kernel dimensions}, 
+            stride = {stride dimensions}, 
+            autoPadding = {padding flags (boolean)},
+            lowerPad = {lower padding (int)},
+            upperPad = {upper padding (int)},
+            imageLayout = "cudnn")
 
-    MaxPooling(m, windowWidth, windowHeight, stepW, stepH, imageLayout="cudnn" /* or "HWC"*/ )
-    AveragePooling(m, windowWidth, windowHeight, stepW, stepH, imageLayout="cudnn" /* or "HWC"*/ )
+The pooling operations compute a new matrix by selecting the maximum (`MaxPooling()`) or average value (`AveragePooling()`) in the pooling input.
 
-where:
-* `m` - the input matrix.
-* `windowWidth` - width of the pooling window
-* `windowHeight` - height of the pooling window
-* `stepW` - step (or stride) used in the width direction
-* `stepH` - step (or stride) used in the height direction
-* `imageLayout` - [named optional] the storage format of each image. By default it’s `HWC`, which means each image is stored as `[channel, width, height]` in column major notation. For better performance, it is recommended to use cuDNN in which case you should set it to `cudnn`, which means each image is stored as [width, height, channel] in column major notation. Note that `cudnn` format works both on GPU and CPU.
-
-**Example (ConvReLULayer NDL macro):**
-
-    # pool2
-    pool2W = 2
-    pool2H = 2
-    pool2hStride = 2
-    pool2vStride = 2
-    pool2 = MaxPooling(conv2, pool2W, pool2H, pool2hStride, pool2vStride, imageLayout="$imageLayout$")
-
-Note: If you are using the deprecated `NDLNetworkBuilder`, the optional `imageLayout` parameter defaults to `"HWC"` instead.
-
-### N-dimensional Pooling
 N-dimensional pooling allows to create max or average pooling of any dimensions, stride or padding. The syntax is:
-
-Pooling(input,
-        poolKind,
-        {kernel dimensions}, 
-        stride = {stride dimensions}, 
-        autoPadding = {padding flags (boolean)},
-        lowerPad = {lower padding (int)},
-        upperPad = {upper padding (int)},
-        imageLayout = "cudnn")
 
 where:
 * `input` - pooling input
@@ -51,3 +28,28 @@ Since pooling window can have arbitrary dimensions, this allows to build various
         Pooling (inp, "max", (kW:kH:kC), stride=(hStride:vStride:kC),
                  autoPadding=(true:true:false),
                  lowerPad=0, upperPad=0, imageLayout="$imageLayout$")
+
+#### Simplified syntax for 2D pooling
+There is a simplified syntax for 2D pooling:
+
+    MaxPooling(m, windowWidth, windowHeight, stepW, stepH, imageLayout="cudnn" /* or "HWC"*/ )
+    AveragePooling(m, windowWidth, windowHeight, stepW, stepH, imageLayout="cudnn" /* or "HWC"*/ )
+
+with the following parameters:
+* `m` - the input matrix.
+* `windowWidth` - width of the pooling window
+* `windowHeight` - height of the pooling window
+* `stepW` - step (or stride) used in the width direction
+* `stepH` - step (or stride) used in the height direction
+* `imageLayout` - [named optional] the storage format of each image. By default it’s `HWC`, which means each image is stored as `[channel, width, height]` in column major notation. For better performance, it is recommended to use cuDNN in which case you should set it to `cudnn`, which means each image is stored as [width, height, channel] in column major notation. Note that `cudnn` format works both on GPU and CPU.
+
+**Example (ConvReLULayer NDL macro):**
+
+    # pool2
+    pool2W = 2
+    pool2H = 2
+    pool2hStride = 2
+    pool2vStride = 2
+    pool2 = MaxPooling(conv2, pool2W, pool2H, pool2hStride, pool2vStride, imageLayout="$imageLayout$")
+
+Note: If you are using the deprecated `NDLNetworkBuilder`, the optional `imageLayout` parameter defaults to `"HWC"` instead.
