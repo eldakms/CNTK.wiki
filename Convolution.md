@@ -1,19 +1,18 @@
-`Convolution()` computes the convolution of a weight matrix with an image or tensor. This operation is used in image-processing applications and language processing.
 
-`Convolution()` supports any dimensions, stride, sharing or padding. The syntax is:
-```
-Convolution(w, input,
-            {kernel dimensions}, 
-            mapCount = {map dimensions}, 
-            stride = {stride dimensions}, 
-            sharing = {sharing flags},
-            autoPadding = {padding flags (boolean)},
-            lowerPad = {lower padding (int)},
-            upperPad = {upper padding (int)},
-            transpose=false,
-            maxTempMemSizeInSamples = 0)
-```
-Where:
+    Convolution(w, input,
+                {kernel dimensions}, 
+                mapCount = {map dimensions}, 
+                stride = {stride dimensions}, 
+                sharing = {sharing flags},
+                autoPadding = {padding flags (boolean)},
+                lowerPad = {lower padding (int)},
+                upperPad = {upper padding (int)},
+                transpose=false,
+                maxTempMemSizeInSamples = 0)
+
+`Convolution()` computes the convolution of a weight matrix with an image or tensor. This operation is used in image-processing applications and language processing. It supports any dimensions, stride, sharing or padding.
+
+`Convolution()` has the following parameters:
 * `w` - convolution weight matrix, it has the dimensions of `[mapCount, kernelDimensionsProduct]`, where `kernelDimensionsProduct` must be the product of the kernel dimensions (e.g. `75` for kernel dimensions `(5:5:3)`).
 * `input` - convolution input
 * `kernel dimensions` - dimensions of the kernel
