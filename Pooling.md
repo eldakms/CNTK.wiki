@@ -1,18 +1,19 @@
-    Pooling(input,
-            poolKind,
-            {kernel dimensions}, 
-            stride = {stride dimensions}, 
-            autoPadding = {padding flags (boolean)},
-            lowerPad = {lower padding (int)},
-            upperPad = {upper padding (int)},
-            imageLayout = "cudnn")
+    Pooling (input,
+             poolKind,
+             {kernel dimensions}, 
+             stride = {stride dimensions}, 
+             autoPadding = {padding flags (boolean)},
+             lowerPad = {lower padding (int)},
+             upperPad = {upper padding (int)},
+             imageLayout = "cudnn")
 
-The pooling operations compute a new matrix by selecting the maximum (`MaxPooling()`) or average value (`AveragePooling()`) in the pooling input.
+The pooling operations compute a new matrix by selecting the maximum (max pooling) or average value in the pooling input.
 
 N-dimensional pooling allows to create max or average pooling of any dimensions, stride or padding. The syntax is:
 
 where:
 * `input` - pooling input
+* `poolKind` - "max" or "average"
 * `{kernel dimensions}` - dimensions of the pooling window
 * `stride` - [named, optional, default is 1] stride dimensions
 * `autoPadding` - [named, optional, default is true] automatic padding flags for each input dimension
@@ -50,6 +51,6 @@ with the following parameters:
     pool2H = 2
     pool2hStride = 2
     pool2vStride = 2
-    pool2 = MaxPooling(conv2, pool2W, pool2H, pool2hStride, pool2vStride, imageLayout="$imageLayout$")
+    pool2 = MaxPooling (conv2, pool2W, pool2H, pool2hStride, pool2vStride, imageLayout="$imageLayout$")
 
 Note: If you are using the deprecated `NDLNetworkBuilder`, the optional `imageLayout` parameter defaults to `"HWC"` instead.
