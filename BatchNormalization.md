@@ -1,6 +1,12 @@
+
+    BatchNormalization(input, scale, bias, runMean, runInvStdDev, spatial,
+                       normalizationTimeConstant = 0, blendTimeConstant = 0,
+                       epsilon = 0.00001,
+                       useCntkEngine = true, tag='')
+
 Note: CNTK's implementation of batch normalization relies on cuDNN and is only fully implemented for GPU. Only inference can be done on the CPU.
 
-`BatchNormalization` implements a technique described in paper 
+`BatchNormalization` implements the technique described in paper 
 [Batch Normalization: Accelerating Deep Network Training by Reducing Internal Covariate Shift (Sergey Ioffe, Christian Szegedy)](http://arxiv.org/abs/1502.03167).
 In short, it normalizes layer outputs for every minibatch for each output (feature) independently and applies affine transformation to preserve representation of the layer. That is, for layer `input`:
 ```
@@ -19,14 +25,7 @@ The long-term estimates are a low-pass-filtered version of the minibatch statist
 The weight of the prior is controlled by the `blendTimeConstant` parameter.
 However, this has not been found useful so far in our experiments.)
 
-`BatchNormalization` has the following syntax:
-```
-BatchNormalization(input, scale, bias, runMean, runInvStdDev, spatial,
-                   normalizationTimeConstant = 0, blendTimeConstant = 0,
-                   epsilon = 0.00001,
-                   useCntkEngine = true, tag='')
-```
-Where:
+`BatchNormalization()` has the following parameters:
 * `input` is the input of the batch normalization node
 * `scale` is a [[Parameter]] that stores scale vector (`gamma` term in the equation above).
 * `bias` is a [[Parameter]] that stores bias vector (`beta` term). `scale` and `bias` must have the same dimensions which must be equal to the `input` dimensions in case of `spatial = false` or number of output convolution feature maps in case of `spatial = true`.
