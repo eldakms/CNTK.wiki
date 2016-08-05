@@ -7,7 +7,7 @@
                  autoPadding = {padding flags (boolean)},
                  lowerPad = {lower padding (int)},
                  upperPad = {upper padding (int)},
-                 transpose=false,
+                 transpose = false,
                  maxTempMemSizeInSamples = 0)
 
 `Convolution()` computes the convolution of a weight matrix with an image or tensor. This operation is used in image-processing applications and language processing. It supports any dimensions, stride, sharing or padding.
