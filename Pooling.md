@@ -4,8 +4,7 @@
              stride = {stride dimensions}, 
              autoPadding = {padding flags (boolean)},
              lowerPad = {lower padding (int)},
-             upperPad = {upper padding (int)},
-             imageLayout = "cudnn")
+             upperPad = {upper padding (int)})
 
 The pooling operations compute a new matrix by selecting the maximum (max pooling) or average value in the pooling input.
 
@@ -14,16 +13,15 @@ N-dimensional pooling allows to create max or average pooling of any dimensions,
 where:
 * `input` - pooling input
 * `poolKind` - "max" or "average"
-* `{kernel dimensions}` - dimensions of the pooling window
+* `{kernel dimensions}` - dimensions of the pooling window, as a BrainScript vector, e.g. `(13:42)`
 * `stride` - [named, optional, default is 1] stride dimensions
 * `autoPadding` - [named, optional, default is true] automatic padding flags for each input dimension
 * `lowerPad` - [named, optional, default is 0] precise lower padding for each input dimension
 * `upperPad` - [named, optional, default is 0] precise upper padding for each input dimension
-* `imageLayout` - [named optional] the storage format of each image. The only supported value is `cudnn`, which means each image is stored as `[width, height, channel]` in column major notation.
 
 All dimensions arrays are colon-separated. Note: If you use the deprecated `NDLNetworkBuilder`, these must be comma-separated and enclosed in `{ }` instead.
 
-Since pooling window can have arbitrary dimensions, this allows to build various pooling configurations, for example, a "Maxout" layer (see [Goodfellow et al](http://arxiv.org/abs/1312.6082) for details):
+Since the pooling window can have arbitrary dimensions, this allows to build various pooling configurations, for example, a "Maxout" layer (see [Goodfellow et al](http://arxiv.org/abs/1312.6082) for details):
 
     MaxOutPool (inp, kW, kH, kC, hStride, vStride) =
         Pooling (inp, "max", (kW:kH:kC), stride=(hStride:vStride:kC),
