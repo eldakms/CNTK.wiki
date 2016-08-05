@@ -1,4 +1,4 @@
-Synopsis:
+
     A * B
     Times (A, B, outputRank=1)
     TransposeTimes (A, B, outputRank=1)
