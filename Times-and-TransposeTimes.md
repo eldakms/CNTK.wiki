@@ -24,6 +24,11 @@ Note: If `A` is a time sequence, the operation is not efficient, as it will laun
       CrossEntropyWithSoftmax (L, z) = ReduceLogSum (z) - TransposeTimes (L,          z)
       ErrorPrediction         (L, z) = BS.Constants.One - TransposeTimes (L, Hardmax (z))
 
+#### Multiplying with a scalar
+The matrix product can *not* be used to multiply a matrix with a scalar. You will get an error regarding mismatching dimensions. To multiply with a scalar, use the element-wise product `.*` instead. For example, the weighted average of two matrices could be written like this:
+
+    z = Constant (alpha) .* x + Constant (1-alpha) .* y
+
 #### Extended interpretation of matrix product for tensors of rank > 2
 To compute the matrix product `A^T * B` (with `^T` denoting transposition), you could use `Transpose (A) * B`, but the special function `TransposeTimes (A, B)` is more efficient (but there is no corresponding efficient version of `A * Transpose (B)`).
 
