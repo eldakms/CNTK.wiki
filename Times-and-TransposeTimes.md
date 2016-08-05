@@ -3,10 +3,28 @@
     Times (A, B, outputRank=1)
     TransposeTimes (A, B, outputRank=1)
 
-The `A * B` operation has rich semantics for matrices and tensors.
+The `Times()` function implements the matrix product, with extensions for tensors. The `*` operator is a short-hand for it. `TransposeTimes()` transposes the first argument.
 
-If `A` and `B` are rank-2 or rank-1 tensors, `A * B` will compute the common matrix product.
+If `A` and `B` are matrices (rank-2 tensor) or column vectors (rank-1 tensor), `A * B` will compute the common matrix product, just as one would expect.
 
+#### Time sequences
+Both `A` and `B` can be either single matrices or time sequences. A common case for recurrent networks is that `A` is a weight matrix, while `B` is a sequence of inputs.
+
+Note, however, that if `A` is a time sequence, the operation is not efficient, as it will launch a separate GEMM invocation for every time step.
+
+#### Sparse support
+`Times()` and `TransposeTimes()` support sparse matrix. The result is a dense matrix unless both are sparse. The two most important use cases are:
+
+* `B` being a one-hot representation of an input word. Then, `A * B` denotes a word embedding, where the columns of `A` are the embedding vectors of the words. The following is a function that embeds a word vector:
+
+      Embedding (x, dim) = Parameter (dim, 0) * x
+
+* `A` being a one-hot representation of an label word. The popular `ce` criterion and the error counter can be written using `TransposeTimes()` as follows, respectively, where `z` is the input to the top-level Softmax() classifier, and `L` the label sequence which may be sparse:
+
+      CrossEntropyWithSoftmax (L, z) = ReduceLogSum (z) - TransposeTimes (L,          z)
+      ErrorPrediction         (L, z) = BS.Constants.One - TransposeTimes (L, Hardmax (z))
+
+#### Extended interpretation of matrix product for tensors of rank > 2
 To compute the matrix product `A^T * B` (with `^T` denoting transposition), you could use `Transpose (A) * B`, but the special function `TransposeTimes (A, B)` is more efficient (but there is no corresponding efficient version of `A * Transpose (B)`).
 
 If `A` and/or `B` are tensors of higher rank, the `*` operation denotes a generalized matrix product where all but the first dimension of `A` must match with the leading dimensions of `B`, and are interpreted by flattening. For example a product of a `[I x J x K]` and a `[J x K x L]` tensor (which we will abbreviate henceforth as  `[I x J x K] * [J x K x L]`) gets reinterpreted by reshaping the two tensors as matrices as `[I x (J * K)] * [(J * K) x L]`, for which the matrix product is defined and yields a result of dimension `[I x L]`. This makes sense if one considers the rows of a weight matrix to be patterns that activation vectors are matched against. The above generalization allows these patterns themselves to be multi-dimensional, such as images or running windows of speech features.
