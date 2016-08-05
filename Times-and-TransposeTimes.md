@@ -19,13 +19,17 @@ Note: If `A` is a time sequence, the operation is not efficient, as it will laun
 
 * `B` being a one-hot representation of an input word (or, more commonly, an entire sequence of one-hot vectors). Then, `A * B` denotes a word embedding, where the columns of `A` are the embedding vectors of the words. The following is the recommended way of realizing embeddings in CNTK:
 
+      ```
       Embedding (x, dim) = Parameter (dim, 0/*inferred*/) * x
       e = Embedding (input, 300)
+      ```
 
 * `A` being a one-hot representation of an label word. The popular `ce` criterion and the error counter can be written using `TransposeTimes()` as follows, respectively, where `z` is the input to the top-level Softmax() classifier, and `L` the label sequence which may be sparse:
 
+      ```
       CrossEntropyWithSoftmax (L, z) = ReduceLogSum (z) - TransposeTimes (L,          z)
       ErrorPrediction         (L, z) = BS.Constants.One - TransposeTimes (L, Hardmax (z))
+      ```
 
 #### Multiplying with a scalar
 The matrix product can *not* be used to multiply a matrix with a scalar. You will get an error regarding mismatching dimensions. To multiply with a scalar, use the element-wise product `.*` instead. For example, the weighted average of two matrices could be written like this:
