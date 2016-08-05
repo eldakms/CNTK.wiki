@@ -91,17 +91,9 @@ For example, a row vector of dimension `[1 x N]` can directly be added to a matr
 Note to Python users: Unlike numpy, broadcasting dimensions are left-aligned.
 
 #### The Matrix-Product Operator `*`
-The `A * B` operation has rich semantics for matrices and tensors.
+The `A * B` operation denotes the matrix product. It can also be applied to sparse matrices, which improves efficiency for handling text inputs or labels that are represented as one-hot vectors. The CNTK matrix product can also be used with tensors of rank > 2. It is, for example, possible to multiply every column in a rank-3 tensor individually with a matrix.
 
-If `A` and `B` are rank-2 or rank-1 tensors, `A * B` will compute the common matrix product.
-
-To compute the matrix product `A^T * B` (with `^T` denoting transposition), you could use `Transpose (A) * B`, but the special function `TransposeTimes (A, B)` is more efficient (but there is no corresponding efficient version of `A * Transpose (B)`).
-
-If `A` and/or `B` are tensors of higher rank, the `*` operation denotes a generalized matrix product where all but the first dimension of `A` must match with the leading dimensions of `B`, and are interpreted by flattening. For example a product of a `[I x J x K]` and a `[J x K x L]` tensor (which we will abbreviate henceforth as  `[I x J x K] * [J x K x L]`) gets reinterpreted by reshaping the two tensors as matrices as `[I x (J * K)] * [(J * K) x L]`, for which the matrix product is defined and yields a result of dimension `[I x L]`. This makes sense if one considers the rows of a weight matrix to be patterns that activation vectors are matched against. The above generalization allows these patterns themselves to be multi-dimensional, such as images or running windows of speech features.
-
-It is also possible to have more than one non-matched dimension in `B`. For example `[I x J] * [J x K x L]` is interpreted as this matrix product: `[I x J] * [J x (K * L)]` which thereby yields a result of dimensions `[I x K x L]`. For example, this allows to apply a matrix to all vectors inside a rolling window of `L` speech features of dimension `J`.
-
-If the *result* of the product should have multiple dimensions (such as arranging a layer's activations as a 2D field), then instead of using the `*` operator, one must say `Times (A, B, outputRank=m)` where `m` is the number of dimensions in which the 'patterns' are arranged, and which are kept in the output. For example, `Times (tensor of dim [I x J x K], tensor of dim [K x L], outputRank=2)` will be interpreted as the matrix product `[(I * J) x K] * [K x L]` and yield a result of dimensions `[I x J x L]`.
+The matrix product and its tensor extension are described in detail [here](./Times-and-TransposeTimes).
 
 #### The Conditional Operator `if`
 Conditionals in BrainScript are expressions, like the C++ `?` operator. The BrainScript syntax is `if COND then TVAL else EVAL`, where `COND` must be an immediate Boolean expression, and the result of the expression is `TVAL` if `COND` is true, and `EVAL` otherwise. The `if` expression is useful for implementing multiple similar flag-parameterized configurations in the same BrainScript, and also for recursion.
