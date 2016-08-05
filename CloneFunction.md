@@ -1,3 +1,6 @@
+
+    CloneFunction (inputNodes, outputNodes, parameters="learnable" /*|"constant"|"shared"*/)
+
 `CloneFunction()` is a function for use in [editing](./BS-Model-Editing) and creating models. It copies a part of a model's network into a BrainScript function, so that this part of the network can be reused. The result is a BrainScript function that can be used as if this section of the network had been defined inside a regular BrainScript function.
 
 The originating network can be a separate network. This allows to import (part of) an external network that was trained on different data. `CloneFunction()` allows to freeze the model parameters of the clone. This allows an external network to be used as a fixed feature extractor, or to act as a regularizer in an adaptation setting.
@@ -6,11 +9,7 @@ The originating network can also be a section of the one being defined currently
 
 The section to be copied is defined by its input and output nodes. Imagine a network plot in which a line is drawn around the subsection to be cloned. This section denoted by the line would then be specified by passing all connections that cross the line to enter the marked area as the `inputNodes` parameter, and all that go out as `outputNodes`. `CloneFunction()` will extract this section into a BrainScript function with a number of parameters equal to the number of `inputNodes`, and the output being either a single node or a dictionary of nodes.
 
-`CloneFunction()` has the following syntax:
-
-    CloneFunction (inputNodes, outputNodes, parameters="learnable" /*|"constant"|"shared"*/)
-
-Where:
+`CloneFunction()` has the following parameters:
 * `inputNodes` is an array of 1 or more inputs. It lists the nodes of the originating network that are the inputs of the function to be extracted. When calling the resulting BrainScript function, the cloned function's parameters get substituted for these nodes.
 * `outputNodes` is either a single output node or a record of multiple output nodes. These denote which nodes in the originating network are the output of the cloned function. The resulting BrainScript function will return these.
 * `parameters` determines how learnable parameters inside the cloned section should be treated. The following values are understood:
