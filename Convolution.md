@@ -15,9 +15,9 @@
 `Convolution()` has the following parameters:
 * `w` - convolution weight matrix, it has the dimensions of `[mapCount, kernelDimensionsProduct]`, where `kernelDimensionsProduct` must be the product of the kernel dimensions (e.g. `75` for kernel dimensions `(5:5:3)`).
 * `input` - convolution input
-* `kernel dimensions` - dimensions of the kernel
-* `mapCount` - [named, optional, default is 0] depth of feature map. 0 means use the row dimension of `w`
-* `stride` - [named, optional, default is 1] stride dimensions. A stride > 1 means that only pixel positions that are multiples of the stride value are computed. For example, a stride of 2 will lead to a halving of the dimensions.
+* `kernel dimensions` - dimensions of the kernel *including* the input depth, given as a BrainScript vector (e.g. `(5:5:3)` for a `[5 x 5]` filter on a 3-channel input)
+* `mapCount` - [named, optional, default is 0] depth of resulting feature map. 0 means use the row dimension of `w`
+* `stride` - [named, optional, default is 1] stride dimensions. A stride > 1 means that only pixel positions that are multiples of the stride value are computed. For example, a stride of 2 will lead to a halving of the dimensions. The last value must be equal to the input depth.
 * `sharing` - [named, optional, default is true] sharing flags for each input dimension
 * `autoPadding` - [named, optional, default is true] automatic padding flags for each input dimension. Padding means that the convolution kernel is applied to all pixel positions, where all pixels outside the area are assumed zero ("padded with zeroes"). Without padding, the kernels are only shifted over positions where all inputs to the kernel still fall inside the area. In this case, the output dimension will be less than the input dimension.
 * `lowerPad` - [named, optional, default is 0] precise lower padding for each input dimension.
