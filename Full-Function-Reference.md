@@ -46,9 +46,9 @@ The primitive operations are declared in the global namespace. Additional operat
  - `BS.RNNs.RecurrentBirectionalLSTMPStack (layerShapes, cellDims=layerShapes, input, inputShape=input.dim, previousHook=PreviousHC, nextHook=NextHC, enableSelfStabilization=false)`  
 
 #### Matrix product and convolution
- - `Times(A, B, outputRank=1, tag='')`  
+ - [`Times(A, B, outputRank=1, tag='')`](./Times-and-TransposeTimes)  
    Note: `A * B` is short for `Times (A, B, outputRank=1)`  
- - `TransposeTimes(A, B, outputRank=1, tag='')`  
+ - [`TransposeTimes(A, B, outputRank=1, tag='')`](./Times-and-TransposeTimes)  
 
  - [`Convolution (weights, x, kernelShape, mapCount=(0), stride=(1), sharing=(true), autoPadding=(true), lowerPadding=(0), upperPadding=(0), imageLayout='CHW', maxTempMemSizeInSamples=0, tag='')`](./Convolution)  
  - [`Pooling (x, poolKind/*'max'|'average'*/, kernelShape, stride=(1), autoPadding=(true), lowerPadding=(0), upperPadding=(0), imageLayout='CHW', tag='')`](./Pooling)  
