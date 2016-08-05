@@ -10,7 +10,7 @@ If `A` and `B` are matrices (rank-2 tensor) or column vectors (rank-1 tensor), `
 #### Time sequences
 Both `A` and `B` can be either single matrices or time sequences. A common case for recurrent networks is that `A` is a weight matrix, while `B` is a sequence of inputs.
 
-Note, however, that if `A` is a time sequence, the operation is not efficient, as it will launch a separate GEMM invocation for every time step.
+Note: If `A` is a time sequence, the operation is not efficient, as it will launch a separate GEMM invocation for every time step. The exception is `TransposeTimes()` where both inputs are column vectors, for which a special optimization exists.
 
 #### Sparse support
 `Times()` and `TransposeTimes()` support sparse matrix. The result is a dense matrix unless both are sparse. The two most important use cases are:
