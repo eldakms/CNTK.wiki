@@ -1,2 +1,2 @@
-* [Tutorial](./Tutorial/Tutorial)
-* [Tutorial II](./Tutorial2/Tutorial2)
+* [Tutorial](./Tutorial/Tutorial): Simple Logistic Regression and Multi-class Classification
+* [Tutorial II](./Tutorial2/Tutorial2): Convolutional Networks with Batch Normalization for MNIST
