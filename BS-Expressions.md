@@ -91,7 +91,7 @@ For example, a row vector of dimension `[1 x N]` can directly be added to a matr
 Note to Python users: Unlike numpy, broadcasting dimensions are left-aligned.
 
 #### The Matrix-Product Operator `*`
-The `A * B` operation denotes the matrix product. It can also be applied to sparse matrices, which improves efficiency for handling text inputs or labels that are represented as one-hot vectors. The CNTK matrix product can also be used with tensors of rank > 2. It is, for example, possible to multiply every column in a rank-3 tensor individually with a matrix.
+The `A * B` operation denotes the matrix product. It can also be applied to sparse matrices, which improves efficiency for handling text inputs or labels that are represented as one-hot vectors. In CNTK, the matrix product has an extended interpretation that allows it to be used with tensors of rank > 2. It is, for example, possible to multiply every column in a rank-3 tensor individually with a matrix.
 
 The matrix product and its tensor extension are described in detail [here](./Times-and-TransposeTimes).
 
