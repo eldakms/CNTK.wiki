@@ -2,7 +2,7 @@
 * [What's new](./News)
 * [Binary Download](./CNTK-Binary-Download-and-Configuration)
 * [FAQ](./CNTK-FAQ)
-* [[How do I...]]
+* [How do I...](https://github.com/Microsoft/CNTK/wiki/How-do-I)
 * [Common Pitfalls](./CNTK-Pitfalls)
 
 **Getting Started**
