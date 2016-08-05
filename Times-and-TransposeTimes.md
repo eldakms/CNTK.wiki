@@ -7,7 +7,7 @@ The `Times()` function implements the matrix product, with extensions for tensor
 
 If `A` and `B` are matrices (rank-2 tensor) or column vectors (rank-1 tensor), `A * B` will compute the common matrix product, just as one would expect.
 
-To compute the matrix product `A^T * B` (with `^T` denoting transposition), you could use `Transpose (A) * B`, but the special function `TransposeTimes (A, B)` is more efficient (but there is no corresponding efficient version of `A * Transpose (B)`).
+`TransposeTimes (A, B)` computes the matrix product `A^T * B`, where `^T` denotes transposition. `TransposeTimes (A, B)` has the same result as `Transpose (A) * B`, but it is more efficient as it avoids a temporary copy of the transposed version of `A`.
 
 #### Time sequences
 Both `A` and `B` can be either single matrices or time sequences. A common case for recurrent networks is that `A` is a weight matrix, while `B` is a sequence of inputs.
