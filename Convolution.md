@@ -15,11 +15,11 @@
 `Convolution()` has the following parameters:
 * `w` - convolution weight matrix, it has the dimensions of `[mapCount, kernelDimensionsProduct]`, where `kernelDimensionsProduct` must be the product of the kernel dimensions (e.g. `75` for kernel dimensions `(5:5:3)`).
 * `input` - convolution input
-* `kernel dimensions` - dimensions of the kernel *including* the input depth, given as a BrainScript vector (e.g. `(5:5:3)` for a `[5 x 5]` filter on a 3-channel input)
-* `mapCount` - [named, optional, default is 0] depth of resulting feature map. 0 means use the row dimension of `w`
-* `stride` - [named, optional, default is 1] stride dimensions. A stride > 1 means that only pixel positions that are multiples of the stride value are computed. For example, a stride of 2 will lead to a halving of the dimensions. The last value must be equal to the input depth.
+* `kernel dimensions` - dimensions of the kernel *including* the input depth, given as a BrainScript vector, where the last dimension must be equal to the number of input channels. E.g. `(5:5:3)` for a `[5 x 5]` filter on a 3-channel input.
+* `mapCount` - [named, optional, default is 0] number of output channels (=depth of resulting feature map). 0 means use the row dimension of `w`
+* `stride` - [named, optional, default is 1] stride dimensions. A stride > 1 means that only pixel positions that are multiples of the stride value are computed. For example, a stride of 2 will lead to a halving of the dimensions. The last stride that lines up with the number of input channels must be equal to the number of input channels.
 * `sharing` - [named, optional, default is true] sharing flags for each input dimension
-* `autoPadding` - [named, optional, default is true] automatic padding flags for each input dimension. Padding means that the convolution kernel is applied to all pixel positions, where all pixels outside the area are assumed zero ("padded with zeroes"). Without padding, the kernels are only shifted over positions where all inputs to the kernel still fall inside the area. In this case, the output dimension will be less than the input dimension.
+* `autoPadding` - [named, optional, default is true] automatic padding flags for each input dimension. Padding means that the convolution kernel is applied to all pixel positions, where all pixels outside the area are assumed zero ("padded with zeroes"). Without padding, the kernels are only shifted over positions where all inputs to the kernel still fall inside the area. In this case, the output dimension will be less than the input dimension. The last value that lines up with the number of input channels must be `false`.
 * `lowerPad` - [named, optional, default is 0] precise lower padding for each input dimension.
 * `upperPad` - [named, optional, default is 0] precise upper padding for each input dimension.
 * `transpose` - [named, optional, default is false] set to true for deconvolution.
@@ -33,7 +33,7 @@ All values of the form `{...}` must actually be given as a colon-separated seque
     [
         W = Parameter (outMap, inMap * kW * kH, init="gaussian", initValueScale=wScale)
         b = Parameter (outMap, 1, init="fixedValue", value=bValue)
-        c = Convolution (W, inp, (kW:kH:inMap), stride=(hStride:vStride), autoPadding=true)
+        c = Convolution (W, inp, (kW:kH:inMap), stride=(hStride:vStride:inMap), autoPadding=(true:true:false))
         y = RectifiedLinear (c + b)
     ].y
 
@@ -58,5 +58,5 @@ where:
 * `verticalStride` - stride in vertical direction
 * `zeroPadding` - [named optional] specifies whether the sides of the image should be padded with zeros. Default is false.
 * `maxTempMemSizeInSamples` - [named optional] maximum amount of auxiliary memory (in samples) that should be reserved to perform convolution operations. Some convolution engines (e.g. cuDNN and GEMM-based engines) can benefit from using workspace as it may improve performance. However, sometimes this may lead to higher memory utilization. Default is 0 which means the same as the input samples.
-* `imageLayout` - [named optional] the storage format of each image. By default it’s `HWC`, which means each image is stored as `[channel, width, height]` in column major. If you use cuDNN to speed up training, you should
+* `imageLayout` - [named optional] the storage format of each image. This is a legacy option. By default it’s `HWC`, which means each image is stored as `[channel, width, height]` in column major. If you use cuDNN to speed up training, you should
 set it to `cudnn`, which means each image is stored as `[width, height, channel]`. Note that `cudnn` layout will work both on GPU and CPU so it is recommended to use it by default.
