@@ -12,10 +12,14 @@
 
 `Convolution()` computes the convolution of a weight matrix with an image or tensor. This operation is used in image-processing applications and language processing. It supports any dimensions, stride, sharing or padding.
 
+This function operates on input tensors of the form `[M1 x M2 x ... x Mn x inChannels]`. This can be understood as a rank-`n` object, where each entry consists of a `inChannels`-dimensional vector.
+For example, an RGB image would have dimensions `[W x H x 3]`, i.e. a `[W x H]`-sized structure, where each entry (pixel) consists of a 3-tupel.
+`Convolution()` convolves the input with `n+1`-dimensional filters, where the first `n` dimensions are the spatial extent of the filter, and the last one must be equal to `inChannels`. There are `outChannels` filters. I.e. for each output position, a vector of dimension `outChannels` is computed.
+
 `Convolution()` has the following parameters:
-* `w` - convolution weight matrix, it has the dimensions of `[mapCount, kernelDimensionsProduct]`, where `kernelDimensionsProduct` must be the product of the kernel dimensions (e.g. `75` for kernel dimensions `(5:5:3)`).
-* `input` - convolution input
-* `kernel dimensions` - dimensions of the kernel *including* the input depth, given as a BrainScript vector, where the last dimension must be equal to the number of input channels. E.g. `(5:5:3)` for a `[5 x 5]` filter on a 3-channel input.
+* `w` - convolution filter weights, stored as a matrix of dimensions `[outChannels, (M1*M2*...*Mn)]`, where `(M1*M2*...*Mn)` must be the product of the kernel dimensions, e.g. `75` for a `[5 x 5]`-sized filter on 3 input channels.
+* `input` - convolution input. A tensor with dimensions `[M1 x M2 x ... x Mn x inChannels]`.
+* `kernel dimensions` - dimensions of the filters *including* the number of input channels, given as a BrainScript vector. The last dimension must be equal to the number of input channels. E.g. `(5:5:3)` for a `[5 x 5]` filter on a 3-channel input.
 * `mapCount` - [named, optional, default is 0] number of output channels (=depth of resulting feature map). 0 means use the row dimension of `w`
 * `stride` - [named, optional, default is 1] stride dimensions. A stride > 1 means that only pixel positions that are multiples of the stride value are computed. For example, a stride of 2 will lead to a halving of the dimensions. The last stride that lines up with the number of input channels must be equal to the number of input channels.
 * `sharing` - [named, optional, default is true] sharing flags for each input dimension
