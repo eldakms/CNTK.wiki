@@ -13,7 +13,7 @@
 `Convolution()` computes the convolution of a weight matrix with an image or tensor. This operation is used in image-processing applications and language processing. It supports any dimensions, stride, sharing or padding.
 
 This function operates on input tensors of the form `[M1 x M2 x ... x Mn x inChannels]`. This can be understood as a rank-`n` object, where each entry consists of a `inChannels`-dimensional vector.
-For example, an RGB image would have dimensions `[W x H x 3]`, i.e. a `[W x H]`-sized structure, where each entry (pixel) consists of a 3-tupel.
+For example, an RGB image would have dimensions `[W x H x 3]`, i.e. a `[W x H]`-sized structure, where each entry (pixel) consists of a 3-tuple (note, however, that the memory-storage format is the concatenation of 3 planes of size `[W x H]`).
 `Convolution()` convolves the input with `n+1`-dimensional filters, where the first `n` dimensions are the spatial extent of the filter, and the last one must be equal to `inChannels`. There are `outChannels` filters. I.e. for each output position, a vector of dimension `outChannels` is computed.
 
 `Convolution()` has the following parameters:
