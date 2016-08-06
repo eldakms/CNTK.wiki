@@ -13,9 +13,9 @@ N-dimensional pooling allows to create max or average pooling of any dimensions,
 where:
 * `input` - pooling input
 * `poolKind` - "max" or "average"
-* `{kernel dimensions}` - dimensions of the pooling window, as a BrainScript vector, e.g. `(3:3:64)`. The last dimension must be the input depth, and must be the same as the corresponding input dimension.
-* `stride` - [named, optional, default is 1] strides. The last dimension (which lines up with the input depth) should be the same as the input dimension.
-* `autoPadding` - [named, optional, default is true] automatic padding flags for each input dimension. The last dimension (which lines up with the input depth) must be false.
+* `{kernel dimensions}` - dimensions of the pooling window, as a BrainScript vector, e.g. `(4:4)`.
+* `stride` - [named, optional, default is 1] strides.
+* `autoPadding` - [named, optional, default is true] automatic padding flags for each input dimension.
 * `lowerPad` - [named, optional, default is 0] precise lower padding for each input dimension
 * `upperPad` - [named, optional, default is 0] precise upper padding for each input dimension
 
@@ -24,8 +24,7 @@ All dimensions arrays are colon-separated. Note: If you use the deprecated `NDLN
 Since the pooling window can have arbitrary dimensions, this allows to build various pooling configurations, for example, a "Maxout" layer (see [Goodfellow et al](http://arxiv.org/abs/1312.6082) for details):
 
     MaxOutPool (inp, kW, kH, kC, hStride, vStride) =
-        Pooling (inp, "max", (kW:kH:kC), stride=(hStride:vStride:kC),
-                 autoPadding=(true:true:false))
+        Pooling (inp, "max", (kW:kH:kC), stride=(hStride:vStride:kC), true:true:false))
 
 #### Simplified syntax for 2D pooling
 There is a simplified syntax for 2D pooling:
