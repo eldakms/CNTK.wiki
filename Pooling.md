@@ -1,5 +1,5 @@
     Pooling (input,
-             poolKind,
+             poolKind, # "max" or "average"
              {kernel dimensions}, 
              stride = {stride dimensions}, 
              autoPadding = {padding flags (boolean)},
