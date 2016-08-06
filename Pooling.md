@@ -13,9 +13,9 @@ N-dimensional pooling allows to create max or average pooling of any dimensions,
 where:
 * `input` - pooling input
 * `poolKind` - "max" or "average"
-* `{kernel dimensions}` - dimensions of the pooling window, as a BrainScript vector, e.g. `(13:42)`
-* `stride` - [named, optional, default is 1] stride dimensions
-* `autoPadding` - [named, optional, default is true] automatic padding flags for each input dimension
+* `{kernel dimensions}` - dimensions of the pooling window, as a BrainScript vector, e.g. `(3:3:64)`. The last dimension must be the input depth, and must be the same as the corresponding input dimension.
+* `stride` - [named, optional, default is 1] strides. The last dimension (which lines up with the input depth) should be the same as the input dimension.
+* `autoPadding` - [named, optional, default is true] automatic padding flags for each input dimension. The last dimension (which lines up with the input depth) must be false.
 * `lowerPad` - [named, optional, default is 0] precise lower padding for each input dimension
 * `upperPad` - [named, optional, default is 0] precise upper padding for each input dimension
 
@@ -25,8 +25,7 @@ Since the pooling window can have arbitrary dimensions, this allows to build var
 
     MaxOutPool (inp, kW, kH, kC, hStride, vStride) =
         Pooling (inp, "max", (kW:kH:kC), stride=(hStride:vStride:kC),
-                 autoPadding=(true:true:false),
-                 lowerPad=0, upperPad=0, imageLayout="$imageLayout$")
+                 autoPadding=(true:true:false))
 
 #### Simplified syntax for 2D pooling
 There is a simplified syntax for 2D pooling:
@@ -40,7 +39,7 @@ with the following parameters:
 * `windowHeight` - height of the pooling window
 * `stepW` - step (or stride) used in the width direction
 * `stepH` - step (or stride) used in the height direction
-* `imageLayout` - [named optional] the storage format of each image. By default it’s `HWC`, which means each image is stored as `[channel, width, height]` in column major notation. For better performance, it is recommended to use cuDNN in which case you should set it to `cudnn`, which means each image is stored as [width, height, channel] in column major notation. Note that `cudnn` format works both on GPU and CPU.
+* `imageLayout` - [named optional] the storage format of each image. This is a legacy option that you likely won't need. By default it’s `HWC`, which means each image is stored as `[channel, width, height]` in column major notation. For better performance, it is recommended to use cuDNN in which case you should set it to `cudnn`, which means each image is stored as [width, height, channel] in column major notation. Note that `cudnn` format works both on GPU and CPU.
 
 **Example (ConvReLULayer NDL macro):**
 
