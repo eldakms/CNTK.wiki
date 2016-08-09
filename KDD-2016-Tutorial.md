@@ -1,7 +1,7 @@
 # CNTK: Microsoft's Open-Source Deep-Learning Toolkit
 KDD 2016 Hands-On Tutorial by Frank Seide and Amit Agarwal, Microsoft
 
-Train neural networks like Microsoft product groups! This talk will introduce the Computational Network Toolkit, or CNTK, Microsoft’s scalable open-source deep-learning toolkit for Windows and Linux. CNTK is a powerful computation-graph based deep-learning toolkit for training and evaluating deep neural networks. Microsoft product groups use CNTK, for example to create the Cortana speech models and web ranking.
+Train neural networks like Microsoft product groups! This tutorial will introduce the Computational Network Toolkit, or CNTK, Microsoft’s scalable open-source deep-learning toolkit for Windows and Linux. CNTK is a powerful computation-graph based deep-learning toolkit for training and evaluating deep neural networks. Microsoft product groups use CNTK, for example to create the Cortana speech models and web ranking.
 
 ## Target Audience and Expectation
 This tutorial is targeted at current or future deep-learning practitioners looking for a tool that is **easy to use** yet **efficient** and **scalable** across **multi-machine GPU** clusters for real-world workloads.
