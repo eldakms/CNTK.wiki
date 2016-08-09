@@ -6,7 +6,7 @@ Train neural networks like Microsoft product groups! This tutorial will introduc
 ## Target Audience and Expectation
 This tutorial is targeted at current or future deep-learning practitioners looking for a tool that is **easy to use** yet **efficient** and **scalable** across **multi-machine GPU** clusters for real-world workloads.
 
-The tutorial assumes basic knowledge of deep learning. Participants will get to understand CNTK's core concepts and usage, and practice to run neural-network trainings with CNTK for image recognition and text processing. The tutorial will be a starting point for solving real-world deep-learning own task with CNTK.
+The tutorial assumes basic knowledge of deep learning. Participants will get to understand CNTK's core concepts and usage, and practice to run neural-network trainings with CNTK for image recognition and text processing. The tutorial will be a starting point for solving your own real-world deep-learning task with CNTK.
 
 ## Prerequisites, Download, and Setup Instructions
 To run the examples, a laptop or remote computer with Windows 7+ or Linux is required, and a CUDA-capable GPU is recommended.
