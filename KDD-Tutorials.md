@@ -19,13 +19,10 @@ The tutorial will cover these topics:
   * Implicit handling of time
   * Minibatching of variable-length sequences
   * Data-parallel training
-* CNTK Library APIs
-  * Network, Reader, Learner, SGD API
-  * C++ usage
-  * Python usage
 * Hands-on examples, including
-  * ResNet image recognition
-  * Sequence-to-sequence modeling
+  * Image recognition (AlexNet, ResNet)
+  * Text processing (ATIS)
+* Preview: CNTK Library APIs for Python and C++
 
 ## SPEAKER BIOGRAPHIES
 **Frank Seide**, a native of Hamburg, Germany, is a Senior Researcher at Microsoft Research. His current research focus is on deep neural networks for conversational speech recognition; together with co-author Dong Yu, he was first to show the effectiveness of deep neural networks for recognition of conversational speech. Throughout his career, he has been interested in and worked on a broad range of topics and components of automatic speech recognition, including spoken-dialogue systems, recognition of Mandarin Chinese, and, particularly, large-vocabulary recognition of conversational speech with application to audio indexing, transcription, and speech-to-speech translation. His current focus is Microsoft's CNTK deep-learning toolkit.
