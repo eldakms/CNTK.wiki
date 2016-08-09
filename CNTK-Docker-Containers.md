@@ -39,5 +39,15 @@ docker rm $(docker ps -a -q)
 ```
 Now try again 
 ```
-docker build dockercntk
+docker build dockercntk -t cntk
 ```
+If you have a GPU you'll want to test if you can access it through a docker container once you have built the image. Try this command:
+```
+docker run --rm cntk nvidia-smi
+```
+If it works, you are done. If it doesn't, it means that there is a mismatch between the CUDA version and/or drivers installed on your host and in your cntk docker image. Fortunately this is easy to fix. Just install [nvidia-docker](https://github.com/NVIDIA/nvidia-docker) and use it exactly like docker (no need to rebuild the image)
+```
+nvidia-docker run --rm cntk nvidia-smi
+```
+This should work and enables CNTK to use the GPU from inside a docker container.
+ 
