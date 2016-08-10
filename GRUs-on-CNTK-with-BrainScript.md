@@ -17,7 +17,11 @@ What differentiates an LSTM unit and a GRU is how the unit calculates the hidden
 
 The sigma function squashes the information down to between 0 and 1 which shows how these are thought of as (real-valued) gates. Instead of allowing just no information or all of the information through, the network can learn just how much to let through, just how much to remember, and just how much to pass on. An LSTM unit has a "memory cell" that keeps around values for use next time. We will store some candidate values for the new contents of the cell by computing a tanh() (squashing values to be between -1 and 1) again on the input and the previous time-step's hidden state with again another set of weights. We then set up the new value of the cell by element-wise multiplying its old value with the forget gate value (which we calculated just above) added to the "candidate values" element-wise multiplied into our input gate (I use '.*' to mean element-wise multiplication): 
 
+![eq2](./Articles2/eq2.png)
+
 Finally, we apply another tanh() nonlinearity and apply the output gate using element-wise multiplication to create our new hidden state:
+
+![eq3](./Articles2/eq3.png)
 
 And that's it! Here is a somewhat complicated visualization of what the unit itself looks like: 
 
@@ -25,11 +29,15 @@ Now let's look at a GRU. It only has two gates: the "reset gate" r and the "upda
 
 Easier, right? So, the calculations are pretty easy. First, we calculate the gate values: 
 
-![eq2](./Articles2/eq2.png)
+![eq4](./Articles2/eq4.png)
 
 Then we get our candidate hidden-state values by applying the tanh() nonlinearity to the input and a somewhat-reset version of the previous state: 
 
+![eq5](./Articles2/eq5.png)
+
 And finally we compute the new value for the hidden state which is the weighted version of the candidate values due to the element-wise multiplication with the left-over percentage of the update gate added to the previous state's value weighted by the update gate: 
+
+![eq6](./Articles2/eq6.png)
 
 Simple!
 
