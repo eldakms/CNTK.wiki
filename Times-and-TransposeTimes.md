@@ -1,7 +1,11 @@
+CNTK matrix product.
 
     A * B
     Times (A, B, outputRank=1)
     TransposeTimes (A, B, outputRank=1)
+
+* `A` first argument of matrix product. Can be a time sequence.
+* `B` second argument of matrix product. Can be a time sequence.
 
 The `Times()` function implements the matrix product, with extensions for tensors. The `*` operator is a short-hand for it. `TransposeTimes()` transposes the first argument.
 
