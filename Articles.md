@@ -1,2 +1,2 @@
 * [Recurrent Neural Networks with CNTK and applications to the world of ranking](https://microsoft-my.sharepoint.com/personal/wdarling_microsoft_com/Blog/Lists/Posts/Post.aspx?ID=5)
-* [GRUs on CNTK, BS, and other acronyms](https://microsoft-my.sharepoint.com/personal/wdarling_microsoft_com/Blog/Lists/Posts/Post.aspx?ID=6)
+* [[GRUs on CNTK with BrainScript]]
