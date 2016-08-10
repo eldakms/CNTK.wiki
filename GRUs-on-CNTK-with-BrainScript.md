@@ -25,6 +25,8 @@ Now let's look at a GRU. It only has two gates: the "reset gate" r and the "upda
 
 Easier, right? So, the calculations are pretty easy. First, we calculate the gate values: 
 
+![eq2](./Articles2/eq2.png)
+
 Then we get our candidate hidden-state values by applying the tanh() nonlinearity to the input and a somewhat-reset version of the previous state: 
 
 And finally we compute the new value for the hidden state which is the weighted version of the candidate values due to the element-wise multiplication with the left-over percentage of the update gate added to the previous state's value weighted by the update gate: 
