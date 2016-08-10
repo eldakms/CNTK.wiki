@@ -11,6 +11,8 @@ GRUs were introduced just two years ago in 2014 and so they haven't been used ne
 ## LSTM vs GRU ##
 I'd say that [this](http://colah.github.io/posts/2015-08-Understanding-LSTMs/) is the best resource for understanding how LSTMs work. Like last time, I will just give a high-level overview but it should include everything we need to understand the implementation. An LSTM is a unit that takes an element from a sequence as input along with the hidden state generated from an LSTM on the previous element as another input and produces some new hidden state. Same thing for a GRU. It looks something like this: 
 
+![im1](./Articles2/071316_1315_GRUsBSando1.png)
+
 What differentiates an LSTM unit and a GRU is how the unit calculates the hidden state output (obviously). LSTMs and GRUs use gates to control the flow of information. These gates are what help them to deal with the vanishing gradient problem that plagues vanilla RNNs. An LSTM has 3 gates: (1) the input; (2) the forget; and (3) the output gate. All these gates do is regulate how much of the information from the input is "let in" to the unit, how much is kept around / forgotten, and how much is output to the next state. The equations for each of these gates are as follows:
 
 ![eq1](./Articles2/eq1.png)
@@ -25,7 +27,11 @@ Finally, we apply another tanh() nonlinearity and apply the output gate using el
 
 And that's it! Here is a somewhat complicated visualization of what the unit itself looks like: 
 
+![im2](./Articles2/071316_1315_GRUsBSando2.png)
+
 Now let's look at a GRU. It only has two gates: the "reset gate" r and the "update gate" z. Its output is the same as its memory cell so there's no distinction between c and s, and therefore no nonlinearity is applied when computing the output. Here is what it looks like: 
+
+![im3](./Articles2/071316_1315_GRUsBSando3.png)
 
 Easier, right? So, the calculations are pretty easy. First, we calculate the gate values: 
 
@@ -106,6 +112,8 @@ I ran LSTM and GRU versions of the query classification task (422,747 queries wi
 So for this model, with this data, on this machine, [etc…], we can get a ~25 % improvement in training time. Not bad! But now let's check if we maintain accuracy… 
 ### Model accuracy ###
 In both cases, the model started to over-fit after the 3rd epoch. While I didn't use any kind of regularization (no drop-out, for example), it seems that the GRU-based network achieved a very slightly better accuracy on the test set but at each iteration was always doing a bit better than the LSTM. 
+
+![im4](./Articles2/071316_1315_GRUsBSando4.png)
 
 For training set accuracy, it's interesting to see that the LSTM-based model improved fairly linearly with each epoch, while the GRU took two big steps down before eventually slowing down and settling on a similar value to the LSTM.
 
