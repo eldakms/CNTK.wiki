@@ -35,7 +35,7 @@ Example use cases:
  - image: lower layers of ImageNet networks serve as immutable feature extractors for another image task
  - DSSM: applying the same network subsection to two inputs
 
-Example:
+### Examples
 
     # create a BS function by copying a piece of some existing network
     net = CloneFunction (network.features, network.logP)
