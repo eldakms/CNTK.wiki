@@ -67,7 +67,7 @@ sudo mkdir /usr/local/CNTKCustomMKL
   For example, if you are on latest master, download `CNTKCustomMKL-Linux-1.tgz` and extract its contents to `/usr/local/CNTKCustomMKL/1`:
 ```
 wget https://www.cntk.ai/mkl/CNTKCustomMKL-Linux-1.tgz
-sudo tar -xzf CNTKCustomMKL-Linux-1.tar.gz -C /usr/local/CNTKCustomMKL
+sudo tar -xzf CNTKCustomMKL-Linux-1.tgz -C /usr/local/CNTKCustomMKL
 ```
   Note: if you want to build other CNTK source versions, you may need to install alternate CNTK custom MKL versions.
   Check the variable `cntk_custom_mkl_version` in CNTK's configuration script `configure` to determine which.
