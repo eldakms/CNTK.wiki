@@ -1,3 +1,6 @@
+## August 2016
+*2016-08-10.* CNTK now supports **Gated Recurrent Units (GRU)**. Read more in the [corresponding article](https://github.com/Microsoft/CNTK/wiki/GRUs-on-CNTK-with-BrainScript).
+
 ## July 2016
 *2016-07-15.* V 1.6 Binary release  
 CNTK v.1.6 binaries are on the [CNTK Releases page](https://github.com/Microsoft/CNTK/releases)
