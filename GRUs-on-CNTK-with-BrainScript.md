@@ -101,22 +101,6 @@ Then, there are just two steps: (1) we set up the previous state by calling the 
 
 That's it!
 
-## Test Results  ##
-As we discussed above, GRUs are an interesting alternative to using an LSTM-based network, but they're not always necessarily better. By definition they should be faster to train because there are less parameters (remember one less gate), and that might make them better at generalizing on small amounts of data, but LSTMs retain more expressive power. Let's put GRUs, and our implementation, to the test! 
-### Training speed ###
-I ran LSTM and GRU versions of the query classification task (422,747 queries with average of ~5.7 words / query) for 5 epochs on a single GeForce GTX Titan X GPU and took the average time per epoch (variance is close to 0). As expected, the GRU trains quite a bit faster due to its lower model complexity: 
-
-- GRU avg time / epoch: 140.9 s
-- LSTM avg time / epoch: 189.5 s 
-
-So for this model, with this data, on this machine, [etc…], we can get a ~25 % improvement in training time. Not bad! But now let's check if we maintain accuracy… 
-### Model accuracy ###
-In both cases, the model started to over-fit after the 3rd epoch. While I didn't use any kind of regularization (no drop-out, for example), it seems that the GRU-based network achieved a very slightly better accuracy on the test set but at each iteration was always doing a bit better than the LSTM. 
-
-![im4](./Articles2/071316_1315_GRUsBSando4.png)
-
-For training set accuracy, it's interesting to see that the LSTM-based model improved fairly linearly with each epoch, while the GRU took two big steps down before eventually slowing down and settling on a similar value to the LSTM.
-
 ## Take-aways ##
 1. BrainScript is flexible and new model paradigms can easily be added either to your local network or, if they're general enough, to the CNTK core library for others to easily reuse; 
 1. Using a GRU in place of an LSTM can make training slightly faster depending on your setup; and 
