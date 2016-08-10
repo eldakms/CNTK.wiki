@@ -1,5 +1,13 @@
+Copies a part of a model's network into a BrainScript function.
 
     CloneFunction (inputNodes, outputNodes, parameters="learnable" /*|"constant"|"shared"*/)
+
+* `inputNodes` is an array of 1 or more inputs. It lists the nodes of the originating network that are the inputs of the function to be extracted. When calling the resulting BrainScript function, the cloned function's parameters get substituted for these nodes.
+* `outputNodes` is either a single output node or a record of multiple output nodes. These denote which nodes in the originating network are the output of the cloned function. The resulting BrainScript function will return these.
+* `parameters` determines how learnable parameters inside the cloned section should be treated. The following values are understood:
+  * `"learnable"`: Every learnable parameter in the cloned function will get its own copy, which is henceforth updated by training like any other parameter. This is the default.
+  * `"constant"`: Learnable parameters are copied, but then frozen. The cloned function will not get any updates during subsequent training, e.g. if you want to use a feature extractor trained on a large standard training set in a subsequent training on a smaller custom set.
+  * `"shared"`: The original learnable parameters will continue to be used in a shared fashion. They will be updated during subsequent training from both their original use and the cloned use. If the BrainScript function returned by `CloneFunction()` is invoked multiple times, all clones will share parameters.
 
 `CloneFunction()` is a function for use in [editing](./BS-Model-Editing) and creating models. It copies a part of a model's network into a BrainScript function, so that this part of the network can be reused. The result is a BrainScript function that can be used as if this section of the network had been defined inside a regular BrainScript function.
 
@@ -9,13 +17,6 @@ The originating network can also be a section of the one being defined currently
 
 The section to be copied is defined by its input and output nodes. Imagine a network plot in which a line is drawn around the subsection to be cloned. This section denoted by the line would then be specified by passing all connections that cross the line to enter the marked area as the `inputNodes` parameter, and all that go out as `outputNodes`. `CloneFunction()` will extract this section into a BrainScript function with a number of parameters equal to the number of `inputNodes`, and the output being either a single node or a dictionary of nodes.
 
-`CloneFunction()` has the following parameters:
-* `inputNodes` is an array of 1 or more inputs. It lists the nodes of the originating network that are the inputs of the function to be extracted. When calling the resulting BrainScript function, the cloned function's parameters get substituted for these nodes.
-* `outputNodes` is either a single output node or a record of multiple output nodes. These denote which nodes in the originating network are the output of the cloned function. The resulting BrainScript function will return these.
-* `parameters` determines how learnable parameters inside the cloned section should be treated. The following values are understood:
-  * `"learnable"`: Every learnable parameter in the cloned function will get its own copy, which is henceforth updated by training like any other parameter. This is the default.
-  * `"constant"`: Learnable parameters are copied, but then frozen. The cloned function will not get any updates during subsequent training, e.g. if you want to use a feature extractor trained on a large standard training set in a subsequent training on a smaller custom set.
-  * `"shared"`: The original learnable parameters will continue to be used in a shared fashion. They will be updated during subsequent training from both their original use and the cloned use. If the BrainScript function returned by `CloneFunction()` is invoked multiple times, all clones will share parameters.
 
   It is also possible to denote learnable parameters as `inputNodes`. In this case, you can substitute new parameters as arguments to the BrainScript function that `CloneFunction()` creates. Do this if you want to copy a function but learn the parameters from scratch. In this case, it is also possible to change dimensions.
 
