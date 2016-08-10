@@ -8,7 +8,7 @@ CNTK matrix product.
 
 * `A` first argument of matrix product. Can be a time sequence.
 * `B` second argument of matrix product. Can be a time sequence.
-* `outputRank` (default: 1): number of axes of `A` that constitute the output dimension. See description.
+* `outputRank` (default: 1): number of axes of `A` that constitute the output dimension. See 'Extended interpretation for tensors' below.
 
 ### Return Value
 
