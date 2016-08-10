@@ -11,6 +11,10 @@ Copies a part of a model's network into a BrainScript function.
   * `"constant"`: Learnable parameters are copied, but then frozen. The cloned function will not get any updates during subsequent training, e.g. if you want to use a feature extractor trained on a large standard training set in a subsequent training on a smaller custom set.
   * `"shared"`: The original learnable parameters will continue to be used in a shared fashion. They will be updated during subsequent training from both their original use and the cloned use. If the BrainScript function returned by `CloneFunction()` is invoked multiple times, all clones will share parameters.
 
+### Return Value
+
+BrainScript function that takes as many input arguments as `inputNodes`, and returns either a scalar if `outputNodes` is a scalar, or a record if `outputNodes` is a record, with matching names.
+
 ### Description
 
 `CloneFunction()` is a function for use in [editing](./BS-Model-Editing) and creating models. It copies a part of a model's network into a BrainScript function, so that this part of the network can be reused. The result is a BrainScript function that can be used as if this section of the network had been defined inside a regular BrainScript function.
