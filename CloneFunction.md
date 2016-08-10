@@ -37,6 +37,8 @@ Example use cases:
 
 ### Examples
 
+Basic usage:
+
     # create a BS function by copying a piece of some existing network
     net = CloneFunction (network.features, network.logP)
     # apply the copy to a new input
