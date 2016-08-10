@@ -1,3 +1,6 @@
+## August 2016
+*2016-08-10.* Read this very informative [blog post on Gated Recurrent Unit(GRU)](https://microsoft-my.sharepoint.com/personal/wdarling_microsoft_com/Blog/Lists/Posts/Post.aspx?ID=6)
+
 ## July 2016
 *2016-07-15.* V 1.6 Binary release  
 CNTK v.1.6 binaries are on the [CNTK Releases page](https://github.com/Microsoft/CNTK/releases)
