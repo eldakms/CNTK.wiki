@@ -10,6 +10,10 @@ CNTK matrix product.
 * `B` second argument of matrix product. Can be a time sequence.
 * `outputRank` (default: 1): number of axes of `A` that constitute the output dimension. See description.
 
+### Return Value
+
+Resulting matrix product (tensor). This is a time sequence if either input was a time sequence.
+
 ### Description
 
 The `Times()` function implements the matrix product, with extensions for tensors. The `*` operator is a short-hand for it. `TransposeTimes()` transposes the first argument.
