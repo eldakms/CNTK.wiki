@@ -4,6 +4,8 @@ CNTK matrix product.
     Times (A, B, outputRank=1)
     TransposeTimes (A, B, outputRank=1)
 
+Parameters:
+
 * `A` first argument of matrix product. Can be a time sequence.
 * `B` second argument of matrix product. Can be a time sequence.
 
