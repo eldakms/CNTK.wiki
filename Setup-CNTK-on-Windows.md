@@ -216,7 +216,7 @@ If you want to build the **CNTK Image Reader**, you need to install [Open Source
 
 (See also the next section if you want the Image Reader to support *ZIP file format*)
 
-Download and install version 3.1 for Windows from [this download location](http://sourceforge.net/projects/opencvlibrary/files/opencv-win/3.1.0/opencv-3.1.0.exe/download).
+Download and install version 3.1 for Windows from [this download location](http://sourceforge.net/projects/opencvlibrary/files/opencv-win/3.1.0/opencv-3.1.0.exe/download). This installer is just an unpacker. E.g. enter "c:\src" under the "Extract to".
 
 Set the environment variable `OPENCV_PATH_V31` pointing to the OpenCV build folder, e.g.
 ```
