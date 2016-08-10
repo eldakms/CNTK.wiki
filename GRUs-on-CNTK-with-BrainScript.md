@@ -11,7 +11,7 @@ GRUs were introduced just two years ago in 2014 and so they haven't been used ne
 ## LSTM vs GRU ##
 I'd say that [this](http://colah.github.io/posts/2015-08-Understanding-LSTMs/) is the best resource for understanding how LSTMs work. Like last time, I will just give a high-level overview but it should include everything we need to understand the implementation. An LSTM is a unit that takes an element from a sequence as input along with the hidden state generated from an LSTM on the previous element as another input and produces some new hidden state. Same thing for a GRU. It looks something like this: 
 
-![im1](./Articles2/071316_1315_GRUsBSando1.png)
+![im1](./Articles2/071316_1315_GRUsBSando1.png)[1]
 
 What differentiates an LSTM unit and a GRU is how the unit calculates the hidden state output (obviously). LSTMs and GRUs use gates to control the flow of information. These gates are what help them to deal with the vanishing gradient problem that plagues vanilla RNNs. An LSTM has 3 gates: (1) the input; (2) the forget; and (3) the output gate. All these gates do is regulate how much of the information from the input is "let in" to the unit, how much is kept around / forgotten, and how much is output to the next state. The equations for each of these gates are as follows:
 
@@ -27,11 +27,11 @@ Finally, we apply another tanh() nonlinearity and apply the output gate using el
 
 And that's it! Here is a somewhat complicated visualization of what the unit itself looks like: 
 
-![im2](./Articles2/071316_1315_GRUsBSando2.png)
+![im2](./Articles2/071316_1315_GRUsBSando2.png)[2]
 
 Now let's look at a GRU. It only has two gates: the "reset gate" r and the "update gate" z. Its output is the same as its memory cell so there's no distinction between c and s, and therefore no nonlinearity is applied when computing the output. Here is what it looks like: 
 
-![im3](./Articles2/071316_1315_GRUsBSando3.png)
+![im3](./Articles2/071316_1315_GRUsBSando3.png)[3]
 
 Easier, right? So, the calculations are pretty easy. First, we calculate the gate values: 
 
