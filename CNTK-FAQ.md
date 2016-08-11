@@ -33,7 +33,7 @@ September 2016, we plan to release CNTK as a library with the Reinforcement Lear
 September 2016 we plan to release the new CNTK APIs supporting both Python, C++, and .Net (C#) bindings, so you will be able to configure your networks, create new nodes, as well as programmatically feed the data from your own Python, C++, and .Net programs.
 
 #### Is CNTK only optimized for Speech Recognition Training?
-No. CNTK is used in production for the Speech Recognition as well as Image and Text training.
+No. CNTK is used in production for the Speech Recognition as well as for Image and Text training.
 
 
 #### How can I use CNTK?
