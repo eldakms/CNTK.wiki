@@ -57,3 +57,6 @@ Check that you have correctly installed [zlib and libzip](https://github.com/Mic
 #### Why does CNTK randomize the mini-batches after each epoch?
 Doing so prevents the same samples from always appearing in a mini-batch together. This leads to improvements in the validation accuracy.
 
+#### Can the built-in readers be used train a network model using multiple input files?
+Yes.  See description
+
