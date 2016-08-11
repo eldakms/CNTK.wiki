@@ -37,7 +37,7 @@ Note: If `A` is a time sequence, the operation is not efficient, as it will laun
       e = Embedding (input, 300)
       ```
 
-* `A` being a one-hot representation of an label word. The popular `ce` criterion and the error counter can be written using `TransposeTimes()` as follows, respectively, where `z` is the input to the top-level Softmax() classifier, and `L` the label sequence which may be sparse:
+* `A` being a one-hot representation of an label word. The popular cross-entropy criterion and the error counter can be written using `TransposeTimes()` as follows, respectively, where `z` is the input to the top-level Softmax() classifier, and `L` the label sequence which may be sparse:
 
       ```
       CrossEntropyWithSoftmax (L, z) = ReduceLogSum (z) - TransposeTimes (L,          z)
