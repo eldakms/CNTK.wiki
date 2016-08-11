@@ -53,3 +53,7 @@ Unlike training, eval is currently CPU only.
 
 #### I enabled Image Reader with zip support and get "Plugin not found: 'ImageReader.dll'" error when running Image Reader unit tests or trying to use the reader. What might be wrong?
 Check that you have correctly installed [zlib and libzip](https://github.com/Microsoft/CNTK/wiki/Setup-CNTK-on-Windows#optional-zlib-and-libzip), especially that you have not forgotten to [rename `zlib.dll` to `zlib1.dll`](https://github.com/Microsoft/CNTK/wiki/Setup-CNTK-on-Windows#preparing-the-environment).
+
+#### Why does CNTK randomize the mini-batches after each epoch?
+Doing so prevents the same samples from always appearing in a mini-batch together. This leads to improvements in the validation accuracy.
+
