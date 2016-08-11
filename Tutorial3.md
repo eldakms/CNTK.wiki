@@ -1,7 +1,7 @@
 **Table of Contents**
 
 - [Introduction](#introduction)
-- [Embedding: Simple Embedding for Dimensionality Reduction](#embedding)
+- [Embedding: Simple Embedding for Dimensionality Reduction](#embedding:-simple-embedding-for-dimensionality-reduction)
 - [Stacking: Combining Inputs into a Single Vector](#stacking)
 - [Residual Units: Applying Deep Learning](#residual)
 
