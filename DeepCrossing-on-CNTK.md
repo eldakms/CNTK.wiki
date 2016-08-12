@@ -10,7 +10,7 @@
 
 Deep Crossing is a model introduced by Shan et. al. [1] as a solution to the problem of prediction given heterogeneous inputs without manual feature generation. The method has been used with a variety of raw (i.e., minimal processing, no combining/crossing features into more complex representations) dense, sparse, and text features to produce a model that provides superior performance to a state of the art model which used manual tuning.
 
-<img src="./Articles3/deepCrossing.png" alt="Deep Crossing Model" width="500">
+.center[<img src="./Articles3/deepCrossing.png" alt="Deep Crossing Model" width="500">]
 
 Deep Crossing can be conceptually thought of as three separate operations combined into one. To motivate this, consider the problem that Deep Crossing seeks to solve: training in the presence of heterogeneous (especially textual) inputs. Due to the success of deep learning on a variety of vision/speech tasks using raw inputs, Deep Crossing seeks to use as raw of features as possible. However whereas images and speech tend to have (relatively) low dimensionality (e.g., a 32x32x3 image has a dimension of 3,072) when compared to text inputs which can have vocabularies hundreds of thousands to even millions of words. Applying a deep learning scheme to this size of inputs is undesirable for many reasons, not limited to storage and performance constraints. Thus if we seek to apply these new techniques to text ([which we do in the last section](#residual-units-applying-deep-learning)), we must first reduce our input dimensionality to be roughly the same dimensionality as images/speech data (i.e., ~1,000).
 
@@ -32,7 +32,7 @@ The stacking step is actually a pseudo-step in Deep Crossing. Its purpose is to 
 
 Residual units are powerful building blocks in neural networks introduced by He et. al. [3] in the ResNet architecture to achieve state of the art performance on the ImageNet competition. The image below is a high-level depiction of a residual unit. As the name suggests, the goal of a residual unit is to learn the residual between the (given) input and the (learned) output. This is accomplished by adding the input to the output of the last layer before the activation function. In this way, the identity transformation is explicitly encoded (by adding the input), and thus the layers must only learn the difference between the input and the "true" output. In [3] the authors hypothesize that optimizing the residual mapping is easier than the non-residual version.
 
-<img src="./Articles3/residual.png" alt="Residual Unit" width="300">
+.center[<img src="./Articles3/residual.png" alt="Residual Unit" width="300">]
 
 Due to their success in the image domain, residual units form the basis of the final component of the Deep Crossing model. 
 
