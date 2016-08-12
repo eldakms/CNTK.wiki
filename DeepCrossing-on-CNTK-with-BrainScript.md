@@ -10,6 +10,8 @@
 
 Deep Crossing is a model introduced by Shan et. al. [1] as a solution to the problem of prediction given heterogeneous inputs without manual feature generation. The method has been used with a variety of raw (i.e., minimal processing, no combining/crossing features into more complex representations) dense, sparse, and text features to produce a model that provides superior performance to a state of the art model which used manual tuning.
 
+![Deep Crossing Model](./Articles3/deepCrossing.png)
+
 Deep Crossing can be conceptually thought of as three separate operations combined into one. To motivate this, consider the problem that Deep Crossing seeks to solve: training in the presence of heterogeneous (especially textual) inputs. Due to the success of deep learning on a variety of vision/speech tasks using raw inputs, Deep Crossing seeks to use as raw of features as possible. However whereas images and speech tend to have (relatively) low dimensionality (e.g., a 32x32x3 image has a dimension of 3,072) when compared to text inputs which can have vocabularies hundreds of thousands to even millions of words. Applying a deep learning scheme to this size of inputs is undesirable for many reasons, not limited to storage and performance constraints. Thus if we seek to apply these new techniques to text ([which we do in the last section](#residual-units-applying-deep-learning)), we must first reduce our input dimensionality to be roughly the same dimensionality as images/speech data (i.e., ~1,000).
 
 One technique used to reduce the dimensionality of the input is, instead of considering a bag of words approach where each vector index corresponds to a word in the vocabulary, to instead consider a character n-gram approach where each vector index instead corresponds to a sequence of n characters. While the vocabulary size in the word case can be in the hundreds of thousands, the dimensionality of a 3-gram (i.e., 3 character sequences in English) is ~50,000. This is already a significant reduction, and has previously been used to train models based on text inputs [2].
@@ -34,7 +36,7 @@ Due to their success in the image domain, residual units form the basis of the f
 
 # Deep Crossing in BrainScript
 
-[BrainScript](https://github.com/Microsoft/CNTK/wiki/BrainScript-Network-Builder) is a network description language used to define networks in CNTK. In this section we will provide an implementation of Deep Crossing in BrainScript.
+[BrainScript](https://github.com/Microsoft/CNTK/wiki/BrainScript-Network-Builder) is a network description language used to define networks in CNTK. [In this section we will provide an overview of an implementation of Deep Crossing in BrainScript.](./Articles3/DeepCrossing.cntk)
 
 ## Inputs
 
@@ -52,9 +54,9 @@ Before describing the embedding layer, we first need to define the inputs for th
     T1 = SparseInput(T1Dim)
     T2 = SparseInput(T2Dim)
     T3 = SparseInput(T3Dim)
-    D1 = Input(T1Dim)
-    D2 = Input(T2Dim)
-    D3 = Input(T3Dim)
+    D1 = Input(D1Dim)
+    D2 = Input(D2Dim)
+    D3 = Input(D3Dim)
     S1 = SparseInput(S1Dim)
     S2 = SparseInput(S2Dim)
 
@@ -89,7 +91,7 @@ This will enable us to be consistent during the stacking phase, however it is no
 
 ## Stacking Layer
 
-Given the embedded inputs T1E, T2E, T3E, S2E, D1, D2, D3, and S1 (or alternatively D1E, D2E, D3E, S1E), we must now combine them into one output for the subsequent resnet layers. This is accomplished via the Splice command as follows:
+Given the embedded inputs T1E, T2E, T3E, S2E, D1, D2, D3, and S1 (or alternatively D1E, D2E, D3E, S1E), we must now combine them into one output for the subsequent ResNet layers. This is accomplished via the Splice command as follows:
 
     c = Splice(( T1E : T2E : T3E : D1 : D2 : D3 : S1 : S2E ))
 
@@ -118,14 +120,14 @@ Putting this together, to define a 5 layer ResNet, with inner dimensions ```Inne
     Inner3 = XXX
     Inner4 = XXX
     Inner5 = XXX
+
     r1 = ResNet( Inner1, AllDim, c )
-    r2 = ResNet( Inner1, AllDim, r1 )
-    r3 = ResNet( Inner1, AllDim, r2 )
-    r4 = ResNet( Inner1, AllDim, r3 )
-    r5 = ResNet( Inner1, AllDim, r4 )
+    r2 = ResNet( Inner2, AllDim, r1 )
+    r3 = ResNet( Inner3, AllDim, r2 )
+    r4 = ResNet( Inner4, AllDim, r3 )
+    r5 = ResNet( Inner5, AllDim, r4 )
 
 Now that we've defined the ResNet, we must finish off the network. In our architecture, we take the final layer of the ResNet, and add a final Sigmoid layer in order to use log loss as the training criterion. In BrainScript, we write:
-
 
     s = DenseLayer {1, activation = Sigmoid, init = "gaussian"}( r5 )
     CE = logistic(Label, s)
@@ -138,7 +140,7 @@ While above we have defined the network, there are still a few pieces missing. S
     evaluationNodes = (err)
     outputNodes = (s)
 
-Furthermore, while the above defines the network architecture, one must also define the rest of the config to use that network architecture. In order to give full understanding, [see the full config, which includes the network above, and a skeleton for a complete config to get started with your own data.]()
+Furthermore, while the above defines the network architecture, one must also define the rest of the config to use that network architecture. In order to give full understanding, [see the full config, which includes the network above, and a skeleton for a complete config to get started with your own data.](./Articles3/DeepCrossing.cntk)
 
 - [1] [Ying Shan, T. Ryan Hoens, Jian Jiao, Haijing Wang, Dong Yu, and JC Mao, “Deep Crossing: Web-Scale Modeling without Manually Crafted Combinatorial Features”, KDD 2016.](http://www.kdd.org/kdd2016/papers/files/adf0975-shanA.pdf)
 - [2] [Po-Sen Huang, Xiaodong He, Jianfeng Gao, Li Deng, Alex Acero, Larry Heck, "Learning Deep Structured Semantic Models for Web Search using Clickthrough Data", ACM International Conference on Information and Knowledge Management (CIKM), October 1, 2013](https://www.microsoft.com/en-us/research/wp-content/uploads/2016/02/DSSM_cikm13_talk_v4.pdf)
