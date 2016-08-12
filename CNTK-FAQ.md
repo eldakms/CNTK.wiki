@@ -61,7 +61,7 @@ Doing so prevents the same samples from always appearing in a mini-batch togethe
 Yes.  See the description at [[Deserializers and Transforms]] and look for the section describing how to "compose several data deserializers" 
 
 
-#### I have just downloaded and installed CNTK **binary package** and want to run a job, but getting weird errors, like missing CUDA 7.0 libraries (and I have downloaded **CPU-only** version!)
+#### I have just downloaded and installed CNTK **binary package** and want to run a job, but get weird errors, like missing CUDA 7.0 libraries (and I have downloaded **CPU-only** version!)
 Please, check carefully what you have in your `PATH`. Especially, if it is a *shared* development machine. With high probability such errors are caused by a "forgotten" CNTK executable of previous releases or built from not very recent sources, that stands earlier in the `PATH`.
 
 #### On Widows I installed a new version of NVIDIA driver and now CNTK build fails with the errors like ``` ..\Common\BestGpu.cpp(24): fatal error C1083: Cannot open include file: 'nvml.h': No such file or directory```
