@@ -205,3 +205,60 @@ If you do not want to wait until this finishes, you can run a pre-trained model 
 
     cntk  configFile=TutorialImage.cntk  command=Eval  modelPath=Output/Models/cifar10.cmf
 
+## Modifying the Model
+
+In the following, you will be given tasks to practice modifying CNTK configurations.
+
+### Task 1: Adding Dropout
+
+A common technique to improve generalizability of models is dropout. To add dropout to a CNTK model, you need
+
+* add a call to the CNTK function [`Dropout()`](./Dropout) where you want to insert the dropout operation
+* add a parameter `dropoutRate` to the `SGD` section called to define the dropout probability
+
+In this specific task, please specify no dropout for the first 5 epochs, followed by a dropout rate of 50%.   
+
+### Task 2: Simplify Model Definition by Extracting Repetitive Parts into a Function 
+
+In the example, the sequence (Convolution >> ReLU >> Pooling) is repeated three times.
+Your task is to write a BrainScript function that groups these three operations into a reusable module.
+Note that all three uses  of this sequence use different parameters (output dimensions, initialization weight).
+Thus, the function you write should take these two as parameters.
+
+## Solutions
+
+### Task 1: Adding Dropout
+
+Modify the model definition as follows:
+
+    p3 = MaxPoolingLayer {(3:3), stride = (2:2)} (l3)
+    d1 = DenseLayer {64, activation = ReLU, init = "gaussian", initValueScale = 12} (p3)
+    d1_d = Dropout (d1)    ##### added
+    z  = LinearLayer {10, init = "gaussian", initValueScale = 1.5} (d1_d)  ##### d1 -> d1_d
+
+and the SGD section:
+
+    SGD = {
+        ....
+        dropoutRate = 0*5:0.5   ##### added
+    }
+
+### Task 2: Simplify Model Definition by Extracting Repetitive Parts into a Function
+
+Add a function definition as follows:
+
+    MyConvReLUPool (x, dim, initValueScale) =
+    {
+        c = ConvolutionalLayer {dim, (5:5), pad = true, activation = ReLU,
+                                init = "gaussian", initValueScale = initValueScale} (x)
+        p = MaxPoolingLayer {(3:3), stride = (2:2)} (c)
+    }.p
+
+and update the model definition to use it
+
+    featNorm = features - Constant (128)
+    p1 = MyConvReLUPool (featNorm, 32, 0.0043)  ##### replaced
+    p2 = MyConvReLUPool (p1,       32, 1.414)   ##### replaced
+    p3 = MyConvReLUPool (p2,       64, 1.414)   ##### replaced
+    d1 = DenseLayer {64, activation = ReLU, init = "gaussian", initValueScale = 12} (p3)
+
