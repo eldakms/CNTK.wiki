@@ -1,4 +1,5 @@
 Note: if you are a newcomer, please consider using [CNTKTextFormatReader](CNTKTextFormat-Reader)
+
 LMSequenceReader is a reader that reads text string. It is mostly often used for language modeling tasks. An example of its setup is as follows
 
     reader = [
