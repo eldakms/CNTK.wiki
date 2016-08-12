@@ -92,15 +92,17 @@ TrainConvNet = [
         model (features) =
         {
             featNorm = features - Constant (128)
-            # BUGBUG: pad=true desired?
-            l1 = ConvolutionalLayer {32, (5:5), pad = true, activation = ReLU, init = "gaussian", initValueScale = 0.0043} (featNorm)
+            l1 = ConvolutionalLayer {32, (5:5), pad = true, activation = ReLU,
+                                     init = "gaussian", initValueScale = 0.0043} (featNorm)
             p1 = MaxPoolingLayer {(3:3), stride = (2:2)} (l1)
-            l2 = ConvolutionalLayer {32, (5:5), pad = true, activation = ReLU, init = "gaussian", initValueScale = 1.414} (p1)
+            l2 = ConvolutionalLayer {32, (5:5), pad = true, activation = ReLU,
+                                     init = "gaussian", initValueScale = 1.414} (p1)
             p2 = MaxPoolingLayer {(3:3), stride = (2:2)} (l2)
-            l3 = ConvolutionalLayer {64, (5:5), pad = true, activation = ReLU, init = "gaussian", initValueScale = 1.414} (p2)
+            l3 = ConvolutionalLayer {64, (5:5), pad = true, activation = ReLU,
+                                     init = "gaussian", initValueScale = 1.414} (p2)
             p3 = MaxPoolingLayer {(3:3), stride = (2:2)} (l3)
             d1 = DenseLayer {64, activation = ReLU, init = "gaussian", initValueScale = 12} (p3)
-            z = LinearLayer {labelDim, init = "gaussian", initValueScale = 1.5} (d1)
+            z  = LinearLayer {10, init = "gaussian", initValueScale = 1.5} (d1)
         }.z
 
         # inputs
@@ -178,7 +180,7 @@ Eval = [
 
 Please execute the above configuration by this command:
 
-    cntk configFile=TutorialImage.cntk
+    cntk  configFile=TutorialImage.cntk
 
 Your screen will come alive with lots of log messages, but if everything went right, you will soon see this:
 
@@ -186,15 +188,20 @@ Your screen will come alive with lots of log messages, but if everything went ri
 
 followed by output like this:
 
-	Finished Epoch[ 1 of 30]: [Training] ce = 1.78193656 * 50000; errs = 65.688% * 50000
-	Finished Epoch[ 2 of 30]: [Training] ce = 1.37206781 * 50000; errs = 49.200% * 50000
+    Finished Epoch[ 1 of 30]: [Training] ce = 1.78005578 * 50000; errs = 66.002% * 50000
+    Finished Epoch[ 2 of 30]: [Training] ce = 1.36328734 * 50000; errs = 48.890% * 50000
+    Finished Epoch[ 3 of 30]: [Training] ce = 1.19561328 * 50000; errs = 41.946% * 50000
 
 This tells you that it is learning. Each Epoch represents one pass through the 50000 training images.
 It also tells you that after the second epoch, the training criterion, which the configuration named `ce`, has reached 1.37 as measured on the 50000 samples of this epoch, and that the error rate is 49% on those same 50000 training samples.
 
-When training has completed (on a Titan-X, this takes about 2 minutes), it will proceed with the evaluation action, which will show the classification error rate on the 10000 images of the testing set:
+When training has completed (on a Titan-X, this takes about 2 minutes), it will proceed with the evaluation action, which will show the classification error rate on the 10000 images of the testing set.
 
     Final Results: Minibatch[1-625]: errs = 19.690% * 10000; ce = 0.60325781 * 10000
 
 A 20% error rate is what one can expect from this small setup.
+
+If you do not want to wait until this finishes, you can run a pre-trained model as well:
+
+    cntk  configFile=TutorialImage.cntk  command=Eval  modelPath=Output/Models/cifar10.cmf
 
