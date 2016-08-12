@@ -34,7 +34,8 @@ In addition to the CIFAR-10 data above, the files used in this tutorial are:
 ## Model Structure
 
 We will start this tutorial with a simple convolutional model. It consists of 3 layers of 5x5 convolutions + non-linearity + 2x dimension reduction by 3x3 max-pooling, which are then followed by a dense hidden layer and a dense transform to form the input to a 10-way softmax classifier.
-Or, as a CNTK network description:
+
+Or, as a CNTK network description. Please have a quick look and match it with the description above:
 
     featNorm = features - Constant (128)
     l1 = ConvolutionalLayer {32, (5:5), pad = true, activation = ReLU,
@@ -66,7 +67,7 @@ For the evaluation command, CNTK needs to know:
 * how to read the test data (`reader` section)
 * which metrics to evaluate (`evalNodeNames` parameter) 
 
-The following is the configuration file we will start with:
+The following is the configuration file we will start with. As you see, a CNTK configuration file is a text file consisting of definitions of parameters, which are organized in a hierarchy of records. You can also see how CNTK supports basic parameter replacement using the `$parameterName$` syntax. The actual file contains just a few more parameters than mentioned above, but please scan it and locate the configuration items just mentioned:
 
 ```
 # Simple CIFAR-10 convnet, without and with BatchNormalization.
@@ -174,3 +175,5 @@ Eval = [
 ```
 
 ### Running it
+
+xxx
