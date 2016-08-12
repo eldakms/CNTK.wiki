@@ -35,7 +35,7 @@
   * [[LM Sequence Reader]]
   * [[LU Sequence Reader]]
   * [[Image Reader]]
-  * [Deserializers and Transforms](./Deserializers-and-Transforms)
+  * [Understanding and Extending Readers](./Understanding-and-Extending-Readers)
   * [UCI Fast Reader (deprecated)](./UCI-Fast-Reader)
 * [SGD Configuration](./SGD-Block)
 
