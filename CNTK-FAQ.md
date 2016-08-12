@@ -58,7 +58,7 @@ Check that you have correctly installed [zlib and libzip](https://github.com/Mic
 Doing so prevents the same samples from always appearing in a mini-batch together. This leads to improvements in the validation accuracy.
 
 #### Can the built-in readers be used train a network model using multiple input files?
-Yes.  See the description at [[Deserializers and Transforms]] and look for the section describing how to "compose several data deserializers" 
+Yes.  See the description at [[Understanding and Extending Readers]] and look for the section describing how to "compose several data deserializers" 
 
 
 #### I have just downloaded and installed CNTK **binary package** and want to run a job, but get weird errors, like missing CUDA 7.0 libraries (and I have downloaded **CPU-only** version!)
