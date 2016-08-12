@@ -10,7 +10,9 @@
 
 Deep Crossing is a model introduced by Shan et. al. [1] as a solution to the problem of prediction given heterogeneous inputs without manual feature generation. The method has been used with a variety of raw (i.e., minimal processing, no combining/crossing features into more complex representations) dense, sparse, and text features to produce a model that provides superior performance to a state of the art model which used manual tuning.
 
-.center[<img src="./Articles3/deepCrossing.png" alt="Deep Crossing Model" width="500">]
+<p style="text-align: center">
+<img src="./Articles3/deepCrossing.png" alt="Deep Crossing Model" width="500"/>
+</p>
 
 Deep Crossing can be conceptually thought of as three separate operations combined into one. To motivate this, consider the problem that Deep Crossing seeks to solve: training in the presence of heterogeneous (especially textual) inputs. Due to the success of deep learning on a variety of vision/speech tasks using raw inputs, Deep Crossing seeks to use as raw of features as possible. However whereas images and speech tend to have (relatively) low dimensionality (e.g., a 32x32x3 image has a dimension of 3,072) when compared to text inputs which can have vocabularies hundreds of thousands to even millions of words. Applying a deep learning scheme to this size of inputs is undesirable for many reasons, not limited to storage and performance constraints. Thus if we seek to apply these new techniques to text ([which we do in the last section](#residual-units-applying-deep-learning)), we must first reduce our input dimensionality to be roughly the same dimensionality as images/speech data (i.e., ~1,000).
 
