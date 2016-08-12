@@ -74,7 +74,7 @@ The following is the configuration file we will start with. As you see, a CNTK c
 
 command = TrainConvNet:Eval
 
-makeMode = false ; traceLevel = 1 ; deviceId = 0
+makeMode = false ; traceLevel = 0 ; deviceId = "auto"
 
 RootDir = "." ; DataDir  = "$RootDir$" ; ModelDir = "$RootDir$/Output/Models"
 
@@ -176,4 +176,25 @@ Eval = [
 
 ### Running it
 
-xxx
+Please execute the above configuration by this command:
+
+    cntk configFile=TutorialImage.cntk
+
+Your screen will come alive with lots of log messages, but if everything went right, you will soon see this:
+
+    Training 116906 parameters in 10 out of 10 parameter tensors and 28 nodes with gradient
+
+followed by output like this:
+
+	Finished Epoch[ 1 of 30]: [Training] ce = 1.78193656 * 50000; errs = 65.688% * 50000
+	Finished Epoch[ 2 of 30]: [Training] ce = 1.37206781 * 50000; errs = 49.200% * 50000
+
+This tells you that it is learning. Each Epoch represents one pass through the 50000 training images.
+It also tells you that after the second epoch, the training criterion, which the configuration named `ce`, has reached 1.37 as measured on the 50000 samples of this epoch, and that the error rate is 49% on those same 50000 training samples.
+
+When training has completed (on a Titan-X, this takes about 2 minutes), it will proceed with the evaluation action, which will show the classification error rate on the 10000 images of the testing set:
+
+    Final Results: Minibatch[1-625]: errs = 19.690% * 10000; ce = 0.60325781 * 10000
+
+A 20% error rate is what one can expect from this small setup.
+
