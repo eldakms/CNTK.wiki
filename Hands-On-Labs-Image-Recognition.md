@@ -9,12 +9,12 @@ and then extend it into a Residual Network (ResNet-18).
 ### Prerequisites
 
 We assume that you have already installed CNTK and can run the CNTK command.
-If not, please see here for setup instructions.
+If not, please [see here](./CNTK-Binary-Download-and-Configuration) for setup instructions.
 
-Next, please download the ZIP archive with the files for this tutorial, expand them,
+Next, please download this small ZIP archive with the files for this tutorial, expand them,
 and set your working directory to the root (Tutorials/Image/CIFAR-10).
 
-Now we must download and convert the CIFAR-10 data set. The conversion step will take about 10 minute. Please execute the following two Python scripts which you will find in the working directory:
+Lastly we must download and convert the CIFAR-10 data set. The conversion step will take about 10 minute. Please execute the following two Python scripts which you will find in the working directory:
 
     wget -rc http://www.cs.toronto.edu/~kriz/cifar-10-python.tar.gz
     tar xvf www.cs.toronto.edu/~kriz/cifar-10-python.tar.gz
