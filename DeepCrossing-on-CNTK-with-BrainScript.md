@@ -30,7 +30,9 @@ The stacking step is actually a pseudo-step in Deep Crossing. Its purpose is to 
 
 ## Residual Units: Applying Deep Learning
 
-Residual units are powerful building blocks in neural networks introduced by He et. al. [3] in the ResNet architecture to achieve state of the art performance on the ImageNet competition. Image 1 below is a high-level depiction of a residual unit. As the name suggests, the goal of a residual unit is to learn the residual between the (given) input and the (learned) output. This is accomplished by adding the input to the output of the last layer before the activation function. In this way, the identity transformation is explicitly encoded (by adding the input), and thus the layers must only learn the difference between the input and the "true" output. In [3] the authors hypothesize that optimizing the residual mapping is easier than the non-residual version.
+Residual units are powerful building blocks in neural networks introduced by He et. al. [3] in the ResNet architecture to achieve state of the art performance on the ImageNet competition. Image 2 below is a high-level depiction of a residual unit. As the name suggests, the goal of a residual unit is to learn the residual between the (given) input and the (learned) output. This is accomplished by adding the input to the output of the last layer before the activation function. In this way, the identity transformation is explicitly encoded (by adding the input), and thus the layers must only learn the difference between the input and the "true" output. In [3] the authors hypothesize that optimizing the residual mapping is easier than the non-residual version.
+
+![Residual Unit](./Articles3/residual.png)
 
 Due to their success in the image domain, residual units form the basis of the final component of the Deep Crossing model. 
 
