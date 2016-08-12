@@ -8,7 +8,12 @@ and then extend it into a Residual Network (ResNet-18).
 
 ### Prerequisites
 
-We assume that you have already installed CNTK and can run the CNTK command.
+We assume that you are familiar with basics of deep learning, and these specific concepts:
+
+* convolutional networks
+* batch normalization
+
+We further assume that you have already installed CNTK and can run the CNTK command.
 If not, please [see here](./CNTK-Binary-Download-and-Configuration) for setup instructions.
 
 Next, please download this small ZIP archive with the files for this tutorial, expand them,
