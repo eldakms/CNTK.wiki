@@ -1,9 +1,3 @@
-# Parameters for Philly submission, CASE SENSITIVE
-# input directory: /hdfs/pnrsy/thhoens/deepcross/big_v7
-# Virtual Cluster: pnrsy
-# CNTK build to use: 8392
-# Config file: yingsh/DX292/ToDong.8GPU.config
-
 WorkingDir  = "."
 DataDir     = "./data/"
 ModelDir    = "$WorkingDir$/DeepCrossing"
