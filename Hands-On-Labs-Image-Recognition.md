@@ -22,18 +22,18 @@ Lastly we must download and convert the CIFAR-10 data set. The conversion step w
 
 This converts the images into PNG files, 50000 for training and 10000 for testing, which will be placed into the follow two directories, respectively: `cifar-10-batches-py/data/train` and `cifar-10-batches-py/data/test`.
 
-The files we reference in this tutorial are:
+In addition to the CIFAR-10 data above, the files used in this tutorial are:
 
 * ...
 
 ## Model Structure
 
-We will start this tutorial with a simple convolutional model. It consists of 3 layers of 5x5 convolutions + non-linearity + 2x dimension reduction by 3x3 max-pooling, which are then followed by two dense hidden layers.
+We will start this tutorial with a simple convolutional model. It consists of 3 layers of 5x5 convolutions + non-linearity + 2x dimension reduction by 3x3 max-pooling, which are then followed by a dense hidden layer and a dense transform to form the input to a 10-way softmax classifier.
 Or, as a CNTK network description:
 
     featNorm = features - Constant (128)
     l1 = ConvolutionalLayer {32, (5:5), pad = true, activation = ReLU,
-                            init = "gaussian", initValueScale = 0.0043} (featNorm)
+                             init = "gaussian", initValueScale = 0.0043} (featNorm)
     p1 = MaxPoolingLayer {(3:3), stride = (2:2)} (l1)
     l2 = ConvolutionalLayer {32, (5:5), pad = true, activation = ReLU,
                              init = "gaussian", initValueScale = 1.414} (p1)
@@ -42,12 +42,130 @@ Or, as a CNTK network description:
                              init = "gaussian", initValueScale = 1.414} (p2)
     p3 = MaxPoolingLayer {(3:3), stride = (2:2)} (l3)
     d1 = DenseLayer {64, activation = ReLU, init = "gaussian", initValueScale = 12} (p3)
-    z  = LinearLayer {labelDim, init = "gaussian", initValueScale = 1.5} (d1)
+    z  = LinearLayer {10, init = "gaussian", initValueScale = 1.5} (d1)
 
 ## CNTK Configuration
 
-To train and test this model 
+### Config File
 
-### Complete Config File
+To train and test a model in CNTK, we need to provide a configuration file that tells CNTK what operations you want to run (`command` variable), and a parameter section for every command.
+
+For the training command, CNTK needs to be told:
+
+* how to read the data (`reader` section) 
+* the model function and its inputs and outputs in the computation graph (`BrainScriptNetworkBuilder` section)
+* hyper-parameters for the learner (`SGD` section)
+
+For the evaluation command, CNTK needs to know:
+
+* how to read the test data (`reader` section)
+* which metrics to evaluate (`evalNodeNames` parameter) 
+
+The following is the configuration file we will start with:
+
+```
+# Simple CIFAR-10 convnet, without and with BatchNormalization.
+
+command = TrainConvNet:Eval
+
+makeMode = false ; traceLevel = 1 ; deviceId = 0
+
+RootDir = "." ; DataDir  = "$RootDir$" ; ModelDir = "$RootDir$/Output/Models"
+
+modelPath = "$ModelDir$/01_Convolution"
+
+# Training without BN
+TrainConvNet = [
+    action = "train"
+
+    BrainScriptNetworkBuilder = [
+        imageShape = 32:32:3
+        labelDim = 10
+
+        # model function
+        model (features) =
+        {
+            featNorm = features - Constant (128)
+            # BUGBUG: pad=true desired?
+            l1 = ConvolutionalLayer {32, (5:5), pad = true, activation = ReLU, init = "gaussian", initValueScale = 0.0043} (featNorm)
+            p1 = MaxPoolingLayer {(3:3), stride = (2:2)} (l1)
+            l2 = ConvolutionalLayer {32, (5:5), pad = true, activation = ReLU, init = "gaussian", initValueScale = 1.414} (p1)
+            p2 = MaxPoolingLayer {(3:3), stride = (2:2)} (l2)
+            l3 = ConvolutionalLayer {64, (5:5), pad = true, activation = ReLU, init = "gaussian", initValueScale = 1.414} (p2)
+            p3 = MaxPoolingLayer {(3:3), stride = (2:2)} (l3)
+            d1 = DenseLayer {64, activation = ReLU, init = "gaussian", initValueScale = 12} (p3)
+            z = LinearLayer {labelDim, init = "gaussian", initValueScale = 1.5} (d1)
+        }.z
+
+        # inputs
+        features = Input {imageShape}
+        labels   = Input {labelDim}
+
+        # apply model to features
+        z = model (features)
+
+        # connect to system
+        ce       = CrossEntropyWithSoftmax (labels, z)
+        errs     = ErrorPrediction         (labels, z)
+        top5Errs = ErrorPrediction         (labels, z, topN=5)  # only used in Eval action
+
+        featureNodes    = (features)
+        labelNodes      = (labels)
+        criterionNodes  = (ce)
+        evaluationNodes = (errs)  # top5Errs only used in Eval
+        outputNodes     = (z)
+    ]
+
+    SGD = [
+        epochSize = 50000
+
+        maxEpochs = 30 ; minibatchSize = 64
+        learningRatesPerSample = 0.00015625*10:0.000046875*10:0.000015625
+        momentumAsTimeConstant = 600*20:6400
+        L2RegWeight = 0.03
+
+        firstMBsToShowResult = 10 ; numMBsToShowResult = 500
+    ]
+
+    reader = [
+        verbosity = 0
+        randomize = true
+        deserializers = ([
+            type = "ImageDeserializer" ; module = "ImageReader"
+            file = "$DataDir$/cifar-10-batches-py/train_map.txt"
+            input = [
+                features = [ transforms = (
+                    [ type = "Crop" ; cropType = "random" ; cropRatio = 0.8 ; jitterType = "uniRatio" ] :
+                    [ type = "Scale" ; width = 32 ; height = 32 ; channels = 3 ; interpolations = "linear" ] :
+                    [ type = "Transpose" ]
+                )]
+                labels =   [ labelDim = 10 ]
+            ]
+        ])
+    ]
+]
+
+# Eval action
+Eval = [
+    action = "eval"
+    minibatchSize = 16
+    evalNodeNames = errs:top5Errs  # also test top-5 error rate
+    reader = [
+        verbosity = 0
+        randomize = true
+        deserializers = ([
+            type = "ImageDeserializer" ; module = "ImageReader"
+            file = "$DataDir$/cifar-10-batches-py/test_map.txt"
+            input = [
+                features = [ transforms = (
+                   [ type = "Scale" ; width = 32 ; height = 32 ; channels = 3 ; interpolations = "linear" ] :
+                   [ type = "Transpose" ]
+                )]
+                labels =   [ labelDim = 10 ]
+            ]
+        ])
+    ]
+]
+```
 
 ### Running it
