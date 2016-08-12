@@ -5,11 +5,11 @@
  - [Stacking: Combining Inputs into a Single Vector](#stacking-combining-inputs-into-a-single-vector)
  - [Residual Units: Applying Deep Learning](#residual-units-applying-deep-learning)
 - [Deep Crossing in BrainScript](#deep-crossing-in-brainscript)
- - [Inputs](#Inputs)
- - [Embedding Layer](#Embedding-Layer)
- - [Stacking Layer](#Stacking-Layer)
- - [ResNet Layer](#ResNet-Layer)
- - [Finishing BrainScript](#Finishing-BrainScript)
+ - [Inputs](#inputs)
+ - [Embedding Layer](#embedding-layer)
+ - [Stacking Layer](#stacking-layer)
+ - [ResNet Layer](#resnet-layer)
+ - [Finishing BrainScript](#finishing-brainscript)
 
 # Introduction to Deep Crossing
 
