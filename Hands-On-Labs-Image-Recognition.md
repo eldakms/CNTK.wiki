@@ -18,6 +18,11 @@ If not, please [see here](./CNTK-Binary-Download-and-Configuration) for setup in
 
 Next, please download this small ZIP archive with the files for this tutorial, expand them,
 and set your working directory to the root (Tutorials/Image/CIFAR-10).
+The ZIP archive contains the following files:
+
+* `ImageHandsOn.cntk`: The CNTK configuration file we will introduce below and work with.
+* `ImageHandsOn.pretrained.cmf`: Resulting model of above config file.
+* `ImageHandsOn.ResNet.cmf`: Resulting model of the ResNet version we will create belowabove config file.
 
 Lastly we must download and convert the CIFAR-10 data set. The conversion step will take about 10 minute. Please execute the following two Python scripts which you will find in the working directory:
 
@@ -26,12 +31,6 @@ Lastly we must download and convert the CIFAR-10 data set. The conversion step w
     python CifarConverter.py cifar-10-batches-py
 
 This converts the images into PNG files, 50000 for training and 10000 for testing, which will be placed into the follow two directories, respectively: `cifar-10-batches-py/data/train` and `cifar-10-batches-py/data/test`.
-
-In addition to the CIFAR-10 data and the converter script above, the files used in this tutorial are:
-
-* `ImageHandsOn.cntk`: The CNTK configuration file we will run from.
-* `ImageHandsOn.pretrained.cmf`: Resulting model of above config file.
-* `ImageHandsOn.ResNet.cmf`: Resulting model of the ResNet version we will create belowabove config file.
 
 ## Model Structure
 
@@ -579,5 +578,15 @@ The implementations for `ResNetNode()` and `ResNetNodeInc()` are:
 ### Solution 5: Automatically Generating Many Layers
 
     ResNetNodeStack (x, dim, L) =
-        if L == 0 then x
+    {
+        r = if L == 0
+            then x
+            else ResNetNode (ResNetNodeStack (x, dim, L-1), dim)
+    }.r
+
+or, shorter:
+
+    ResNetNodeStack (x, dim, L) =
+        if L == 0
+        then x
         else ResNetNode (ResNetNodeStack (x, dim, L-1), dim)
