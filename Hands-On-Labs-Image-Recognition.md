@@ -639,6 +639,8 @@ The correct implementations for `ResNetNode()` and `ResNetNodeInc()` are:
 
 ### Solution 5: Automatically Generating Many Layers
 
+This is the implementation:
+
     ResNetNodeStack (x, dim, L) =
     {
         r = if L == 0
@@ -652,3 +654,14 @@ or, shorter:
         if L == 0
         then x
         else ResNetNode (ResNetNodeStack (x, dim, L-1), dim)
+
+You also need to modify your model function:
+
+    conv1 = MyConvBNReLU (features, 16, 0.26, 1)
+    rn1   = ResNetNodeStack (conv1, 16, 3)  ##### replaced
+
+    rn2_1 = ResNetIncNode (rn1, 32)
+    rn2   = ResNetNodeStack (rn2_1, 32, 2)  ##### replaced
+
+    rn3_1 = ResNetIncNode (rn2, 64)
+    rn3   = ResNetNodeStack (rn3_1, 64, 2)  ##### replaced
