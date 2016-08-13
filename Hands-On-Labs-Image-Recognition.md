@@ -82,39 +82,39 @@ For the evaluation command, CNTK needs to know:
 The following is the configuration file we will start with. As you see, a CNTK configuration file is a text file consisting of definitions of parameters, which are organized in a hierarchy of records. You can also see how CNTK supports basic parameter replacement using the `$parameterName$` syntax. The actual file contains just a few more parameters than mentioned above, but please scan it and locate the configuration items just mentioned:
 
 ```
-# Simple CIFAR-10 convnet, without and with BatchNormalization.
+# CNTK Configuration File for training a simple CIFAR-10 convnet.
+# During the hands-on tutorial, this will be fleshed out into a ResNet-20 model.
 
 command = TrainConvNet:Eval
 
 makeMode = false ; traceLevel = 0 ; deviceId = "auto"
 
-RootDir = "." ; DataDir  = "$RootDir$" ; ModelDir = "$RootDir$/Output/Models"
+rootDir = "." ; dataDir  = "$rootDir$" ; modelDir = "$rootDir$/Models"
 
-modelPath = "$ModelDir$/01_Convolution"
+modelPath = "$modelDir$/cifar10.cmf"
 
-# Training without BN
-TrainConvNet = [
+# Training action for a convolutional network
+TrainConvNet = {
     action = "train"
 
-    BrainScriptNetworkBuilder = [
+    BrainScriptNetworkBuilder = {
         imageShape = 32:32:3
         labelDim = 10
 
-        # model function
-        model (features) =
-        {
+        # basic model
+        model (features) = {
             featNorm = features - Constant (128)
-            l1 = ConvolutionalLayer {32, (5:5), pad = true, activation = ReLU,
-                                     init = "gaussian", initValueScale = 0.0043} (featNorm)
-            p1 = MaxPoolingLayer {(3:3), stride = (2:2)} (l1)
-            l2 = ConvolutionalLayer {32, (5:5), pad = true, activation = ReLU,
-                                     init = "gaussian", initValueScale = 1.414} (p1)
-            p2 = MaxPoolingLayer {(3:3), stride = (2:2)} (l2)
-            l3 = ConvolutionalLayer {64, (5:5), pad = true, activation = ReLU,
-                                     init = "gaussian", initValueScale = 1.414} (p2)
-            p3 = MaxPoolingLayer {(3:3), stride = (2:2)} (l3)
-            d1 = DenseLayer {64, activation = ReLU, init = "gaussian", initValueScale = 12} (p3)
-            z  = LinearLayer {10, init = "gaussian", initValueScale = 1.5} (d1)
+            l1 = ConvolutionalLayer {32, (5:5), pad=true, activation=ReLU,
+                                     init="gaussian", initValueScale=0.0043} (featNorm)
+            p1 = MaxPoolingLayer {(3:3), stride=(2:2)} (l1)
+            l2 = ConvolutionalLayer {32, (5:5), pad=true, activation=ReLU,
+                                     init="gaussian", initValueScale=1.414} (p1)
+            p2 = MaxPoolingLayer {(3:3), stride=(2:2)} (l2)
+            l3 = ConvolutionalLayer {64, (5:5), pad=true, activation=ReLU,
+                                     init="gaussian", initValueScale=1.414} (p2)
+            p3 = MaxPoolingLayer {(3:3), stride=(2:2)} (l3)
+            d1 = DenseLayer {64, activation=ReLU, init="gaussian", initValueScale=12} (p3)
+            z  = LinearLayer {10, init="gaussian", initValueScale=1.5} (d1)
         }.z
 
         # inputs
@@ -127,16 +127,15 @@ TrainConvNet = [
         # connect to system
         ce       = CrossEntropyWithSoftmax (labels, z)
         errs     = ErrorPrediction         (labels, z)
-        top5Errs = ErrorPrediction         (labels, z, topN=5)  # only used in Eval action
 
         featureNodes    = (features)
         labelNodes      = (labels)
         criterionNodes  = (ce)
-        evaluationNodes = (errs)  # top5Errs only used in Eval
+        evaluationNodes = (errs)
         outputNodes     = (z)
-    ]
+    }
 
-    SGD = [
+    SGD = {
         epochSize = 50000
 
         maxEpochs = 30 ; minibatchSize = 64
@@ -144,48 +143,46 @@ TrainConvNet = [
         momentumAsTimeConstant = 600*20:6400
         L2RegWeight = 0.03
 
-        firstMBsToShowResult = 10 ; numMBsToShowResult = 500
-    ]
+        firstMBsToShowResult = 10 ; numMBsToShowResult = 100
+    }
 
-    reader = [
-        verbosity = 0
-        randomize = true
-        deserializers = ([
+    reader = {
+        verbosity = 0 ; randomize = true
+        deserializers = ({
             type = "ImageDeserializer" ; module = "ImageReader"
-            file = "$DataDir$/cifar-10-batches-py/train_map.txt"
-            input = [
-                features = [ transforms = (
-                    [ type = "Crop" ; cropType = "random" ; cropRatio = 0.8 ; jitterType = "uniRatio" ] :
-                    [ type = "Scale" ; width = 32 ; height = 32 ; channels = 3 ; interpolations = "linear" ] :
-                    [ type = "Transpose" ]
-                )]
-                labels =   [ labelDim = 10 ]
-            ]
-        ])
-    ]
-]
+            file = "$dataDir$/cifar-10-batches-py/train_map.txt"
+            input = {
+                features = { transforms = (
+                    { type = "Crop" ; cropType = "random" ; cropRatio = 0.8 ; jitterType = "uniRatio" } :
+                    { type = "Scale" ; width = 32 ; height = 32 ; channels = 3 ; interpolations = "linear" } :
+                    { type = "Transpose" }
+                )}
+                labels = { labelDim = 10 }
+            }
+        })
+    }
+}
 
 # Eval action
-Eval = [
+Eval = {
     action = "eval"
     minibatchSize = 16
-    evalNodeNames = errs:top5Errs  # also test top-5 error rate
-    reader = [
-        verbosity = 0
-        randomize = true
-        deserializers = ([
+    evalNodeNames = errs
+    reader = {
+        verbosity = 0 ; randomize = true
+        deserializers = ({
             type = "ImageDeserializer" ; module = "ImageReader"
-            file = "$DataDir$/cifar-10-batches-py/test_map.txt"
-            input = [
-                features = [ transforms = (
-                   [ type = "Scale" ; width = 32 ; height = 32 ; channels = 3 ; interpolations = "linear" ] :
-                   [ type = "Transpose" ]
-                )]
-                labels =   [ labelDim = 10 ]
-            ]
-        ])
-    ]
-]
+            file = "$dataDir$/cifar-10-batches-py/test_map.txt"
+            input = {
+                features = { transforms = (
+                   { type = "Scale" ; width = 32 ; height = 32 ; channels = 3 ; interpolations = "linear" } :
+                   { type = "Transpose" }
+                )}
+                labels = { labelDim = 10 }
+            }
+        })
+    }
+}
 ```
 
 ### Running it
@@ -222,21 +219,24 @@ Note CPU-only machines are about 20 times slower. It will take many minutes unti
 
 When training has completed (on a Titan-X, this takes about 6 minutes), it will proceed with the evaluation action, which will show the classification error rate on the 10000 images of the testing set.
 
-    Final Results: Minibatch[1-625]: errs = 26.000% * 10000
+    Final Results: Minibatch[1-625]: errs = 20.050% * 10000
 
 A 20% error rate is what one can expect from this small setup.
 
 If you do not want to wait until this finishes, you can run an intermediate model, e.g.
 
     cntk  configFile=ImageHandsOn.cntk  command=Eval  modelPath=Models/cifar10.cmf.10
+    Final Results: Minibatch[1-625]: errs = 26.000% * 10000
 
 or run our pre-trained model as well:
 
-    cntk  configFile=ImageHandsOn.cntk  command=Eval  modelPath=Output/Models/cifar10.cmf
+    cntk  configFile=ImageHandsOn.cntk  command=Eval  modelPath=cifar10.pretrained.cmf
+    Final Results: Minibatch[1-625]: errs = 20.050% * 10000
 
 ## Modifying the Model
 
 In the following, you will be given tasks to practice modifying CNTK configurations.
+The solutions are given at the end of this document... but please try without!
 
 ### Task 1: Adding Dropout
 
@@ -245,10 +245,11 @@ A common technique to improve generalizability of models is dropout. To add drop
 * add a call to the CNTK function [`Dropout()`](./Dropout) where you want to insert the dropout operation
 * add a parameter `dropoutRate` to the `SGD` section called to define the dropout probability
 
-In this specific task, please specify no dropout for the first 5 epochs, followed by a dropout rate of 50%.
+In this specific task, please specify no dropout for the first 1 epoch, followed by a dropout rate of 50%.
+Please have a look at the [`Dropout()`](./Dropout) documentation to see how to do that.
 
-If everything went well, you will observe no change for the first 5 epochs, and then a jump of the `ce` loss
-once dropout kicks in. (For this specific configuration, recognition accuracy does not improve, actually.)
+If everything went well, you will observe no change for the first 1 epoch, but a much lesser improvement
+of `ce` once dropout kicks in with the second epoch. This is expected. (For this specific configuration, recognition accuracy does not improve, actually.)
 
 Please see the solution [here](#solution-1-adding-dropout).
 
@@ -265,6 +266,8 @@ For example, it could be defined as
 When you run this, you would expect the resulting `ce` and `errs` values to be the same.
 However, if you run on the GPU, non-determinism in cudnn's back-propagation implementation
 will cause minor variations. 
+
+Please see the solution [here](#solution-2-UPDATETHIS).
 
 ### Task 3: Adding BatchNormalization
 
@@ -284,6 +287,8 @@ for the first 7 epochs 3-fold, and disable momentum and L2 regularization by
 setting their parameters to 0.
 
 When running, you will see additional learnable parameters listed.
+
+Please see the solution [here](#solution-3-UPDATETHIS).
 
 ### Task 4: Convert to Residual Net
 
@@ -402,6 +407,8 @@ whereas the incorrect model without the skip connections looks more like this:
     Finished Epoch[ 2 of 160]: [Training] ce = 1.30180430 * 50000; errs = 47.424% * 50000
     Finished Epoch[ 3 of 160]: [Training] ce = 1.04641961 * 50000; errs = 37.568% * 50000
 
+Please see the solution [here](#solution-4-UPDATETHIS).
+
 ### Task 5: Automatically Generating Many Layers
 
 Lastly, the best-performing ResNet has 152 layers. Since it would be very tedious
@@ -429,10 +436,12 @@ If you did it right, the log will contain this message:
 
 	Training 200410 parameters in 51 out of 51 parameter tensors and 112 nodes with gradient:
 
+Please see the solution [here](#solution-5-UPDATETHIS).
+
 ### Task 6: Parallel Training
 
 Lastly, if you have multiple GPUs, CNTK allows you to parallelize the training using
-MPI (Message-Passing Interface).
+MPI (Message-Passing Interface). Let us try that.
 
 Please add the following line to the `SGD` block:
 
@@ -522,8 +531,9 @@ Modify the model definition as follows:
 and the SGD section:
 
     SGD = {
-        ....
+        ...
         dropoutRate = 0*5:0.5   ##### added
+        ...
     }
 
 ### Solution 2: Simplify Model Definition by Extracting Repetitive Parts into a Function
