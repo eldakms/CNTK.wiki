@@ -262,6 +262,9 @@ ResNet modifies the process structure in that layers, instead of learning
 a mapping from input to output, learn a correction term.
 Instead
 
+
+
+
 ## Solutions
 
 ### Solution 1: Adding Dropout
