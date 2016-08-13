@@ -478,7 +478,8 @@ more concise way of writing the same:
         LinearLayer {10, init = "gaussian", initValueScale = 1.5} :
     )
 
-This style will be used in the next hands-on tutorial, *Text Processing with Recurrent Networks*. 
+This style will be used in the next hands-on tutorial,
+[*Text Understanding with Recurrent Networks*](/Hands-On-Labs-Text-Understanding). 
 
 # Solutions
 
@@ -577,5 +578,3 @@ The implementations for `ResNetNode()` and `ResNetNodeInc()` are:
     ResNetNodeStack (x, dim, L) =
         if L == 0 then x
         else ResNetNode (ResNetNodeStack (x, dim, L-1), dim)
-
-### Solution 6: Parallel Training
