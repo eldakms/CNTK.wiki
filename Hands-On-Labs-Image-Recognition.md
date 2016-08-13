@@ -557,26 +557,22 @@ and update the model definition to use it
 
 ### Solution 3: Adding BatchNormalization
 
-Create a modified version of `MyLayerWithBN()`:
+Modify `MyLayer()`:
 
-    MyLayerWithBN (x, dim, initValueScale) =
+    MyLayer (x, dim, initValueScale) =
     {
         c = ConvolutionalLayer {dim, (5:5), pad = true,  ##### no activation=ReLU
                                 init = "gaussian", initValueScale = initValueScale} (x)
         b = BatchNormalizationLayer {spatialRank = 2} (c)
-        r = ReLU (b)   # now called explicitly
+        r = ReLU (b)   ##### now called explicitly
         p = MaxPoolingLayer {(3:3), stride = (2:2)} (r)
     }.p
 
 and use it. Also insert batch normalization before `z`: 
 
-    featNorm = features - Constant (128)
-    p1 = MyConvBNReLUPool (featNorm, 32, 0.0043)   ##### calling new fubnction
-    p2 = MyConvBNReLUPool (p1,       32, 1.414)    ##### calling new fubnction
-    p3 = MyConvBNReLUPool (p2,       64, 1.414)    ##### calling new fubnction
     d1 = DenseLayer {64, init = "gaussian", initValueScale = 12} (p3)
     d1_bnr = ReLU (BatchNormalizationLayer {} (d1))  ##### added BN and explicit ReLU
-    d1_d = Dropout (d1_bnr)
+    d1_d = Dropout (d1_bnr)                          ##### d1 -> d1_bnr
     z  = LinearLayer {10, init = "gaussian", initValueScale = 1.5} (d1_d)
 
 And update these parameters in the SGD section:
