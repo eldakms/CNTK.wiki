@@ -1,6 +1,9 @@
 # CNTK: Microsoft's Open-Source Deep-Learning Toolkit
 KDD 2016 Hands-On Tutorial by Frank Seide and Amit Agarwal, Microsoft
 
+**Note: You will need to make two large downloads**: The CNTK binary (~300 MB) and the CIFAR-10 data set (170 MB).
+We recommend to do this beforehand, e.g. from your hotel room.
+
 Train neural networks like Microsoft product groups! This tutorial will introduce the Computational Network Toolkit, or CNTK, Microsoft’s scalable open-source deep-learning toolkit for Windows and Linux. CNTK is a powerful computation-graph based deep-learning toolkit for training and evaluating deep neural networks. Microsoft product groups use CNTK, for example to create the Cortana speech models and web ranking.
 
 ## Target Audience and Expectation
@@ -9,14 +12,13 @@ This tutorial is targeted at current or future deep-learning practitioners looki
 The tutorial assumes basic knowledge of deep learning. Participants will get to understand CNTK's core concepts and usage, and practice to run neural-network trainings with CNTK for image recognition and text processing. The tutorial will be a starting point for solving your own real-world deep-learning task with CNTK.
 
 ## Prerequisites, Download, and Setup Instructions
-**You will need to make two large downloads**: The CNTK binary (~300 MB) and the CIFAR-10 data set (170 MB).
-We recommend to do this beforehand, e.g. from your hotel room.
+You will need to download the CNTK binary, the CIFAR-10 set, and the tutorial files. Ideally do this beforehand.
+
+This tutorial requires a latest version of CNTK, which will be posted with specific download instructions by EOD Friday, August 12th. The tutorial files will be posted this weekend.
 
 For the CIFAR-10 set, please download this file: http://www.cs.toronto.edu/~kriz/cifar-10-python.tar.gz
 
-This tutorial requires a latest version of CNTK, which will be posted with specific download instructions by EOD Friday, August 12th.
-
-To run the examples, a laptop or remote computer with Windows 7+ or Linux is required, and a CUDA-capable GPU is recommended.
+During the tutorial, to run the examples, a laptop or remote computer with Windows 7+ or Linux is required, and a CUDA-capable GPU is recommended (the faster the better).
 
 # ABSTRACT
 This talk will introduce the Computational Network Toolkit, or CNTK, Microsoft’s cutting-edge open-source deep-learning toolkit for Windows and Linux. CNTK is a powerful computation-graph based deep-learning toolkit for training and evaluating deep neural networks. Microsoft product groups use CNTK, for example to create the Cortana speech models and web ranking. CNTK supports feed-forward, convolutional, and recurrent networks for speech, image, and text workloads, also in combination. Popular network types are supported either natively (convolution) or can be described as a CNTK configuration (LSTM, sequence-to-sequence). CNTK scales to multiple GPU servers and is designed around efficiency.
