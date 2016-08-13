@@ -260,12 +260,34 @@ When running, you will see additional learnable parameters listed.
 
 ResNet modifies the process structure in that layers, instead of learning
 a mapping from input to output, learn a correction term.
-Instead
+Instead, a typical layer looks like this:
+
+           |
+           +--------------
+           |              \
+           V              |
+      | conv, BN |        |
+           |              |
+           V              |
+       | ReLU |           |
+           |              |
+           V              |
+      | conv, BN |        |
+           |              /
+         | + |<-----------
+           |
+           V
+       | ReLU |
+           |
+           V
+
+For this task, please replace your model definition with the following block.
+You may notice that the skip connections are missing.
+Your task is to add these so that `ResNetNode()` represents the above structure.
 
 
 
-
-## Solutions
+# Solutions
 
 ### Solution 1: Adding Dropout
 
