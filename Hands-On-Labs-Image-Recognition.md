@@ -449,6 +449,7 @@ This tutorial has practiced to take an existing configuration, and modifying it 
 
 and we have seen how to speed up the training by parallelization.
 
+So where do we go from here?
 You might already have discovered that the pattern used in these examples, which we call *graph-building* style,
 can be quite error prone. Spot the error?
 
@@ -478,7 +479,7 @@ more concise way of writing the same:
         LinearLayer {10, init = "gaussian", initValueScale = 1.5} :
     )
 
-This style will be used in the next hands-on tutorial,
+This style will be introduced and used in the next hands-on tutorial,
 [*Text Understanding with Recurrent Networks*](/Hands-On-Labs-Text-Understanding). 
 
 # Solutions
