@@ -12,22 +12,26 @@ This tutorial is targeted at current or future deep-learning practitioners looki
 The tutorial assumes basic knowledge of deep learning. Participants will get to understand CNTK's core concepts and usage, and practice to run neural-network trainings with CNTK for image recognition and text processing. The tutorial will be a starting point for solving your own real-world deep-learning task with CNTK.
 
 ## Prerequisites, Download, and Setup Instructions
-You will need to download the CNTK binary, the CIFAR-10 set, and the tutorial files, in total
-about 500 MB. Ideally do this beforehand.
+During the tutorial, to do the hands-on lab sessions, a laptop or remote computer with Windows 7+ or Linux is required, and a CUDA-capable GPU is recommended (the faster the better).
 
-* **Download the CNTK binary**: This tutorial requires a latest version of CNTK, which will be available for download by end of day August 12th:
+You will need to download and install the CNTK binary package, the CIFAR-10 set, and the tutorial files, in total about 500 MB. Ideally do this beforehand.
+
+* **Download the CNTK binary**: This tutorial requires a latest version of CNTK, which is available for download at the links below:
 
   | OS      | Download URL                    |
   |:--------|:--------------------------------|
   | Linux   | https://cntk.ai/dll1-1.6.5.html |
   | Windows | https://cntk.ai/dlw1-1.6.5.html |
 
+  Extract the downloaded binary package to your local machine and  follow the instructions in the Install-Linux.txt or Install-Windows.txt to install the binaries and all required dependencies on your machine.
+
+  The installation instructions are also available on the CNTK GitHub wiki page at https://github.com/Microsoft/CNTK/wiki/CNTK-Binary-Download-and-Configuration
+
+  Note: DO NOT download the binary package from the CNTK binary releases page. This tutorial requires more recent binaries than those available on the GitHub release page. Download the binary package using the links provided above.
+
 * **Download the CIFAR-10 set**: For the CIFAR-10 set, please download this file: http://www.cs.toronto.edu/~kriz/cifar-10-python.tar.gz
 
 * **Download the Tutorial files** (~1 MB): The tutorial files will be posted this weekend and a URL given here. They are small enough to be downloaded during the workshop.
-
-
-During the tutorial, to run the examples, a laptop or remote computer with Windows 7+ or Linux is required, and a CUDA-capable GPU is recommended (the faster the better).
 
 # ABSTRACT
 This tutorial will introduce the Computational Network Toolkit, or CNTK, Microsoft’s cutting-edge open-source deep-learning toolkit for Windows and Linux. CNTK is a powerful computation-graph based deep-learning toolkit for training and evaluating deep neural networks. Microsoft product groups use CNTK, for example to create the Cortana speech models and web ranking. CNTK supports feed-forward, convolutional, and recurrent networks for speech, image, and text workloads, also in combination. Popular network types are supported either natively (convolution) or can be described as a CNTK configuration (LSTM, sequence-to-sequence). CNTK scales to multiple GPU servers and is designed around efficiency.
