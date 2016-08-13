@@ -231,7 +231,7 @@ Note that all three uses  of this sequence use different parameters (output dime
 Thus, the function you write should take these two as parameters, in addition to the input data.
 For example, it could be defined as
 
-	MyConvReLUPool (x, dim, initValueScale)
+	MyLayer (x, dim, initValueScale)
 
 When you run this, you would expect the resulting `ce` and `errs` values to be the same.
 However, if you run on the GPU, non-determinism in cudnn's back-propagation implementation
@@ -258,9 +258,66 @@ When running, you will see additional learnable parameters listed.
 
 ### Task 4: Convert to Residual Net
 
-ResNet modifies the process structure in that layers, instead of learning
+The Residual Net (https://arxiv.org/pdf/1512.03385v1.pdf) is a modified
+deep network structure where layers, instead of learning
 a mapping from input to output, learn a correction term.
-Instead, a typical layer looks like this:
+
+To get started, please modify the previous configuration. First, please replace the model function `model(features)` with this one:
+
+        MyConvBNReLU (x, dim, initValueScale, stride) =
+        {
+            c = ConvolutionalLayer {dim, (3:3), pad = true, stride = (stride:stride), bias = false,
+                                    init = "gaussian", initValueScale = initValueScale} (x)
+            b = BatchNormalizationLayer {spatialRank = 2, normalizationTimeConstant = 4096} (c)
+            r = ReLU (b)
+        }.r
+        ResNetNode (x, dim) =
+        {
+            c1 = MyConvBNReLU (x,  dim, 7.07, 1)
+            c2 = MyConvBNReLU (c1, dim, 7.07, 1)
+        }.c2
+        ResNetIncNode (x, dim) =
+        {
+            ResNetResample (x, dim) =  # sub-sample and pad: [W x H x dim/2] --> [W/2 x H/2 x dim]
+            {
+                x2 = MaxPoolingLayer {(1:1), stride = (2:2)} (x)  # sub-sample by 2
+                pad = ConstantTensor (0, (1:1:dim/2))             # pad with zeroes
+                p = Splice ((x2 : pad), axis = 3)
+            }.p
+            px = ResNetResample (x, dim)  # sub-sample but double the dims
+            b = BatchNormalizationLayer {spatialRank = 2, normalizationTimeConstant = 4096} (px)
+            r = ReLU (b)
+        }.r
+        model (features) =
+        {
+            conv1 = MyConvBNReLU (features, 16, 0.26, 1)
+            rn1   = ResNetNode (ResNetNode (ResNetNode (conv1, 16), 16), 16)
+
+            rn2_1 = ResNetIncNode (rn1, 32)
+            rn2   = ResNetNode (ResNetNode (rn2_1, 32), 32)
+
+            rn3_1 = ResNetIncNode (rn2, 64)
+            rn3   = ResNetNode (ResNetNode (rn3_1, 64), 64)
+
+            pool = AveragePoolingLayer {(8:8)} (rn3)
+
+            z = LinearLayer {labelDim, init = "gaussian", initValueScale = 0.4} (pool)
+        }.z
+
+and change the SGD configuration to:
+
+    SGD = {
+        epochSize = 50000
+
+        maxEpochs = 160 ; minibatchSize = 128
+        learningRatesPerSample = 0.0078125*80:0.00078125*40:0.000078125
+        momentumAsTimeConstant = 1200
+        L2RegWeight = 0.0001
+
+        firstMBsToShowResult = 10 ; numMBsToShowResult = 500
+    }
+
+Your task is to modify `ResNetNode()` and `ResNetNodeInc()`. `ResNetNode()` shall implement this structure:
 
            |
            +--------------
@@ -281,11 +338,86 @@ Instead, a typical layer looks like this:
            |
            V
 
-For this task, please replace your model definition with the following block.
-You may notice that the skip connections are missing.
-Your task is to add these so that `ResNetNode()` represents the above structure.
+whereas `ResNetNodeInc()` shall have this structure:
+
+           |
+           +--------------
+           |              \
+           V              |
+      | conv, BN |        |
+           |              |
+           V              |
+       | ReLU |           |
+           |              |
+           V              |
+      | conv, BN |        |
+           |              /
+         | + |<-----------
+           |
+           V
+       | ReLU |
+           |
+           V
+
+Please confirm with the validation output in the log that you did it right.
+
+This will take long to run to completion. The expected output will be similar to this:
+
+    Finished Epoch[ 1 of 160]: [Training] ce = 1.57037109 * 50000; errs = 58.940% * 50000
+    Finished Epoch[ 2 of 160]: [Training] ce = 1.06968234 * 50000; errs = 38.166% * 50000
+    Finished Epoch[ 3 of 160]: [Training] ce = 0.85858969 * 50000; errs = 30.316% * 50000
+
+whereas the incorrect model without the skip connections looks more like this:
+
+    Finished Epoch[ 1 of 160]: [Training] ce = 1.72901219 * 50000; errs = 66.232% * 50000
+    Finished Epoch[ 2 of 160]: [Training] ce = 1.30180430 * 50000; errs = 47.424% * 50000
+    Finished Epoch[ 3 of 160]: [Training] ce = 1.04641961 * 50000; errs = 37.568% * 50000
+
+### Task 5: Automatically Generating Many Layers
+
+Lastly, the best-performing ResNet has 152 layers. Since it would be very tedious
+and error prune to write 152 individual expressions, we will now modify the definition
+to automatically generate a stack of `ResNetNode()`.
+
+Your task is to write a function with this signature:
+
+    ResNetNodeStack (x, dim, L)
+
+where `L` denotes how many `ResNetNodes` should be stacked, so that we can
+replace the expression for `rn1` above with a parameterized call:
+
+    rn1   = ResNetNodeStack (conv1, 16, 3)  # 3 means 3 such nodes
+
+and likewise for `rn2` and `rn3`.
+The tools you will need are the *conditional* expression:
+
+    z = if cond then x else y
+
+and recursion.
+
+This training will run for about half an our on a Titan-X.
+If you did it right, the log will contain this message:
+
+	Training 200410 parameters in 51 out of 51 parameter tensors and 112 nodes with gradient:
+
+Finally, to evaluate this model without having to wait until completion,
+we include a pre-trained version. You can measure the error rate with this command:
+
+	cntk  configFile=TutorialImage.cntk  command=Eval
+
+and should see a result like this one:
+
+    Final Results: Minibatch[1-625]: errs = 8.400% * 10000; top5Errs = 0.290% * 10000
+
+### Task 6: Parallel Training
 
 
+
+# What's Next?
+
+This tutorial has practiced to take an existing configuration, and modifying it in specific ways:
+
+* add  
 
 # Solutions
 
@@ -309,7 +441,7 @@ and the SGD section:
 
 Add a function definition as follows:
 
-    MyConvReLUPool (x, dim, initValueScale) =
+    MyLayer (x, dim, initValueScale) =
     {
         c = ConvolutionalLayer {dim, (5:5), pad = true, activation = ReLU,
                                 init = "gaussian", initValueScale = initValueScale} (x)
@@ -319,16 +451,16 @@ Add a function definition as follows:
 and update the model definition to use it
 
     featNorm = features - Constant (128)
-    p1 = MyConvReLUPool (featNorm, 32, 0.0043)  ##### replaced
-    p2 = MyConvReLUPool (p1,       32, 1.414)   ##### replaced
-    p3 = MyConvReLUPool (p2,       64, 1.414)   ##### replaced
+    p1 = MyLayer (featNorm, 32, 0.0043)  ##### replaced
+    p2 = MyLayer (p1,       32, 1.414)   ##### replaced
+    p3 = MyLayer (p2,       64, 1.414)   ##### replaced
     d1 = DenseLayer {64, activation = ReLU, init = "gaussian", initValueScale = 12} (p3)
 
 ### Solution 3: Adding BatchNormalization
 
-Create a modified version of `MyConvReLUPool()`:
+Create a modified version of `MyLayerWithBN()`:
 
-    MyConvBNReLUPool (x, dim, initValueScale) =
+    MyLayerWithBN (x, dim, initValueScale) =
     {
         c = ConvolutionalLayer {dim, (5:5), pad = true,  ##### no activation=ReLU
                                 init = "gaussian", initValueScale = initValueScale} (x)
@@ -360,3 +492,29 @@ And update these parameters in the SGD section:
 
 ### Solution 4: Convert to Residual Net
 
+The implementations for `ResNetNode()` and `ResNetNodeInc()` are:
+
+    ResNetNode (x, dim) =
+    {
+        c1 = MyConvBNReLU (x,  dim, 7.07, 1)
+        c2 = MyConvBN     (c1, dim, 7.07, 1)
+        r = ReLU (x + c2)
+    }.r
+    ResNetIncNode (x, dim) =
+    {
+        c1 = MyConvBNReLU (x,  dim, 7.07, 2)
+        c2 = MyConvBN     (c1, dim, 7.07, 1)
+
+        px = ResNetResample (x, dim)
+        b = BatchNormalizationLayer {spatialRank = 2, normalizationTimeConstant = 4096} (px)
+
+        r = ReLU (b + c2)  # ReLU between C1 and C2 and after summation
+    }.r
+
+### Solution 5: Automatically Generating Many Layers
+
+    ResNetNodeStack (x, dim, L) =
+        if L == 0 then x
+        else ResNetNode (ResNetNodeStack (x, dim, L-1), dim)
+
+### Solution 6: Parallel Training
