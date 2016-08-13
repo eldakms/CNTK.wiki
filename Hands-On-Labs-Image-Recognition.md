@@ -178,11 +178,14 @@ Eval = [
 
 ### Running it
 
-Please execute the above configuration by this command:
+You can find the above configuration file under the name `TutorialImage.cntk` in the working folder.
+To run it,
+please execute the above configuration by this command:
 
     cntk  configFile=TutorialImage.cntk
 
-Your screen will come alive with lots of log messages, but if everything went right, you will soon see this:
+Your screen will come alive with a flurry of log messages (CNTK can be talkative at times),
+but if everything went right, you will soon see this:
 
     Training 116906 parameters in 10 out of 10 parameter tensors and 28 nodes with gradient
 
@@ -400,7 +403,30 @@ If you did it right, the log will contain this message:
 
 	Training 200410 parameters in 51 out of 51 parameter tensors and 112 nodes with gradient:
 
-Finally, to evaluate this model without having to wait until completion,
+### Task 6: Parallel Training
+
+Lastly, if you have multiple GPUs, CNTK allows you to parallelize the training using
+MPI (Message-Passing Interface).
+
+Please add the following line to the `SGD` block:
+
+    SGD = {
+        ...
+        parallelTrain = {
+            parallelizationMethod = "DataParallelSGD"
+            parallelizationStartEpoch = 2
+            dataParallelSGD = { gradientBits = 1 }
+        }
+    }
+
+and then execute this command:
+
+    mpiexec -np 4 cntk  configFile=TutorialImage.cntk  parallelTrain=true  deviceId="auto"
+
+You should see a significant speed-up.
+
+If this still takes longer than you want to wait, and
+you want to evaluate this model without having to wait until completion,
 we include a pre-trained version. You can measure the error rate with this command:
 
 	cntk  configFile=TutorialImage.cntk  command=Eval
@@ -409,15 +435,50 @@ and should see a result like this one:
 
     Final Results: Minibatch[1-625]: errs = 8.400% * 10000; top5Errs = 0.290% * 10000
 
-### Task 6: Parallel Training
-
-
+This error rate is very close to that reported in the original ResNet paper (https://arxiv.org/pdf/1512.03385v1.pdf, Table 6).
 
 # What's Next?
 
 This tutorial has practiced to take an existing configuration, and modifying it in specific ways:
 
-* add  
+* adding a predefined operation (dropout)
+* extracting repetitive parts into reusable modules (functions)
+* refactoring (to insert batch normalization)
+* custom network structures (ResNet skip connection)
+* parameterizing repetitive structures using recursion
+
+and we have seen how to speed up the training by parallelization.
+
+You might already have discovered that the pattern used in these examples, which we call *graph-building* style,
+can be quite error prone. Spot the error?
+
+    model (features) =
+    {
+        l1 = ConvolutionalLayer {32, (5:5), pad = true, activation = ReLU,
+                                 init = "gaussian", initValueScale = 0.0043} (featNorm)
+        p1 = MaxPoolingLayer {(3:3), stride = (2:2)} (l1)
+        l2 = ConvolutionalLayer {64, (5:5), pad = true, activation = ReLU,
+                                 init = "gaussian", initValueScale = 1.414} (p1)
+        p2 = MaxPoolingLayer {(3:3), stride = (2:2)} (l1)
+        d1 = DenseLayer {64, activation = ReLU, init = "gaussian", initValueScale = 12} (p2)
+        z  = LinearLayer {10, init = "gaussian", initValueScale = 1.5} (d1)
+    }.z
+
+A way to avoid this error is to use *function composition*. The following is an alternative,
+more concise way of writing the same:
+
+    model = Sequential (
+        ConvolutionalLayer {32, (5:5), pad = true, activation = ReLU,
+                            init = "gaussian", initValueScale = 0.0043} :
+        MaxPoolingLayer {(3:3), stride = (2:2)} :
+        ConvolutionalLayer {64, (5:5), pad = true, activation = ReLU,
+                            init = "gaussian", initValueScale = 1.414} :
+        MaxPoolingLayer {(3:3), stride = (2:2)} :
+        DenseLayer {64, activation = ReLU, init = "gaussian", initValueScale = 12} :
+        LinearLayer {10, init = "gaussian", initValueScale = 1.5} :
+    )
+
+This style will be used in the next hands-on tutorial, *Text Processing with Recurrent Networks*. 
 
 # Solutions
 
