@@ -15,16 +15,17 @@ The tutorial assumes basic knowledge of deep learning. Participants will get to 
 You will need to download the CNTK binary, the CIFAR-10 set, and the tutorial files, in total
 about 500 MB. Ideally do this beforehand.
 
-This tutorial requires a latest version of CNTK, which will be available for download by end of day August 12th:
+* **Download the CNTK binary**: This tutorial requires a latest version of CNTK, which will be available for download by end of day August 12th:
 
-| OS      | Download URL                    |
-|:--------|:--------------------------------|
-| Linux   | https://cntk.ai/dll1-1.6.5.html |
-| Windows | https://cntk.ai/dlw1-1.6.5.html |
+  | OS      | Download URL                    |
+  |:--------|:--------------------------------|
+  | Linux   | https://cntk.ai/dll1-1.6.5.html |
+  | Windows | https://cntk.ai/dlw1-1.6.5.html |
 
-The tutorial files (~1 MB) will be posted this weekend, but are small enough to be downloaded during the workshop.
+* **Download the CIFAR-10 set**: For the CIFAR-10 set, please download this file: http://www.cs.toronto.edu/~kriz/cifar-10-python.tar.gz
 
-For the CIFAR-10 set, please download this file: http://www.cs.toronto.edu/~kriz/cifar-10-python.tar.gz
+* **Download the Tutorial files** (~1 MB): The tutorial files will be posted this weekend and a URL given here. They are small enough to be downloaded during the workshop.
+
 
 During the tutorial, to run the examples, a laptop or remote computer with Windows 7+ or Linux is required, and a CUDA-capable GPU is recommended (the faster the better).
 
