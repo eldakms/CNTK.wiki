@@ -217,11 +217,19 @@ Note CPU-only machines are about 20 times slower. It will take many minutes unti
     Epoch[ 1 of 30]-Minibatch[ 101- 200, 25.60%]: ce = 1.82372971 * 6400; errs = 68.172% * 6400
     Epoch[ 1 of 30]-Minibatch[ 201- 300, 38.40%]: ce = 1.69708496 * 6400; errs = 62.469% * 6400
 
-When training has completed (on a Titan-X, this takes about 6 minutes), it will proceed with the evaluation action, which will show the classification error rate on the 10000 images of the testing set.
+When training has completed (on a Titan-X, this takes about 6 minutes), the final message will be similar to this:
+
+    Finished Epoch[30 of 30]: [Training] ce = 0.58821035 * 50000; errs = 20.082% * 50000
+
+which shows that the network successfully reduced the `ce` loss, and reached a 20% classification
+error on the training set. Because our `command` variable specifies a second command `Eval`, CNTK will then
+proceed with that action. It measures the classification error rate on the 10000 images of the testing set.
 
     Final Results: Minibatch[1-625]: errs = 20.050% * 10000
 
-A 20% error rate is what one can expect from this small setup.
+The testing error rate is close to the training. Since CIFAR-10 is a rather small data set,
+this is an indicator that our model has not yet converged fully.
+(We leave it to the reader to increase the number of epochs or experiment with other SGD hyper-parameters.)
 
 If you do not want to wait until this finishes, you can run an intermediate model, e.g.
 
@@ -249,7 +257,9 @@ In this specific task, please specify no dropout for the first 1 epoch, followed
 Please have a look at the [`Dropout()`](./Dropout) documentation to see how to do that.
 
 If everything went well, you will observe no change for the first 1 epoch, but a much lesser improvement
-of `ce` once dropout kicks in with the second epoch. This is expected. (For this specific configuration, recognition accuracy does not improve, actually.)
+of `ce` once dropout kicks in with the second epoch. This is expected. (For this specific configuration, recognition accuracy does not improve, actually.) The final result is:
+
+    Final Results: Minibatch[1-625]: errs = 22.050% * 10000
 
 Please see the solution [here](#solution-1-adding-dropout).
 
@@ -285,6 +295,13 @@ Further, batch normalization changes convergence speed.
 So let us increase the learning rates
 for the first 7 epochs 3-fold, and disable momentum and L2 regularization by
 setting their parameters to 0.
+
+Note that CNTK's implementation is based on cudnn and requires a GPU.
+If you do not have a GPU, you can still try this task by inserting this
+as the first line of the `BrainScriptNetworkBuilder` block, which implements a
+"poor-man's" approximation of BN:
+
+    BatchNormalizationLayer {spatialRank=0} = BS.Parameters.Stabilize  # insert this if no CPU
 
 When running, you will see additional learnable parameters listed.
 
