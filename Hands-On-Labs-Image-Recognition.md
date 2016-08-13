@@ -221,6 +221,8 @@ In this specific task, please specify no dropout for the first 5 epochs, followe
 If everything went well, you will observe no change for the first 5 epochs, and then a jump of the `ce` loss
 once dropout kicks in. (For this specific configuration, recognition accuracy does not improve, actually.)
 
+Please see the solution [here](./solution-1-adding-dropout-1).
+
 ### Task 2: Simplify Model Definition by Extracting Repetitive Parts into a Function 
 
 In the example, the sequence (Convolution >> ReLU >> Pooling) is repeated three times.
@@ -260,7 +262,7 @@ When running, you will see additional learnable parameters listed.
 
 ## Solutions
 
-### Task 1: Adding Dropout
+### Solution 1: Adding Dropout
 
 Modify the model definition as follows:
 
@@ -276,7 +278,7 @@ and the SGD section:
         dropoutRate = 0*5:0.5   ##### added
     }
 
-### Task 2: Simplify Model Definition by Extracting Repetitive Parts into a Function
+### Solution 2: Simplify Model Definition by Extracting Repetitive Parts into a Function
 
 Add a function definition as follows:
 
@@ -295,7 +297,7 @@ and update the model definition to use it
     p3 = MyConvReLUPool (p2,       64, 1.414)   ##### replaced
     d1 = DenseLayer {64, activation = ReLU, init = "gaussian", initValueScale = 12} (p3)
 
-### Task 3: Adding BatchNormalization
+### Solution 3: Adding BatchNormalization
 
 Create a modified version of `MyConvReLUPool()`:
 
@@ -329,5 +331,5 @@ And update these parameters in the SGD section:
         ...
     }
 
-### Task 4: Convert to Residual Net
+### Solution 4: Convert to Residual Net
 
