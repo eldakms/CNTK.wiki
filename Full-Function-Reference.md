@@ -152,7 +152,7 @@ The primitive operations are declared in the global namespace. Additional operat
 
  - `BS.Sequences.BroadcastSequenceAs (type, data1)`  
 
- - `BS.Sequences.Gather (where, x)`  
+ - [`BS.Sequences.Gather (where, x)`](BS.Sequences.Gather)  
    `BS.Sequences.Scatter (where, y)`  
    `Where (cond, tag='')`  
    `IsFirst (x)`  
