@@ -379,7 +379,7 @@ whereas the incorrect model without the skip connections looks more like this:
 ### Task 5: Automatically Generating Many Layers
 
 Lastly, the best-performing ResNet has 152 layers. Since it would be very tedious
-and error prune to write 152 individual expressions, we will now modify the definition
+and error prone to write 152 individual expressions, we will now modify the definition
 to automatically generate a stack of `ResNetNode()`.
 
 Your task is to write a function with this signature:
