@@ -1,7 +1,7 @@
 # CNTK: Microsoft's Open-Source Deep-Learning Toolkit
 KDD 2016 Hands-On Tutorial by Frank Seide and Amit Agarwal, Microsoft
 
-**Note: You will need to make two large downloads**: The CNTK binary (~300 MB) and the CIFAR-10 data set (170 MB).
+**Note: You will need to make three large downloads**: The CNTK binary (~300 MB) and the CIFAR-10 data set (170 MB).
 We recommend to do this beforehand, e.g. from your hotel room.
 
 Train neural networks like Microsoft product groups! This tutorial will introduce the Computational Network Toolkit, or CNTK, Microsoft’s scalable open-source deep-learning toolkit for Windows and Linux. CNTK is a powerful computation-graph based deep-learning toolkit for training and evaluating deep neural networks. Microsoft product groups use CNTK, for example to create the Cortana speech models and web ranking.
@@ -12,9 +12,10 @@ This tutorial is targeted at current or future deep-learning practitioners looki
 The tutorial assumes basic knowledge of deep learning. Participants will get to understand CNTK's core concepts and usage, and practice to run neural-network trainings with CNTK for image recognition and text processing. The tutorial will be a starting point for solving your own real-world deep-learning task with CNTK.
 
 ## Prerequisites, Download, and Setup Instructions
-You will need to download the CNTK binary, the CIFAR-10 set, and the tutorial files. Ideally do this beforehand.
+You will need to download the CNTK binary, the CIFAR-10 set, and the tutorial files, in total
+about 500 MB. Ideally do this beforehand.
 
-This tutorial requires a latest version of CNTK, which will be posted with specific download instructions by EOD Friday, August 12th. The tutorial files will be posted this weekend.
+This tutorial requires a latest version of CNTK, which will be posted with specific download instructions by EOD Friday, August 12th. The tutorial files (~1 MB)will be posted this weekend, but are small enough to be downloaded during the workshop.
 
 For the CIFAR-10 set, please download this file: http://www.cs.toronto.edu/~kriz/cifar-10-python.tar.gz
 
