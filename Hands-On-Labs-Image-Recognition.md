@@ -6,19 +6,19 @@ This hands-on lab shows how to implement convolution-based image recognition wit
 We will start with a common convolutional image-recognition architecture, add Batch Normalization,
 and then extend it into a Residual Network (ResNet-18).
 
-We assume that you are familiar with basics of deep learning, and these specific concepts:
-
-* convolutional networks
-* batch normalization
-
 The techniques you will practice include:
 
-* adding a predefined operation (dropout)
-* creating a user-defined function to extract repetitive parts into a reusable module
-* refactoring a function
+* modifying a CNTK network definition to add a predefined operation (dropout) 
+* creating user-defined functions to extract repetitive parts in a network into a reusable module
 * implementing a custom network structures (ResNet skip connection)
 * creating many layers at once using recursive loops
 * parallel training
+
+We assume that you are familiar with basics of deep learning, and these specific concepts (if not,
+you can catch up [here](./Tutorial2#going-deep-convolutional-neural-networks-cnns)):
+
+* convolutional networks
+* batch normalization
 
 ### Prerequisites
 
