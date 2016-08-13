@@ -221,7 +221,7 @@ In this specific task, please specify no dropout for the first 5 epochs, followe
 If everything went well, you will observe no change for the first 5 epochs, and then a jump of the `ce` loss
 once dropout kicks in. (For this specific configuration, recognition accuracy does not improve, actually.)
 
-Please see the solution [here](./solution-1-adding-dropout-1).
+Please see the solution [here](#solution-1-adding-dropout).
 
 ### Task 2: Simplify Model Definition by Extracting Repetitive Parts into a Function 
 
