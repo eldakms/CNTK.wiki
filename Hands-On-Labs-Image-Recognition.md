@@ -31,9 +31,9 @@ Next, please download this small ZIP archive with the files for this tutorial, e
 and set your working directory to the root (Tutorials/Image/CIFAR-10).
 The ZIP archive contains the following files:
 
-* `ImageHandsOn.cntk`: The CNTK configuration file we will introduce below and work with.
-* `cifar10.pretrained.cmf`: Resulting model of above config file.
-* `cifar10.ResNet.cmf`: Resulting model of the ResNet version we will create belowabove config file.
+* [`ImageHandsOn.cntk`](https://github.com/Microsoft/CNTK/blob/fseide/kdd/Tutorials/ImageHandsOn/ImageHandsOn.cntk): The CNTK configuration file we will introduce below and work with.
+* [`cifar10.pretrained.cmf`](https://github.com/Microsoft/CNTK/blob/fseide/kdd/Tutorials/ImageHandsOn/cifar10.pretrained.cmf): Resulting model of above config file.
+* [`cifar10.ResNet.cmf`](https://github.com/Microsoft/CNTK/blob/fseide/kdd/Tutorials/ImageHandsOn/cifar10.ResNet.cmf): Resulting model of the ResNet version we will create belowabove config file.
 
 Lastly we must download and convert the CIFAR-10 data set. The conversion step will take about 10 minute. Please execute the following two Python scripts which you will find in the working directory:
 
