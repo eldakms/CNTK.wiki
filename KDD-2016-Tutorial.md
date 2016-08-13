@@ -15,7 +15,7 @@ The tutorial assumes basic knowledge of deep learning. Participants will get to 
 You will need to download the CNTK binary, the CIFAR-10 set, and the tutorial files, in total
 about 500 MB. Ideally do this beforehand.
 
-This tutorial requires a latest version of CNTK, which will be available here by end of day August 12th:
+This tutorial requires a latest version of CNTK, which will be available for download by end of day August 12th:
 
 | OS      | Download URL                    |
 |:--------|:--------------------------------|
