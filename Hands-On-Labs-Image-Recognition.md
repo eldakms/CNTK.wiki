@@ -258,7 +258,9 @@ When running, you will see additional learnable parameters listed.
 
 ### Task 4: Convert to Residual Net
 
-
+ResNet modifies the process structure in that layers, instead of learning
+a mapping from input to output, learn a correction term.
+Instead
 
 ## Solutions
 
