@@ -1,7 +1,7 @@
 # CNTK: Microsoft's Open-Source Deep-Learning Toolkit
 KDD 2016 Hands-On Tutorial by Frank Seide and Amit Agarwal, Microsoft
 
-**Note: You will need to make two large downloads**: The CNTK binary (~300 MB) and the CIFAR-10 data set (170 MB).
+**Note: You will need to make two large downloads**, the CNTK binary (~300 MB) and the CIFAR-10 data set (170 MB).
 We recommend to do this beforehand, e.g. from your hotel room.
 
 Train neural networks like Microsoft product groups! This tutorial will introduce the Computational Network Toolkit, or CNTK, Microsoft’s scalable open-source deep-learning toolkit for Windows and Linux. CNTK is a powerful computation-graph based deep-learning toolkit for training and evaluating deep neural networks. Microsoft product groups use CNTK, for example to create the Cortana speech models and web ranking.
