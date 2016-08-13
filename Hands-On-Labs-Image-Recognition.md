@@ -11,18 +11,29 @@ We assume that you are familiar with basics of deep learning, and these specific
 * convolutional networks
 * batch normalization
 
+The techniques you will practice include:
+
+* adding a predefined operation (dropout)
+* creating a user-defined function to extract repetitive parts into a reusable module
+* refactoring a function
+* implementing a custom network structures (ResNet skip connection)
+* creating many layers at once using recursive loops
+* parallel training
+
 ### Prerequisites
 
 We assume that you have already installed CNTK and can run the CNTK command.
-If not, please [see here](./CNTK-Binary-Download-and-Configuration) for setup instructions.
+This tutorial will be given at KDD 2016 and requires a recent build,
+please [see here](./CNTK-Binary-Download-and-Configuration) for setup instructions.
+After end of August 2016, you can just download the standard CNTK binary,  [see here](./CNTK-Binary-Download-and-Configuration) for setup instructions.
 
 Next, please download this small ZIP archive with the files for this tutorial, expand them,
 and set your working directory to the root (Tutorials/Image/CIFAR-10).
 The ZIP archive contains the following files:
 
 * `ImageHandsOn.cntk`: The CNTK configuration file we will introduce below and work with.
-* `ImageHandsOn.pretrained.cmf`: Resulting model of above config file.
-* `ImageHandsOn.ResNet.cmf`: Resulting model of the ResNet version we will create belowabove config file.
+* `cifar10.pretrained.cmf`: Resulting model of above config file.
+* `cifar10.ResNet.cmf`: Resulting model of the ResNet version we will create belowabove config file.
 
 Lastly we must download and convert the CIFAR-10 data set. The conversion step will take about 10 minute. Please execute the following two Python scripts which you will find in the working directory:
 
@@ -179,11 +190,11 @@ Eval = [
 
 ### Running it
 
-You can find the above configuration file under the name `TutorialImage.cntk` in the working folder.
+You can find the above configuration file under the name `ImageHandsOn.cntk` in the working folder.
 To run it,
 please execute the above configuration by this command:
 
-    cntk  configFile=TutorialImage.cntk
+    cntk  configFile=ImageHandsOn.cntk
 
 Your screen will come alive with a flurry of log messages (CNTK can be talkative at times),
 but if everything went right, you will soon see this:
@@ -192,22 +203,36 @@ but if everything went right, you will soon see this:
 
 followed by output like this:
 
-    Finished Epoch[ 1 of 30]: [Training] ce = 1.78005578 * 50000; errs = 66.002% * 50000
-    Finished Epoch[ 2 of 30]: [Training] ce = 1.36328734 * 50000; errs = 48.890% * 50000
-    Finished Epoch[ 3 of 30]: [Training] ce = 1.19561328 * 50000; errs = 41.946% * 50000
+    Finished Epoch[ 1 of 30]: [Training] ce = 1.66896047 * 50000; errs = 60.950% * 50000
+    Finished Epoch[ 2 of 30]: [Training] ce = 1.33443953 * 50000; errs = 47.802% * 50000
+    Finished Epoch[ 3 of 30]: [Training] ce = 1.17568328 * 50000; errs = 41.460% * 50000
 
 This tells you that it is learning. Each Epoch represents one pass through the 50000 training images.
 It also tells you that after the second epoch, the training criterion, which the configuration named `ce`, has reached 1.37 as measured on the 50000 samples of this epoch, and that the error rate is 49% on those same 50000 training samples.
 
-When training has completed (on a Titan-X, this takes about 2 minutes), it will proceed with the evaluation action, which will show the classification error rate on the 10000 images of the testing set.
+Note CPU-only machines are about 20 times slower. It will take many minutes until you even see the first log output. To make sure the system is progressing, you can enable tracing to see partial results, which should appear reasonably quickly:
 
-    Final Results: Minibatch[1-625]: errs = 19.690% * 10000; ce = 0.60325781 * 10000
+    cntk  configFile=ImageHandsOn.cntk  traceLevel=1
+
+    Epoch[ 1 of 30]-Minibatch[-498-   1, 0.13%]: ce = 2.30260658 * 64; errs = 90.625% * 64
+...
+    Epoch[ 1 of 30]-Minibatch[   1- 100, 12.80%]: ce = 2.10434176 * 5760; errs = 78.472% * 5760
+    Epoch[ 1 of 30]-Minibatch[ 101- 200, 25.60%]: ce = 1.82372971 * 6400; errs = 68.172% * 6400
+    Epoch[ 1 of 30]-Minibatch[ 201- 300, 38.40%]: ce = 1.69708496 * 6400; errs = 62.469% * 6400
+
+When training has completed (on a Titan-X, this takes about 6 minutes), it will proceed with the evaluation action, which will show the classification error rate on the 10000 images of the testing set.
+
+    Final Results: Minibatch[1-625]: errs = 26.000% * 10000
 
 A 20% error rate is what one can expect from this small setup.
 
-If you do not want to wait until this finishes, you can run a pre-trained model as well:
+If you do not want to wait until this finishes, you can run an intermediate model, e.g.
 
-    cntk  configFile=TutorialImage.cntk  command=Eval  modelPath=Output/Models/cifar10.cmf
+    cntk  configFile=ImageHandsOn.cntk  command=Eval  modelPath=Models/cifar10.cmf.10
+
+or run our pre-trained model as well:
+
+    cntk  configFile=ImageHandsOn.cntk  command=Eval  modelPath=Output/Models/cifar10.cmf
 
 ## Modifying the Model
 
@@ -422,7 +447,7 @@ Please add the following line to the `SGD` block:
 
 and then execute this command:
 
-    mpiexec -np 4 cntk  configFile=TutorialImage.cntk  parallelTrain=true  deviceId="auto"
+    mpiexec -np 4 cntk  configFile=ImageHandsOn.cntk  parallelTrain=true  deviceId="auto"
 
 You should see a significant speed-up.
 
@@ -430,7 +455,7 @@ If this still takes longer than you want to wait, and
 you want to evaluate this model without having to wait until completion,
 we include a pre-trained version. You can measure the error rate with this command:
 
-	cntk  configFile=TutorialImage.cntk  command=Eval
+	cntk  configFile=ImageHandsOn.ResNet.cntk  command=Eval
 
 and should see a result like this one:
 
