@@ -101,7 +101,6 @@ TrainConvNet = {
         imageShape = 32:32:3
         labelDim = 10
 
-        # basic model
         model (features) = {
             featNorm = features - Constant (128)
             l1 = ConvolutionalLayer {32, (5:5), pad=true, activation=ReLU,
@@ -315,6 +314,7 @@ a mapping from input to output, learn a correction term.
 
 To get started, please modify the previous configuration. First, please replace the model function `model(features)` with this one:
 
+```
         MyConvBNReLU (x, dim, initValueScale, stride) =
         {
             c = ConvolutionalLayer {dim, (3:3), pad = true, stride = (stride:stride), bias = false,
@@ -354,6 +354,7 @@ To get started, please modify the previous configuration. First, please replace 
 
             z = LinearLayer {labelDim, init = "gaussian", initValueScale = 0.4} (pool)
         }.z
+```
 
 and change the SGD configuration to:
 
@@ -604,12 +605,18 @@ And update these parameters in the SGD section:
 
 ### Solution 4: Convert to Residual Net
 
-The implementations for `ResNetNode()` and `ResNetNodeInc()` are:
+The correct implementations for `ResNetNode()` and `ResNetNodeInc()` are:
 
+    MyConvBN (x, dim, initValueScale, stride) =  ##### version without ReLU
+    {
+        c = ConvolutionalLayer {dim, (3:3), pad = true, stride = (stride:stride), bias = false,
+                                init = "gaussian", initValueScale = initValueScale} (x)
+        b = BatchNormalizationLayer {spatialRank = 2, normalizationTimeConstant = 4096} (c)
+    }.b
     ResNetNode (x, dim) =
     {
         c1 = MyConvBNReLU (x,  dim, 7.07, 1)
-        c2 = MyConvBN     (c1, dim, 7.07, 1)
+        c2 = MyConvBN     (c1, dim, 7.07, 1)  ##### split off ReLU
         r = ReLU (x + c2)
     }.r
     ResNetIncNode (x, dim) =
@@ -617,10 +624,17 @@ The implementations for `ResNetNode()` and `ResNetNodeInc()` are:
         c1 = MyConvBNReLU (x,  dim, 7.07, 2)
         c2 = MyConvBN     (c1, dim, 7.07, 1)
 
+        ResNetResample (x, dim) =  # sub-sample and pad: [W x H x dim/2] --> [W/2 x H/2 x dim]
+        {
+            x2 = MaxPoolingLayer {(1:1), stride = (2:2)} (x)  # sub-sample by 2
+            pad = ConstantTensor (0, (1:1:dim/2))             # pad with zeroes
+            p = Splice ((x2 : pad), axis = 3)
+        }.p
+
         px = ResNetResample (x, dim)
         b = BatchNormalizationLayer {spatialRank = 2, normalizationTimeConstant = 4096} (px)
 
-        r = ReLU (b + c2)  # ReLU between C1 and C2 and after summation
+        r = ReLU (b + c2)
     }.r
 
 ### Solution 5: Automatically Generating Many Layers
