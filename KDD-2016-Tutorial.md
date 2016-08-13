@@ -27,7 +27,7 @@ You will need to download and install the CNTK binary package, the CIFAR-10 set,
 
   The installation instructions are also available on the CNTK GitHub wiki page at https://github.com/Microsoft/CNTK/wiki/CNTK-Binary-Download-and-Configuration
 
-  Note: DO NOT download the binary package from the CNTK binary releases page. This tutorial requires more recent binaries than those available on the GitHub release page. Download the binary package using the links provided above.
+  Note: DO NOT download the binary package from the CNTK GitHub binary releases page. This tutorial requires more recent binaries than those available on the GitHub release page. Download the binary package using the links provided above.
 
 * **Download the CIFAR-10 set**: For the CIFAR-10 set, please download this file: http://www.cs.toronto.edu/~kriz/cifar-10-python.tar.gz
 
