@@ -15,7 +15,7 @@ The techniques you will practice include:
 * parallel training
 
 We assume that you are familiar with basics of deep learning, and these specific concepts (if not,
-you can catch up [here](./Tutorial2#going-deep-convolutional-neural-networks-cnns)):
+you can catch up with [this two-page introduction](./Tutorial2#going-deep-convolutional-neural-networks-cnns)):
 
 * convolutional networks
 * batch normalization
@@ -267,7 +267,7 @@ When you run this, you would expect the resulting `ce` and `errs` values to be t
 However, if you run on the GPU, non-determinism in cudnn's back-propagation implementation
 will cause minor variations. 
 
-Please see the solution [here](#solution-2-UPDATETHIS).
+Please see the solution [here](#solution-2-simplify-model-definition-by-extracting-repetitive-parts-into-a-function).
 
 ### Task 3: Adding BatchNormalization
 
@@ -288,7 +288,7 @@ setting their parameters to 0.
 
 When running, you will see additional learnable parameters listed.
 
-Please see the solution [here](#solution-3-UPDATETHIS).
+Please see the solution [here](#solution-3-adding-batchnormalization).
 
 ### Task 4: Convert to Residual Net
 
@@ -407,7 +407,7 @@ whereas the incorrect model without the skip connections looks more like this:
     Finished Epoch[ 2 of 160]: [Training] ce = 1.30180430 * 50000; errs = 47.424% * 50000
     Finished Epoch[ 3 of 160]: [Training] ce = 1.04641961 * 50000; errs = 37.568% * 50000
 
-Please see the solution [here](#solution-4-UPDATETHIS).
+Please see the solution [here](#solution-4-convert-to-residual-net).
 
 ### Task 5: Automatically Generating Many Layers
 
@@ -436,7 +436,7 @@ If you did it right, the log will contain this message:
 
 	Training 200410 parameters in 51 out of 51 parameter tensors and 112 nodes with gradient:
 
-Please see the solution [here](#solution-5-UPDATETHIS).
+Please see the solution [here](#solution-5-automatically-generating-many-layers).
 
 ### Task 6: Parallel Training
 
