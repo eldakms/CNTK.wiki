@@ -27,9 +27,11 @@ Lastly we must download and convert the CIFAR-10 data set. The conversion step w
 
 This converts the images into PNG files, 50000 for training and 10000 for testing, which will be placed into the follow two directories, respectively: `cifar-10-batches-py/data/train` and `cifar-10-batches-py/data/test`.
 
-In addition to the CIFAR-10 data above, the files used in this tutorial are:
+In addition to the CIFAR-10 data and the converter script above, the files used in this tutorial are:
 
-* ...
+* `ImageHandsOn.cntk`: The CNTK configuration file we will run from.
+* `ImageHandsOn.pretrained.cmf`: Resulting model of above config file.
+* `ImageHandsOn.ResNet.cmf`: Resulting model of the ResNet version we will create belowabove config file.
 
 ## Model Structure
 
