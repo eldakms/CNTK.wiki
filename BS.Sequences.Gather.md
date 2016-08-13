@@ -6,9 +6,9 @@ Gather returns the subsequence of those elements x[i] such that cond[i] is True.
 
 Examples
 ```
-ones = ConstantTensor (1, 10)
-mask = FoldL (Xor, 1, ones)
-range = FoldL (Plus, 0, ones)
-evens = Gather(mask, range)
+ones  = ConstantTensor (1, 10)  #ones  = [1,1,1,1,1,1,1,1,1,1]
+mask  = FoldL (Xor, 1, ones)    #mask  = [0,1,0,1,0,1,0,1,0,1]
+range = FoldL (Plus, 0, ones)   #range = [0,1,2,3,4,5,6,7,8,9]
+odds  = Gather(mask, range)   
 ```
-should make `evens` contain the values [0,2,4,6,8]
+should make `odds` contain the values [1,3,5,7,9]
