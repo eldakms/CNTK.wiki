@@ -216,14 +216,47 @@ A common technique to improve generalizability of models is dropout. To add drop
 * add a call to the CNTK function [`Dropout()`](./Dropout) where you want to insert the dropout operation
 * add a parameter `dropoutRate` to the `SGD` section called to define the dropout probability
 
-In this specific task, please specify no dropout for the first 5 epochs, followed by a dropout rate of 50%.   
+In this specific task, please specify no dropout for the first 5 epochs, followed by a dropout rate of 50%.
+
+If everything went well, you will observe no change for the first 5 epochs, and then a jump of the `ce` loss
+once dropout kicks in. (For this specific configuration, recognition accuracy does not improve, actually.)
 
 ### Task 2: Simplify Model Definition by Extracting Repetitive Parts into a Function 
 
 In the example, the sequence (Convolution >> ReLU >> Pooling) is repeated three times.
 Your task is to write a BrainScript function that groups these three operations into a reusable module.
 Note that all three uses  of this sequence use different parameters (output dimensions, initialization weight).
-Thus, the function you write should take these two as parameters.
+Thus, the function you write should take these two as parameters, in addition to the input data.
+For example, it could be defined as
+
+	MyConvReLUPool (x, dim, initValueScale)
+
+When you run this, you would expect the resulting `ce` and `errs` values to be the same.
+However, if you run on the GPU, non-determinism in cudnn's back-propagation implementation
+will cause minor variations. 
+
+### Task 3: Adding BatchNormalization
+
+Batch normalization is a popular technique to speed up and improve convergence.
+In CNTK, batch normalization is implemented as [`BatchNormalizationLayer{}`](./BatchNormalizationLayer).
+The spatial form (where all pixel positions are normalized with shared parameters)
+is invoked by an optional parameter: `BatchNormalizationLayer{spatialRank=2}`.
+
+Please add batch normalization to all three convolution layers and between the two dense layers.
+Note that batch normalization should be inserted right before the non-linearity.
+Hence, you must remove the `activation` parameter and instead insert explicit
+calls to the CNTK function [`ReLU()`](./ReLU).
+
+Further, batch normalization changes convergence speed.
+So let us increase the learning rates
+for the first 7 epochs 3-fold, and disable momentum and L2 regularization by
+setting their parameters to 0.
+
+When running, you will see additional learnable parameters listed.
+
+### Task 4: Convert to Residual Net
+
+
 
 ## Solutions
 
@@ -261,4 +294,40 @@ and update the model definition to use it
     p2 = MyConvReLUPool (p1,       32, 1.414)   ##### replaced
     p3 = MyConvReLUPool (p2,       64, 1.414)   ##### replaced
     d1 = DenseLayer {64, activation = ReLU, init = "gaussian", initValueScale = 12} (p3)
+
+### Task 3: Adding BatchNormalization
+
+Create a modified version of `MyConvReLUPool()`:
+
+    MyConvBNReLUPool (x, dim, initValueScale) =
+    {
+        c = ConvolutionalLayer {dim, (5:5), pad = true,  ##### no activation=ReLU
+                                init = "gaussian", initValueScale = initValueScale} (x)
+        b = BatchNormalizationLayer {spatialRank = 2} (c)
+        r = ReLU (b)   # now called explicitly
+        p = MaxPoolingLayer {(3:3), stride = (2:2)} (r)
+    }.p
+
+and use it. Also insert batch normalization before `z`: 
+
+    featNorm = features - Constant (128)
+    p1 = MyConvBNReLUPool (featNorm, 32, 0.0043)   ##### calling new fubnction
+    p2 = MyConvBNReLUPool (p1,       32, 1.414)    ##### calling new fubnction
+    p3 = MyConvBNReLUPool (p2,       64, 1.414)    ##### calling new fubnction
+    d1 = DenseLayer {64, init = "gaussian", initValueScale = 12} (p3)
+    d1_bnr = ReLU (BatchNormalizationLayer {} (d1))  ##### added BN and explicit ReLU
+    d1_d = Dropout (d1_bnr)
+    z  = LinearLayer {10, init = "gaussian", initValueScale = 1.5} (d1_d)
+
+And update these parameters in the SGD section:
+
+    SGD = {
+        ....
+        learningRatesPerSample = 0.00046875*7:0.00015625*10:0.000046875*10:0.000015625
+        momentumAsTimeConstant = 0
+        L2RegWeight = 0
+        ...
+    }
+
+### Task 4: Convert to Residual Net
 
