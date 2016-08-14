@@ -268,7 +268,7 @@ Note that all three uses  of this sequence use different parameters (output dime
 Thus, the function you write should take these two as parameters, in addition to the input data.
 For example, it could be defined as
 
-	MyLayer (x, dim, initValueScale)
+	MyLayer (x, depth, initValueScale)
 
 When you run this, you would expect the resulting `ce` and `errs` values to be the same.
 However, if you run on the GPU, non-determinism in cudnn's back-propagation implementation
@@ -426,7 +426,7 @@ to automatically generate a stack of `ResNetNode()`.
 
 Your task is to write a function with this signature:
 
-    ResNetNodeStack (x, dim, L)
+    ResNetNodeStack (x, depth, L)
 
 where `L` denotes how many `ResNetNodes` should be stacked, so that we can
 replace the expression for `rn1` above with a parameterized call:
@@ -548,9 +548,9 @@ and the SGD section:
 
 Add a function definition as follows:
 
-    MyLayer (x, dim, initValueScale) =
+    MyLayer (x, depth, initValueScale) =
     {
-        c = ConvolutionalLayer {dim, (5:5), pad = true, activation = ReLU,
+        c = ConvolutionalLayer {depth, (5:5), pad = true, activation = ReLU,
                                 init = "gaussian", initValueScale = initValueScale} (x)
         p = MaxPoolingLayer {(3:3), stride = (2:2)} (c)
     }.p
@@ -567,9 +567,9 @@ and update the model definition to use it
 
 Modify `MyLayer()`:
 
-    MyLayer (x, dim, initValueScale) =
+    MyLayer (x, depth, initValueScale) =
     {
-        c = ConvolutionalLayer {dim, (5:5), pad = true,  ##### no activation=ReLU
+        c = ConvolutionalLayer {depth, (5:5), pad = true,  ##### no activation=ReLU
                                 init = "gaussian", initValueScale = initValueScale} (x)
         b = BatchNormalizationLayer {spatialRank = 2} (c)
         r = ReLU (b)   ##### now called explicitly
@@ -597,61 +597,49 @@ And update these parameters in the SGD section:
 
 The correct implementations for `ResNetNode()` and `ResNetNodeInc()` are:
 
-    MyConvBN (x, dim, initValueScale, stride) =  ##### version without ReLU
-    {
-        c = ConvolutionalLayer {dim, (3:3), pad = true, stride = (stride:stride), bias = false,
-                                init = "gaussian", initValueScale = initValueScale} (x)
-        b = BatchNormalizationLayer {spatialRank = 2, normalizationTimeConstant = 4096} (c)
-    }.b
-    ResNetNode (x, dim) =
-    {
-        c1 = MyConvBNReLU (x,  dim, 7.07, 1)
-        c2 = MyConvBN     (c1, dim, 7.07, 1)  ##### split off ReLU
-        r = ReLU (x + c2)
-    }.r
-    ResNetIncNode (x, dim) =
-    {
-        c1 = MyConvBNReLU (x,  dim, 7.07, 2)
-        c2 = MyConvBN     (c1, dim, 7.07, 1)
-
-        ResNetResample (x, dim) =  # sub-sample and pad: [W x H x dim/2] --> [W/2 x H/2 x dim]
+        ResNetNode (x, depth) =
         {
-            x2 = MaxPoolingLayer {(1:1), stride = (2:2)} (x)  # sub-sample by 2
-            pad = ConstantTensor (0, (1:1:dim/2))             # pad with zeroes
-            p = Splice ((x2 : pad), axis = 3)
-        }.p
+            c1 = MyConvBN (x,  depth, 7.07, 1)
+            r1 = ReLU (c1)
+            c2 = MyConvBN (r1, depth, 7.07, 1)
+            r  = ReLU (x + c2)   ##### added skip connection
+        }.r
+        ResNetIncNode (x, depth) =
+        {
+            c1 = MyConvBN (x,  depth, 7.07, 2)  # note the 2
+            r1 = ReLU (c1)
+            c2 = MyConvBN (r1, depth, 7.07, 1)
 
-        px = ResNetResample (x, dim)
-        b = BatchNormalizationLayer {spatialRank = 2, normalizationTimeConstant = 4096} (px)
+            xs = MySubSampleBN (x, depth, 2)
 
-        r = ReLU (b + c2)
-    }.r
+            r  = ReLU (xs + c2)   ##### added skip connection
+        }.r
 
 ### Solution 5: Automatically Generating Many Layers
 
 This is the implementation:
 
-    ResNetNodeStack (x, dim, L) =
-    {
-        r = if L == 0
-            then x
-            else ResNetNode (ResNetNodeStack (x, dim, L-1), dim)
-    }.r
+        ResNetNodeStack (x, depth, L) =
+        {
+            r = if L == 0
+                then x
+                else ResNetNode (ResNetNodeStack (x, depth, L-1), depth)
+        }.r
 
 or, shorter:
 
-    ResNetNodeStack (x, dim, L) =
-        if L == 0
-        then x
-        else ResNetNode (ResNetNodeStack (x, dim, L-1), dim)
+        ResNetNodeStack (x, depth, L) =
+            if L == 0
+            then x
+            else ResNetNode (ResNetNodeStack (x, depth, L-1), depth)
 
 You also need to modify your model function:
 
-    conv1 = MyConvBNReLU (features, 16, 0.26, 1)
-    rn1   = ResNetNodeStack (conv1, 16, 3)  ##### replaced
+            conv1 = ReLU (MyConvBN (features, 16, 0.26, 1))
+            rn1   = ResNetNodeStack (conv1, 16, 3)  ##### replaced
 
-    rn2_1 = ResNetIncNode (rn1, 32)
-    rn2   = ResNetNodeStack (rn2_1, 32, 2)  ##### replaced
+            rn2_1 = ResNetIncNode (rn1, 32)
+            rn2   = ResNetNodeStack (rn2_1, 32, 2)  ##### replaced
 
-    rn3_1 = ResNetIncNode (rn2, 64)
-    rn3   = ResNetNodeStack (rn3_1, 64, 2)  ##### replaced
+            rn3_1 = ResNetIncNode (rn2, 64)
+            rn3   = ResNetNodeStack (rn3_1, 64, 2)  ##### replaced
