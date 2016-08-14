@@ -293,13 +293,14 @@ The model is described in what we call *function-composition style*.
             DenseLayer {labelDim, initValueScale=7}              # output layer
         )
 
-We need to explain two things: the meaning of the colon (`:`) and `Sequential()`.
-The colon is BrainScript's syntax of expressing arrays. For example,
+where the colon (`:`) is BrainScript's syntax of expressing arrays. For example,
 `(F:G:H)` is an array with three elements, `F`, `G`, and `H`.
 
-`Sequential()` is a powerful BrainScript operation that,
-in a nutshell, allows to express a very common situation in neural networks
-where an input is processed by a progression of layers.
+You may be familiar with the "sequential" notation from other neural-network toolkits.
+If not,
+`Sequential()` is a powerful operation that,
+in a nutshell, allows to compactly express a very common situation in neural networks
+where an input is processed by propagating it through a progression of layers.
 `Sequential()` takes an array of functions as its argument,
 and returns a *new* function that invokes these function in order,
 each time passing the output of one to the next.
