@@ -383,7 +383,7 @@ Hence, you will need to write a BrainScript function that does the following:
 * compute the immediate "future value" of this input using the `FutureValue()` function (use this specific form: `FutureValue (0, input, defaultHiddenActivation=0)`); and
 * concatenate the two into a vector of twice the embedding dimension using `Splice()` (use this form: Splice `(x:y)`)
 
-and then insert this function into the `Sequence()`.
+and then insert this function into the `Sequence()` between the embedding and the recurrent layer.
 If all goes well, you will see the following output:
 
     Training 903579 parameters in 22 out of 22 parameter tensors and 63 nodes with gradient:
