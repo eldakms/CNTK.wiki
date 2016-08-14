@@ -197,9 +197,9 @@ but if everything went right, you will soon see this:
 
 followed by output like this:
 
-    Finished Epoch[ 1 of 30]: [Training] ce = 1.66896047 * 50000; errs = 60.950% * 50000
-    Finished Epoch[ 2 of 30]: [Training] ce = 1.33443953 * 50000; errs = 47.802% * 50000
-    Finished Epoch[ 3 of 30]: [Training] ce = 1.17568328 * 50000; errs = 41.460% * 50000
+    Finished Epoch[ 1 of 10]: [Training] ce = 1.66950797 * 50000; errs = 61.228% * 50000
+    Finished Epoch[ 2 of 10]: [Training] ce = 1.32699016 * 50000; errs = 47.394% * 50000
+    Finished Epoch[ 3 of 10]: [Training] ce = 1.17140398 * 50000; errs = 41.168% * 50000
 
 This tells you that it is learning. Each Epoch represents one pass through the 50000 training images.
 It also tells you that after the second epoch, the training criterion, which the configuration named `ce`, has reached 1.37 as measured on the 50000 samples of this epoch, and that the error rate is 49% on those same 50000 training samples.
@@ -208,35 +208,35 @@ Note CPU-only machines are about 20 times slower. It will take many minutes unti
 
     cntk  configFile=ImageHandsOn.cntk  traceLevel=1
 
-    Epoch[ 1 of 30]-Minibatch[-498-   1, 0.13%]: ce = 2.30260658 * 64; errs = 90.625% * 64
+    Epoch[ 1 of 10]-Minibatch[-498-   1, 0.13%]: ce = 2.30260658 * 64; errs = 90.625% * 64
 ...
-    Epoch[ 1 of 30]-Minibatch[   1- 100, 12.80%]: ce = 2.10434176 * 5760; errs = 78.472% * 5760
-    Epoch[ 1 of 30]-Minibatch[ 101- 200, 25.60%]: ce = 1.82372971 * 6400; errs = 68.172% * 6400
-    Epoch[ 1 of 30]-Minibatch[ 201- 300, 38.40%]: ce = 1.69708496 * 6400; errs = 62.469% * 6400
+    Epoch[ 1 of 10]-Minibatch[   1- 100, 12.80%]: ce = 2.10434176 * 5760; errs = 78.472% * 5760
+    Epoch[ 1 of 10]-Minibatch[ 101- 200, 25.60%]: ce = 1.82372971 * 6400; errs = 68.172% * 6400
+    Epoch[ 1 of 10]-Minibatch[ 201- 300, 38.40%]: ce = 1.69708496 * 6400; errs = 62.469% * 6400
 
-When training has completed (on a Titan-X, this takes about 6 minutes), the final message will be similar to this:
+When training has completed (on a Titan-X, this takes about 3 minutes), the final message will be similar to this:
 
-    Finished Epoch[30 of 30]: [Training] ce = 0.58821035 * 50000; errs = 20.082% * 50000
+    Finished Epoch[10 of 10]: [Training] ce = 0.74679766 * 50000; errs = 25.486% * 50000
 
-which shows that the network successfully reduced the `ce` loss, and reached a 20% classification
+which shows that the network successfully reduced the `ce` loss, and reached a 25.4% classification
 error on the training set. Because our `command` variable specifies a second command `Eval`, CNTK will then
 proceed with that action. It measures the classification error rate on the 10000 images of the testing set.
 
-    Final Results: Minibatch[1-625]: errs = 20.050% * 10000
+    Final Results: Minibatch[1-625]: errs = 24.180% * 10000
 
 The testing error rate is close to the training. Since CIFAR-10 is a rather small data set,
-this is an indicator that our model has not yet converged fully.
-(We leave it to the reader to increase the number of epochs or experiment with other SGD hyper-parameters.)
+this is an indicator that our model has not yet converged fully (and in fact, running it for 30 epochs
+will get you to 20%).
 
 If you do not want to wait until this finishes, you can run an intermediate model, e.g.
 
-    cntk  configFile=ImageHandsOn.cntk  command=Eval  modelPath=Models/cifar10.cmf.10
-    Final Results: Minibatch[1-625]: errs = 26.000% * 10000
+    cntk  configFile=ImageHandsOn.cntk  command=Eval  modelPath=Models/cifar10.cmf.5
+    Final Results: Minibatch[1-625]: errs = 31.710% * 10000
 
 or run our pre-trained model as well:
 
     cntk  configFile=ImageHandsOn.cntk  command=Eval  modelPath=cifar10.pretrained.cmf
-    Final Results: Minibatch[1-625]: errs = 20.050% * 10000
+    Final Results: Minibatch[1-625]: errs = 24.180% * 10000
 
 ## Modifying the Model
 
