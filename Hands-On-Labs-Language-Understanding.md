@@ -61,7 +61,7 @@ Let's look at an example from the test-set file `atis.test.ctf`:
     19  |S0 601:1 |# monday                       |S2 26:1  |# B-depart_date.day_name
     19  |S0 179:1 |# EOS                          |S2 128:1 |# O
 
-This file has 6 columns:
+This file has 7 columns:
 
 * a sequence id (19). There are 11 entries with this sequence id. This means that sequence 19 consists
 of 11 tokens;
@@ -70,6 +70,7 @@ of 11 tokens;
 Comment columns are ignored by the system. `BOS` and `EOS` are special words
 to denote beginning and end of sentence, respectively;
 * column `S1` is an intent label, which we will only use in the last part of the tutorial;
+* another comment column that shows the human-readable label of the numeric intent index;
 * column `S2` is the slot label, represented as a numeric index; and
 * another comment column that shows the human-readable label of the numeric label index.
 
