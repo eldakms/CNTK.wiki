@@ -6,6 +6,10 @@ For example, this is the network description for a simple 1-hidden layer model:
     h = DenseLayer {1024, activation=ReLU} (features)
     p = DenseLayer {9000, activation=Softmax} (h)
 
+which can then, e.g., be used for training against a cross-entropy criterion:
+
+    ce = CrossEntropy (labels, p)
+
 If your network is a straight concatenation of operations (many are), you can use the alternative `Sequential()`
 notation:
 
