@@ -369,38 +369,38 @@ and change the SGD configuration to:
     }
 
 Your task is to modify `ResNetNode()` and `ResNetNodeInc()` so that they implement the structure
-laid out in the following beautiful ASCII art:
+laid out in the following award-worthy ASCII art:
 
-    ResNetNode:                ResNetNodeInc:			   
-			                                              
-         |		              |				   
-         +--------------+             +--------------------+	   
-         |              |             |                    |	   
-         V              |             V                    V	   
-    +----------+        |      +--------------+   +----------------+  
-    | Conv, BN |        |      | Conv x 2, BN |   | SubSample, BN  |  
-    +----------+        |      +--------------+   +----------------+  
-         |              |             |                    |	   
-         V              |             V                    |	   
-     +-------+          |         +-------+                |	   
-     | ReLU  |          |         | ReLU  |                |	   
-     +-------+          |         +-------+                |	   
-         |              |             |                    |	   
-         V              |             V                    |	   
-    +----------+        |        +----------+              |	   
-    | Conv, BN |        |        | Conv, BN |              |	   
-    +----------+        |        +----------+              |	   
-         |              |             |                    |	   
-       +---+            |           +---+                  |	   
-       | + |<-----------+           | + |<-----------------+	   
-       +---+		            +---+				   
-         |		              |				   
-         V		              V				   
-     +-------+		          +-------+			   
-     | ReLU  |		          | ReLU  |			   
-     +-------+		          +-------+			   
-         |		              |				   
-         V		              V
+                ResNetNode                   ResNetNodeInc
+
+                    |                              |
+             +------+------+             +---------+----------+
+             |             |             |                    |
+             V             |             V                    V
+        +----------+       |      +--------------+   +----------------+
+        | Conv, BN |       |      | Conv x 2, BN |   | SubSample, BN  |
+        +----------+       |      +--------------+   +----------------+
+             |             |             |                    |
+             V             |             V                    |
+         +-------+         |         +-------+                |
+         | ReLU  |         |         | ReLU  |                |
+         +-------+         |         +-------+                |
+             |             |             |                    |
+             V             |             V                    |
+        +----------+       |        +----------+              |
+        | Conv, BN |       |        | Conv, BN |              |
+        +----------+       |        +----------+              |
+             |             |             |                    |
+             |    +---+    |             |       +---+        |
+             +--->| + |<---+             +------>+ + +<-------+
+                  +---+                          +---+
+                    |                              |
+                    V                              V
+                +-------+                      +-------+
+                | ReLU  |                      | ReLU  |
+                +-------+                      +-------+
+                    |                              |
+                    V                              V
 
 Please confirm with the validation output in the log that you did it right.
 
