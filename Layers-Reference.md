@@ -52,16 +52,16 @@ these parameters in application, and their gradients will be the sum of both inv
 
 Factory function to create a fully-connected layer. `DenseLayer{}` takes with an optional non-linearity.
 
-    DenseLayer {outDim, bias=true, activation=Identity, init='uniform', initValueScale=1}
-    LinearLayer {outDim, bias=true, init='uniform', initValueScale=1}
+    DenseLayer {outDim, activation=Identity, init='uniform', initValueScale=1, bias=true}
+    LinearLayer {outDim, init='uniform', initValueScale=1, bias=true}
 
 ### Parameters
 
 * `outDim`: output dimension of this layer
-* `bias`: if false, do not include a bias parameter
-* `init`: type of initialization. Allowed are 'uniform', 'gaussian', and 'zero'.
-* `initValueScale`: the variance random initialization is multiplied with this
 * `activation` (`DenseLayer{}` only): pass a function here to be used as the activation function, such as `activation=ReLU`
+* `init` ("uniform"|"gaussian"|"zero"): type of initialization for the weights
+* `initValueScale`: the variance random initialization is multiplied with this
+* `bias`: if false, do not include a bias parameter
 
 ### Return Value
 
@@ -79,7 +79,8 @@ which implements one of these formulas:
     DenseLayer{...} (v) = activation (W * v + b)
     LinearLayer{...} (v) = W * v + b
 
-where `W` is a weight matrix of dimension `[outDim x (dimension of v)]`, `b` is the bias of dimension `[outdim]`.
+where `W` is a weight matrix of dimension `[outDim x (dimension of v)]`, `b` is the bias of dimension `[outdim]`,
+and the resulting value has dimension (or tensor dimensions) as given by `outDim`.
 
 #### Tensor support
 If the returned function is applied to an input of a tensor rank > 1, e.g. a 2D image,
@@ -102,49 +103,96 @@ or alternatively:
     Layer = DenseLayer {1024, activation=Sigmoid)
     h = Layer (v)
 
-====
+# ConvolutionalLayer
 
-# ConvolutionalLayer -- create a convolution layer with optional non-linearity
-#             [ (shifting dims)  |  (reduction dim)  |  (output dim)  |  (sample dims) ]
-#    in     : [ (shifting dims)  |  (reduction dim)  |                |  (sample dims) ]
-#    kernel : [ (filter dims)    |  (reduction dim)  |  (output dim)  |                ]
-#    out    : [ (shifting dims)] |                   |  (output dim)  |  (sample dims) ]
-ConvolutionalLayer {numOutputChannels,   # e.g. (1) or BS.Constants.None
-                    filterShape,         # e.g. (3:3)
-                    bias = true,
-                    activation = (x=>x),
-                    init = "uniform",
-                    initValueScale = 1,          # TODO: rename to initScale
-                    #reductionRank = 1,          # TODO: support this
-                    stride = 1, pad = false,
-                    lowerPad = 0, upperPad = 0,
-                    #transpose = false,          # TODO: support this
-                    maxTempMemSizeInSamples = 0} =
-{
-    reductionRank = 1 # TODO: shall become an optional parameter
-    outputChannelsShape = _AsArray (numOutputChannels)
-    outputRank = Length (outputChannelsShape)
-    filterRank = Length (filterShape)
-    kernelShape = _ConcatArrays (filterShape, Repeat (reductionRank, 0)) # kernel := filter plus reductionDims
-    #W = ParameterTensor{_ConcatArrays (                kernelShape,      outputChannelsShape), init = init, initValueScale = initValueScale}  # [ W x H x C x K ]
-    W = ParameterTensor{(outputChannelsShape:0), init = init, initValueScale = initValueScale}  # old-style for backwards-compatible random initialization
-    b = ParameterTensor(_ConcatArrays (Repeat (Length (filterShape), 1), outputChannelsShape), initValue = 0)                                 # [ 1 x 1 x     K ]
-    sharing = true    # TODO: support this
-    transpose = false # TODO: support this
-    apply (x) = {
-        c = Convolution (W, x, filterShape, mapDims = numOutputChannels, stride = stride, sharing = sharing, autoPadding = pad, lowerPad = lowerPad, upperPad = upperPad, transpose = transpose, maxTempMemSizeInSamples = maxTempMemSizeInSamples)
-        res = activation (if bias then c + b else c)
-    }.res
-}.apply
+Creates a convolution layer with optional non-linearity.
+
+    ConvolutionalLayer {numOutputChannels, filterShape,
+                        activation = Identity,
+                        init = "uniform", initValueScale = 1,
+                        stride = 1, pad = false, lowerPad = 0, upperPad = 0,
+                        bias = true,
+                        maxTempMemSizeInSamples = 0}
 
 ### Parameters
 
+* `numOutputChannels`: number of output channels (number of filters)
+* `filterShape`: *spatial* extent of the filter, e.g. `(5:5)` for a 2D filter. The input-channel dimension
+is *not* to be included here.
+* `activation`: optional non-linearity, e.g. `activation=ReLU`
+* `init` ("uniform"|"gaussian"|"zero"): type of initialization for the weights
+* `initValueScale`: the variance random initialization is multiplied with this
+* `stride`: increment when sliding the filter over the input. E.g. `(2:2)` to reduce the dimensions by 2
+* `pad`: if not set (default), then the filter will be shifted over the "valid" area of input, that is, no value outside
+the area is used. If `pad` is set on the other hand, the filter will be applied to all input positions,
+and values outside the valid region will be considered zero.
+* `lowerPad`, `upperPad`: explicitly specify different margins for padding. Filters will
+be shifted over a valid region that is (virtually) augmented with zeroes. E.g. `lowerPad=(1:2)` will append a
+column of zeroes and two rows of zeroes.
+The dimension of the output is extended accordingly.
+* `bias`: if false, do not include a bias parameter
+
 ### Return Value
+
+A function that implements the desired fully-connected layer. See description.
 
 ### Description
 
+Use these factory functions to create a convolution layer.
+
+The resulting layer applies a convolution operation on an N-dimensional tensor.
+The caller specifies the spatial extend of the filter.
+A set of filters of a given spatial extent (e.g. `(5:5)`) is correlated with every location of the input
+(e.g. a `[640 x 480]`-sized image).
+Assuming padding is enabled (`pad`) and strides are 1, this will generate an output region of the same dimension
+(`[640 x 480]`).
+
+Typically, many filters are applied at the same time. `numOutputChannels` specifies the number,
+so for every input location, an entire vector of `numOutputChannels` is produced.
+For our example above, setting `numOutputChannels` to 64 would in a `[640 x 480 x 64]`-sized tensor.
+That last axis is called the *channel dimension*.
+
+When convolution is applied to an input with an channel dimension,
+each filter will also consist of vectors of the input's channel dimension.
+E.g. when applying convolution
+with a specified spatial filter extent of `(5:5)` to a `[640 x 480 x 3]`-sized color image,
+each filter will be a `[5 x 5 x 3]` tensor.
+
+All `numOutputChannels` filters stacked together is called the *kernel*.
+In our example, the kernel shape will be `[5 x 5 x 3 x 64]`.
+
+The following summarizes the relationship between the various dimensions and shapes:
+
+    input shape    : [ (spatial dims)  x  (#input channels)                        ]
+    spatial extent : [ (filterShape)                                               ]
+    output shape   : [ (spatial dims)  x                     x  numOutputChannels  ]
+    kernel shape   : [ (filterShape)   x  (#input channels)  x  numOutputChannels  ]
+
+which in our example are:
+
+    input shape    : [ 640 x 480   x   3                          ]
+    spatial extent : [   5 x 5                                    ]
+    output shape   : [ 640 x 480   x       x   numOutputChannels  ]
+    kernel shape   : [   5 x 5     x   3   x   numOutputChannels  ]
+
+#### Padding
+If padding is not enabled, then the output region will be reduced by the boundary locations to which the full
+filter extent cannot be applied. E.g. applying a `(5:5)`-extent filter to an image without padding,
+the outermost 2 rows and columns of pixels would cause the filter to be applied out of bounds.
+Hence, `ConvolutionalLayer{}` will reduce the dimensions accordingly.
+
+An `[640 x 480]` image convolved with a `(5:5)` filter without padding
+will leave a `[636 x 476]`-sized output region.
+
+#### Strides
+The `stride` parameters specify the increment of filters.
+Stride values greater than one will lead to a sub-sampling of the output region.
+E.g. filtering a `[640 x 480]` image with a stride of `(2:2)` will result in a `[320 x 240]`-sized
+region with padding, and `[318 x 238]` without padding.
+
 ### Example:
 
+    c = ConvolutionalLayer {64, (3:3), pad = true, stride = (1:1), bias=false, gaussian"} (x)
 
 # MaxPoolingLayer, AveragePoolingLayer -- create a max- or average-pooling layer
 _PoolingLayer {poolKind,            # "max" or "average"
