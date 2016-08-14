@@ -103,7 +103,7 @@ or alternatively:
     Layer = DenseLayer {1024, activation=Sigmoid)
     h = Layer (v)
 
-# ConvolutionalLayer
+# ConvolutionalLayer{}
 
 Creates a convolution layer with optional non-linearity.
 
@@ -194,18 +194,43 @@ region with padding, and `[318 x 238]` without padding.
 
     c = ConvolutionalLayer {64, (3:3), pad = true, stride = (1:1), bias=false, gaussian"} (x)
 
-# MaxPoolingLayer, AveragePoolingLayer -- create a max- or average-pooling layer
-_PoolingLayer {poolKind,            # "max" or "average"
-               filterShape,         # e.g. (3:3)
-               stride = 1, pad = false,
-               lowerPad = 0, upperPad = 0} = # TODO: support this
-{
-    apply (x) = Pooling (x, poolKind, filterShape, stride = stride, autoPadding = pad, lowerPad = lowerPad, upperPad = upperPad)
-}.apply
-MaxPoolingLayer {filterShape, stride = 1, pad = false, lowerPad = 0, upperPad = 0} =
-    _PoolingLayer {"max", filterShape, stride = stride, pad = pad, lowerPad = lowerPad, upperPad = upperPad}
-AveragePoolingLayer {filterShape, stride = 1, pad = false, lowerPad = 0, upperPad = 0} =
-    _PoolingLayer {"average", filterShape, stride = stride, pad = pad, lowerPad = lowerPad, upperPad = upperPad}
+# MaxPoolingLayer{}, AveragePoolingLayer{}
+
+Factory functions to create a max- or average-pooling layer.
+
+    MaxPoolingLayer {poolShape, stride = 1, pad = false, lowerPad = 0, upperPad = 0}
+    AveragePoolingLayer {poolShape, stride = 1, pad = false, lowerPad = 0, upperPad = 0} =
+
+### Parameters
+
+* `poolShape`: the shape of the region to pool, e.g. `(2:2)`
+* `stride`: increment when sliding the pool over the input. E.g. `(2:2)` to reduce the dimensions by 2
+* `pad`: if not set (default), then the pool will be shifted over the "valid" area of input, that is, no value outside
+the area is used. If `pad` is set on the other hand, the pool will be applied to all input positions,
+and values outside the valid region will be considered zero.
+* `lowerPad`, `upperPad`: explicitly specify different margins for padding. Filters will
+be shifted over a valid region that is (virtually) augmented with zeroes. E.g. `lowerPad=(1:2)` will append a
+column of zeroes and two rows of zeroes.
+The dimension of the output is extended accordingly.
+
+### Return Value
+
+A function that implements the desired pooling layer. See description.
+
+### Description
+
+Use this factory function to create a pooling operation. Use `MaxPoolingLayer{}` to
+compute the maximum over the values in the pool area, and `AveragePoolingLayer{}` to take their average.
+
+### Example:
+
+    p = MaxPoolingLayer {(3:3), stride=(2:2)} (c)
+
+# RecurrentLSTMLayer
+
+Factory function to create an recurrent LSTM layer.
+
+    RecurrentLSTMLayer {outputDim, cellShape = None, goBackwards = false,  enableSelfStabilization = false}
 
 ### Parameters
 
@@ -215,34 +240,10 @@ AveragePoolingLayer {filterShape, stride = 1, pad = false, lowerPad = 0, upperPa
 
 ### Example:
 
+# DelayLayer
 
-# RecurrentLSTMLayer -- create an LSTM layer
-RecurrentLSTMLayer {outputDim,
-                    cellShape = BS.Constants.None, # if set then use a projection
-                    goBackwards = false,
-                    enableSelfStabilization = false} =
-{
-    previousHook = if goBackwards then BS.RNNs.NextHC else BS.RNNs.PreviousHC
-    lstm = BS.RNNs.LSTMBlock {outputDim, cellShape = cellShape, enableSelfStabilization = enableSelfStabilization}
-    apply (x) = {
-        prevState = previousHook (lstmState) # recurrent memory. E.g. Previous or Next, with or without initial state, beam reordering etc.
+Factory function to create a layer that delays its input.
 
-        #auxInput = augmentInputHook(x, prevState)   # optionally augment input. Constants.None if none.
-
-        lstmState = lstm (x, prevState)
-    }.lstmState.h // that's the value we return
-}.apply
-
-### Parameters
-
-### Return Value
-
-### Description
-
-### Example:
-
-
-# DelayLayer -- delay input
 DelayLayer {T=1, defaultHiddenActivation=0} =
 {
     apply (x) =
@@ -259,48 +260,15 @@ DelayLayer {T=1, defaultHiddenActivation=0} =
 
 ### Example:
 
+# BatchNormalizationLayer{}, LayerNormalizationLayer{}, StabilizerLayer}{
 
-# BatchNormalizationLayer -- create a batch-normalization layer
-BatchNormalizationLayer {spatialRank = 0,  # reduce over these dims. E.g. 2 to reduce over (w,h) in a [W x H x C]-shaped input
-                         initialScale = 1,
-                         normalizationTimeConstant = 0, blendTimeConstant = 0,  # TODO: normTimeConst should be INF, not 0
-                         epsilon = 0.00001, useCntkEngine = true} =
-{
-    #normShape = _ConcatArrays (Repeat (spatialRank, 1), 0) # spatial dims get a dimension of 1 (broadcasting, while all others are inferred from input)
-    normShape = (0:1)  # TODO: Update this once we support broadcasting-style parameters.
-    scale        = ParameterTensor {normShape, initValue = initialScale}
-    bias         = ParameterTensor {normShape, initValue = 0}
-    runMean      = ParameterTensor {normShape, initValue = 0, learningRateMultiplier = 0} # note: disable learning since these are updated differently
-    runInvStdDev = ParameterTensor {normShape, initValue = 0, learningRateMultiplier = 0}
-    apply (x) = BatchNormalization (x, scale, bias, runMean, runInvStdDev, spatialRank > 0, normalizationTimeConstant = normalizationTimeConstant, blendTimeConstant = blendTimeConstant, epsilon = epsilon, useCntkEngine = useCntkEngine)
-}.apply
+Factory functions to create layers for batch normalization, layer normalization, and self-stabilization.
 
-# LayerNormalizationLayer -- create a layer-normalization layer
-LayerNormalizationLayer {dim = BS.Constants.None, initScale = 1, initBias = 0} = if BS.Constants.IsNone (dim) then Fail ("LayerNormalizationLayer: 'dim' parameter is currently required.") else
-{
-    gain = ParameterTensor{(1), initValue = initScale}
-    bias = ParameterTensor{(1), initValue = initBias}
-
-    apply (x) = {
-        div = Constant (1.0 / dim)
-
-        # normalize w.r.t. actual sample statistics
-        mean = div .* ReduceSum (x)
-        x0 = x - mean;
-        std = Sqrt (div .* ReduceSum (x0 .* x0))
-        xHat = ElementDivide (x0, std)
-
-        # denormalize with learned parameters
-        val = xHat .* gain + bias
-    }.val
-}.apply
-
-# StabilizerLayer -- create a scalar stabilizer [J. Droppo, 2014 -- TODO: get the reference]
-StabilizerLayer {} =
-{
-    # BUGBUG: Calling f(x) twice will create a second set of parameters. Needs to refactor Stabilize() for this.
-    apply (x) = BS.Parameters.Stabilize (x)
-}.apply
+    BatchNormalizationLayer {spatialRank = 0, initialScale = 1,
+                             normalizationTimeConstant = 0, blendTimeConstant = 0,
+                             epsilon = 0.00001, useCntkEngine = true}
+    LayerNormalizationLayer {dim = None, initScale = 1, initBias = 0}
+    StabilizerLayer {}
 
 ### Parameters
 
@@ -310,15 +278,15 @@ StabilizerLayer {} =
 
 ### Example:
 
-# FeatureMVNLayer -- create a corpus-level feature-normalization layer
-# This can only be applied to features. Statistics are not shared across invocations,
-# which is semantically OK because the values are the same. However, it is not efficient.
-FeatureMVNLayer {} = MeanVarNorm
+# FeatureMVNLayer
 
+Factory function to create a layer that normalizes feature input by their mean and standard deviation.
 
-
+    FeatureMVNLayer {}
 
 ### Parameters
+
+None.
 
 ### Return Value
 
