@@ -15,8 +15,8 @@ The techniques you will practice include:
 
 We assume that you are familiar with basics of deep learning, and these specific concepts:
 
-* recurrent networks
-* text embedding
+* recurrent networks ([Wikipedia page](https://en.wikipedia.org/wiki/Recurrent_neural_network))
+* text embedding ([Wikipedia page](https://en.wikipedia.org/wiki/Word_embedding))
 
 ### Prerequisites
 
