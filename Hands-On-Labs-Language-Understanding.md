@@ -249,7 +249,7 @@ process between model checkpoints.
 Since the sentences have varying length and do not necessarily sum up to
 multiples of precisely 36000 words, you will see some small variation.
 
-Once the training has completed (after about 2 minutes on a Titan-X),
+Once the training has completed (a little less than 2 minutes on a Titan-X or a Surface Book),
 CNTK will proceed with the `EvalTagger` action
 
     Final Results: Minibatch[1-1]: errs = 2.449% * 10984; ce = 0.13176048 * 10984; perplexity = 1.14083503
