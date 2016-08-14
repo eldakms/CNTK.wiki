@@ -605,7 +605,7 @@ This will run the training on 4 GPUs using the 1-bit SGD algorithm.
 Its approximation did not hurt accuracy: 
 The error rate is back to 5.711% (please run the `TestTagger` action separately on a single GPU).
 
-# What's Next?
+# Conclusion
 
 This tutorial has introduced function-composition style as a compact means of representing networks.
 Many neural-network types are suitable for representing them this way,
@@ -700,3 +700,7 @@ Use a new dynamic axis:
 
         n = DynamicAxis()                               ##### added
         query        = Input {inputDim, dynamicAxis=n}  ##### use dynamic axis
+
+# Acknoledgement
+
+We would like to thank Derek Liu for preparing the basis of this tutorial.
