@@ -27,7 +27,7 @@ Layers allow to share parameters across sections of a model.
 Consider a DSSM model which processes two input images, say `doc` and `query`
 identically, and compares the resulting hidden vectors:
 
-    model = Sequential (
+    imageToVec = Sequential (
         ConvolutionalLayer {32, (5:5), pad = true, activation = ReLU,
                             init = "gaussian", initValueScale = 0.0043} :
         MaxPoolingLayer {(3:3), stride = (2:2)} :
@@ -37,8 +37,8 @@ identically, and compares the resulting hidden vectors:
         DenseLayer {64, activation = ReLU, init = "gaussian", initValueScale = 12} :
         LinearLayer {10, init = "gaussian", initValueScale = 1.5}
     )
-    zDoc = model (doc)
-    zQuery = model (query)
+    zDoc   = imageToVec (doc)
+    zQuery = imageToVec (query)
     sim = CosDistance (zdoc, zQuery)
 
 Note that `model` is instantiated once, with one set of learnable parameters. Both invocations of `model()` will share
