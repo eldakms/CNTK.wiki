@@ -228,19 +228,19 @@ After a somewhat chatty initial log output, you will soon see this:
 
 followed by output like this:
 
-    Finished Epoch[ 1 of 8]: [Training] ce = 0.59620101 * 36004; errs = 8.391% * 36004
-    Finished Epoch[ 2 of 8]: [Training] ce = 0.10831182 * 36016; errs = 2.121% * 36016
-    Finished Epoch[ 3 of 8]: [Training] ce = 0.03597493 * 35987; errs = 0.864% * 35987
-    Finished Epoch[ 4 of 8]: [Training] ce = 0.02824906 * 36001; errs = 0.731% * 36001
-    Finished Epoch[ 5 of 8]: [Training] ce = 0.01450601 * 36003; errs = 0.375% * 36003
-    Finished Epoch[ 6 of 8]: [Training] ce = 0.01570973 * 35993; errs = 0.433% * 35993
-    Finished Epoch[ 7 of 8]: [Training] ce = 0.00944098 * 36003; errs = 0.269% * 36003
-    Finished Epoch[ 8 of 8]: [Training] ce = 0.00936503 * 36000; errs = 0.269% * 36000
+	Finished Epoch[ 1 of 8]: [Training] ce = 0.76911110 * 36004; errs = 13.421% * 36004
+	Finished Epoch[ 2 of 8]: [Training] ce = 0.17202000 * 36016; errs = 3.687% * 36016
+	Finished Epoch[ 3 of 8]: [Training] ce = 0.09698671 * 35987; errs = 2.034% * 35987
+	Finished Epoch[ 4 of 8]: [Training] ce = 0.08239653 * 36001; errs = 1.794% * 36001
+	Finished Epoch[ 5 of 8]: [Training] ce = 0.06255381 * 36003; errs = 1.408% * 36003
+	Finished Epoch[ 6 of 8]: [Training] ce = 0.05456162 * 35993; errs = 1.242% * 35993
+	Finished Epoch[ 7 of 8]: [Training] ce = 0.04772332 * 36003; errs = 1.072% * 36003
+	Finished Epoch[ 8 of 8]: [Training] ce = 0.04061887 * 36000; errs = 0.981% * 36000
 
 This shows how learning proceeds over epochs (passes through the data).
 For example, after two epochs, the cross-entropy criterion, which we had named `ce` in
-the configuration file, has reached 0.108 as measured on the 36016 samples of this epoch,
-and that the error rate is 2.121% on those same 36016 training samples.
+the configuration file, has reached 0.172 as measured on the 36016 samples of this epoch,
+and that the error rate is 3.687% on those same 36016 training samples.
 
 The 36016 comes from the fact that our configuration defined the epoch size as 36000.
 The epoch size is the number of samples--counted as *word tokens*, not sentences--to
@@ -251,12 +251,12 @@ multiples of precisely 36000 words, you will see some small variation.
 Once the training has completed (after about 2 minutes on a Titan-X),
 CNTK will proceed with the `EvalTagger` action
 
-    Final Results: Minibatch[1-1]: errs = 2.112% * 10984; ce = 0.13860562 * 10984; perplexity = 1.14867099
+    Final Results: Minibatch[1-1]: errs = 2.449% * 10984; ce = 0.13176048 * 10984; perplexity = 1.14083503
 
-I.e., on our testing set, slot labels have been predicted with an error rate of 2.112%.
-As a service, the error metric will also be expressed as a perplexity value. 
+I.e., on our testing set, slot labels have been predicted with an error rate of 2.5%.
+Not at all bad, for such a simple system!
 
-On a CPU-only machine, it can be 4 times slower.
+On a CPU-only machine, it can be 4 or more times slower.
 To make sure early that the system is progressing,
 you can enable tracing to see partial results, which should appear reasonably quickly:
 
