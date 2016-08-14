@@ -49,6 +49,15 @@ The matrix product can *not* be used to multiply a matrix with a scalar. You wil
 
     z = Constant (alpha) .* x + Constant (1-alpha) .* y
 
+#### Multiplying with a diagonal matrix
+If your input matrix is diagonal and stored as a vector, do not use `Times()` but an element-wise multiplication (`ElementTimes()` or the `.*` operator).
+For example
+
+    dMat = ParameterTensor {(100:1)}
+    z = dMat .* v
+
+This leverages broadcasting semantics to multiply every element of `v` with the respective row of `dMat`.
+
 #### Extended interpretation of matrix product for tensors of rank > 2
 If `A` and/or `B` are tensors of higher rank, the `*` operation denotes a generalized matrix product where all but the first dimension of `A` must match with the leading dimensions of `B`, and are interpreted by flattening. For example a product of a `[I x J x K]` and a `[J x K x L]` tensor (which we will abbreviate henceforth as  `[I x J x K] * [J x K x L]`) gets reinterpreted by reshaping the two tensors as matrices as `[I x (J * K)] * [(J * K) x L]`, for which the matrix product is defined and yields a result of dimension `[I x L]`. This makes sense if one considers the rows of a weight matrix to be patterns that activation vectors are matched against. The above generalization allows these patterns themselves to be multi-dimensional, such as images or running windows of speech features.
 
