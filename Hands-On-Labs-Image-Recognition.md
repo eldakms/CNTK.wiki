@@ -468,8 +468,9 @@ Please see the solution [here](#solution-5-automatically-generating-many-layers)
 
 ### Task 6: Parallel Training
 
-Lastly, if you have multiple GPUs, CNTK allows you to parallelize the training using
-MPI (Message-Passing Interface). Let us try that.
+Lastly, if you have multiple GPUs, CNTK allows you to parallelize the training using MPI (Message-Passing Interface). This model is too small to expect much speed-up without further tuning e.g. of minibatch sizes
+(the current minibatch-size setting is too small to get full utilization of available GPU cores).
+Nevertheless, let us go through the motions, so that you know how to do it once you move on to real-world workloads.
 
 Please add the following line to the `SGD` block:
 
@@ -478,6 +479,7 @@ Please add the following line to the `SGD` block:
         parallelTrain = {
             parallelizationMethod = "DataParallelSGD"
             parallelizationStartEpoch = 2
+            distributedMBReading = true
             dataParallelSGD = { gradientBits = 1 }
         }
     }
@@ -485,8 +487,6 @@ Please add the following line to the `SGD` block:
 and then execute this command:
 
     mpiexec -np 4 cntk  configFile=ImageHandsOn.cntk  stderr=Models/log  parallelTrain=true
-
-You should see a significant speed-up.
 
 # What's Next?
 
