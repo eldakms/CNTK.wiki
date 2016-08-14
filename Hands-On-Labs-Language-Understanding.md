@@ -25,7 +25,9 @@ This tutorial will be given at KDD 2016 and requires a recent build,
 please [see here](./CNTK-Binary-Download-and-Configuration) for setup instructions.
 After end of August 2016, you can just download the standard CNTK binary,  [see here](./CNTK-Binary-Download-and-Configuration) for setup instructions.
 
-Next, please download this [ZIP archive](https://github.com/Microsoft/CNTK/blob/fseide/kdd/Tutorials/CNTK_HandsOn_KDD2016.zip) (about 12 MB) with the files for this tutorial, expand them,
+Next, please download a ZIP archive (about 12 MB): Click on [this link](https://github.com/Microsoft/CNTK/blob/fseide/kdd/Tutorials/CNTK_HandsOn_KDD2016.zip),
+and then on the Download button.
+The archive contains the files for this tutorial. Please the archive
 and set your working directory to `SLUHandsOn`.
 The files you will be working with are:
 
