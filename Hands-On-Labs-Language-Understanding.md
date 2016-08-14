@@ -10,6 +10,7 @@ The techniques you will practice include:
 
 * model description by composing layer blocks instead of writing formulas
 * creating your own layer block
+* variables with different sequence lengths in the same network
 * parallel training
 
 We assume that you are familiar with basics of deep learning, and these specific concepts:
