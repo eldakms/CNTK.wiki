@@ -527,7 +527,7 @@ more concise way of writing the same:
                             init = "gaussian", initValueScale = 1.414} :
         MaxPoolingLayer {(3:3), stride = (2:2)} :
         DenseLayer {64, activation = ReLU, init = "gaussian", initValueScale = 12} :
-        LinearLayer {10, init = "gaussian", initValueScale = 1.5} :
+        LinearLayer {10, init = "gaussian", initValueScale = 1.5}
     )
 
 This style will be introduced and used in the next hands-on tutorial,
