@@ -1,4 +1,4 @@
-# Hands-On Lab: Text Understanding with Recurrent Networks
+# Hands-On Lab: Language Understanding with Recurrent Networks
 
 This hands-on lab shows how to implement a recurrent network to process text,
 for the ATIS tasks of slot tagging and intent classification.
