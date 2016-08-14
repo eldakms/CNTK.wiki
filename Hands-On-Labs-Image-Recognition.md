@@ -1,5 +1,3 @@
-(This tutorial is under construction)
-
 # Hands-On Lab: Image recognition with Convolutional Networks, Batch Normalization, and Residual Nets
 
 This hands-on lab shows how to implement convolution-based image recognition with CNTK.
@@ -370,47 +368,39 @@ and change the SGD configuration to:
         firstMBsToShowResult = 10 ; numMBsToShowResult = 500
     }
 
-Your task is to modify `ResNetNode()` and `ResNetNodeInc()`. `ResNetNode()` shall implement this structure:
+Your task is to modify `ResNetNode()` and `ResNetNodeInc()` so that they implement the structure
+laid out in the following beautiful ASCII art:
 
-           |
-           +--------------
-           |              \
-           V              |
-      | conv, BN |        |
-           |              |
-           V              |
-       | ReLU |           |
-           |              |
-           V              |
-      | conv, BN |        |
-           |              /
-         | + |<-----------
-           |
-           V
-       | ReLU |
-           |
-           V
-
-whereas `ResNetNodeInc()` shall have this structure:
-
-           |
-           +--------------
-           |              \
-           V              |
-      | conv, BN |        |
-           |              |
-           V              |
-       | ReLU |           |
-           |              |
-           V              |
-      | conv, BN |        |
-           |              /
-         | + |<-----------
-           |
-           V
-       | ReLU |
-           |
-           V
+    ResNetNode:                ResNetNodeInc:			   
+			                                              
+         |		              |				   
+         +--------------+             +--------------------+	   
+         |              |             |                    |	   
+         V              |             V                    V	   
+    +----------+        |      +--------------+   +----------------+  
+    | Conv, BN |        |      | Conv x 2, BN |   | SubSample, BN  |  
+    +----------+        |      +--------------+   +----------------+  
+         |              |             |                    |	   
+         V              |             V                    |	   
+     +-------+          |         +-------+                |	   
+     | ReLU  |          |         | ReLU  |                |	   
+     +-------+          |         +-------+                |	   
+         |              |             |                    |	   
+         V              |             V                    |	   
+    +----------+        |        +----------+              |	   
+    | Conv, BN |        |        | Conv, BN |              |	   
+    +----------+        |        +----------+              |	   
+         |              |             |                    |	   
+       +---+            |           +---+                  |	   
+       | + |<-----------+           | + |<-----------------+	   
+       +---+		            +---+				   
+         |		              |				   
+         V		              V				   
+     +-------+		          +-------+			   
+     | ReLU  |		          | ReLU  |			   
+     +-------+		          +-------+			   
+         |		              |				   
+         V		              V
 
 Please confirm with the validation output in the log that you did it right.
 
