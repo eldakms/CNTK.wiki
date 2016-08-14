@@ -1,5 +1,3 @@
-(This tutorial is under construction)
-
 # Hands-On Lab: Text Understanding with Recurrent Networks
 
 This hands-on lab shows how to implement a recurrent network to process text,
