@@ -202,14 +202,14 @@ followed by output like this:
     Finished Epoch[ 3 of 10]: [Training] ce = 1.17140398 * 50000; errs = 41.168% * 50000
 
 This tells you that it is learning. Each Epoch represents one pass through the 50000 training images.
-It also tells you that after the second epoch, the training criterion, which the configuration named `ce`, has reached 1.37 as measured on the 50000 samples of this epoch, and that the error rate is 49% on those same 50000 training samples.
+It also tells you that after the second epoch, the training criterion, which the configuration named `ce`, has reached 1.33 as measured on the 50000 samples of this epoch, and that the error rate is 47% on those same 50000 training samples.
 
 Note CPU-only machines are about 20 times slower. It will take many minutes until you even see the first log output. To make sure the system is progressing, you can enable tracing to see partial results, which should appear reasonably quickly:
 
     cntk  configFile=ImageHandsOn.cntk  traceLevel=1
 
     Epoch[ 1 of 10]-Minibatch[-498-   1, 0.13%]: ce = 2.30260658 * 64; errs = 90.625% * 64
-...
+    ...
     Epoch[ 1 of 10]-Minibatch[   1- 100, 12.80%]: ce = 2.10434176 * 5760; errs = 78.472% * 5760
     Epoch[ 1 of 10]-Minibatch[ 101- 200, 25.60%]: ce = 1.82372971 * 6400; errs = 68.172% * 6400
     Epoch[ 1 of 10]-Minibatch[ 201- 300, 38.40%]: ce = 1.69708496 * 6400; errs = 62.469% * 6400
@@ -218,7 +218,7 @@ When training has completed (on a Titan-X, this takes about 3 minutes), the fina
 
     Finished Epoch[10 of 10]: [Training] ce = 0.74679766 * 50000; errs = 25.486% * 50000
 
-which shows that the network successfully reduced the `ce` loss, and reached a 25.4% classification
+which shows that the network successfully reduced the `ce` loss, and reached a 25.5% classification
 error on the training set. Because our `command` variable specifies a second command `Eval`, CNTK will then
 proceed with that action. It measures the classification error rate on the 10000 images of the testing set.
 
@@ -226,7 +226,7 @@ proceed with that action. It measures the classification error rate on the 10000
 
 The testing error rate is close to the training. Since CIFAR-10 is a rather small data set,
 this is an indicator that our model has not yet converged fully (and in fact, running it for 30 epochs
-will get you to 20%).
+will get you to about 20%).
 
 If you do not want to wait until this finishes, you can run an intermediate model, e.g.
 
@@ -254,9 +254,8 @@ In this specific task, please specify no dropout for the first 1 epoch, followed
 Please have a look at the [`Dropout()`](./Dropout) documentation to see how to do that.
 
 If everything went well, you will observe no change for the first 1 epoch, but a much lesser improvement
-of `ce` once dropout kicks in with the second epoch. This is expected. (For this specific configuration, recognition accuracy does not improve, actually.) The final result is:
-
-    Final Results: Minibatch[1-625]: errs = 22.050% * 10000
+of `ce` once dropout kicks in with the second epoch. This is expected. (For this specific configuration, recognition accuracy does not improve, actually.) The final result when training only 10 epochs is about 32%.
+10 epochs are not enough for Dropout.
 
 Please see the solution [here](#solution-1-adding-dropout).
 
@@ -300,12 +299,19 @@ as the first line of the `BrainScriptNetworkBuilder` block, which implements a
 
     BatchNormalizationLayer {spatialRank=0} = BS.Parameters.Stabilize  # insert this if no CPU
 
-When running, you will see additional learnable parameters listed.
+When running, you will see additional learnable parameters listed in the training log.
+The final result will be around 28%, which is 4 points better than without batch normalization
+after the same number of iterations.
+Convergence speeds up indeed.
 
 Please see the solution [here](#solution-3-adding-batchnormalization).
 
 ### Task 4: Convert to Residual Net
 
+The above configuration is a "toy" example to get your hands dirty with running and
+modifying CNTK configurations, and we intentionally did not run to full convergence to keep the turnaround
+times for you low.
+So let us now move forward to a more real configuration--a Residual Net.
 The Residual Net (https://arxiv.org/pdf/1512.03385v1.pdf) is a modified
 deep network structure where layers, instead of learning
 a mapping from input to output, learn a correction term.
