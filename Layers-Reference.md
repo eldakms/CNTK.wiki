@@ -1,3 +1,45 @@
+CNTK predefines a number of common layers.
+What is special about layers is that they hold learnable parameters.
+Hence, layers are not functions but *function objects* that can be used like functions.
+For example, this is the network description for a simple 1-hidden layer model:
+
+    h = DenseLayer {1024, activation=ReLU} (features)
+    p = DenseLayer {9000, activation=Softmax} (h)
+
+If your network is a straight concatenation of operations (many are), you can use the alternative `Sequential()`
+notation:
+
+    model = Sequential (
+        DenseLayer {1024, activation=ReLU} :
+        DenseLayer {9000, activation=Softmax}
+    )
+
+and invoke it like this:
+
+    p = model (features)
+
+#### Parameter sharing
+Layers allow to share parameters across sections of a model.
+Consider a DSSM model which processes two input images, say `doc` and `query`
+identically, and compares the resulting hidden vectors:
+
+    model = Sequential (
+        ConvolutionalLayer {32, (5:5), pad = true, activation = ReLU,
+                            init = "gaussian", initValueScale = 0.0043} :
+        MaxPoolingLayer {(3:3), stride = (2:2)} :
+        ConvolutionalLayer {64, (5:5), pad = true, activation = ReLU,
+                            init = "gaussian", initValueScale = 1.414} :
+        MaxPoolingLayer {(3:3), stride = (2:2)} :
+        DenseLayer {64, activation = ReLU, init = "gaussian", initValueScale = 12} :
+        LinearLayer {10, init = "gaussian", initValueScale = 1.5}
+    )
+    zDoc = model (doc)
+    zQuery = model (query)
+    sim = CosDistance (zdoc, zQuery)
+
+Note that `model` is instantiated once, with one set of learnable parameters. Both invocations of `model()` will share
+these parameters in application, and their gradients will be the sum of both invocations.
+
 # DenseLayer{}, LinearLayer{}
 
 Factory function to create a fully-connected layer. `DenseLayer{}` takes with an optional non-linearity.
