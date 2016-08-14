@@ -413,25 +413,28 @@ Aha, knowledge of future words help. So instead of a one-word lookahead,
 why not look ahead until all the way to the end of the sentence, through a backward recurrence?
 Let us create a bidirectional model!
 
-Your task is to implement a new layer that realizes
+Your task is to implement a new layer that
 performs both a forward and a backward recursion over the data, and
 concatenates the output vectors.
 
 Note, however, that this differs from the previous task in that
 the bidirectional layer contains learnable model parameters.
-The pattern to implement a layer with model parameters is to write a *factory function*
+In function-composition style,
+the pattern to implement a layer with model parameters is to write a *factory function*
 that creates a *function object*.
 
 A function object, also known as *functor*, is an object that is both a function and an object.
 Which means nothing else that it contains data yet still can be invoked as if it was a function.
 
 For example, `LinearLayer{outDim}` is a factory function that returns a function object that contains
-a weight matrix `W`, a bias `b`, and a function to compute `W * input + b`.
-Invoking `LinearLayer{1024}` creates this function object, which can then be used
-like any other function, for example immediately: `LinearLayer{1024}(x)`. 
+a weight matrix `W`, a bias `b`, and another function to compute `W * input + b`.
+E.g. saying `LinearLayer{1024}` will create this function object, which can then be used
+like any other function, also immediately: `LinearLayer{1024}(x)`. 
 
-Confused? Let's take an example: Let us implement a new layer xxx
-a linear layer that is followed by batch normalization could be written as follows:
+Confused? Let's take an example: Let us implement a new layer that combines
+a linear layer with a subsequent batch normalization. 
+To allow function composition, the layer needs to be realized as a factory function,
+which could look like this:
 
     LinearLayerWithBN {outDim} = {
         F = LinearLayer {outDim}
@@ -439,20 +442,24 @@ a linear layer that is followed by batch normalization could be written as follo
         apply (x) = G(F(x))
     }.apply
 
-Invoking this function will first create a record (indicated by `{...}`) with three members: `F`, `G`,
-and `apply`. In this example, all three members are functions themselves.
-Appending `.apply` to this expression means what `.x` always means, to
-access a record member. Thus, e.g. calling `LinearLayerWithBN{1024}` will first
-create an object containing a linear-layer function called `F`, a batch-normalization function `G`,
+Invoking this factory function will first create a record (indicated by `{...}`) with three members: `F`, `G`,
+and `apply`. In this example, `F` and `G` are function objects themselves, and `apply` is the function
+to be applied to the data.
+Appending `.apply` to this expression means what `.x` always means in BrainScript, to
+access a record member. Thus, e.g. calling `LinearLayerWithBN{1024}` will
+create an object containing a linear-layer function object called `F`, a batch-normalization function object `G`,
 and `apply` which is the function that implements the actual operation of this layer
-using `F` and `G`.
+using `F` and `G`. It will then return `apply`. To the outside, `apply()` looks and behaves
+like a function. Under the hood, however, `apply()` will hold on to the record it belongs to,
+and thus retain access to its specific instances of `F` and `G`.
 
 Now back to our task at hand. You will now need to create a factory function,
-very much like the example above,
-that creates two recurrence layers (one forward, one backward), and then defines an `apply (x)` function to
-apply both to the `x` and concatenate the two results.
+very much like the example above.
+You shall create a factory function
+that creates two recurrent layer instances (one forward, one backward), and then defines an `apply (x)` function
+which applies both layer instances to the same `x` and concatenate the two results.
 
-Please give it a try. To know how to realize a backward recursion in CNTK,
+Allright, give it a try! To know how to realize a backward recursion in CNTK,
 please take a hint from how the forward recursion is done.
 Please also do the following:
 * remove the one-word lookahead you added in the previous
@@ -475,9 +482,9 @@ Running this model successfully will produce the following output:
 
     Final Results: Minibatch[1-1]: errs = 2.003% * 10984; ce = 0.13619264 * 10984; perplexity = 1.14590262
 
-Works like a charm! This model achieves 2%, the same accuracy like the lookahead model above.
-This model has 40% less parameters than the lookahead one. However, if you look closely
-at the complete log output, you may find that the lookahead one trained nearly twice as fast.
+Works like a charm! This model achieves 2%, very close to the lookahead model above.
+The bidirectional model has 40% less parameters than the lookahead one. However, if you go back and look closely
+at the complete log output (not shown on this web page), you may find that the lookahead one trained nearly twice as fast.
 This is because the lookahead model has both less horizontal dependencies (one instead of two
 recurrences) and larger matrix products, and can thus achieve higher parallelism.
 
@@ -514,7 +521,7 @@ the name that is used in the reader section for the intent labels,
 and also match the dimension.
 
 Please try the modification. If you do it right, you will, however, be confronted
-with a vexing error message:
+with a vexing error message, and a long one at that:
 
     EXCEPTION occurred: Dynamic axis layout '*' is shared between inputs 'intentLabels'
     and 'query', but layouts generated from the input data are incompatible on this axis.
@@ -522,7 +529,7 @@ with a vexing error message:
     to the Input nodes?
 
 "Are you using different sequence lengths?" Oh yes! The query and the intent label do--the intent label
-has only one entry. It is a sequence of 1 element! So how to fix this?
+is only one single token per query. It is a sequence of 1 element! So how to fix this?
 
 CNTK allows different variables in the network to have different sequence lengths.
 You can think of the sequence length as an additional, symbolic tensor dimension.
@@ -554,11 +561,12 @@ Now we should be good to run, and see the following output:
     Final Results: Minibatch[1-1]: errs = 5.711% * 893; ce = 0.41151782 * 893; perplexity = 1.50910660
 
 Without much effort, we have achieved an error rate of 5.7%. Very nice for a first shot
-(although not quite to state of the art on this task, which is 3%).
+(although not quite state of the art on this task, which is at 3%).
 
 You may notice one thing though: The number of samples per epoch is now around 2700.
 This is because this is the number of label samples, of which we now only have one
-per sentence. This should encourage us to try to increase the minibatch size.
+per sentence. We have a greatly reduced number of supervision signals in this task.
+This should encourage us to try to increase the minibatch size.
 Let's try 800 instead of 70:
 
 	Finished Epoch[ 1 of 8]: [Training] ce = 1.85693015 * 2691; errs = 27.611% * 2691
@@ -570,11 +578,11 @@ Let's try 800 instead of 70:
 	Finished Epoch[ 7 of 8]: [Training] ce = 0.02090993 * 2709; errs = 0.591% * 2709
 	Finished Epoch[ 8 of 8]: [Training] ce = 0.00895618 * 2669; errs = 0.187% * 2669
 
-This system learns much better! The resulting error rate is higher:
+This system learns much better! The resulting error rate is higher, though:
 
 	Final Results: Minibatch[1-1]: errs = 6.047% * 893; ce = 0.41000530 * 893; perplexity = 1.50682577
 
-but this difference corresponds to 3 errors, which is not significant.
+but this difference actually corresponds to 3 errors, which is not significant.
 
 ### Task 5: Parallel Training
 
@@ -585,13 +593,14 @@ will severely underutilize available GPUs.
 Nevertheless, let us go through the motions, so that you know how to do it
 once you move on to real-world workloads.
 
-Please add the following line to the `SGD` block:
+Please add the following lines to the `SGD` block:
 
     SGD = {
         ...
         parallelTrain = {
             parallelizationMethod = "DataParallelSGD"
             parallelizationStartEpoch = 2
+            distributedMBReading = true
             dataParallelSGD = { gradientBits = 1 }
         }
     }
@@ -616,11 +625,13 @@ and modifying it in specific ways:
 * adding a layer (from our gallery of predefined layers)
 * defining and using a function 
 * defining and using a layer factory function
-* handling of multiple time dimensions
 
-and we have seen how to speed up the training by parallelization.
+The tutorial also discussed handling of multiple time dimensions,
+and we have seen how to parallelize the training.
 
 # Solutions
+
+Below are the solutions to the tasks above. Hey, no cheating!
 
 ### Solution 1: Adding Batch Normalization
 
