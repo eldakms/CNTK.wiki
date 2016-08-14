@@ -33,7 +33,7 @@ The files you will be working with are:
 * [`SLUHandsOn.cntk`](https://github.com/Microsoft/CNTK/blob/master/Tutorials/SLUHandsOn/SLUHandsOn.cntk): The CNTK configuration file we will introduce below and work with.
 * [`slu.forward.nobn.cmf`](https://github.com/Microsoft/CNTK/blob/master/Tutorials/SLUHandsOn/slu.forward.nobn.cmf), [`slu.forward.cmf`](https://github.com/Microsoft/CNTK/blob/master/Tutorials/SLUHandsOn/slu.forward.cmf), [`slu.forward.lookahead.cmf`](https://github.com/Microsoft/CNTK/blob/master/Tutorials/SLUHandsOn/slu.forward.lookahead.cmf), and [`slu.forward.backward.cmf`](https://github.com/Microsoft/CNTK/blob/master/Tutorials/SLUHandsOn/slu.forward.backward.cmf): Pre-trained models that are the result of the respective
 configurations we are developing throughout this tutorial.
-* [`atis.train.ctf`] and [`atis.test.ctf`]: The training and test corpus,
+* `atis.train.ctf` and `atis.test.ctf`: The training and test corpus,
 already converted to CNTK Text Format (CTF).
 
 
@@ -86,7 +86,7 @@ a recurrent LSTM cell, and a dense layer to compute the posterior probabilities:
                   ^          ^          ^          ^          ^
                   |          |          |          |          |
               +-------+  +-------+  +-------+  +-------+  +-------+
-              | Dense |  | Dense |  | Dense |  | Dense |  | Dense |
+              | Dense |  | Dense |  | Dense |  | Dense |  | Dense |  ...
               +-------+  +-------+  +-------+  +-------+  +-------+
                   ^          ^          ^          ^          ^
                   |          |          |          |          |
@@ -96,11 +96,11 @@ a recurrent LSTM cell, and a dense layer to compute the posterior probabilities:
                   ^          ^          ^          ^          ^
                   |          |          |          |          |
               +-------+  +-------+  +-------+  +-------+  +-------+
-              | Embed |  | Embed |  | Embed |  | Embed |  | Embed |
+              | Embed |  | Embed |  | Embed |  | Embed |  | Embed |  ...
               +-------+  +-------+  +-------+  +-------+  +-------+
                   ^          ^          ^          ^          ^
                   |          |          |          |          |
-    w      ------>+--------->+--------->+--------->+--------->+----... 
+    w      ------>+--------->+--------->+--------->+--------->+------... 
                  BOS      "show"    "flights"    "from"   "burbank"
 
 Or, as a CNTK network description. Please have a quick look and match it with the description above:
@@ -284,7 +284,7 @@ or test our pre-trained model as well, which you can find in the working folder:
 In the following, you will be given tasks to practice modifying CNTK configurations.
 The solutions are given at the end of this document... but please try without!
 
-### About word on `Sequential()`
+### A Word About `Sequential()`
 
 Before jumping to the tasks, let's have a look again at the model we just ran.
 The model is described in what we call *function-composition style*.
@@ -335,7 +335,7 @@ We now want to add new layers to the model, specifically batch normalization.
 Batch normalization is a popular technique for speeding up convergence.
 It is often used for image-processing setups, for example our other [hands-on lab on image
 recognition](./Hands-On-Labs-Image-Recognition).
-But turns out, it works well for recurrent models, too!
+But could it work for recurrent models, too?
   
 So your task will be to insert batch-normalization layers before and after the recurrent LSTM layer.
 If you have completed the [hands-on labs on image processing](./Hands-On-Labs-Image-Recognition),
@@ -343,7 +343,7 @@ you may remember that the batch-normalization layer has this form:
 
     BatchNormalizationLayer {normalizationTimeConstant=2048}
 
-(the time-constant parameter is important).
+(this time-constant parameter is important for test accuracy).
 So please go ahead and modify the configuration and see what happens.
 
 If everything went right, you will notice not only improved convergence speed (`ce` and `errs`)
@@ -372,19 +372,19 @@ Please see the solution [here](#solution-1-add-batch-normalization).
 
 Our recurrent model suffers from a structural deficit:
 Since the recurrence runs from left to right, the decision for a slot label
-has no information about upcoming words.
+has no information about upcoming words. The model is a bit lopsided.
 Your task will be to modify the model such that
 the input to the recurrence consists not only of the current word, but also of the next one
 (lookahead).
-The model should be modified in function-composition style.
+
+Your solution should be in function-composition style.
 Hence, you will need to write a BrainScript function that does the following:
 
-* take one input;
+* accept one input argument;
 * compute the immediate "future value" of this input using the `FutureValue()` function (use this specific form: `FutureValue (0, input, defaultHiddenActivation=0)`); and
 * concatenate the two into a vector of twice the embedding dimension using `Splice()` (use this form: Splice `(x:y)`)
 
 and then insert this function into the `Sequence()`.
-
 If all goes well, you will see the following output:
 
     Training 903579 parameters in 22 out of 22 parameter tensors and 63 nodes with gradient:
@@ -422,6 +422,7 @@ Note, however, that this differs from the previous task in that
 the bidirectional layer contains learnable model parameters.
 The pattern to implement a layer with model parameters is to write a *factory function*
 that creates a *function object*.
+
 A function object, also known as *functor*, is an object that is both a function and an object.
 Which means nothing else that it contains data yet still can be invoked as if it was a function.
 
@@ -447,8 +448,9 @@ create an object containing a linear-layer function called `F`, a batch-normaliz
 and `apply` which is the function that implements the actual operation of this layer
 using `F` and `G`.
 
-Now back to our task at hand. You will now need to create a factory function
-that creates two recurrence layers, and then an `apply (x)` function to
+Now back to our task at hand. You will now need to create a factory function,
+very much like the example above,
+that creates two recurrence layers (one forward, one backward), and then defines an `apply (x)` function to
 apply both to the `x` and concatenate the two results.
 
 Please give it a try. To know how to realize a backward recursion in CNTK,
@@ -459,9 +461,9 @@ task, which we aim to replace; and
 * change the `hiddenDim` parameter from 300 to 150, to keep the total number of model parameters
 limited.
 
-Running this model with produce the following output:
+Running this model successfully will produce the following output:
 
-    raining 543279 parameters in 37 out of 37 parameter tensors and 110 nodes with gradient:
+    Training 543279 parameters in 37 out of 37 parameter tensors and 110 nodes with gradient:
 
     Finished Epoch[ 1 of 8]: [Training] ce = 0.48500498 * 36004; errs = 6.974% * 36004
     Finished Epoch[ 2 of 8]: [Training] ce = 0.09061031 * 36016; errs = 1.835% * 36016
@@ -484,172 +486,105 @@ Please see the solution [here](#solution-3-adding-batchnormalization).
 
 ### Task 4: Intent Classification
 
-Lastly, 
+Lastly, it turns out that the model we constructed so far can easily be turned into
+an intent classifier.
+Remember that our data file contained this additional column called `S1`.
+This column contains a single label per sentence, indicating the query's intent
+of finding information about topics such as `airport` or `airfare`.
 
+The task of classifying an entire sequence into a single label is called
+*sequence classification*.
+Our sequence classifier will be implemented as a recurrent LSTM (we already have that)
+of which we take its hidden state of its *final step*.
+This gives us a single vector for each sequence.
+This vector is then fed into a dense layer for softmax classification.
 
-The Residual Net (https://arxiv.org/pdf/1512.03385v1.pdf) is a modified
-deep network structure where layers, instead of learning
-a mapping from input to output, learn a correction term.
+CNTK has an operation to extract the last state from a sequence, called `BS.Sequences.Last()`.
+This operation honors the fact that the same minibatch may contain sequences
+of very different lengths, and that they are arranged in memory in a packed format.
+Likewise, for backward recursion, we can use `BS.Sequences.First()`.
 
-To get started, please modify the previous configuration. First, please replace the model function `model(features)` with this one:
+Your task is to modify the bidirectional network from Task 3 such that the last frame is extracted
+from the forward recursion, and the first frame is extracted from the backward recursion,
+and the two vectors are concatenated. The concatenated vector (sometimes called a *thought vector*)
+shall then be the input of the dense layer.
 
-```
-        MyConvBNReLU (x, dim, initValueScale, stride) =
-        {
-            c = ConvolutionalLayer {dim, (3:3), pad = true, stride = (stride:stride), bias = false,
-                                    init = "gaussian", initValueScale = initValueScale} (x)
-            b = BatchNormalizationLayer {spatialRank = 2, normalizationTimeConstant = 4096} (c)
-            r = ReLU (b)
-        }.r
-        ResNetNode (x, dim) =
-        {
-            c1 = MyConvBNReLU (x,  dim, 7.07, 1)
-            c2 = MyConvBNReLU (c1, dim, 7.07, 1)
-        }.c2
-        ResNetIncNode (x, dim) =
-        {
-            ResNetResample (x, dim) =  # sub-sample and pad: [W x H x dim/2] --> [W/2 x H/2 x dim]
-            {
-                x2 = MaxPoolingLayer {(1:1), stride = (2:2)} (x)  # sub-sample by 2
-                pad = ConstantTensor (0, (1:1:dim/2))             # pad with zeroes
-                p = Splice ((x2 : pad), axis = 3)
-            }.p
-            px = ResNetResample (x, dim)  # sub-sample but double the dims
-            b = BatchNormalizationLayer {spatialRank = 2, normalizationTimeConstant = 4096} (px)
-            r = ReLU (b)
-        }.r
-        model (features) =
-        {
-            conv1 = MyConvBNReLU (features, 16, 0.26, 1)
-            rn1   = ResNetNode (ResNetNode (ResNetNode (conv1, 16), 16), 16)
+Also, you must change the label from the slot to the intent label:
+Just rename the input variable (`slotLabels`) to instead match
+the name that is used in the reader section for the intent labels,
+and also match the dimension.
 
-            rn2_1 = ResNetIncNode (rn1, 32)
-            rn2   = ResNetNode (ResNetNode (rn2_1, 32), 32)
+Please try the modification. If you do it right, you will, however, be confronted
+with a vexing error message:
 
-            rn3_1 = ResNetIncNode (rn2, 64)
-            rn3   = ResNetNode (ResNetNode (rn3_1, 64), 64)
+    EXCEPTION occurred: Dynamic axis layout '*' is shared between inputs 'intentLabels'
+    and 'query', but layouts generated from the input data are incompatible on this axis.
+    Are you using different sequence lengths? Did you consider adding a DynamicAxis()
+    to the Input nodes?
 
-            pool = AveragePoolingLayer {(8:8)} (rn3)
+"Are you using different sequence lengths?" Oh yes! The query and the intent label do--the intent label
+has only one entry. It is a sequence of 1 element! So how to fix this?
 
-            z = LinearLayer {labelDim, init = "gaussian", initValueScale = 0.4} (pool)
-        }.z
-```
+CNTK allows different variables in the network to have different sequence lengths.
+You can think of the sequence length as an additional, symbolic tensor dimension.
+Variables of the same length share the same symbolic length dimension.
+If two variables have different lengths, this must be explicitly declared,
+otherwise CNTK will assume that all variables share the same symbolic length.
 
-and change the SGD configuration to:
+This is done by creating a new *dynamic axis* object and associating it with one of the inputs, as follows:
 
-    SGD = {
-        epochSize = 50000
+        n = DynamicAxis()
+        query = Input {inputDim, dynamicAxis=n}
 
-        maxEpochs = 160 ; minibatchSize = 128
-        learningRatesPerSample = 0.0078125*80:0.00078125*40:0.000078125
-        momentumAsTimeConstant = 1200
-        L2RegWeight = 0.0001
+CNTK has a default axis. Hence, you only need to declare one new axis;
+the other Input (`intentLabels`) will continue to use the default axis.
 
-        firstMBsToShowResult = 10 ; numMBsToShowResult = 500
-    }
+Now we should be good to run, and see the following output:
 
-Your task is to modify `ResNetNode()` and `ResNetNodeInc()`. `ResNetNode()` shall implement this structure:
+    Training 512276 parameters in 37 out of 37 parameter tensors and 124 nodes with gradient:
 
-           |
-           +--------------
-           |              \
-           V              |
-      | conv, BN |        |
-           |              |
-           V              |
-       | ReLU |           |
-           |              |
-           V              |
-      | conv, BN |        |
-           |              /
-         | + |<-----------
-           |
-           V
-       | ReLU |
-           |
-           V
+    Finished Epoch[ 1 of 8]: [Training] ce = 1.47321729 * 2691; errs = 25.975% * 2691
+    Finished Epoch[ 2 of 8]: [Training] ce = 0.34994606 * 2696; errs = 7.493% * 2696
+    Finished Epoch[ 3 of 8]: [Training] ce = 0.13983371 * 2693; errs = 3.565% * 2693
+    Finished Epoch[ 4 of 8]: [Training] ce = 0.10636308 * 2684; errs = 3.092% * 2684
+    Finished Epoch[ 5 of 8]: [Training] ce = 0.05039240 * 2707; errs = 1.256% * 2707
+    Finished Epoch[ 6 of 8]: [Training] ce = 0.06625748 * 2673; errs = 1.646% * 2673
+    Finished Epoch[ 7 of 8]: [Training] ce = 0.04486223 * 2709; errs = 1.255% * 2709
+    Finished Epoch[ 8 of 8]: [Training] ce = 0.03789191 * 2669; errs = 1.049% * 2669
 
-whereas `ResNetNodeInc()` shall have this structure:
+    Final Results: Minibatch[1-1]: errs = 5.711% * 893; ce = 0.41151782 * 893; perplexity = 1.50910660
 
-           |
-           +--------------
-           |              \
-           V              |
-      | conv, BN |        |
-           |              |
-           V              |
-       | ReLU |           |
-           |              |
-           V              |
-      | conv, BN |        |
-           |              /
-         | + |<-----------
-           |
-           V
-       | ReLU |
-           |
-           V
+Without much effort, we have achieved an error rate of 5.7%. Very nice for a first shot
+(although not quite to state of the art on this task, which is 3%).
 
-Please confirm with the validation output in the log that you did it right.
+You may notice one thing though: The number of samples per epoch is now around 2700.
+This is because this is the number of label samples, of which we now only have one
+per sentence. This should encourage us to try to increase the minibatch size.
+Let's try 800 instead of 70:
 
-This will take long to run to completion. The expected output will be similar to this:
+	Finished Epoch[ 1 of 8]: [Training] ce = 1.85693015 * 2691; errs = 27.611% * 2691
+	Finished Epoch[ 2 of 8]: [Training] ce = 0.38242514 * 2696; errs = 6.046% * 2696
+	Finished Epoch[ 3 of 8]: [Training] ce = 0.05882830 * 2693; errs = 1.671% * 2693
+	Finished Epoch[ 4 of 8]: [Training] ce = 0.06075880 * 2684; errs = 1.379% * 2684
+	Finished Epoch[ 5 of 8]: [Training] ce = 0.02740610 * 2707; errs = 0.665% * 2707
+	Finished Epoch[ 6 of 8]: [Training] ce = 0.02347177 * 2673; errs = 0.599% * 2673
+	Finished Epoch[ 7 of 8]: [Training] ce = 0.02090993 * 2709; errs = 0.591% * 2709
+	Finished Epoch[ 8 of 8]: [Training] ce = 0.00895618 * 2669; errs = 0.187% * 2669
 
-    Finished Epoch[ 1 of 160]: [Training] ce = 1.57037109 * 50000; errs = 58.940% * 50000
-    Finished Epoch[ 2 of 160]: [Training] ce = 1.06968234 * 50000; errs = 38.166% * 50000
-    Finished Epoch[ 3 of 160]: [Training] ce = 0.85858969 * 50000; errs = 30.316% * 50000
+This system learns much better! The resulting error rate is higher:
 
-whereas the incorrect model without the skip connections looks more like this:
+	Final Results: Minibatch[1-1]: errs = 6.047% * 893; ce = 0.41000530 * 893; perplexity = 1.50682577
 
-    Finished Epoch[ 1 of 160]: [Training] ce = 1.72901219 * 50000; errs = 66.232% * 50000
-    Finished Epoch[ 2 of 160]: [Training] ce = 1.30180430 * 50000; errs = 47.424% * 50000
-    Finished Epoch[ 3 of 160]: [Training] ce = 1.04641961 * 50000; errs = 37.568% * 50000
+but this difference corresponds to 3 errors, which is not significant.
 
-Please see the solution [here](#solution-4-convert-to-residual-net).
-
-### Task 5: Automatically Generating Many Layers
-
-Lastly, the best-performing ResNet has 152 layers. Since it would be very tedious
-and error prone to write 152 individual expressions, we will now modify the definition
-to automatically generate a stack of `ResNetNode()`.
-
-Your task is to write a function with this signature:
-
-    ResNetNodeStack (x, dim, L)
-
-where `L` denotes how many `ResNetNodes` should be stacked, so that we can
-replace the expression for `rn1` above with a parameterized call:
-
-    rn1   = ResNetNodeStack (conv1, 16, 3)  # 3 means 3 such nodes
-
-and likewise for `rn2` and `rn3`.
-The tools you will need are the *conditional* expression:
-
-    z = if cond then x else y
-
-and recursion.
-
-This training will run for about half an our on a Titan-X.
-If you did it right, early on the log will contain this message:
-
-	Training 200410 parameters in 51 out of 51 parameter tensors and 112 nodes with gradient:
-
-For reference, we include a pre-trained version of this model.
-You can measure the error rate with this command:
-
-	cntk  configFile=ImageHandsOn.ResNet.cntk  command=Eval
-
-and should see a result like this one:
-
-    Final Results: Minibatch[1-625]: errs = 8.400% * 10000; top5Errs = 0.290% * 10000
-
-This error rate is very close to that reported in the original ResNet paper (https://arxiv.org/pdf/1512.03385v1.pdf, Table 6).
-
-Please see the solution [here](#solution-5-automatically-generating-many-layers).
-
-### Task 6: Parallel Training
+### Task 5: Parallel Training
 
 Lastly, if you have multiple GPUs, CNTK allows you to parallelize the training using
-MPI (Message-Passing Interface). Let us try that.
+MPI (Message-Passing Interface).
+This model is too small to expect any speed-up; parallelizing such a small model
+will severely underutilize available GPUs.
+Nevertheless, let us go through the motions, so that you know how to do it
+once you move on to real-world workloads.
 
 Please add the following line to the `SGD` block:
 
@@ -664,54 +599,27 @@ Please add the following line to the `SGD` block:
 
 and then execute this command:
 
-    mpiexec -np 4 cntk  configFile=ImageHandsOn.cntk  stderr=Models/log  parallelTrain=true
+    mpiexec -np 4 cntk  configFile=ImageHandsOn.cntk  stderr=Models/log  parallelTrain=true  command=TrainTagger
 
-You should see a significant speed-up.
+This will run the training on 4 GPUs using the 1-bit SGD algorithm.
+Its approximation did not hurt accuracy: 
+The error rate is back to 5.711% (please run the `TestTagger` action separately on a single GPU).
 
 # What's Next?
 
-This tutorial has practiced to take an existing configuration, and modifying it in specific ways:
+This tutorial has introduced function-composition style as a compact means of representing networks.
+Many neural-network types are suitable for representing them this way,
+which is a more direct and less error-prone translation of a graph into a network description.
 
-* adding a predefined operation (dropout)
-* extracting repetitive parts into reusable modules (functions)
-* refactoring (to insert batch normalization)
-* custom network structures (ResNet skip connection)
-* parameterizing repetitive structures using recursion
+This tutorial practiced to take an existing configuration in function-composition style,
+and modifying it in specific ways:
+
+* adding a layer (from our gallery of predefined layers)
+* defining and using a function 
+* defining and using a layer factory function
+* handling of multiple time dimensions
 
 and we have seen how to speed up the training by parallelization.
-
-So where do we go from here?
-You might already have discovered that the pattern used in these examples, which we call *graph-building* style,
-can be quite error prone. Spot the error?
-
-    model (features) =
-    {
-        l1 = ConvolutionalLayer {32, (5:5), pad = true, activation = ReLU,
-                                 init = "gaussian", initValueScale = 0.0043} (featNorm)
-        p1 = MaxPoolingLayer {(3:3), stride = (2:2)} (l1)
-        l2 = ConvolutionalLayer {64, (5:5), pad = true, activation = ReLU,
-                                 init = "gaussian", initValueScale = 1.414} (p1)
-        p2 = MaxPoolingLayer {(3:3), stride = (2:2)} (l1)
-        d1 = DenseLayer {64, activation = ReLU, init = "gaussian", initValueScale = 12} (p2)
-        z  = LinearLayer {10, init = "gaussian", initValueScale = 1.5} (d1)
-    }.z
-
-A way to avoid this error is to use *function composition*. The following is an alternative,
-more concise way of writing the same:
-
-    model = Sequential (
-        ConvolutionalLayer {32, (5:5), pad = true, activation = ReLU,
-                            init = "gaussian", initValueScale = 0.0043} :
-        MaxPoolingLayer {(3:3), stride = (2:2)} :
-        ConvolutionalLayer {64, (5:5), pad = true, activation = ReLU,
-                            init = "gaussian", initValueScale = 1.414} :
-        MaxPoolingLayer {(3:3), stride = (2:2)} :
-        DenseLayer {64, activation = ReLU, init = "gaussian", initValueScale = 12} :
-        LinearLayer {10, init = "gaussian", initValueScale = 1.5} :
-    )
-
-This style will be introduced and used in the next hands-on tutorial,
-[*Text Understanding with Recurrent Networks*](/Hands-On-Labs-Text-Understanding). 
 
 # Solutions
 
@@ -767,98 +675,28 @@ and then used like this:
             DenseLayer {labelDim, initValueScale=7}
         )
 
-
-
-
-
-
-Modify `MyLayer()`:
-
-    MyLayer (x, dim, initValueScale) =
-    {
-        c = ConvolutionalLayer {dim, (5:5), pad = true,  ##### no activation=ReLU
-                                init = "gaussian", initValueScale = initValueScale} (x)
-        b = BatchNormalizationLayer {spatialRank = 2} (c)
-        r = ReLU (b)   ##### now called explicitly
-        p = MaxPoolingLayer {(3:3), stride = (2:2)} (r)
-    }.p
-
-and use it. Also insert batch normalization before `z`: 
-
-    d1 = DenseLayer {64, init = "gaussian", initValueScale = 12} (p3)
-    d1_bnr = ReLU (BatchNormalizationLayer {} (d1))  ##### added BN and explicit ReLU
-    d1_d = Dropout (d1_bnr)                          ##### d1 -> d1_bnr
-    z  = LinearLayer {10, init = "gaussian", initValueScale = 1.5} (d1_d)
-
-And update these parameters in the SGD section:
-
-    SGD = {
-        ....
-        learningRatesPerSample = 0.00046875*7:0.00015625*10:0.000046875*10:0.000015625
-        momentumAsTimeConstant = 0
-        L2RegWeight = 0
-        ...
-    }
-
 ### Solution 4: Intent Classification
 
-The correct implementations for `ResNetNode()` and `ResNetNodeInc()` are:
+Reduce the sequences to the last/first hidden of the recurrent layer: 
 
-    MyConvBN (x, dim, initValueScale, stride) =  ##### version without ReLU
-    {
-        c = ConvolutionalLayer {dim, (3:3), pad = true, stride = (stride:stride), bias = false,
-                                init = "gaussian", initValueScale = initValueScale} (x)
-        b = BatchNormalizationLayer {spatialRank = 2, normalizationTimeConstant = 4096} (c)
-    }.b
-    ResNetNode (x, dim) =
-    {
-        c1 = MyConvBNReLU (x,  dim, 7.07, 1)
-        c2 = MyConvBN     (c1, dim, 7.07, 1)  ##### split off ReLU
-        r = ReLU (x + c2)
-    }.r
-    ResNetIncNode (x, dim) =
-    {
-        c1 = MyConvBNReLU (x,  dim, 7.07, 2)
-        c2 = MyConvBN     (c1, dim, 7.07, 1)
+            apply (x) = Splice (BS.Sequences.Last(F(x)):BS.Sequences.First(G(x)))
+            ##### added Last() and First() calls ^^^
 
-        ResNetResample (x, dim) =  # sub-sample and pad: [W x H x dim/2] --> [W/2 x H/2 x dim]
-        {
-            x2 = MaxPoolingLayer {(1:1), stride = (2:2)} (x)  # sub-sample by 2
-            pad = ConstantTensor (0, (1:1:dim/2))             # pad with zeroes
-            p = Splice ((x2 : pad), axis = 3)
-        }.p
 
-        px = ResNetResample (x, dim)
-        b = BatchNormalizationLayer {spatialRank = 2, normalizationTimeConstant = 4096} (px)
+Change the label input from slot to intent:
 
-        r = ReLU (b + c2)
-    }.r
+        intentDim = $numIntents$    ###### name change
+        ...
+            DenseLayer {intentDim, initValueScale=7}     ##### different dimension
+        ...
+        intentLabels = Input {intentDim}
+        ...
+        ce   = CrossEntropyWithSoftmax (intentLabels, z)
+        errs = ErrorPrediction         (intentLabels, z)
+        ...
+        labelNodes      = (intentLabels)
 
-### Solution 5: Automatically Generating Many Layers
+Use a new dynamic axis:
 
-This is the implementation:
-
-    ResNetNodeStack (x, dim, L) =
-    {
-        r = if L == 0
-            then x
-            else ResNetNode (ResNetNodeStack (x, dim, L-1), dim)
-    }.r
-
-or, shorter:
-
-    ResNetNodeStack (x, dim, L) =
-        if L == 0
-        then x
-        else ResNetNode (ResNetNodeStack (x, dim, L-1), dim)
-
-You also need to modify your model function:
-
-    conv1 = MyConvBNReLU (features, 16, 0.26, 1)
-    rn1   = ResNetNodeStack (conv1, 16, 3)  ##### replaced
-
-    rn2_1 = ResNetIncNode (rn1, 32)
-    rn2   = ResNetNodeStack (rn2_1, 32, 2)  ##### replaced
-
-    rn3_1 = ResNetIncNode (rn2, 64)
-    rn3   = ResNetNodeStack (rn3_1, 64, 2)  ##### replaced
+        n = DynamicAxis()                               ##### added
+        query        = Input {inputDim, dynamicAxis=n}  ##### use dynamic axis
