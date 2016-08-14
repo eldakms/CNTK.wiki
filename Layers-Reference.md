@@ -41,7 +41,11 @@ identically, and compares the resulting hidden vectors:
     zQuery = imageToVec (query)
     sim = CosDistance (zdoc, zQuery)
 
-Note that `model` is instantiated once, with one set of learnable parameters. Both invocations of `model()` will share
+where `imageToVec` is the part of the model that converts images into flat vector.
+`imageToVec` is a function object that in turn contains several function objects (e.g. three instances of
+`ConvolutionalLayer{}`).
+`imageToVec` is instantiated once, and this instance holds the learnable parameters of all
+the included function objects. Both invocations of `model()` will share
 these parameters in application, and their gradients will be the sum of both invocations.
 
 # DenseLayer{}, LinearLayer{}
