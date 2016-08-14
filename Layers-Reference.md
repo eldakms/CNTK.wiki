@@ -18,8 +18,8 @@ Factory function to create a fully-connected layer. `DenseLayer{}` takes with an
 A function that implements the desired fully-connected layer.
 Specifically, the returned function implements this formula:
 
-    f(v) = activation (W * v + b)  # DenseLayer{}
-    f(v) = W * v + b               # LinearLayer{}
+    returned function (v) = activation (W * v + b)  # DenseLayer{}
+    returned function (v) = W * v + b               # LinearLayer{}
 
 where `W` is a weight matrix of dimension `[outDim x (dimension of v)]`, `b` is the bias of dimension `[outdim]`.
 
