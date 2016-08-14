@@ -37,6 +37,8 @@ configurations we are developing throughout this tutorial.
 * `atis.train.ctf` and `atis.test.ctf`: The training and test corpus,
 already converted to CNTK Text Format (CTF).
 
+Lastly, we strongly recommend to run this on a machine with a capable CUDA-compatible GPU.
+Deep learning without GPUs is not fun.
 
 ## Task and Model Structure
 
