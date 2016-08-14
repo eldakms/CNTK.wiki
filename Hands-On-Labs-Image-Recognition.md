@@ -214,7 +214,8 @@ Note CPU-only machines are about 20 times slower. It will take many minutes unti
     Epoch[ 1 of 10]-Minibatch[ 101- 200, 25.60%]: ce = 1.82372971 * 6400; errs = 68.172% * 6400
     Epoch[ 1 of 10]-Minibatch[ 201- 300, 38.40%]: ce = 1.69708496 * 6400; errs = 62.469% * 6400
 
-When training has completed (on a Titan-X, this takes about 3 minutes), the final message will be similar to this:
+When training has completed (which takes about 3 minutes on a Surface Book and on a desktop machine with a Titan-X GPU),
+the final message will be similar to this:
 
     Finished Epoch[10 of 10]: [Training] ce = 0.74679766 * 50000; errs = 25.486% * 50000
 
