@@ -25,15 +25,17 @@ This tutorial will be given at KDD 2016 and requires a recent build,
 please [see here](./CNTK-Binary-Download-and-Configuration) for setup instructions.
 After end of August 2016, you can just download the standard CNTK binary,  [see here](./CNTK-Binary-Download-and-Configuration) for setup instructions.
 
-Next, please download this small ZIP archive with the files for this tutorial, expand them,
-and set your working directory to the root (Tutorials/ImageHandsOn).
-The ZIP archive contains the following files:
+Next, please download a ZIP archive (about 12 MB): Click on [this link](https://github.com/Microsoft/CNTK/blob/fseide/kdd/Tutorials/CNTK_HandsOn_KDD2016.zip),
+and then on the Download button.
+The archive contains the files for this tutorial. Please the archive
+and set your working directory to `ImageHandsOn`.
+You will be working with the following files:
 
 * [`ImageHandsOn.cntk`](https://github.com/Microsoft/CNTK/blob/master/Tutorials/ImageHandsOn/ImageHandsOn.cntk): The CNTK configuration file we will introduce below and work with.
 * [`cifar10.pretrained.cmf`](https://github.com/Microsoft/CNTK/blob/master/Tutorials/ImageHandsOn/cifar10.pretrained.cmf): Resulting model of the configuration we will begin with.
 * [`cifar10.ResNet.cmf`](https://github.com/Microsoft/CNTK/blob/master/Tutorials/ImageHandsOn/cifar10.ResNet.cmf): Resulting model of the ResNet version that we will create below.
 
-Lastly we must download and convert the CIFAR-10 data set. The conversion step will take about 10 minute. Please execute the following two Python scripts which you will find in the working directory:
+Lastly we must download and convert the CIFAR-10 data set. The conversion step will take about 10 minute. Please execute the following two Python scripts which you will also find in the working directory:
 
     wget -rc http://www.cs.toronto.edu/~kriz/cifar-10-python.tar.gz
     tar xvf www.cs.toronto.edu/~kriz/cifar-10-python.tar.gz
