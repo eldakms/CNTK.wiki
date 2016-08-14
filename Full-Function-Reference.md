@@ -18,7 +18,7 @@ The primitive operations and layers are declared in the global namespace. Additi
                          epsilon = 0.00001, useCntkEngine = true}`  
  - [`LayerNormalizationLayer`](./Layers-Reference#batchnormalizationlayer-layernormalizationlayer-stabilizerlayer)` {dim = None, initScale = 1, initBias = 0}`  
  - [`StabilizerLayer`](./Layers-Reference#batchnormalizationlayer-layernormalizationlayer-stabilizerlayer)`{}`  
- - [`FeatureMVNLayer`](./Layers-Reference#featurevnlayer)`{}`  
+ - [`FeatureMVNLayer`](./Layers-Reference#featuremvnlayer)`{}`  
 
 
 
