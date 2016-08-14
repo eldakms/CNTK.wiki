@@ -4,7 +4,7 @@
 
 This hands-on lab shows how to implement convolution-based image recognition with CNTK.
 We will start with a common convolutional image-recognition architecture, add Batch Normalization,
-and then extend it into a Residual Network (ResNet-18).
+and then extend it into a Residual Network (ResNet-20).
 
 The techniques you will practice include:
 
@@ -28,12 +28,12 @@ please [see here](./CNTK-Binary-Download-and-Configuration) for setup instructio
 After end of August 2016, you can just download the standard CNTK binary,  [see here](./CNTK-Binary-Download-and-Configuration) for setup instructions.
 
 Next, please download this small ZIP archive with the files for this tutorial, expand them,
-and set your working directory to the root (Tutorials/Image/CIFAR-10).
+and set your working directory to the root (Tutorials/ImageHandsOn).
 The ZIP archive contains the following files:
 
 * [`ImageHandsOn.cntk`](https://github.com/Microsoft/CNTK/blob/master/Tutorials/ImageHandsOn/ImageHandsOn.cntk): The CNTK configuration file we will introduce below and work with.
-* [`cifar10.pretrained.cmf`](https://github.com/Microsoft/CNTK/blob/master/Tutorials/ImageHandsOn/cifar10.pretrained.cmf): Resulting model of above config file.
-* [`cifar10.ResNet.cmf`](https://github.com/Microsoft/CNTK/blob/master/Tutorials/ImageHandsOn/cifar10.ResNet.cmf): Resulting model of the ResNet version we will create belowabove config file.
+* [`cifar10.pretrained.cmf`](https://github.com/Microsoft/CNTK/blob/master/Tutorials/ImageHandsOn/cifar10.pretrained.cmf): Resulting model of the configuration we will begin with.
+* [`cifar10.ResNet.cmf`](https://github.com/Microsoft/CNTK/blob/master/Tutorials/ImageHandsOn/cifar10.ResNet.cmf): Resulting model of the ResNet version that we will create below.
 
 Lastly we must download and convert the CIFAR-10 data set. The conversion step will take about 10 minute. Please execute the following two Python scripts which you will find in the working directory:
 
@@ -450,9 +450,20 @@ The tools you will need are the *conditional* expression:
 and recursion.
 
 This training will run for about half an our on a Titan-X.
-If you did it right, the log will contain this message:
+If you did it right, early on the log will contain this message:
 
 	Training 200410 parameters in 51 out of 51 parameter tensors and 112 nodes with gradient:
+
+For reference, we include a pre-trained version of this model.
+You can measure the error rate with this command:
+
+	cntk  configFile=ImageHandsOn.ResNet.cntk  command=Eval
+
+and should see a result like this one:
+
+    Final Results: Minibatch[1-625]: errs = 8.400% * 10000; top5Errs = 0.290% * 10000
+
+This error rate is very close to that reported in the original ResNet paper (https://arxiv.org/pdf/1512.03385v1.pdf, Table 6).
 
 Please see the solution [here](#solution-5-automatically-generating-many-layers).
 
@@ -474,21 +485,9 @@ Please add the following line to the `SGD` block:
 
 and then execute this command:
 
-    mpiexec -np 4 cntk  configFile=ImageHandsOn.cntk  parallelTrain=true  deviceId="auto"
+    mpiexec -np 4 cntk  configFile=ImageHandsOn.cntk  stderr=Models/log  parallelTrain=true
 
 You should see a significant speed-up.
-
-If this still takes longer than you want to wait, and
-you want to evaluate this model without having to wait until completion,
-we include a pre-trained version. You can measure the error rate with this command:
-
-	cntk  configFile=ImageHandsOn.ResNet.cntk  command=Eval
-
-and should see a result like this one:
-
-    Final Results: Minibatch[1-625]: errs = 8.400% * 10000; top5Errs = 0.290% * 10000
-
-This error rate is very close to that reported in the original ResNet paper (https://arxiv.org/pdf/1512.03385v1.pdf, Table 6).
 
 # What's Next?
 
