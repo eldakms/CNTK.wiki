@@ -137,6 +137,15 @@ ConvolutionalLayer {numOutputChannels,   # e.g. (1) or BS.Constants.None
     }.res
 }.apply
 
+### Parameters
+
+### Return Value
+
+### Description
+
+### Example:
+
+
 # MaxPoolingLayer, AveragePoolingLayer -- create a max- or average-pooling layer
 _PoolingLayer {poolKind,            # "max" or "average"
                filterShape,         # e.g. (3:3)
@@ -149,6 +158,15 @@ MaxPoolingLayer {filterShape, stride = 1, pad = false, lowerPad = 0, upperPad = 
     _PoolingLayer {"max", filterShape, stride = stride, pad = pad, lowerPad = lowerPad, upperPad = upperPad}
 AveragePoolingLayer {filterShape, stride = 1, pad = false, lowerPad = 0, upperPad = 0} =
     _PoolingLayer {"average", filterShape, stride = stride, pad = pad, lowerPad = lowerPad, upperPad = upperPad}
+
+### Parameters
+
+### Return Value
+
+### Description
+
+### Example:
+
 
 # RecurrentLSTMLayer -- create an LSTM layer
 RecurrentLSTMLayer {outputDim,
@@ -167,6 +185,15 @@ RecurrentLSTMLayer {outputDim,
     }.lstmState.h // that's the value we return
 }.apply
 
+### Parameters
+
+### Return Value
+
+### Description
+
+### Example:
+
+
 # DelayLayer -- delay input
 DelayLayer {T=1, defaultHiddenActivation=0} =
 {
@@ -176,12 +203,14 @@ DelayLayer {T=1, defaultHiddenActivation=0} =
         else x
 }.apply
 
-# DropoutLayer -- create a drop-out layer
-# Not yet supported with this interface; just use Dropout directly.
-#DropoutLayer {prob = BS.Constants.None} = if !BS.Constants.IsNone (prob) then Fail ("DropoutLayer: Dropout probability can currently not be specified per-layer.") else
-#{
-#    apply (x) = Dropout (x)
-#}.apply
+### Parameters
+
+### Return Value
+
+### Description
+
+### Example:
+
 
 # BatchNormalizationLayer -- create a batch-normalization layer
 BatchNormalizationLayer {spatialRank = 0,  # reduce over these dims. E.g. 2 to reduce over (w,h) in a [W x H x C]-shaped input
@@ -225,7 +254,26 @@ StabilizerLayer {} =
     apply (x) = BS.Parameters.Stabilize (x)
 }.apply
 
+### Parameters
+
+### Return Value
+
+### Description
+
+### Example:
+
 # FeatureMVNLayer -- create a corpus-level feature-normalization layer
 # This can only be applied to features. Statistics are not shared across invocations,
 # which is semantically OK because the values are the same. However, it is not efficient.
 FeatureMVNLayer {} = MeanVarNorm
+
+
+
+
+### Parameters
+
+### Return Value
+
+### Description
+
+### Example:
