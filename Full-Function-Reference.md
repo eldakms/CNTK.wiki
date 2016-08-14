@@ -6,15 +6,15 @@ The primitive operations and layers are declared in the global namespace. Additi
 
 #### Layers
  - [`DenseLayer`](./Layers-Reference#denselayer-linearlayer)` {outDim, bias= true, activation=Identity, init='uniform', initValueScale=1}`  
- - [`ConvolutionalLayer`](./Layers-Reference#convolutionallayer)` {numOutputChannels, filterShape, bias=true, activation = Identity,
-                      init = "uniform", initValueScale = 1,
+ - [`ConvolutionalLayer`](./Layers-Reference#convolutionallayer)` {numOutputChannels, filterShape, bias=true, activation = Identity,  
+                      init = "uniform", initValueScale = 1,  
                       stride = 1, pad = false, lowerPad = 0, upperPad = 0, maxTempMemSizeInSamples = 0}`  
  - [`MaxPoolingLayer`](./Layers-Reference#maxpoolinglayer-averagepoolinglayer)` {filterShape, stride = 1, pad = false, lowerPad = 0, upperPad = 0}`  
  - [`AveragePoolingLayer`](./Layers-Reference#maxpoolinglayer-averagepoolinglayer)` {filterShape, stride = 1, pad = false, lowerPad = 0, upperPad = 0}`  
  - [`RecurrentLSTMLayer`](./Layers-Reference#recurrentlstmlayer)` {outputDim, cellShape = None, goBackwards = false, enableSelfStabilization = false}`  
  - [`DelayLayer`](./Layers-Reference#delaylayer)` {T=1, defaultHiddenActivation=0}`  
- - [`BatchNormalizationLayer`](./Layers-Reference#batchnormalizationlayer-layernormalizationlayer)` {spatialRank = 0, initialScale = 1,
-                         normalizationTimeConstant = 0, blendTimeConstant = 0,
+ - [`BatchNormalizationLayer`](./Layers-Reference#batchnormalizationlayer-layernormalizationlayer)` {spatialRank = 0, initialScale = 1,  
+                         normalizationTimeConstant = 0, blendTimeConstant = 0,  
                          epsilon = 0.00001, useCntkEngine = true}`  
  - [`LayerNormalizationLayer`](./Layers-Reference#batchnormalizationlayer-layernormalizationlayer)` {dim = BS.Constants.None, initScale = 1, initBias = 0}`  
  - [`StabilizerLayer`](./Layers-Reference#stabilizerlayer)`{}`  
