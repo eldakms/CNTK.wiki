@@ -52,7 +52,7 @@ these parameters in application, and their gradients will be the sum of both inv
 
 Factory function to create a fully-connected layer. `DenseLayer{}` takes with an optional non-linearity.
 
-    DenseLayer {outDim, bias = true, activation=Identity, init='uniform', initValueScale=1}
+    DenseLayer {outDim, bias=true, activation=Identity, init='uniform', initValueScale=1}
     LinearLayer {outDim, bias=true, init='uniform', initValueScale=1}
 
 ### Parameters
