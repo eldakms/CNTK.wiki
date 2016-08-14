@@ -409,9 +409,9 @@ Please see the solution [here](#solution-2-add-a-lookahead).
 
 ### Task 3: Bidirectional Recurrent Model
 
-So, knowledge of future words help. So instead of a one-word lookahead,
-why not look ahead until the end of the sentence, through a backward recurrence?
-Let us create a bidirectional model.
+Aha, knowledge of future words help. So instead of a one-word lookahead,
+why not look ahead until all the way to the end of the sentence, through a backward recurrence?
+Let us create a bidirectional model!
 
 Your task is to implement a new layer that realizes
 performs both a forward and a backward recursion over the data, and
