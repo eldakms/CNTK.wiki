@@ -281,7 +281,7 @@ Please see the solution [here](#solution-2-simplify-model-definition-by-extracti
 
 ### Task 3: Adding BatchNormalization
 
-This Task requires a GPU, since CNTK's implementation of batch normalization is based on cudnn.
+(This Task requires a GPU, since CNTK's implementation of batch normalization is based on cudnn.)
 
 Batch normalization is a popular technique to speed up and improve convergence.
 In CNTK, batch normalization is implemented as [`BatchNormalizationLayer{}`](./BatchNormalizationLayer).
@@ -314,6 +314,9 @@ So let us now move forward to a more real configuration--a Residual Net.
 The Residual Net (https://arxiv.org/pdf/1512.03385v1.pdf) is a modified
 deep network structure where layers, instead of learning
 a mapping from input to output, learn a correction term.
+
+(This Task also requires a GPU for the batch normalization operation, although if you have *lots* of time,
+you can try running it on a CPU by editing out the calls batch normalization, at some loss of accuracy.)
 
 To get started, please modify the previous configuration. First, please replace the model function `model(features)` with this one:
 
