@@ -493,7 +493,7 @@ Please see the solution [here](#solution-3-bidirectional-recurrent-model).
 
 ### Task 4: Intent Classification
 
-Lastly, it turns out that the model we constructed so far can easily be turned into
+It turns out that the model we constructed so far can easily be turned into
 an intent classifier.
 Remember that our data file contained this additional column called `S1`.
 This column contains a single label per sentence, indicating the query's intent
@@ -543,7 +543,8 @@ This is done by creating a new *dynamic axis* object and associating it with one
         n = DynamicAxis()
         query = Input {inputDim, dynamicAxis=n}
 
-CNTK has a default axis. Hence, you only need to declare one new axis;
+CNTK has a default axis. As you might guess from the exception above, its name is '*'.  
+Hence, you only need to declare one new axis;
 the other Input (`intentLabels`) will continue to use the default axis.
 
 Now we should be good to run, and see the following output:
