@@ -700,6 +700,6 @@ Use a new dynamic axis:
         n = DynamicAxis()                               ##### added
         query        = Input {inputDim, dynamicAxis=n}  ##### use dynamic axis
 
-# Acknoledgement
+# Acknowledgment
 
 We would like to thank Derek Liu for preparing the basis of this tutorial.
