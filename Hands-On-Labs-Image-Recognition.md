@@ -63,6 +63,8 @@ Or, as a CNTK network description. Please have a quick look and match it with th
     d1 = DenseLayer {64, activation = ReLU, init = "gaussian", initValueScale = 12} (p3)
     z  = LinearLayer {10, init = "gaussian", initValueScale = 1.5} (d1)
 
+You can find more information on these operators here: [`DenseLayer{}`]()./Layers-Reference#denselayer-linearlayer,  [`LinearLayer{}`]()./Layers-Reference#denselayer-linearlayer.
+
 ## CNTK Configuration
 
 ### Config File
