@@ -366,7 +366,7 @@ but also a better error rate of 2.3% (compared to 2.45%):
 (If you don't want to wait for the training to complete, you can find
 the resulting model under the name `slu.forward.cmf`.)
 
-Please see the solution [here](#solution-1-add-batch-normalization).
+Please see the solution [here](#solution-1-adding-batch-normalization).
 
 ### Task 2: Add a Lookahead 
 
@@ -489,7 +489,7 @@ at the complete log output (not shown on this web page), you may find that the l
 This is because the lookahead model has both less horizontal dependencies (one instead of two
 recurrences) and larger matrix products, and can thus achieve higher parallelism.
 
-Please see the solution [here](#solution-3-adding-batchnormalization).
+Please see the solution [here](#solution-3-bidirectional-recurrent-model).
 
 ### Task 4: Intent Classification
 
@@ -584,6 +584,8 @@ This system learns much better! The resulting error rate is higher, though:
 	Final Results: Minibatch[1-1]: errs = 6.047% * 893; ce = 0.41000530 * 893; perplexity = 1.50682577
 
 but this difference actually corresponds to 3 errors, which is not significant.
+
+Please see the solution [here](#solution-4-intent-classification).
 
 ### Task 5: Parallel Training
 
