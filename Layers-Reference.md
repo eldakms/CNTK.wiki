@@ -222,6 +222,15 @@ A function that implements the desired pooling layer. See description.
 Use this factory function to create a pooling operation. Use `MaxPoolingLayer{}` to
 compute the maximum over the values in the pool area, and `AveragePoolingLayer{}` to take their average.
 
+The pooling operation slides a "pool window" over locations of an input region,
+and computes either the maximum or the average of the values in the respective pool region.
+
+This operation is structurally very similar to convolution, except that the operation
+applied to the sliding window is of a different nature.
+
+All considerations regarding input dimensions, padding, and strides apply identically, so please
+see [`ConvolutionalLayer{}`](#convolutionallayer) for more detail.
+
 ### Example:
 
     p = MaxPoolingLayer {(3:3), stride=(2:2)} (c)
@@ -236,11 +245,13 @@ Factory function to create an recurrent LSTM layer.
 
 ### Return Value
 
+A function that implements the desired layer that applied a recurrent LSTM to its input sequence. See description.
+
 ### Description
 
 ### Example:
 
-# DelayLayer
+# DelayLayer{}
 
 Factory function to create a layer that delays its input.
 
@@ -256,11 +267,13 @@ DelayLayer {T=1, defaultHiddenActivation=0} =
 
 ### Return Value
 
+A function that implements the desired delay operation.
+
 ### Description
 
 ### Example:
 
-# BatchNormalizationLayer{}, LayerNormalizationLayer{}, StabilizerLayer}{
+# BatchNormalizationLayer{}, LayerNormalizationLayer{}, StabilizerLayer{}
 
 Factory functions to create layers for batch normalization, layer normalization, and self-stabilization.
 
@@ -268,21 +281,23 @@ Factory functions to create layers for batch normalization, layer normalization,
                              normalizationTimeConstant = 0, blendTimeConstant = 0,
                              epsilon = 0.00001, useCntkEngine = true}
     LayerNormalizationLayer {dim = None, initScale = 1, initBias = 0}
-    StabilizerLayer {}
+    StabilizerLayer{}
 
 ### Parameters
 
 ### Return Value
 
+A function that implements a layer that performs the normalization operation.
+
 ### Description
 
 ### Example:
 
-# FeatureMVNLayer
+# FeatureMVNLayer{}
 
 Factory function to create a layer that normalizes feature input by their mean and standard deviation.
 
-    FeatureMVNLayer {}
+    FeatureMVNLayer{}
 
 ### Parameters
 
@@ -290,6 +305,10 @@ None.
 
 ### Return Value
 
+A function that implements a layer that performs the normalization operation.
+
 ### Description
+
+Unlike batch normalization, this layer's parameters are precomputed, and can thus only be applied to inputs.
 
 ### Example:
