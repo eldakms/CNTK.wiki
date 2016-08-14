@@ -24,6 +24,7 @@ We assume that you have already installed CNTK and can run the CNTK command.
 This tutorial will be given at KDD 2016 and requires a recent build,
 please [see here](./CNTK-Binary-Download-and-Configuration) for setup instructions.
 After end of August 2016, you can just download the standard CNTK binary,  [see here](./CNTK-Binary-Download-and-Configuration) for setup instructions.
+Please also do this on a machine with a capable CUDA-compatible GPU.
 
 Next, please download a ZIP archive (about 12 MB): Click on [this link](https://github.com/Microsoft/CNTK/blob/fseide/kdd/Tutorials/CNTK_HandsOn_KDD2016.zip),
 and then on the Download button.
@@ -280,6 +281,8 @@ Please see the solution [here](#solution-2-simplify-model-definition-by-extracti
 
 ### Task 3: Adding BatchNormalization
 
+This Task requires a GPU, since CNTK's implementation of batch normalization is based on cudnn.
+
 Batch normalization is a popular technique to speed up and improve convergence.
 In CNTK, batch normalization is implemented as [`BatchNormalizationLayer{}`](./BatchNormalizationLayer).
 The spatial form (where all pixel positions are normalized with shared parameters)
@@ -294,13 +297,6 @@ Further, batch normalization changes convergence speed.
 So let us increase the learning rates
 for the first 7 epochs 3-fold, and disable momentum and L2 regularization by
 setting their parameters to 0.
-
-Note that CNTK's implementation is based on cudnn and requires a GPU.
-If you do not have a GPU, you can still try this task by inserting this
-as the first line of the `BrainScriptNetworkBuilder` block, which implements a
-"poor-man's" approximation of BN:
-
-    BatchNormalizationLayer {spatialRank=0} = BS.Parameters.Stabilize  # insert this if no CPU
 
 When running, you will see additional learnable parameters listed in the training log.
 The final result will be around 28%, which is 4 points better than without batch normalization
