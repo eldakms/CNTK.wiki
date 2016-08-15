@@ -29,7 +29,7 @@ You will need to download and install the CNTK binary package, the CIFAR-10 set,
   Then install the following dependencies:
   *  Required: [Visual C++ Redistributable Package for Visual Studio 2013](https://www.microsoft.com/en-ie/download/details.aspx?id=40784) (Make sure you install the x64 version)
   *  Required: [Visual C++ Redistributable Package for Visual Studio 2012](https://www.microsoft.com/en-us/download/details.aspx?id=30679) (Make sure you install the x64 version)
-  *  Optional (for distributed training): Microsoft MPI of version 7 (7.0.12437.6). Note, that you need run-time (file MSMpiSetup.exe) and not SDK. Also note, that CNTK is currently tested with version 7 (7.0.12437.6). Using Version 7.1 may result in different compile and run-time errors
+  *  Optional (for distributed training): [Microsoft MPI](https://www.microsoft.com/en-us/download/details.aspx?id=49926) of version 7 (7.0.12437.6). Note, that you need run-time (file MSMpiSetup.exe) and not SDK. Also note, that CNTK is currently tested with version 7 (7.0.12437.6). Using Version 7.1 may result in different compile and run-time errors
   *  Required for CNTK GPU binaries: For GPU systems ensure that you have the [latest NVIDIA driver](http://www.nvidia.com/drivers)
 
   Linux:
