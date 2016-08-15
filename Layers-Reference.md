@@ -279,7 +279,7 @@ A learned embedding:
 In addition to `sparse=true`, one should also declare an input as sparse in the `reader` config block.
 Here is an example of reading sparse text input with the [`CNTKTextFormatReader`](./CNTKTextFormat-Reader):
 
-  reader = {
+    reader = {
         readerType = "CNTKTextFormatReader"
         file = "en2fr.txt"
         randomize = true
@@ -288,17 +288,13 @@ Here is an example of reading sparse text input with the [`CNTKTextFormatReader`
             labels = { alias = "F" ; dim = 98624 ;  format = "sparse" }
         }
     }
-}
 
+If, instead, the embedding vectors already exist and should be loaded from a file, it would look like this:
 
+    input = Input{87636, sparse=true}     # word sequence, as one-hot vector, sparse format
+    embEn = EmbeddingLayer{300, embeddingPath="embedding-en.txt", transpose=true} (w) # embedding from disk
 
-
-An embedding loaded from a file:
-
-    w = Input{100000, sparse=true}     # word sequence, as one-hot vector, sparse format
-    e = EmbeddingLayer{300, embeddingPath="embedding.txt", transpose=true} (w) # embedding from disk
-
-where the file `"embedding.txt"` would be expected to consist of 100,000 text rows,
+where the file `"embedding-en.txt"` would be expected to consist of 87,636 text rows,
 each of which consisting of 300 space-separated numbers.
 Since this file saves the embeddings as rows rather than columns, `transpose=true` will transpose
 the matrix on the fly.
