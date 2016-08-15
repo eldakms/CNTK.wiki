@@ -255,15 +255,12 @@ A function that implements the desired layer that applied a recurrent LSTM to it
 
 Factory function to create a layer that delays its input.
 
-DelayLayer {T=1, defaultHiddenActivation=0} =
-{
-    apply (x) =
-        if      T > 0 then PastValue   (0, x, timeStep=T,  defaultHiddenActivation=defaultHiddenActivation)
-        else if T < 0 then FutureValue (0, x, timeStep=-T, defaultHiddenActivation=defaultHiddenActivation)
-        else x
-}.apply
+    DelayLayer {T=1, defaultHiddenActivation=0}
 
 ### Parameters
+
+* `T`: the number of time steps to delay. To access future values, use a negative value
+* `defaultHiddenActivation`: value to use for the delayed frames at the boundaries
 
 ### Return Value
 
@@ -271,7 +268,38 @@ A function that implements the desired delay operation.
 
 ### Description
 
-### Example:
+This operation delays an input sequence by `T` time steps.
+This useful, for example, to turn a word sequence into a sequence of overlapping word triples.
+
+Consider an input sequence "a b c b", which shall be encoded as a sequence of one-hot vectors as follows:
+
+    1 0 0 0
+    0 1 0 1
+    0 0 1 0
+
+Here, every column is a one-hot vector and corresponds to a word.
+Applying `DelayLayer{1}` to this input will generate this sequence:
+
+    0 1 0 0
+    0 0 1 0
+    0 0 0 1
+
+All tokens get delayed by one, and the first position gets filled in as a 0 vector.
+Likewise, using `DelayLayer{-1}` (negative delay) will give access to the future values, and pad
+from the right with a zero:
+
+    0 0 0 0
+    1 0 1 0
+    0 1 0 0
+
+### Example
+
+The following shows how to stack three neighbor words into a trigram vector:
+
+    x  = ...                  # input value, e.g. a N-dimensional one-hot vector
+    xp = DelayLayer{} (x)     # previous value
+    xn = DelayLayer{-1} (x)   # next value (negative delay)
+    tg = Splice (xp, x, xn)   # concatenate all into a 3N-dimensional three-hot vector
 
 # BatchNormalizationLayer{}, LayerNormalizationLayer{}, StabilizerLayer{}
 
