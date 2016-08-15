@@ -1,5 +1,5 @@
 CNTKTextFormatReader (later simply *Text Reader*) is designed to consume input text data formatted according to the specification below. It supports the following main features:
-* Multiple inputs per file
+* Multiple input streams per file
 * Both sparse and dense inputs
 * Variable length sequences
 
