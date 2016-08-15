@@ -218,6 +218,30 @@ TestTagger = {
 }
 ```
 
+### A Brief Look at Data and Data Reading
+
+We already looked at the data.
+But how do you generate this format?
+For reading text, CNTK uses the `CNTKTextFormatReader`. It expects the input data to be
+of a specific format, which is described [here](./CNTKTextFormat-Reader).
+
+For this tutorial, we created the corpora by two steps:
+* convert the raw data into a plain text file that contains of TAB-separated columns of space-separated text. For example:
+      BOS show flights from burbank to st. louis on monday EOS (TAB) flight (TAB) O O O O B-fromloc.city_name O B-toloc.city_name I-toloc.city_name O B-depart_date.day_name O
+  This is meant to be compatible with the output of the `paste` command.
+* convert it to CNTK Text Format (CTF) with the following command:
+      python Scripts/txt2ctf.py --map query.wl intent.wl slots.wl --annotated True --input atis.test.txt --output atis.test.ctf
+  where the three `.wl` files give the vocabulary as plain text files, one line per word.
+
+In these CTFG files, our columns are labeled `S0`, `S1`, and `S2`.
+These are connected to the actual network inputs by the corresponding lines in the reader definition:
+
+    input = {
+        query        = { alias = "S0" ; dim = $vocabSize$ ;  format = "sparse" }
+        intentLabels = { alias = "S1" ; dim = $numIntents$ ; format = "sparse" }
+        slotLabels   = { alias = "S2" ; dim = $numLabels$ ;  format = "sparse" }
+    }
+
 ### Running it
 
 You can find the above configuration file under the name `SLUHandsOn.cntk` in the working folder.
