@@ -258,8 +258,8 @@ each input vector is expected to have dimension 10,000 and consist of zeroes exc
 position that contains a 1. The index of that location is the index of the word or item it represents.
 
 In CNTK, the corresponding embedding vectors are stored as columns of a matrix.
-Hence, mapping an input word to its embedding can be written as a matrix product.
-This is very efficient if the input vectors are stored in sparse format.
+Hence, mapping an input word to its embedding is implemented as a matrix product.
+For this to be very efficient, it is important that the input vectors are stored in sparse format.
 
 Fun fact: The gradient of an embedding matrix has the form of gradient vectors that are only
 non-zero for words seen in a minibatch. Since for realistic vocabularies of tens or hundreds of thousands,
@@ -273,8 +273,25 @@ our [1-bit SGD](./Multiple-GPUs-and-machines#21-data-parallel-training-with-1-bi
 
 A learned embedding:
 
-    w = Input{100000, sparse=true}     # word sequence, as one-hot vector, sparse format
-    e = EmbeddingLayer{300} (w)        # embed word as a 300-dimensional continuous vector
+    input = Input{87636, sparse=true}    # word sequence, as one-hot vector, sparse format
+    embEn = EmbeddingLayer{300} (input)  # embed word as a 300-dimensional continuous vector
+
+In addition to `sparse=true`, one should also declare an input as sparse in the `reader` config block.
+Here is an example of reading sparse text input with the [`CNTKTextFormatReader`](./CNTKTextFormat-Reader):
+
+  reader = {
+        readerType = "CNTKTextFormatReader"
+        file = "en2fr.txt"
+        randomize = true
+        input = {
+            input  = { alias = "E" ; dim = 87636 ;  format = "sparse" }
+            labels = { alias = "F" ; dim = 98624 ;  format = "sparse" }
+        }
+    }
+}
+
+
+
 
 An embedding loaded from a file:
 
