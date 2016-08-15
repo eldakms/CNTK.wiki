@@ -11,26 +11,37 @@ This tutorial is targeted at current or future deep-learning practitioners looki
 The tutorial assumes basic knowledge of deep learning. Participants will get to understand CNTK's core concepts and usage, and practice to run neural-network trainings with CNTK for image recognition and text processing. The tutorial will be a starting point for solving your own real-world deep-learning task with CNTK.
 
 ## Prerequisites, Download, and Setup Instructions
-During the tutorial, to do the hands-on lab sessions, a laptop or remote computer with Windows 7+ or Linux is required, and a CUDA-capable GPU is recommended (the faster the better). If your machine is running Mac-OS, you can run Linux inside a docker container and perform the installation/setup described below inside this docker container. 
+To do the hands-on lab sessions in the tutorial, a laptop or remote computer with 64bit Windows 7+ or Linux is required, and a CUDA-capable GPU is recommended (the faster the better). If your machine is running Mac-OS, you can run Linux inside a docker container and perform the installation/setup described below inside this docker container. 
 
 You will need to download and install the CNTK binary package, the CIFAR-10 set, and the tutorial files, in total about 500 MB. Ideally do this beforehand.
 
-* **Download the CNTK binary**: This tutorial requires a latest version of CNTK, which is available for download at the links below:
+* **Download and install the CNTK binaries**: This tutorial requires a latest version of CNTK, which is available for download at the links below:
 
-  | OS      | Download URL                    |
+  Windows:
+
+  | Build flavor      | Download URL                    |
   |:--------|:--------------------------------|
-  | Linux   | https://cntk.ai/dll1-1.6.5.html |
-  | Windows | https://cntk.ai/dlw1-1.6.5.html |
+  | CPU only (if you do not have a CUDA capable GPU)   | https://cntk.ai/dlwc-1.6.5.html |
+  | GPU (requires a CUDA capable GPU and the NVidia driver installed) | https://cntk.ai/dlw1-1.6.5.html |
 
-  Extract the downloaded binary package to your local machine and  follow the instructions in the Install-Linux.txt or Install-Windows.txt to install the binaries and all required dependencies on your machine.
+  Then install the following dependencies:
+  *  Required: Visual C++ Redistributable Package for Visual Studio 2013 (Make sure you install the x64 version)
+  *  Required: Visual C++ Redistributable Package for Visual Studio 2012 (Make sure you install the x64 version)
+  *  Optional (for distributed training): Microsoft MPI of version 7 (7.0.12437.6). Note, that you need run-time (file MSMpiSetup.exe) and not SDK. Also note, that CNTK is currently tested with version 7 (7.0.12437.6). Using Version 7.1 may result in different compile and run-time errors
+  *  Required for CNTK GPU binaries: For GPU systems ensure that you have the latest NVIDIA driver
 
-  Additional installation notes:
+  Linux:
 
-  a)	Linux users can directly install the openmpi-bin package (sudo apt-get update; sudo apt-get install openmpi-bin) instead of building the OpenMPI sources and installing the built binaries.
+  | Build flavor      | Download URL                    |
+  |:--------|:--------------------------------|
+  | CPU only (if you do not have a CUDA capable GPU)   | https://cntk.ai/dllc-1.6.5.html |
+  | GPU (requires a CUDA capable GPU and the NVidia driver installed) | https://cntk.ai/dll1-1.6.5.html |
 
-  b)	If you do not have a CUDA capable GPU and drivers installed on your machine, you need to additionally download the nvml binary from https://cntk.ai/kdd/libnvidia-ml.so.zip, unzip it, and copy the libnvidia-ml.so.1 file to the dependencies/lib directory in your CNTK binary installation location.
+  Then install the following dependencies:
+  *  Required: OpenMPI; i.e. openmpi-bin package (sudo apt-get update; sudo apt-get install openmpi-bin)
+  *  Required CNTK GPU binaries: For GPU systems ensure that you have the latest NVIDIA driver
 
-  The installation instructions are also available on the CNTK GitHub wiki page at https://github.com/Microsoft/CNTK/wiki/CNTK-Binary-Download-and-Configuration
+  The installation instructions are also available on the CNTK GitHub wiki page at   https://github.com/Microsoft/CNTK/wiki/CNTK-Binary-Download-and-Configuration
 
   Note: DO NOT download the binary package from the CNTK GitHub binary releases page. This tutorial requires more recent binaries than those available on the GitHub release page. Download the binary package using the links provided above.
 
