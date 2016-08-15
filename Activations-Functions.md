@@ -24,6 +24,11 @@ Note that for efficiency, when using the cross-entropy training criterion,
 it is often desirable to not apply a Softmax operation at the end,
 but instead pass the *input* of the Softmax to `CrossEntropyWithSoftmax()`
 
+Also note that more non-linearities can be expressed as BrainScript expressions.
+For example, a leaky ReLU with a slope of 0.1 for the negative part could just be written as
+
+    LeakyReLU (x) = 0.1 * x + 0.9 * ReLU (x)
+
 ### Example
 
 A simple MLP that performs a 10-way classification of 40-dimensional feature vectors:
