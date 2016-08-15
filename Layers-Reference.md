@@ -252,7 +252,24 @@ A function that implements the embedding layer. See description.
 
 ### Description
 
+"Embedding" refers to representing words or other discrete items by dense continuous vectors.
+This layer assumes that the input is in one-hot form. E.g., for a vocabulary size of 10,000,
+each input vector is expected to have dimension 10,000 and consist of zeroes except for one
+position that contains a 1. The index of that location is the index of the word or item it represents.
+
+In CNTK, the corresponding embedding vectors are stored as columns of a matrix.
+Hence, mapping an input word to its embedding can be written as a matrix product.
+This is very efficient if the input vectors are stored in sparse format.
+
+Fun fact: The gradient of an embedding matrix has the form of gradient vectors that are only
+non-zero for words seen in a minibatch. Since for realistic vocabularies of tens or hundreds of thousands,
+the vast majority of columns would be zero,
+CNTK implements has a specific optimization to represent the gradient in "column-sparse" form.
+
 ### Example
+
+    w = Input{100000, sparse=true}     # word sequence, as one-hot vector, sparse format
+    e = EmbeddingLayer{300} (w)        # embed word as a 300-dimensional continuous vector
 
 # RecurrentLSTMLayer{}
 
