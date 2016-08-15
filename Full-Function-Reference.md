@@ -6,7 +6,7 @@ The primitive operations and layers are declared in the global namespace. Additi
 
 #### Layers (note: requires latest master build, or 1.7 binaries available mid August)
  - [`DenseLayer`](./Layers-Reference#denselayer-linearlayer)` {outDim, bias= true, activation=Identity, init='uniform', initValueScale=1}`  
- - [`ConvolutionalLayer`](./Layers-Reference#convolutionallayer)` {numOutputChannels, filterShape, activation = Identity,`
+ - [`ConvolutionalLayer`](./Layers-Reference#convolutionallayer)` {numOutputChannels, filterShape, activation = Identity,`  
                       `init = "uniform", initValueScale = 1,`  
                       `stride = 1, pad = false, lowerPad = 0, upperPad = 0,`
                       `bias=true,`  
