@@ -1,6 +1,8 @@
 # CNTK: Microsoft's Open-Source Deep-Learning Toolkit
 KDD 2016 Hands-On Tutorial by Frank Seide and Amit Agarwal, Microsoft
 
+[Slides used in the tutorial](https://cntk.ai/kdd/Slides.zip)
+
 **Note: You will need to make two large downloads**, the CNTK binary (~300 MB) and the CIFAR-10 data set (170 MB) and install the CNTK binaries and all required dependencies on your machine. We recommend to do this beforehand, e.g. from your hotel room. See [below](#prerequisites-download-and-setup-instructions) for instructions. 
 
 Train neural networks like Microsoft product groups! This tutorial will introduce the Computational Network Toolkit, or CNTK, Microsoft’s scalable open-source deep-learning toolkit for Windows and Linux. CNTK is a powerful computation-graph based deep-learning toolkit for training and evaluating deep neural networks. Microsoft product groups use CNTK, for example to create the Cortana speech models and web ranking.
@@ -25,10 +27,10 @@ You will need to download and install the CNTK binary package, the CIFAR-10 set,
   | GPU (requires a CUDA capable GPU and the NVidia driver installed) | https://cntk.ai/dlw1-1.6.5.html |
 
   Then install the following dependencies:
-  *  Required: Visual C++ Redistributable Package for Visual Studio 2013 (Make sure you install the x64 version)
-  *  Required: Visual C++ Redistributable Package for Visual Studio 2012 (Make sure you install the x64 version)
+  *  Required: [Visual C++ Redistributable Package for Visual Studio 2013](https://www.microsoft.com/en-ie/download/details.aspx?id=40784) (Make sure you install the x64 version)
+  *  Required: [Visual C++ Redistributable Package for Visual Studio 2012](https://www.microsoft.com/en-us/download/details.aspx?id=30679) (Make sure you install the x64 version)
   *  Optional (for distributed training): Microsoft MPI of version 7 (7.0.12437.6). Note, that you need run-time (file MSMpiSetup.exe) and not SDK. Also note, that CNTK is currently tested with version 7 (7.0.12437.6). Using Version 7.1 may result in different compile and run-time errors
-  *  Required for CNTK GPU binaries: For GPU systems ensure that you have the latest NVIDIA driver
+  *  Required for CNTK GPU binaries: For GPU systems ensure that you have the [latest NVIDIA driver](http://www.nvidia.com/drivers)
 
   Linux:
 
@@ -39,7 +41,7 @@ You will need to download and install the CNTK binary package, the CIFAR-10 set,
 
   Then install the following dependencies:
   *  Required: OpenMPI; i.e. openmpi-bin package (sudo apt-get update; sudo apt-get install openmpi-bin)
-  *  Required CNTK GPU binaries: For GPU systems ensure that you have the latest NVIDIA driver
+  *  Required CNTK GPU binaries: For GPU systems ensure that you have the [latest NVIDIA driver](http://www.nvidia.com/drivers)
 
   The installation instructions are also available on the CNTK GitHub wiki page at   https://github.com/Microsoft/CNTK/wiki/CNTK-Binary-Download-and-Configuration
 
