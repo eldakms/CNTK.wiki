@@ -239,9 +239,14 @@ see [`ConvolutionalLayer{}`](#convolutionallayer) for more detail.
 
 Factory function to create an recurrent LSTM layer.
 
-    RecurrentLSTMLayer {outputDim, cellShape = None, goBackwards = false,  enableSelfStabilization = false}
+    RecurrentLSTMLayer {outDim, goBackwards = false, cellShape = None, enableSelfStabilization = false}
 
 ### Parameters
+
+* `outDim`: dimension of the network's output. To denote a tensor of rank>1, this can be a vector, e.g. `(40:2)`
+* `goBackwards` (optional): if true, the recurrence is run backwards
+* `cellDim` (optional): the dimension of the LSTM's cell. Normally this is identical to `outDim`. If a different value is given, an additional linear projection will be inserted to convert from the cell dimension to the output.
+* `enableSelfStabilization` (optional): if true, insert a "stabilizer" operation similar to [`StabilizerLayer{}`](./#batchnormalizationlayer-layernormalizationlayer-stabilizerlayer)
 
 ### Return Value
 
@@ -249,7 +254,20 @@ A function that implements the desired layer that applied a recurrent LSTM to it
 
 ### Description
 
-### Example:
+This implements a recurrent LSTM that is applied to a sequence of inputs.
+This operation automatically handles variable-length input.
+The initial value of the hidden state and cell are 0.
+
+### Example
+
+A simple text classifier, which runs a word sequence through a recurrence and then
+passes the *last* hidden state of the LSTM to a softmax classifer, could have this form:
+
+    w = Input{...}                   # word sequence (one-hot vectors)
+    e = EmbeddingLayer {150} (w)     # embed as a 150-dimensional dense vector
+    h = RecurrentLSTMLayer{300} (e)  # left-to-right LSTM with hidden and cell dim 300
+    t = BS.Sequences.Last (h)        # extract last hidden state
+    z = DenseLayer {10000, activation=Softmax} (t)  # softmax classifier
 
 # DelayLayer{}
 
