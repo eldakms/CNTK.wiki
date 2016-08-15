@@ -21,10 +21,6 @@ The primitive operations and layers are declared in the global namespace. Additi
  - [`StabilizerLayer`](./Layers-Reference#batchnormalizationlayer-layernormalizationlayer-stabilizerlayer)`{}`  
  - [`FeatureMVNLayer`](./Layers-Reference#featuremvnlayer)`{}`  
 
-
-
-
-
 #### Inputs
  - `DynamicAxis (tag='')`
 
@@ -57,22 +53,20 @@ The primitive operations and layers are declared in the global namespace. Additi
  - `BS.Constants.OnesTensor (shape)`  
  - `BS.Constants.ZeroSequenceLike (x)`
 
-#### Predefined layers
- - `BS.RNNs.RecurrentLSTMP (outputDim, cellDim=outputDim, x, inputDim=x.shape, previousHook=BS.RNNs.PreviousHC, augmentInputHook=NoAuxInputHook, augmentInputDim=0, layerIndex=0, enableSelfStabilization=false)`  
-
- - `Embedding (embeddingDim, x, inputDim=x.shape, initFrom='fromFile'/*|gaussian|uniform*/, embeddingPath='', sparseInput=false, learningRateWeight=0.0)`
-
-#### Predefined stacks of layers
- - `BS.RNNs.RecurrentLSTMPStack (layerShapes, cellDims=layerShapes, input, inputShape=input.shape, previousHook=PreviousHC, augmentInputHook=NoAuxInputHook, augmentInputShape=0, enableSelfStabilization=false)`  
- - `BS.RNNs.RecurrentBirectionalLSTMPStack (layerShapes, cellDims=layerShapes, input, inputShape=input.dim, previousHook=PreviousHC, nextHook=NextHC, enableSelfStabilization=false)`  
-
 #### Matrix product and convolution
- - [`Times(A, B, outputRank=1, tag='')`](./Times-and-TransposeTimes)  
+ - [`Times`](./Times-and-TransposeTimes)`(A, B, outputRank=1, tag='')`  
    Note: `A * B` is short for `Times (A, B, outputRank=1)`  
- - [`TransposeTimes(A, B, outputRank=1, tag='')`](./Times-and-TransposeTimes)  
+ - [`TransposeTimes`](./Times-and-TransposeTimes)`(A, B, outputRank=1, tag='')`  
 
- - [`Convolution (weights, x, kernelShape, mapCount=(0), stride=(1), sharing=(true), autoPadding=(true), lowerPadding=(0), upperPadding=(0), imageLayout='CHW', maxTempMemSizeInSamples=0, tag='')`](./Convolution)  
- - [`Pooling (x, poolKind/*'max'|'average'*/, kernelShape, stride=(1), autoPadding=(true), lowerPadding=(0), upperPadding=(0), imageLayout='CHW', tag='')`](./Pooling)  
+ - [`Convolution`](./Convolution)`(weights, x, kernelShape, mapCount=(0), stride=(1), sharing=(true), autoPadding=(true), lowerPadding=(0), upperPadding=(0), imageLayout='CHW', maxTempMemSizeInSamples=0, tag='')`  
+ - [`Pooling`](./Pooling)`(x, poolKind/*'max'|'average'*/, kernelShape, stride=(1), autoPadding=(true), lowerPadding=(0), upperPadding=(0), imageLayout='CHW', tag='')`  
+
+#### Activation functions
+ - [`Sigmoid`](./Activations-Functions)`(x, tag='')`  
+ - [`Tanh`](./Activations-Functions)`(x, tag='')`  
+ - [`RectifiedLinear`](./Activations-Functions)`(x, tag='')`  
+ - [`Softmax`](./Activations-Functions)`(x, axis=0, tag='')`  
+ - [`LogSoftmax`](./Activations-Functions)`(x, tag='')`  
 
 #### Elementwise operations, unary
  - `Abs (x, tag='')`  
@@ -115,13 +109,6 @@ The primitive operations and layers are declared in the global namespace. Additi
  - `CosDistance (x, y, tag='')`  
 
  - `SumElements (z, tag='')`  
-
-#### Neural-network specific non-linearities
- - `LogSoftmax (x, tag='')`  
- - `RectifiedLinear (x, tag='')`  
- - `Sigmoid (x, tag='')`  
- - `Softmax (x, axis=0, tag='')`  
- - `Tanh (x, tag='')`  
 
 #### Recurrence
  - `BS.Loop.Previous (x, timeStep=1, defaultHiddenActivation=0, tag='')`  
@@ -178,6 +165,12 @@ The primitive operations and layers are declared in the global namespace. Additi
    `Where (cond, tag='')`  
    `IsFirst (x)`  
    `IsLast (x)`  
+
+#### Recurrence
+ - `BS.RNNs.RecurrentLSTMP (outputDim, cellDim=outputDim, x, inputDim=x.shape, previousHook=BS.RNNs.PreviousHC, augmentInputHook=NoAuxInputHook, augmentInputDim=0, layerIndex=0, enableSelfStabilization=false)`  
+
+ - `BS.RNNs.RecurrentLSTMPStack (layerShapes, cellDims=layerShapes, input, inputShape=input.shape, previousHook=PreviousHC, augmentInputHook=NoAuxInputHook, augmentInputShape=0, enableSelfStabilization=false)`  
+ - `BS.RNNs.RecurrentBirectionalLSTMPStack (layerShapes, cellDims=layerShapes, input, inputShape=input.dim, previousHook=PreviousHC, nextHook=NextHC, enableSelfStabilization=false)`  
 
 #### Sequence-to-sequence support
  - `BS.Seq2Seq.CreateAugmentWithFixedWindowAttentionHook (attentionDim, attentionSpan, decoderDynamicAxis, encoderOutput, enableSelfStabilization=false)`  
