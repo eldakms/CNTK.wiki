@@ -235,6 +235,25 @@ see [`ConvolutionalLayer{}`](#convolutionallayer) for more detail.
 
     p = MaxPoolingLayer {(3:3), stride=(2:2)} (c)
 
+# EmbeddingLayer{}
+
+    EmbeddingLayer {outDim,
+                    embeddingPath = '', transpose = false}
+
+### Parameters
+
+* `outDim`: the dimension of the desired embedding vector
+* `embeddingPath`: if given, embeddings are not learned but loaded from a file and fixed
+* `transpose`: allows to load embeddings that are stored in transposed form
+
+### Return Value
+
+A function that implements the embedding layer. See description.
+
+### Description
+
+### Example
+
 # RecurrentLSTMLayer{}
 
 Factory function to create an recurrent LSTM layer.
