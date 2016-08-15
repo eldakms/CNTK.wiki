@@ -21,14 +21,6 @@ The primitive operations and layers are declared in the global namespace. Additi
  - [`StabilizerLayer`](./Layers-Reference#batchnormalizationlayer-layernormalizationlayer-stabilizerlayer)`{}`  
  - [`FeatureMVNLayer`](./Layers-Reference#featuremvnlayer)`{}`  
 
-#### Matrix product and convolution
- - [`Times`](./Times-and-TransposeTimes)`(A, B, outputRank=1, tag='')`  
-   Note: `A * B` is short for `Times (A, B, outputRank=1)`  
- - [`TransposeTimes`](./Times-and-TransposeTimes)`(A, B, outputRank=1, tag='')`  
-
- - [`Convolution`](./Convolution)`(weights, x, kernelShape, mapCount=(0), stride=(1), sharing=(true), autoPadding=(true), lowerPadding=(0), upperPadding=(0), imageLayout='CHW', maxTempMemSizeInSamples=0, tag='')`  
- - [`Pooling`](./Pooling)`(x, poolKind/*'max'|'average'*/, kernelShape, stride=(1), autoPadding=(true), lowerPadding=(0), upperPadding=(0), imageLayout='CHW', tag='')`  
-
 #### Activation functions
  - [`Sigmoid`](./Activations-Functions)`(x, tag='')`  
  - [`Tanh`](./Activations-Functions)`(x, tag='')`  
@@ -68,6 +60,14 @@ The primitive operations and layers are declared in the global namespace. Additi
 
 #### Elementwise operations, ternary
  - `If (condition, thenVal, elseVal)`  
+
+#### Matrix product and convolution
+ - [`Times`](./Times-and-TransposeTimes)`(A, B, outputRank=1, tag='')`  
+   Note: `A * B` is short for `Times (A, B, outputRank=1)`  
+ - [`TransposeTimes`](./Times-and-TransposeTimes)`(A, B, outputRank=1, tag='')`  
+
+ - [`Convolution`](./Convolution)`(weights, x, kernelShape, mapCount=(0), stride=(1), sharing=(true), autoPadding=(true), lowerPadding=(0), upperPadding=(0), imageLayout='CHW', maxTempMemSizeInSamples=0, tag='')`  
+ - [`Pooling`](./Pooling)`(x, poolKind/*'max'|'average'*/, kernelShape, stride=(1), autoPadding=(true), lowerPadding=(0), upperPadding=(0), imageLayout='CHW', tag='')`  
 
 #### Inputs
  - `DynamicAxis (tag='')`
