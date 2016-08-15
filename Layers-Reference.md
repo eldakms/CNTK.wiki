@@ -266,10 +266,25 @@ non-zero for words seen in a minibatch. Since for realistic vocabularies of tens
 the vast majority of columns would be zero,
 CNTK implements has a specific optimization to represent the gradient in "column-sparse" form.
 
+Known issue: The above-mentioned column-sparse gradient form is currently not supported by
+our [1-bit SGD](./Multiple-GPUs-and-machines#21-data-parallel-training-with-1-bit-sgd) parallelization technique. Please use the [block-momentum](./Multiple-GPUs-and-machines#22-block-momentum-sgd) technique instead.
+
 ### Example
+
+A learned embedding:
 
     w = Input{100000, sparse=true}     # word sequence, as one-hot vector, sparse format
     e = EmbeddingLayer{300} (w)        # embed word as a 300-dimensional continuous vector
+
+An embedding loaded from a filer:
+
+    w = Input{100000, sparse=true}     # word sequence, as one-hot vector, sparse format
+    e = EmbeddingLayer{300, embeddingPath="embedding.txt", transpose=true} (w) # embedding from disk
+
+where the file `"embedding.txt"` would be expected to consist of 100,000 text rows,
+each of which consisting of 300 space-separated numbers.
+Since this file saves the embeddings as rows rather than columns, `transpose=true` will transpose
+the matrix on the fly.
 
 # RecurrentLSTMLayer{}
 
