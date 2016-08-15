@@ -25,7 +25,9 @@ You will need to download and install the CNTK binary package, the CIFAR-10 set,
   Extract the downloaded binary package to your local machine and  follow the instructions in the Install-Linux.txt or Install-Windows.txt to install the binaries and all required dependencies on your machine.
 
   Installation notes:
+
   a)	Linux users can directly install the openmpi-bin package (sudo apt-get update; sudo apt-get install openmpi-bin) instead of building the OpenMPI sources and installing the built binaries.
+
   b)	If you do not have a CUDA capable GPU and drivers installed on your machine, you need to additionally download the nvml binary from https://cntk.ai/kdd/libnvidia-ml.so.zip, unzip it, and copy the libnvidia-ml.so.1 file to the dependencies/lib directory in your CNTK binary installation location.
 
   The installation instructions are also available on the CNTK GitHub wiki page at https://github.com/Microsoft/CNTK/wiki/CNTK-Binary-Download-and-Configuration
