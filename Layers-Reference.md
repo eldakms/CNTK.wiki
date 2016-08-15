@@ -243,7 +243,7 @@ see [`ConvolutionalLayer{}`](#convolutionallayer) for more detail.
 ### Parameters
 
 * `outDim`: the dimension of the desired embedding vector
-* `embeddingPath`: if given, embeddings are not learned but loaded from a file and fixed
+* `embeddingPath`: if given, embeddings are not learned but loaded from a file and not updated further during training
 * `transpose`: allows to load embeddings that are stored in transposed form
 
 ### Return Value
@@ -276,7 +276,7 @@ A learned embedding:
     w = Input{100000, sparse=true}     # word sequence, as one-hot vector, sparse format
     e = EmbeddingLayer{300} (w)        # embed word as a 300-dimensional continuous vector
 
-An embedding loaded from a filer:
+An embedding loaded from a file:
 
     w = Input{100000, sparse=true}     # word sequence, as one-hot vector, sparse format
     e = EmbeddingLayer{300, embeddingPath="embedding.txt", transpose=true} (w) # embedding from disk
