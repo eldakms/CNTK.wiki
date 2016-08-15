@@ -189,7 +189,8 @@ Eval = {
 
 ### Data and Data Reading
 
-After you have downloaded the CIFAR-10 data and run the `CifarConverter.py` script,
+After you have downloaded the CIFAR-10 data and run the `CifarConverter.py` script as requested
+at the beginning of this tutorial,
 you will find a directory named `cifar-10-batches-py/data`, which contains two subdirectories, `train` and `test`, full of PNG files.
 The CNTK [`ImageDeserializer`](./Understanding-and-Extending-Readers#deserializers) consumes standard image formats.
 
