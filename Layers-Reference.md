@@ -235,7 +235,7 @@ see [`ConvolutionalLayer{}`](#convolutionallayer) for more detail.
 
     p = MaxPoolingLayer {(3:3), stride=(2:2)} (c)
 
-# RecurrentLSTMLayer
+# RecurrentLSTMLayer{}
 
 Factory function to create an recurrent LSTM layer.
 
@@ -385,6 +385,19 @@ A function that implements a layer that performs the normalization operation.
 
 ### Description
 
-Unlike batch normalization, this layer's parameters are precomputed, and can thus only be applied to inputs.
+This layer normalizes the input to a neural network by its bias and variance.
+These values are estimated upfront by performing a full pass through the training data,
+and then saved and frozen. This will happen automatically.
 
-### Example:
+Since this layer's parameters are precomputed in a separate pass before the main training,
+it can only be applied to variables declared as `Input{}`.
+
+### Example
+
+This is a typical beginning of a neural network for acoustic modelling of speech:
+
+    features = Input{40}      # e.g. speech features
+    featNorm = FeatureMVNLayer{} (features)
+    h = DenseLayer{2048} (featNorm)
+    ...
+
