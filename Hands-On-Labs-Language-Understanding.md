@@ -115,6 +115,9 @@ Or, as a CNTK network description. Please have a quick look and match it with th
             DenseLayer {labelDim}
         )
 
+Descriptions of these functions can be found at: [`Sequential()`](./Sequential), [`EmbeddingLayer{}`](./Layers-Reference#embeddinglayer), [`RecurrentLSTMLayer{}`](./Layers-Reference#recurrentlstmlayer),
+and [`DenseLayer{}`](./LayersReference#denselayer-linearlayer)
+
 ## CNTK Configuration
 
 ### Config File
