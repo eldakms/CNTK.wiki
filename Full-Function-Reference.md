@@ -21,38 +21,6 @@ The primitive operations and layers are declared in the global namespace. Additi
  - [`StabilizerLayer`](./Layers-Reference#batchnormalizationlayer-layernormalizationlayer-stabilizerlayer)`{}`  
  - [`FeatureMVNLayer`](./Layers-Reference#featuremvnlayer)`{}`  
 
-#### Inputs
- - `DynamicAxis (tag='')`
-
- - `Input (shape, dynamicAxis='', tag='feature')`  
-   `SparseInput (shape, dynamicAxis='', tag='feature')`  
-   `ImageInput (imageWidth, imageHeight, imageChannels, imageLayout='CHW', dynamicAxis='', tag='feature')`  
-   `SparseImageInput (imageWidth, imageHeight, imageChannels, imageLayout='CHW', dynamicAxis='', tag='feature')`  
-
- - `EnvironmentInput (propertyName, tag='')`  
-
- - `MeanVarNorm(feat) = PerDimMeanVarNormalization(feat, Mean (feat), InvStdDev (feat))`  
-   `Mean (x, tag='')`, `InvStdDev (x, tag='')`  
-   `PerDimMeanVarNormalization (x, mean, invStdDev, tag='')`,
-   `PerDimMeanVarDeNormalization (x, mean, invStdDev, tag='')`    
-
-#### Variables and constants
- - `ConstantTensor (scalarVal, shape, tag='')`  
-   `Constant (scalarVal, rows=1, cols=1, ...) = ConstantTensor (scalarVal, (rows:cols), ...)`  
-   `ConstantFromString (literal, tag='')`  
-
- - `ParameterTensor (dims, learningRateMultiplier=1.0, init='uniform'/*|fixedValue|gaussian|fromFile*/, initValueScale=1.0, value=0.0, initFromFilePath='', initFromLiteral='', initOnCPUOnly=true, randomSeed=-1, tag='')`  
-   `Parameter (outputDim, inputDim, ...) = ParameterTensor ((outputDim:input), ...)`  
-   `WeightParam (outputDim, inputDim) = Parameter (outputDim, inputDim, init='uniform', initValueScale=1, initOnCPUOnly=true, randomSeed=1)`  
-   `DiagWeightParam (outputDim)       = ParameterTensor ((outputDim), init='uniform', initValueScale=1, initOnCPUOnly=true, randomSeed=1)`  
-   `BiasParam (dim)                   = ParameterTensor ((dim), init='fixedValue', value=0.0)`  
-   `ScalarParam()                     = BiasParam (1)`  
-
- - `BS.Constants.Zero`, `BS.Constants.One`  
-   `BS.Constants.True`, `BS.Constants.False`, `BS.Constants.None`  
- - `BS.Constants.OnesTensor (shape)`  
- - `BS.Constants.ZeroSequenceLike (x)`
-
 #### Matrix product and convolution
  - [`Times`](./Times-and-TransposeTimes)`(A, B, outputRank=1, tag='')`  
    Note: `A * B` is short for `Times (A, B, outputRank=1)`  
@@ -64,7 +32,7 @@ The primitive operations and layers are declared in the global namespace. Additi
 #### Activation functions
  - [`Sigmoid`](./Activations-Functions)`(x, tag='')`  
  - [`Tanh`](./Activations-Functions)`(x, tag='')`  
- - [`RectifiedLinear`](./Activations-Functions)`(x, tag='')`  
+ - [`ReLU`](./Activations-Functions)`(x, tag='')`  
  - [`Softmax`](./Activations-Functions)`(x, axis=0, tag='')`  
  - [`LogSoftmax`](./Activations-Functions)`(x, tag='')`  
 
@@ -100,6 +68,38 @@ The primitive operations and layers are declared in the global namespace. Additi
 
 #### Elementwise operations, ternary
  - `If (condition, thenVal, elseVal)`  
+
+#### Inputs
+ - `DynamicAxis (tag='')`
+
+ - `Input (shape, dynamicAxis='', tag='feature')`  
+   `SparseInput (shape, dynamicAxis='', tag='feature')`  
+   `ImageInput (imageWidth, imageHeight, imageChannels, imageLayout='CHW', dynamicAxis='', tag='feature')`  
+   `SparseImageInput (imageWidth, imageHeight, imageChannels, imageLayout='CHW', dynamicAxis='', tag='feature')`  
+
+ - `EnvironmentInput (propertyName, tag='')`  
+
+ - `MeanVarNorm(feat) = PerDimMeanVarNormalization(feat, Mean (feat), InvStdDev (feat))`  
+   `Mean (x, tag='')`, `InvStdDev (x, tag='')`  
+   `PerDimMeanVarNormalization (x, mean, invStdDev, tag='')`,
+   `PerDimMeanVarDeNormalization (x, mean, invStdDev, tag='')`    
+
+#### Variables and constants
+ - `ConstantTensor (scalarVal, shape, tag='')`  
+   `Constant (scalarVal, rows=1, cols=1, ...) = ConstantTensor (scalarVal, (rows:cols), ...)`  
+   `ConstantFromString (literal, tag='')`  
+
+ - `ParameterTensor (dims, learningRateMultiplier=1.0, init='uniform'/*|fixedValue|gaussian|fromFile*/, initValueScale=1.0, value=0.0, initFromFilePath='', initFromLiteral='', initOnCPUOnly=true, randomSeed=-1, tag='')`  
+   `Parameter (outputDim, inputDim, ...) = ParameterTensor ((outputDim:input), ...)`  
+   `WeightParam (outputDim, inputDim) = Parameter (outputDim, inputDim, init='uniform', initValueScale=1, initOnCPUOnly=true, randomSeed=1)`  
+   `DiagWeightParam (outputDim)       = ParameterTensor ((outputDim), init='uniform', initValueScale=1, initOnCPUOnly=true, randomSeed=1)`  
+   `BiasParam (dim)                   = ParameterTensor ((dim), init='fixedValue', value=0.0)`  
+   `ScalarParam()                     = BiasParam (1)`  
+
+ - `BS.Constants.Zero`, `BS.Constants.One`  
+   `BS.Constants.True`, `BS.Constants.False`, `BS.Constants.None`  
+ - `BS.Constants.OnesTensor (shape)`  
+ - `BS.Constants.ZeroSequenceLike (x)`
 
 #### Reductions
  - `ReduceSum (z, axis=0, tag='')`  
