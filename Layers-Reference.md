@@ -271,7 +271,7 @@ our [1-bit SGD](./Multiple-GPUs-and-machines#21-data-parallel-training-with-1-bi
 
 ### Example
 
-A learned embedding:
+A learned embedding that represents words from a vocabulary of 87636 as a 300-dimensional vector:
 
     input = Input{87636, sparse=true}    # word sequence, as one-hot vector, sparse format
     embEn = EmbeddingLayer{300} (input)  # embed word as a 300-dimensional continuous vector
