@@ -187,6 +187,35 @@ Eval = {
 }
 ```
 
+### Data and Data Reading
+
+After you have downloaded the CIFAR-10 data and run the `CifarConverter.py` script,
+you will find a directory named `cifar-10-batches-py/data`, which contains two subdirectories, `train` and `test`, full of PNG files.
+The CNTK [`ImageDeserializer`](./Understanding-and-Extending-Readers#deserializers) consumes standard image formats.
+
+You will also find two files `train_map.txt` and  `test_map.txt`. Looking at the latter,
+
+    % more cifar-10-batches-py/test_map.txt
+    cifar-10-batches-py/data/test/00000.png 3
+    cifar-10-batches-py/data/test/00001.png 8
+    cifar-10-batches-py/data/test/00002.png 8
+    ...
+
+Both files consist of two columns, where the first contains the path to the image file, and the second
+the class label, as a numeric index. These columns correspond to the reader inputs `features` and `labels`
+which were defined as:
+
+     features = { transforms = (
+         { type = "Crop" ; cropType = "random" ; cropRatio = 0.8 ; jitterType = "uniRatio" } :
+         { type = "Scale" ; width = 32 ; height = 32 ; channels = 3 ; interpolations = "linear" } :
+         { type = "Transpose" }
+     )}
+     labels = { labelDim = 10 }
+
+The additional `transforms` section tells the `ImageDeserializer` to apply a sequence of (common) transforms
+to the images as they are being read.
+For more information, [see here](./Understanding-and-Extending-Readers#deserializers).
+
 ### Running it
 
 You can find the above configuration file under the name `ImageHandsOn.cntk` in the working folder.
