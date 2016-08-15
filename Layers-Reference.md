@@ -319,17 +319,36 @@ The following shows how to stack three neighbor words into a trigram vector:
     xn = DelayLayer{-1} (x)   # next value (negative delay)
     tg = Splice (xp, x, xn)   # concatenate all into a 3N-dimensional three-hot vector
 
+# BatchNormalizationLayer{}, LayerNormalizationLayer{}, StabilizerLayer{}
 
-xxx
-# FeatureMVNLayer{}
+Factory functions to create layers for batch normalization, layer normalization, and self-stabilization.
 
-Factory function to create a layer that normalizes feature input by their mean and standard deviation.
-
-    FeatureMVNLayer{}
+    BatchNormalizationLayer {spatialRank = 0,
+                             normalizationTimeConstant = 0, blendTimeConstant = 0,
+                             initialScale = 1, epsilon = 0.00001, useCntkEngine = true}
+    LayerNormalizationLayer {dim = None, initScale = 1, initBias = 0}
+    StabilizerLayer{}
 
 ### Parameters
 
-None.
+`BatchNormalizationLayer`:
+
+* `spatialRank`: normalization parameters are pooled over the first `spatialRank` dimensions. Currently allowed
+values are 0 (no pooling) and 2 (pooling across all pixel positions of an image)
+* `normalizationTimeConstant`: time constant of low-pass filter for computing the mean/variance statistics
+for use in inference
+* `blendTimeConstant`: allows to linearly interpolate the minibatch statistics with the running means/variances,
+like a MAP estimate. 0 means no interpolation. Infinity means use running mean/variances only, no contribution
+from current minibatch
+* `initialScale`: initial value of scale parameter
+* `epsilon`: small value that gets added to the variance estimate
+* `useCntkEngine`: if true, use CNTK's native implementation. If false, use cudnn's implementation.
+
+`LayerNormalizationLayer`:
+
+* `dim`: if given, allows to specify a different tensor shape for the parameters. Axes with
+dimension 1 will use pooled parameters.
+* `initBias`: initial value of bias parameter
 
 ### Return Value
 
@@ -337,9 +356,18 @@ A function that implements a layer that performs the normalization operation.
 
 ### Description
 
-Unlike batch normalization, this layer's parameters are precomputed, and can thus only be applied to inputs.
+### Example
 
-### Example:
+A typical layer in a convolutional network with batch normalization:
+
+    MyLayer (x, depth, initValueScale) =
+    {
+        c = ConvolutionalLayer {depth, (5:5), pad = true,
+                                init = "gaussian", initValueScale = initValueScale} (x)
+        b = BatchNormalizationLayer {spatialRank = 2} (c)    #####
+        r = ReLU (b)
+        p = MaxPoolingLayer {(3:3), stride = (2:2)} (r)
+    }.p
 
 # FeatureMVNLayer{}
 
