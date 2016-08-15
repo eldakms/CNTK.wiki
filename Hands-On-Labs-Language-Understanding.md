@@ -111,7 +111,7 @@ Or, as a CNTK network description. Please have a quick look and match it with th
 
         model = Sequential (
             EmbeddingLayer {150} :
-            RecurrentLSTMLayer {} :
+            RecurrentLSTMLayer {300} :
             DenseLayer {labelDim}
         )
 
