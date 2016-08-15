@@ -227,14 +227,18 @@ of a specific format, which is described [here](./CNTKTextFormat-Reader).
 
 For this tutorial, we created the corpora by two steps:
 * convert the raw data into a plain text file that contains of TAB-separated columns of space-separated text. For example:
+
   ```
   BOS show flights from burbank to st. louis on monday EOS (TAB) flight (TAB) O O O O B-fromloc.city_name O B-toloc.city_name I-toloc.city_name O B-depart_date.day_name O
   ````
+
   This is meant to be compatible with the output of the `paste` command.
 * convert it to CNTK Text Format (CTF) with the following command:
+
   ```
   python Scripts/txt2ctf.py --map query.wl intent.wl slots.wl --annotated True --input atis.test.txt --output atis.test.ctf
   ```
+
   where the three `.wl` files give the vocabulary as plain text files, one line per word.
 
 In these CTFG files, our columns are labeled `S0`, `S1`, and `S2`.
