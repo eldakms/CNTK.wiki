@@ -319,23 +319,25 @@ The following shows how to stack three neighbor words into a trigram vector:
     xn = DelayLayer{-1} (x)   # next value (negative delay)
     tg = Splice (xp, x, xn)   # concatenate all into a 3N-dimensional three-hot vector
 
-# BatchNormalizationLayer{}, LayerNormalizationLayer{}, StabilizerLayer{}
 
-Factory functions to create layers for batch normalization, layer normalization, and self-stabilization.
+xxx
+# FeatureMVNLayer{}
 
-    BatchNormalizationLayer {spatialRank = 0, initialScale = 1,
-                             normalizationTimeConstant = 0, blendTimeConstant = 0,
-                             epsilon = 0.00001, useCntkEngine = true}
-    LayerNormalizationLayer {dim = None, initScale = 1, initBias = 0}
-    StabilizerLayer{}
+Factory function to create a layer that normalizes feature input by their mean and standard deviation.
+
+    FeatureMVNLayer{}
 
 ### Parameters
+
+None.
 
 ### Return Value
 
 A function that implements a layer that performs the normalization operation.
 
 ### Description
+
+Unlike batch normalization, this layer's parameters are precomputed, and can thus only be applied to inputs.
 
 ### Example:
 
