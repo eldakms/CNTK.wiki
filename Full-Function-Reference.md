@@ -13,6 +13,7 @@ The primitive operations and layers are declared in the global namespace. Additi
                       ` maxTempMemSizeInSamples = 0}`  
  - [`MaxPoolingLayer`](./Layers-Reference#maxpoolinglayer-averagepoolinglayer)` {filterShape, stride = 1, pad = false, lowerPad = 0, upperPad = 0}`  
  - [`AveragePoolingLayer`](./Layers-Reference#maxpoolinglayer-averagepoolinglayer)` {filterShape, stride = 1, pad = false, lowerPad = 0, upperPad = 0}`  
+ - [`EmbeddingLayer`](./Layers-Reference#embeddinglayer)` {outDim, embeddingPath = '', transpose = false}`  
  - [`RecurrentLSTMLayer`](./Layers-Reference#recurrentlstmlayer)` {outputDim, cellShape = None, goBackwards = false, enableSelfStabilization = false}`  
  - [`DelayLayer`](./Layers-Reference#delaylayer)` {T=1, defaultHiddenActivation=0}`  
  - [`Dropout`](./Dropout)  
