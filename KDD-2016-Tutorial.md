@@ -24,7 +24,7 @@ You will need to download and install the CNTK binary package, the CIFAR-10 set,
 
   Extract the downloaded binary package to your local machine and  follow the instructions in the Install-Linux.txt or Install-Windows.txt to install the binaries and all required dependencies on your machine.
 
-  Installation notes:
+  Additional installation notes:
 
   a)	Linux users can directly install the openmpi-bin package (sudo apt-get update; sudo apt-get install openmpi-bin) instead of building the OpenMPI sources and installing the built binaries.
 
