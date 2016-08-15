@@ -25,37 +25,37 @@ The primitive operations and layers are declared in the global namespace. Additi
  - [`FeatureMVNLayer`](./Layers-Reference#featuremvnlayer)`{}`  
 
 #### Activation functions
- - [`Sigmoid`](./Activations-Functions)`(x, tag='')`  
- - [`Tanh`](./Activations-Functions)`(x, tag='')`  
- - [`ReLU`](./Activations-Functions)`(x, tag='')`  
- - [`Softmax`](./Activations-Functions)`(x, axis=0, tag='')`  
- - [`LogSoftmax`](./Activations-Functions)`(x, tag='')`  
+ - [`Sigmoid`](./Activations-Functions)`(x)`  
+ - [`Tanh`](./Activations-Functions)`(x)`  
+ - [`ReLU`](./Activations-Functions)`(x)`  
+ - [`Softmax`](./Activations-Functions)`(x, axis=0)`  
+ - [`LogSoftmax`](./Activations-Functions)`(x)`  
 
 #### Elementwise operations, unary
- - `Abs (x, tag='')`  
- - `Ceil (x, tag='')`  
- - `Cosine (x, tag='')`  
- - `Clip (x, minValue, maxValue, tag='')`  
- - `Exp (x, tag='')`  
- - `Floor (x, tag='')`  
- - `Log (x, tag='')`  
- - `Negate (x, tag='')`  
+ - `Abs (x)`  
+ - `Ceil (x)`  
+ - `Cosine (x)`  
+ - `Clip (x, minValue, maxValue)`  
+ - `Exp (x)`  
+ - `Floor (x)`  
+ - `Log (x)`  
+ - `Negate (x)`  
    Note: `-x` is short for `Negate (x)`  
- - `BS.Boolean.Not (b, tag='')`  
- - `Reciprocal (x, tag='')`  
- - `Round (x, tag='')`  
- - `Sin (x, tag='')`  
- - `Sqrt (x, tag='')`  
+ - `BS.Boolean.Not (b)`  
+ - `Reciprocal (x)`  
+ - `Round (x)`  
+ - `Sin (x)`  
+ - `Sqrt (x)`  
 
 #### Elementwise operations, binary
- - `ElementDivide (x, y, tag='')`  
- - `ElementTimes (x, y, tag='')`  
+ - `ElementDivide (x, y)`  
+ - `ElementTimes (x, y)`  
    Note: `x .* y` is short for `ElementTimes (x, y)`  
- - `Minus (x, y, tag='')`  
+ - `Minus (x, y)`  
    Note: `x - y` is short for `Minus (x, y)`  
- - `Plus (x, y, tag='')`  
+ - `Plus (x, y)`  
    Note: `x + y` is short for `Plus (x, y)`  
- - `LogPlus (x, y, tag='')`  
+ - `LogPlus (x, y)`  
 
  - `BS.Boolean.And (a, b)`  
    `BS.Boolean.Or (a, b)`  
@@ -65,34 +65,34 @@ The primitive operations and layers are declared in the global namespace. Additi
  - `If (condition, thenVal, elseVal)`  
 
 #### Matrix product and convolution
- - [`Times`](./Times-and-TransposeTimes)`(A, B, outputRank=1, tag='')`  
+ - [`Times`](./Times-and-TransposeTimes)`(A, B, outputRank=1)`  
    Note: `A * B` is short for `Times (A, B, outputRank=1)`  
- - [`TransposeTimes`](./Times-and-TransposeTimes)`(A, B, outputRank=1, tag='')`  
+ - [`TransposeTimes`](./Times-and-TransposeTimes)`(A, B, outputRank=1)`  
 
- - [`Convolution`](./Convolution)`(weights, x, kernelShape, mapCount=(0), stride=(1), sharing=(true), autoPadding=(true), lowerPadding=(0), upperPadding=(0), imageLayout='CHW', maxTempMemSizeInSamples=0, tag='')`  
- - [`Pooling`](./Pooling)`(x, poolKind/*'max'|'average'*/, kernelShape, stride=(1), autoPadding=(true), lowerPadding=(0), upperPadding=(0), imageLayout='CHW', tag='')`  
+ - [`Convolution`](./Convolution)`(weights, x, kernelShape, mapCount=(0), stride=(1), sharing=(true), autoPadding=(true), lowerPadding=(0), upperPadding=(0), imageLayout='CHW', maxTempMemSizeInSamples=0)`  
+ - [`Pooling`](./Pooling)`(x, poolKind/*'max'|'average'*/, kernelShape, stride=(1), autoPadding=(true), lowerPadding=(0), upperPadding=(0), imageLayout='CHW')`  
 
 #### Inputs
- - `DynamicAxis (tag='')`
+ - `DynamicAxis{}`
 
  - `Input (shape, dynamicAxis='', tag='feature')`  
    `SparseInput (shape, dynamicAxis='', tag='feature')`  
    `ImageInput (imageWidth, imageHeight, imageChannels, imageLayout='CHW', dynamicAxis='', tag='feature')`  
    `SparseImageInput (imageWidth, imageHeight, imageChannels, imageLayout='CHW', dynamicAxis='', tag='feature')`  
 
- - `EnvironmentInput (propertyName, tag='')`  
+ - `EnvironmentInput (propertyName)`  
 
  - `MeanVarNorm(feat) = PerDimMeanVarNormalization(feat, Mean (feat), InvStdDev (feat))`  
-   `Mean (x, tag='')`, `InvStdDev (x, tag='')`  
-   `PerDimMeanVarNormalization (x, mean, invStdDev, tag='')`,
-   `PerDimMeanVarDeNormalization (x, mean, invStdDev, tag='')`    
+   `Mean (x)`, `InvStdDev (x)`  
+   `PerDimMeanVarNormalization (x, mean, invStdDev)`,
+   `PerDimMeanVarDeNormalization (x, mean, invStdDev)`    
 
 #### Variables and constants
- - `ConstantTensor (scalarVal, shape, tag='')`  
+ - `ConstantTensor (scalarVal, shape)`  
    `Constant (scalarVal, rows=1, cols=1, ...) = ConstantTensor (scalarVal, (rows:cols), ...)`  
-   `ConstantFromString (literal, tag='')`  
+   `ConstantFromString (literal)`  
 
- - `ParameterTensor (dims, learningRateMultiplier=1.0, init='uniform'/*|fixedValue|gaussian|fromFile*/, initValueScale=1.0, value=0.0, initFromFilePath='', initFromLiteral='', initOnCPUOnly=true, randomSeed=-1, tag='')`  
+ - `ParameterTensor (dims, learningRateMultiplier=1.0, init='uniform'/*|fixedValue|gaussian|fromFile*/, initValueScale=1.0, value=0.0, initFromFilePath='', initFromLiteral='', initOnCPUOnly=true, randomSeed=-1)`  
    `Parameter (outputDim, inputDim, ...) = ParameterTensor ((outputDim:input), ...)`  
    `WeightParam (outputDim, inputDim) = Parameter (outputDim, inputDim, init='uniform', initValueScale=1, initOnCPUOnly=true, randomSeed=1)`  
    `DiagWeightParam (outputDim)       = ParameterTensor ((outputDim), init='uniform', initValueScale=1, initOnCPUOnly=true, randomSeed=1)`  
@@ -105,67 +105,67 @@ The primitive operations and layers are declared in the global namespace. Additi
  - `BS.Constants.ZeroSequenceLike (x)`
 
 #### Reductions
- - `ReduceSum (z, axis=0, tag='')`  
-   `ReduceLogSum (z, tag='')`  
+ - `ReduceSum (z, axis=0)`  
+   `ReduceLogSum (z)`  
 
- - `Hardmax (z, tag='')`  
- - `CosDistance (x, y, tag='')`  
+ - `Hardmax (z)`  
+ - `CosDistance (x, y)`  
 
- - `SumElements (z, tag='')`  
+ - `SumElements (z)`  
 
 #### Recurrence
- - `BS.Loop.Previous (x, timeStep=1, defaultHiddenActivation=0, tag='')`  
+ - `BS.Loop.Previous (x, timeStep=1, defaultHiddenActivation=0)`  
    `PastValue (shape, x, defaultHiddenActivation=0.1, ...) = BS.Loop.Previous (0, shape, ...)`  
- - `BS.Loop.Next (x, timeStep=1, defaultHiddenActivation=0, tag='')`  
+ - `BS.Loop.Next (x, timeStep=1, defaultHiddenActivation=0)`  
    `FutureValue (shape, x, defaultHiddenActivation=0.1, ...) = BS.Loop.Next (0, shape, ...)`  
 
  - `LSTMP (outputDim, cellDim=outputDim, x, inputDim=x.shape, aux=BS.Constants.None, auxDim=aux.shape, prevState, enableSelfStabilization=false)`  
 
- - `ReconcileDynamicAxis (dataInput, layoutInput, tag='')`  
+ - `ReconcileDynamicAxis (dataInput, layoutInput)`  
 
  - `BS.Boolean.Toggle (clk, initialValue=BS.Constants.False)`
 
 #### Training operations
- - [`BatchNormalization (input, scale, bias, runMean, runInvStdDev, spatial, normalizationTimeConstant = 0, blendTimeConstant = 0, epsilon = 0.00001, useCntkEngine = true, imageLayout='CHW', tag='')`](./BatchNormalization)  
+ - [`BatchNormalization (input, scale, bias, runMean, runInvStdDev, spatial, normalizationTimeConstant = 0, blendTimeConstant = 0, epsilon = 0.00001, useCntkEngine = true, imageLayout='CHW')`](./BatchNormalization)  
 
- - `CosDistanceWithNegativeSamples (x, y, numShifts, numNegSamples, tag='')`  
+ - `CosDistanceWithNegativeSamples (x, y, numShifts, numNegSamples)`  
 
- - `Dropout (x, tag='')`  
+ - `Dropout (x)`  
 
  - `Stabilize (x, enabled=true)`  
    `StabilizeElements (x, inputDim=x.dim, enabled=true)`  
 
 #### Criterion operations
- - `CrossEntropyWithSoftmax (targetDistribution, nonNormalizedLogClassPosteriors, tag='')`  
-   `CrossEntropy (targetDistribution, classPosteriors, tag='')`  
- - `ErrorPrediction (labels, nonNormalizedLogClassPosteriors, tag='')`  
- - `MatrixL1Reg(matrix, tag='')`  
- - `MatrixL2Reg(matrix, tag='')`  
- - `SquareError (x, y, tag='')`  
- - `Logistic(label, probability, tag='')`  
-   `WeightedLogistic(label, probability, instanceWeight, tag='')`  
+ - `CrossEntropyWithSoftmax (targetDistribution, nonNormalizedLogClassPosteriors)`  
+   `CrossEntropy (targetDistribution, classPosteriors)`  
+ - `ErrorPrediction (labels, nonNormalizedLogClassPosteriors)`  
+ - `MatrixL1Reg(matrix)`  
+ - `MatrixL2Reg(matrix)`  
+ - `SquareError (x, y)`  
+ - `Logistic(label, probability)`  
+   `WeightedLogistic(label, probability, instanceWeight)`  
 
 
 #### Reshaping operations
- - `CNTK2.Reshape (x, shape, beginAxis=0, endAxis=0, tag='')`  
+ - `CNTK2.Reshape (x, shape, beginAxis=0, endAxis=0)`  
    `ReshapeDimension (x, axis, shape) = CNTK2.Reshape (x, shape, beginAxis=axis, endAxis=axis + 1) `  
    `FlattenDimensions (x, axis, num) = CNTK2.Reshape (x, 0, beginAxis=axis, endAxis=axis + num)`  
    `SplitDimension (x, axis, N) = ReshapeDimension (x, axis, 0:N)`  
 
- - `Slice (beginIndex, endIndex, input, axis=1, tag='')`  
+ - `Slice (beginIndex, endIndex, input, axis=1)`  
    `BS.Sequences.First (x) = Slice (0,  1, x,  axis=-1)`  
    `BS.Sequences.Last (x)  = Slice (-1, 0, x,  axis=-1)`  
 
  - `Splice (inputs, axis=1)`  
 
- - `TransposeDimensions (x, axis1, axis2, tag='')`  
+ - `TransposeDimensions (x, axis1, axis2)`  
    `Transpose (x) = TransposeDimensions (x, 1, 2)`  
 
  - `BS.Sequences.BroadcastSequenceAs (type, data1)`  
 
  - [`BS.Sequences.Gather (where, x)`](BS.Sequences.Gather)  
    `BS.Sequences.Scatter (where, y)`  
-   `Where (cond, tag='')`  
+   `Where (cond)`  
    `IsFirst (x)`  
    `IsLast (x)`  
 
@@ -181,7 +181,7 @@ The primitive operations and layers are declared in the global namespace. Additi
  - `BS.Seq2Seq.BeamSearchSequenceDecoderFrom (modelAsTrained, beamDepth)`  
 
 #### Special-purpose operations
- - `ClassBasedCrossEntropyWithSoftmax (labelClassDescriptorVectorSequence, mainInputInfo, mainWeight, classLogProbsBeforeSoftmax, tag='')`  
+ - `ClassBasedCrossEntropyWithSoftmax (labelClassDescriptorVectorSequence, mainInputInfo, mainWeight, classLogProbsBeforeSoftmax)`  
 
 #### Model editing
  - `BS.Network.Load (pathName)`  
@@ -191,15 +191,15 @@ The primitive operations and layers are declared in the global namespace. Additi
 #### Other
  - `Fail (what)`  
  - `IsSameObject (a, b)`  
- - `Trace (node, say='', logFrequency=traceFrequency, logFirst=10, logGradientToo=false, onlyUpToRow=100000000, onlyUpToT=100000000, format=[], tag='')`
+ - `Trace (node, say='', logFrequency=traceFrequency, logFirst=10, logGradientToo=false, onlyUpToRow=100000000, onlyUpToT=100000000, format=[])`
 
 #### Deprecated
  - `ColumnElementTimes (...) = ElementTimes (...)`  
  - `DiagTimes (...) = ElementTimes (...)`  
  - `LearnableParameter(...) = Parameter(...)`  
  - `LookupTable (embeddingMatrix, inputTensor)`  
- - `RowRepeat (input, numRepeats, tag='')`  
- - `RowSlice (beginIndex, numRows, input, tag='') = Slice(beginIndex, beginIndex + numRows, input, axis = 1)`  
- - `RowStack (inputs, tag='')`  
+ - `RowRepeat (input, numRepeats)`  
+ - `RowSlice (beginIndex, numRows, input) = Slice(beginIndex, beginIndex + numRows, input, axis = 1)`  
+ - `RowStack (inputs)`  
  - `RowElementTimes (...) = ElementTimes (...)`  
  - `Scale (...) = ElementTimes (...)`  
