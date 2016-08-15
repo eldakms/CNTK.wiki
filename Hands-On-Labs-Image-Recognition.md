@@ -257,7 +257,7 @@ A common technique to improve generalizability of models is dropout. To add drop
 * add a parameter `dropoutRate` to the `SGD` section called to define the dropout probability
 
 In this specific task, please specify no dropout for the first 1 epoch, followed by a dropout rate of 50%.
-Please have a look at the [`Dropout()`](./Dropout) documentation to see how to do that.
+Please have a look at the [`Dropout()`](./Layers-Reference#dropout) documentation to see how to do that.
 
 If everything went well, you will observe no change for the first 1 epoch, but a much lesser improvement
 of `ce` once dropout kicks in with the second epoch. This is expected. (For this specific configuration, recognition accuracy does not improve, actually.) The final result when training only 10 epochs is about 32%.
@@ -286,7 +286,8 @@ Please see the solution [here](#solution-2-simplify-model-definition-by-extracti
 (This Task requires a GPU, since CNTK's implementation of batch normalization is based on cudnn.)
 
 Batch normalization is a popular technique to speed up and improve convergence.
-In CNTK, batch normalization is implemented as [`BatchNormalizationLayer{}`](./BatchNormalizationLayer).
+In CNTK, batch normalization is implemented as [`BatchNormalizationLayer{}`](./Layers-Reference#batchnormalizationlayer-layernormalizationlayer-stabilizerlayer).
+
 The spatial form (where all pixel positions are normalized with shared parameters)
 is invoked by an optional parameter: `BatchNormalizationLayer{spatialRank=2}`.
 
