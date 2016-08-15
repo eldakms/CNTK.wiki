@@ -233,7 +233,9 @@ For this tutorial, we created the corpora by two steps:
   This is meant to be compatible with the output of the `paste` command.
 * convert it to CNTK Text Format (CTF) with the following command:
 
+  ```
       python Scripts/txt2ctf.py --map query.wl intent.wl slots.wl --annotated True --input atis.test.txt --output atis.test.ctf
+  ```
 
   where the three `.wl` files give the vocabulary as plain text files, one line per word.
 
