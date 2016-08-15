@@ -283,11 +283,11 @@ The solutions are given at the end of this document... but please try without!
 
 A common technique to improve generalizability of models is dropout. To add dropout to a CNTK model, you need
 
-* add a call to the CNTK function [`Dropout()`](./Layers-Reference#dropout) where you want to insert the dropout operation
+* add a call to the CNTK function [`Dropout()`](./Dropout) where you want to insert the dropout operation
 * add a parameter `dropoutRate` to the `SGD` section called to define the dropout probability
 
 In this specific task, please specify no dropout for the first 1 epoch, followed by a dropout rate of 50%.
-Please have a look at the [`Dropout()`](./Layers-Reference#dropout) documentation to see how to do that.
+Please have a look at the [`Dropout()`](./Dropout) documentation to see how to do that.
 
 If everything went well, you will observe no change for the first 1 epoch, but a much lesser improvement
 of `ce` once dropout kicks in with the second epoch. This is expected. (For this specific configuration, recognition accuracy does not improve, actually.) The final result when training only 10 epochs is about 32%.
