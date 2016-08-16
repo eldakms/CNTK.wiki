@@ -13,6 +13,34 @@ of applying all given functions in sequence to the input.
 
 ### Description
 
+`Sequential()` is a powerful operation that,
+in a nutshell, allows to compactly express a very common situation in neural networks
+where an input is processed by propagating it through a progression of layers.
+You may be familiar with it from other neural-network toolkits.
+
+`Sequential()` takes an array of functions as its argument,
+and returns a *new* function that invokes these function in order,
+each time passing the output of one to the next.
+Consider this example:
+
+	FGH = Sequential (F:G:H)
+    y = FGH (x)
+
+Here, the colon (`:`) is BrainScript's syntax of expressing arrays. For example,
+`(F:G:H)` is an array with three elements, `F`, `G`, and `H`.
+In Python, for example, this would be written as `[ F, G, h ]`.
+
+The `FGH` function defined above means the same as
+
+    y = H(G(F(x))) 
+
+This is known as ["function composition"](https://en.wikipedia.org/wiki/Function_composition),
+and is especially convenient for expressing neural networks, which often have this form:
+
+         +-------+   +-------+   +-------+
+    x -->|   F   |-->|   G   |-->|   H   |--> y
+         +-------+   +-------+   +-------+
+
 ### Example
 
 Standard 4-hidden layer feed-forward network as used in the earlier deep-neural network
