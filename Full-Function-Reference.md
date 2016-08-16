@@ -50,12 +50,19 @@ The primitive operations and layers are declared in the global namespace. Additi
 
 #### Elementwise operations, binary
  - [`ElementTimes`](./Binary-Operations)` (x, y)`  
-   [`x .* y`](./Binary-Operations)`  
+   [`x .* y`](./Binary-Operations)  
  - [`Minus`](./Binary-Operations)` (x, y)`  
-   [`x - y`](./Binary-Operations)`  
+   [`x - y`](./Binary-Operations)  
  - [`Plus`](./Binary-Operations)` (x, y)`  
    [`x + y`](./Binary-Operations)`  
  - [`LogPlus`](./Binary-Operations)` (x, y)`  
+
+ - [`Less`](./Binary-Operations)` (x, y)`  
+ - [`Equal`](./Binary-Operations)` (x, y)`  
+ - [`Greater`](./Binary-Operations)` (x, y)`  
+ - [`GreaterEqual`](./Binary-Operations)` (x, y)`  
+ - [`NotEqual`](./Binary-Operations)` (x, y)`  
+ - [`LessEqual`](./Binary-Operations)` (x, y)`  
 
  - [`BS.Boolean.And`](./Binary-Operations)` (a, b)`  
    [`BS.Boolean.Or`](./Binary-Operations)` (a, b)`  
