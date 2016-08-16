@@ -8,6 +8,8 @@ Elementwise selecting of one of two inputs given a condition.
 * `thenValue`: element value selected if `condition` element is not 0
 * `elseValue`: element value selected if `condition` element is 0
 
+Sparse values are currently not supported.
+
 ### Return Value
 
 A tensor of the dimension of the inputs. If any of the inputs have dimensions of 1,
