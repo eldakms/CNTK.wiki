@@ -49,7 +49,6 @@ The primitive operations and layers are declared in the global namespace. Additi
  - [`Sqrt`](./Unary-Operations)` (x)`  
 
 #### Elementwise operations, binary
- - [`ElementDivide`](./Binary-Operations)` (x, y)`  
  - [`ElementTimes`](./Binary-Operations)` (x, y)`  
    [`x .* y`](./Binary-Operations)`  
  - [`Minus`](./Binary-Operations)` (x, y)`  
