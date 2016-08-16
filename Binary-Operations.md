@@ -81,8 +81,8 @@ This layer uses the elementwise binary `+`:
 
 Note that `*` above is *not* elementwise, but stands for the [matrix product](./Times-and-TransposeTimes).
 
-#### Alternative Softmax implementation
-The `Softmax()` function can be written using broadcasting `Minus`:
+#### Alternative Implementation of Softmax Activation
+The [`Softmax()`](./Activation-Functions) activation function can be written using broadcasting `Minus`:
 
     MySoftmax (z) = Exp (z - ReduceLogSum (z))
 
