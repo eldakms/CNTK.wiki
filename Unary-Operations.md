@@ -1,5 +1,3 @@
-Sigmoid(), Tanh(), ReLU(), Softmax(), LogSoftmax()
-
 Common unary elementwise functions and operations.
 
     Abs (x)
