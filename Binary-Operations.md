@@ -7,12 +7,12 @@ Elementwise binary operators.
     Plus (x, y)
     x + y
     LogPlus (x, y)
-    Less                    = CNTK2.Less
-    Equal                   = CNTK2.Equal
-    Greater                 = CNTK2.Greater
-    GreaterEqual            = CNTK2.GreaterEqual
-    NotEqual                = CNTK2.NotEqual
-    LessEqual (x, y)               = CNTK2.LessEqual
+    Less (x, y)
+    Equal (x, y)
+    Greater (x, y)
+    GreaterEqual (x, y)
+    NotEqual (x, y)
+    LessEqual (x, y)
     BS.Boolean.And (x, y)
     BS.Boolean.Or (x, y)
     BS.Boolean.Xor (x, y)
@@ -31,7 +31,8 @@ Sparse values are currently not supported.
 
 ### Return value
 
-These functions return the result of the corresponding operations. The three `Boolean` operations return values that
+These functions return the result of the corresponding operations. The relation operators (`Equal()` etc.)
+and the three `Boolean` operations return values that
 are either 0 or 1.
 
 The output dimension or tensor shape is identical to those of the inputs, subject to broadcasting, see below.
@@ -53,6 +54,10 @@ assumed to be 1, and trigger broadcasting.
 
 For example, adding a `[13 x 1]` tensor to a `[1 x 42]` vector would yield a `[13 x 42]` vector
 that contains the sums of all combinations.
+
+#### Relation Operations
+The relation operators (`Equal()` etc.) are not differentiable, their gradient is always considered 0.
+They can be used for flags, e.g. as a condition argument in the [`If()`](./If-Operation) operation.
 
 #### LogPlus()
 The `LogPlus()` operation computes the sum of values represented in logarithmic form.
