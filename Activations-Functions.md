@@ -25,7 +25,15 @@ Note that for efficiency, when using the cross-entropy training criterion,
 it is often desirable to not apply a Softmax operation at the end,
 but instead pass the *input* of the Softmax to `CrossEntropyWithSoftmax()`
 
-#### Softmax along axes
+#### Expressing Other Non-Linearities in BrainScript
+
+If your needed non-linearity is not one of the above,
+it may be composable as a BrainScript expression.
+For example, a leaky ReLU with a slope of 0.1 for the negative part could just be written as
+
+    LeakyReLU (x) = 0.1 * x + 0.9 * ReLU (x)
+
+#### Softmax Along Axes
 
 The Softmax family is special in that it involves the computation of a denominator.
 This denominator is computed over all values of the input vector.
@@ -43,13 +51,6 @@ in BrainScript using an elementwise reduction operation as follows:
 with dimension 1 for the reduced axis; `[1 x 20]` in the above example. Subtracting this from the
 `[10000 x 20]`-dimensional input vector is a valid operation--as usual, the `1` will automatically "broadcast",
 that is, duplicated to match the input dimension.
-
-#### Expressing Other Non-Linearities in BrainScript
-
-More non-linearities can be expressed as BrainScript expressions.
-For example, a leaky ReLU with a slope of 0.1 for the negative part could just be written as
-
-    LeakyReLU (x) = 0.1 * x + 0.9 * ReLU (x)
 
 ### Example
 
