@@ -79,10 +79,10 @@ The primitive operations and layers are declared in the global namespace. Additi
  - [`Convolution`](./Convolution)`(weights, x, kernelShape, mapCount=(0), stride=(1), sharing=(true), autoPadding=(true), lowerPadding=(0), upperPadding=(0), imageLayout='CHW', maxTempMemSizeInSamples=0)`  
  - [`Pooling`](./Pooling)`(x, poolKind/*'max'|'average'*/, kernelShape, stride=(1), autoPadding=(true), lowerPadding=(0), upperPadding=(0), imageLayout='CHW')`  
 
-#### Variables and constants
- - [`Constant`]{./Parameters-And-Constants#constant}` {scalarValue, rows = 1, cols = 1}`  
-
+#### Learnable parameters and constants
  - [`ParameterTensor`](./Parameters-And-Constants#parametertensor)` {dims, learningRateMultiplier=1.0, init='uniform'/*|gaussian|zero*/, initValueScale=1.0, initValue=0.0, initFromFilePath='', initFromLiteral='', initOnCPUOnly=true, randomSeed=-1}`  
+
+ - [`Constant`](./Parameters-And-Constants#constant)` {scalarValue, rows = 1, cols = 1}`  
 
  - `BS.Constants.Zero`, `BS.Constants.One`  
    `BS.Constants.True`, `BS.Constants.False`, `BS.Constants.None`  
