@@ -8,7 +8,7 @@ Composes an array of functions into a new function that calls these functions on
 
 ### Return value
 
-This function returns another function that takes one argument, and returns the result
+This function returns another function. That returned function takes one argument, and returns the result
 of applying all given functions in sequence to the input.
 
 ### Description
