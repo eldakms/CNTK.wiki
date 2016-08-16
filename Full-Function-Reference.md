@@ -62,7 +62,7 @@ The primitive operations and layers are declared in the global namespace. Additi
    `BS.Boolean.Xor (a, b)`  
 
 #### Elementwise operations, ternary
- - `If (condition, thenVal, elseVal)`  
+ - [`If`](./If-Operation)` (condition, thenVal, elseVal)`  
 
 #### Matrix product and convolution
  - [`Times`](./Times-and-TransposeTimes)`(A, B, outputRank=1)`  
