@@ -20,7 +20,7 @@ Common unary elementwise functions and operations.
 
 * `x`: argument to apply the function or operation to
 
-`ClipValue():`
+`Clip():`
 
 * `minValue`: inputs less than this value are replaced by this value
 * `maxValue`: likewise, inputs more than this value are replaced by this value
