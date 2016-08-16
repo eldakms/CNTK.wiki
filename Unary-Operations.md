@@ -20,6 +20,11 @@ Common unary elementwise functions and operations.
 
 * `x`: argument to apply the function or operation to
 
+`ClipValue():`
+
+* `minValue`: inputs less than this value are replaced by this value
+* `maxValue`: likewise, inputs more than this value are replaced by this value
+
 ### Return Value
 
 Result of applying the function or operation. The output's tensor shape is the same as the input's.
