@@ -33,19 +33,19 @@ The primitive operations and layers are declared in the global namespace. Additi
 
 #### Elementwise operations, unary
  - [`Abs`](./Unary-Operations)` (x)`  
- - `Ceil (x)`  
- - `Cosine (x)`  
- - `Clip (x, minValue, maxValue)`  
- - `Exp (x)`  
- - `Floor (x)`  
- - `Log (x)`  
- - `Negate (x)`  
-   Note: `-x` is short for `Negate (x)`  
- - `BS.Boolean.Not (b)`  
- - `Reciprocal (x)`  
- - `Round (x)`  
- - `Sin (x)`  
- - `Sqrt (x)`  
+ - [`Ceil`](./Unary-Operations)` (x)`  
+ - [`Cosine`](./Unary-Operations)` (x)`  
+ - [`Clip`](./Unary-Operations)` (x, minValue, maxValue)`  
+ - [`Exp`](./Unary-Operations)` (x)`  
+ - [`Floor`](./Unary-Operations)` (x)`  
+ - [`Log`](./Unary-Operations)` (x)`  
+ - [`Negate`](./Unary-Operations)` (x)`  
+   [`-x`](./Unary-Operations)`  
+ - [`BS.Boolean.Not`](./Unary-Operations)` (b)`  
+ - [`Reciprocal`](./Unary-Operations)` (x)`  
+ - [`Round`](./Unary-Operations)` (x)`  
+ - [`Sin`](./Unary-Operations)` (x)`  
+ - [`Sqrt`](./Unary-Operations)` (x)`  
 
 #### Elementwise operations, binary
  - `ElementDivide (x, y)`  
