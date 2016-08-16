@@ -91,7 +91,7 @@ of subtraction, this scalar is then subtracted from every input value.
 This implements the division by the sum over all values in the Softmax function.
 
 #### Elementwise Max of Two Inputs
-The elementwise maximum of two inputs can be computed as a combination of `Greater()` and `If()`:
+The elementwise maximum of two inputs can be computed as a combination of `Greater()` and [`If()`](./If-Operation):
 
     MyElementwiseMax (a, b) = If (Greater (a, b), a, b)
 
