@@ -1,4 +1,4 @@
-Elementwise binary operators
+Elementwise binary operators.
 
     ElementTimes (x, y)
     x .* y
@@ -10,3 +10,53 @@ Elementwise binary operators
     BS.Boolean.And (x, y)
     BS.Boolean.Or (x, y)
     BS.Boolean.Xor (x, y)
+
+### Parameters
+
+* `x`: left input
+* `y`: right input
+
+The dimensions of `x` and `y` must match (subject to broadcasting rules, see below).
+
+For the three `Boolean` operations, both inputs are expected to be either 0 or 1, otherwise the behavior of
+the functions is unspecified, and will in fact change in future versions.
+
+### Return value
+
+These functions return the result of the corresponding operations. The three `Boolean` operations return values that
+are either 0 or 1.
+
+The output dimension or tensor shape is identical to those of the inputs, subject to broadcasting, see below.
+
+### Descriptions
+
+These are the common binary operators.
+They are applied elementwise.
+(Note that BrainScript's `*` operator is *not* elementwise, but stands for the [matrix product](./Times-and-TransposeTimes). This is different, for example, from Python's `numpy` library.)
+
+The dimensions of the inputs must be identical, with the exception of broadcasting.
+
+Broadcasting, a concept that CNTK models after Python's [`numpy`](http://www.numpy.org/) library,
+means that a dimension in one of the inputs can be 1 where the other input's is not.
+In that case, the input with the 1-dimension will be copied `n` times, where `n` is the
+corresponding other input's dimension.
+If the tensor ranks do not match, the tensor shape of the input with less dimensions will be
+assumed to be 1, and trigger broadcasting.
+
+For example, 
+
+### Example
+
+The standard sigmoid layer uses the elementwise binary `+`:
+
+    z = Sigmoid (W * x + b)
+
+Note that `*` above is *not* elementwise, but stands for the [matrix product](./Times-and-TransposeTimes).
+
+Another example is that the `Softmax()` function can be written using broadcasting `Minus`:
+
+    Softmax (z) = Exp (z - ReduceLogSum (z))
+
+Here, `ReduceLogSum()` reduces the vector `z` to a scalar by computing its logarithmic sum. Through broadcasting semantics
+of subtraction, this scalar is then subtracted from every input value.
+This implements the division by the sum over all values in the Softmax function.
