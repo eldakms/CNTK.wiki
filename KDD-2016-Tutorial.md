@@ -31,6 +31,8 @@ You will need to download and install the CNTK binary package, the CIFAR-10 set,
   *  Required: [Visual C++ Redistributable Package for Visual Studio 2012](https://www.microsoft.com/en-us/download/details.aspx?id=30679) (Make sure you install the x64 version)
   *  Optional (for distributed training): [Microsoft MPI](https://www.microsoft.com/en-us/download/details.aspx?id=49926) of version 7 (7.0.12437.6). Note, that you need run-time (file MSMpiSetup.exe) and not SDK. Also note, that CNTK is currently tested with version 7 (7.0.12437.6). Using Version 7.1 may result in different compile and run-time errors
   *  Required for CNTK GPU binaries: For GPU systems ensure that you have the [latest NVIDIA driver](http://www.nvidia.com/drivers)
+     
+  Add the directory containing the CNTK.exe executable to you PATH environment variable.
 
   Linux:
 
@@ -42,6 +44,11 @@ You will need to download and install the CNTK binary package, the CIFAR-10 set,
   Then install the following dependencies:
   *  Required: OpenMPI; i.e. openmpi-bin package (sudo apt-get update; sudo apt-get install openmpi-bin)
   *  Required CNTK GPU binaries: For GPU systems ensure that you have the [latest NVIDIA driver](http://www.nvidia.com/drivers)
+
+  After extracting the archive and installing prerequisites set the following environment variables (we assume that the CNTK archive is extracted to  /home/username/cntk ):
+
+  export PATH=/home/username/cntk/cntk/bin:$PATH
+  export LD_LIBRARY_PATH=/home/username/cntk/cntk/lib:/home/username/cntk/cntk/dependencies/lib:$LD_LIBRARY_PATH
 
   The installation instructions are also available on the CNTK GitHub wiki page at   https://github.com/Microsoft/CNTK/wiki/CNTK-Binary-Download-and-Configuration
 
