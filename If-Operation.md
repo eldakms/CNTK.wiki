@@ -23,3 +23,13 @@ is chosen; and where `condition` is 0, the corresponding `elseValue` element is 
 
 This function supports broadcasting. For example, it is possible that the condition
 is a scalar, or one of the inputs is a constant tensor without time dimension.
+
+### Example
+The elementwise maximum of two inputs can be computed as a combination of [`Greater()`](./Binary-Operations) and `If()`:
+
+    MyElementwiseMax (a, b) = If (Greater (a, b), a, b)
+
+This also works with broadcasting. For example, the linear rectifier can be written with this using
+a scalar constant as the second input:
+
+    MyReLU (x) = MyElementwiseMax (x, Constant(0))
