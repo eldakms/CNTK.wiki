@@ -32,7 +32,7 @@ The primitive operations and layers are declared in the global namespace. Additi
  - [`LogSoftmax`](./Activations-Functions)`(x)`  
 
 #### Elementwise operations, unary
- - `Abs (x)`  
+ - [`Abs`](./Unary-Operations)` (x)`  
  - `Ceil (x)`  
  - `Cosine (x)`  
  - `Clip (x, minValue, maxValue)`  
