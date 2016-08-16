@@ -35,6 +35,10 @@ These are common functions and unary operations.
 
 Note that `BS.Boolean.Not()` expects inputs to be 0 or 1.
 
+#### Known Issue
+
+Elementwise operations can currently not be applied to sparse vectors.
+
 ### Example
 
     MySoftmax (z) = Exp (LogSoftmax (z))
