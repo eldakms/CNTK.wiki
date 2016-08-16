@@ -4,7 +4,7 @@ Composes an array of functions into a new function that calls these functions on
 
 ### Parameters
 
-`arrayOfFunctions`: a BrainScript array of functions, e.g. `(LinearLayer{1024} : Sigmoid)`
+`arrayOfFunctions`: a BrainScript array of functions, e.g. constructed with the `:` operator: `(LinearLayer{1024} : Sigmoid)`
 
 ### Return value
 
