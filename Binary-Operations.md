@@ -43,7 +43,23 @@ corresponding other input's dimension.
 If the tensor ranks do not match, the tensor shape of the input with less dimensions will be
 assumed to be 1, and trigger broadcasting.
 
-For example, 
+For example, adding a `[13 x 1]` tensor to a `[1 x 42]` vector would yield a `[13 x 42]` vector
+that contains the sums of all combinations.
+
+#### LogPlus()
+The `LogPlus()` operation computes the sum of values represented in logarithmic form.
+I.e., it computes:
+
+    LogPlus (x, y) = Log (Exp (x) + Exp (y))
+
+where `x` and `y` are logarithms of values.
+This operation is useful when dealing with probabilities,
+which are often so small that only a logarithmic representation
+allows for appropriate numeric accuracy.
+
+#### Known Issue
+
+Elementwise operations can currently not be applied to sparse vectors.
 
 ### Example
 
