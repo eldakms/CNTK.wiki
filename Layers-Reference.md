@@ -441,7 +441,7 @@ Factory function to create a layer that normalizes feature input by their mean a
 
 ### Parameters
 
-None.
+Empty argument list `{}`.
 
 ### Return Value
 
