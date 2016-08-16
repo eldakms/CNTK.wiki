@@ -58,9 +58,10 @@ Standard 4-hidden layer feed-forward network as used in the earlier deep-neural 
 work on speech recognition:
 
     model = Sequential (
-        DenseLayer{2048, activation=Sigmoid} : 
+        DenseLayer{2048, activation=Sigmoid} :  # four hidden layers
         DenseLayer{2048, activation=Sigmoid} : 
         DenseLayer{2048, activation=Sigmoid} : 
         DenseLayer{2048, activation=Sigmoid} : 
         DenseLayer{9000, activation=Softmax}    # last is a Softmax 
     )
+    p = model (features)
