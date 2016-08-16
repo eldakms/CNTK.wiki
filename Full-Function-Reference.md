@@ -40,26 +40,27 @@ The primitive operations and layers are declared in the global namespace. Additi
  - [`Floor`](./Unary-Operations)` (x)`  
  - [`Log`](./Unary-Operations)` (x)`  
  - [`Negate`](./Unary-Operations)` (x)`  
-   [`-x`](./Unary-Operations)`  
+   [`-x`](./Unary-Operations)  
  - [`BS.Boolean.Not`](./Unary-Operations)` (b)`  
+   [`!x`](./Unary-Operations)  
  - [`Reciprocal`](./Unary-Operations)` (x)`  
  - [`Round`](./Unary-Operations)` (x)`  
  - [`Sin`](./Unary-Operations)` (x)`  
  - [`Sqrt`](./Unary-Operations)` (x)`  
 
 #### Elementwise operations, binary
- - `ElementDivide (x, y)`  
- - `ElementTimes (x, y)`  
-   Note: `x .* y` is short for `ElementTimes (x, y)`  
- - `Minus (x, y)`  
-   Note: `x - y` is short for `Minus (x, y)`  
- - `Plus (x, y)`  
-   Note: `x + y` is short for `Plus (x, y)`  
- - `LogPlus (x, y)`  
+ - [`ElementDivide`](./Binary-Operations)` (x, y)`  
+ - [`ElementTimes`](./Binary-Operations)` (x, y)`  
+   [`x .* y`](./Binary-Operations)`  
+ - [`Minus`](./Binary-Operations)` (x, y)`  
+   [`x - y`](./Binary-Operations)`  
+ - [`Plus`](./Binary-Operations)` (x, y)`  
+   [`x + y`](./Binary-Operations)`  
+ - [`LogPlus`](./Binary-Operations)` (x, y)`  
 
- - `BS.Boolean.And (a, b)`  
-   `BS.Boolean.Or (a, b)`  
-   `BS.Boolean.Xor (a, b)`  
+ - [`BS.Boolean.And`](./Binary-Operations)` (a, b)`  
+   [`BS.Boolean.Or`](./Binary-Operations)` (a, b)`  
+   [`BS.Boolean.Xor`](./Binary-Operations)` (a, b)`  
 
 #### Elementwise operations, ternary
  - [`If`](./If-Operation)` (condition, thenVal, elseVal)`  
