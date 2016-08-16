@@ -20,6 +20,8 @@ Common unary elementwise functions and operations.
 
 * `x`: argument to apply the function or operation to
 
+Sparse values are currently not supported.
+
 `Clip():`
 
 * `minValue`: inputs less than this value are replaced by this value
@@ -34,10 +36,6 @@ Result of applying the function or operation. The output's tensor shape is the s
 These are common functions and unary operations.
 
 Note that `BS.Boolean.Not()` expects inputs to be 0 or 1.
-
-#### Known Issue
-
-Elementwise operations can currently not be applied to sparse vectors.
 
 ### Example
 
