@@ -70,7 +70,7 @@ This operation is useful when dealing with probabilities,
 which are often so small that only a logarithmic representation
 allows for appropriate numeric accuracy.
 
-Note: Another common name for this operation is log-add-exp, e.g. [SciPy](./http://docs.scipy.org/doc/numpy/reference/generated/numpy.logaddexp.html).
+Note: Another common name for this operation is log-add-exp, e.g. [SciPy](http://docs.scipy.org/doc/numpy/reference/generated/numpy.logaddexp.html).
 
 ### Examples
 
