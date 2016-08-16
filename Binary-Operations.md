@@ -93,7 +93,7 @@ The elementwise maximum of two inputs can be computed as a combination of `Great
 
     MyElementwiseMax (a, b) = If (Greater (a, b), a, b)
 
-This would also work with broadcasting. For example, the linear rectifier can be written with this using
+This also works with broadcasting. For example, the linear rectifier can be written with this using
 a scalar constant as the second input:
 
     MyReLU (x) = MyElementwiseMax (x, Constant(0))
