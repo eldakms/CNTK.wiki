@@ -14,17 +14,34 @@ Non-linear activation functions for neural networks.
 
 ### Return Value
 
-Result of applying the non-linearity.
+Result of applying the non-linearity. The output's tensor shape is the same as the input's.
 
 ### Description
 
 These are the popular activation functions of neural networks.
+All of these except the Softmax() family is applied elementwise.
 
 Note that for efficiency, when using the cross-entropy training criterion,
 it is often desirable to not apply a Softmax operation at the end,
 but instead pass the *input* of the Softmax to `CrossEntropyWithSoftmax()`
 
-Also note that more non-linearities can be expressed as BrainScript expressions.
+#### Softmax along axes
+
+The Softmax family is special in that it involves the computation of a denominator.
+This denominator is computed over all values of the input vector.
+
+In some scenarios, however, the input is a tensor with rank>1, where axes should be treated separately.
+Consider, for example, an input tensor of shape `[10000 x 20]` that stores 20 different distributions,
+each column represents the probability distribution of a distinct input item.
+Hence, the Softmax operation should compute 20 separate denominators.
+This operation is not supported by the built-in `(Log)Softmax()` functions, but can be realized
+in BrainScript using an elementwise reduction operation as follows:
+
+    ColumnwiseLogSoftmax (z) = z - ReduceLogSum (axis=1)
+
+#### Expressing Non-Linearities in BrainScript
+
+More non-linearities can be expressed as BrainScript expressions.
 For example, a leaky ReLU with a slope of 0.1 for the negative part could just be written as
 
     LeakyReLU (x) = 0.1 * x + 0.9 * ReLU (x)
