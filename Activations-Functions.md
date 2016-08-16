@@ -39,6 +39,11 @@ in BrainScript using an elementwise reduction operation as follows:
 
     ColumnwiseLogSoftmax (z) = z - ReduceLogSum (axis=1)
 
+`ReduceLogSum()`(./ReduceElements) computes the (log of) the denominator, resulting in a tensor
+with dimension 1 for the reduced axis; `[1 x 20]` in the above example. Subtracting this from the
+`[10000 x 20]`-dimensional input vector is a valid operation--as usual, the `1` will automatically "broadcast",
+that is, duplicated to match the input dimension.
+
 #### Expressing Non-Linearities in BrainScript
 
 More non-linearities can be expressed as BrainScript expressions.
