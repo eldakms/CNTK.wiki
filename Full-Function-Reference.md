@@ -79,6 +79,16 @@ The primitive operations and layers are declared in the global namespace. Additi
  - [`Convolution`](./Convolution)`(weights, x, kernelShape, mapCount=(0), stride=(1), sharing=(true), autoPadding=(true), lowerPadding=(0), upperPadding=(0), imageLayout='CHW', maxTempMemSizeInSamples=0)`  
  - [`Pooling`](./Pooling)`(x, poolKind/*'max'|'average'*/, kernelShape, stride=(1), autoPadding=(true), lowerPadding=(0), upperPadding=(0), imageLayout='CHW')`  
 
+#### Variables and constants
+ - [`Constant`]{./Parameters-And-Constants#constant}` {scalarValue, rows = 1, cols = 1}`  
+
+ - [`ParameterTensor`](./Parameters-And-Constants#parametertensor)` {dims, learningRateMultiplier=1.0, init='uniform'/*|gaussian|zero*/, initValueScale=1.0, initValue=0.0, initFromFilePath='', initFromLiteral='', initOnCPUOnly=true, randomSeed=-1}`  
+
+ - `BS.Constants.Zero`, `BS.Constants.One`  
+   `BS.Constants.True`, `BS.Constants.False`, `BS.Constants.None`  
+ - `BS.Constants.OnesTensor (shape)`  
+ - `BS.Constants.ZeroSequenceLike (x)`
+
 #### Inputs
  - `DynamicAxis{}`
 
@@ -93,23 +103,6 @@ The primitive operations and layers are declared in the global namespace. Additi
    `Mean (x)`, `InvStdDev (x)`  
    `PerDimMeanVarNormalization (x, mean, invStdDev)`,
    `PerDimMeanVarDeNormalization (x, mean, invStdDev)`    
-
-#### Variables and constants
- - `ConstantTensor (scalarVal, shape)`  
-   `Constant (scalarVal, rows=1, cols=1, ...) = ConstantTensor (scalarVal, (rows:cols), ...)`  
-   `ConstantFromString (literal)`  
-
- - `ParameterTensor (dims, learningRateMultiplier=1.0, init='uniform'/*|fixedValue|gaussian|fromFile*/, initValueScale=1.0, value=0.0, initFromFilePath='', initFromLiteral='', initOnCPUOnly=true, randomSeed=-1)`  
-   `Parameter (outputDim, inputDim, ...) = ParameterTensor ((outputDim:input), ...)`  
-   `WeightParam (outputDim, inputDim) = Parameter (outputDim, inputDim, init='uniform', initValueScale=1, initOnCPUOnly=true, randomSeed=1)`  
-   `DiagWeightParam (outputDim)       = ParameterTensor ((outputDim), init='uniform', initValueScale=1, initOnCPUOnly=true, randomSeed=1)`  
-   `BiasParam (dim)                   = ParameterTensor ((dim), init='fixedValue', value=0.0)`  
-   `ScalarParam()                     = BiasParam (1)`  
-
- - `BS.Constants.Zero`, `BS.Constants.One`  
-   `BS.Constants.True`, `BS.Constants.False`, `BS.Constants.None`  
- - `BS.Constants.OnesTensor (shape)`  
- - `BS.Constants.ZeroSequenceLike (x)`
 
 #### Reductions
  - `ReduceSum (z, axis=0)`  
@@ -210,3 +203,9 @@ The primitive operations and layers are declared in the global namespace. Additi
  - `RowStack (inputs)`  
  - `RowElementTimes (...) = ElementTimes (...)`  
  - `Scale (...) = ElementTimes (...)`  
+ - `ConstantTensor (scalarVal, shape)`  
+   `Parameter (outputDim, inputDim, ...) = ParameterTensor ((outputDim:input), ...)`  
+   `WeightParam (outputDim, inputDim) = Parameter (outputDim, inputDim, init='uniform', initValueScale=1, initOnCPUOnly=true, randomSeed=1)`  
+   `DiagWeightParam (outputDim)       = ParameterTensor ((outputDim), init='uniform', initValueScale=1, initOnCPUOnly=true, randomSeed=1)`  
+   `BiasParam (dim)                   = ParameterTensor ((dim), init='fixedValue', value=0.0)`  
+   `ScalarParam()                     = BiasParam (1)`  
