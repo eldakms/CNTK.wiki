@@ -44,7 +44,7 @@ with dimension 1 for the reduced axis; `[1 x 20]` in the above example. Subtract
 `[10000 x 20]`-dimensional input vector is a valid operation--as usual, the `1` will automatically "broadcast",
 that is, duplicated to match the input dimension.
 
-#### Expressing Non-Linearities in BrainScript
+#### Expressing Other Non-Linearities in BrainScript
 
 More non-linearities can be expressed as BrainScript expressions.
 For example, a leaky ReLU with a slope of 0.1 for the negative part could just be written as
