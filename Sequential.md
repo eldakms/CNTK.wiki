@@ -13,8 +13,7 @@ of applying all given functions in sequence to the input.
 
 ### Description
 
-`Sequential()` is a powerful operation that,
-in a nutshell, allows to compactly express a very common situation in neural networks
+`Sequential()` is a powerful operation that allows to compactly express a very common situation in neural networks
 where an input is processed by propagating it through a progression of layers.
 You may be familiar with it from other neural-network toolkits.
 
