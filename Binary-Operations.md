@@ -21,6 +21,8 @@ The dimensions of `x` and `y` must match (subject to broadcasting rules, see bel
 For the three `Boolean` operations, both inputs are expected to be either 0 or 1, otherwise the behavior of
 the functions is unspecified, and will in fact change in future versions.
 
+Sparse values are currently not supported.
+
 ### Return value
 
 These functions return the result of the corresponding operations. The three `Boolean` operations return values that
@@ -56,10 +58,6 @@ where `x` and `y` are logarithms of values.
 This operation is useful when dealing with probabilities,
 which are often so small that only a logarithmic representation
 allows for appropriate numeric accuracy.
-
-#### Known Issue
-
-Elementwise operations can currently not be applied to sparse vectors.
 
 ### Example
 
