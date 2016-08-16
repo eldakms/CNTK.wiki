@@ -379,7 +379,7 @@ But could it work for recurrent models, too?
   
 So your task will be to insert batch-normalization layers before and after the recurrent LSTM layer.
 If you have completed the [hands-on labs on image processing](./Hands-On-Labs-Image-Recognition),
-you may remember that the batch-normalization layer has this form:
+you may remember that the [batch-normalization layer](./Layers-Reference#batchnormalizationlayer-layernormalizationlayer-stabilizerlayer) has this form:
 
     BatchNormalizationLayer {normalizationTimeConstant=2048}
 
