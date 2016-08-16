@@ -40,6 +40,18 @@ and is especially convenient for expressing neural networks, which often have th
     x -->|   F   |-->|   G   |-->|   H   |--> y
          +-------+   +-------+   +-------+
 
+Lastly, please be aware that the following expression:
+
+    z = Sequential (DenseLayer{1024} : DenseLayer{1024}) (x)
+
+means something different from:
+
+    layer = DenseLayer{1024}
+    z = Sequential (layer : layer) (x)
+
+In the latter form, the same function *with the same parameters* is applied twice,
+while in the former, the two layers have separate sets of parameters.
+
 ### Example
 
 Standard 4-hidden layer feed-forward network as used in the earlier deep-neural network
