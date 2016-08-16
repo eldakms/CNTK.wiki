@@ -25,11 +25,11 @@ The primitive operations and layers are declared in the global namespace. Additi
  - [`FeatureMVNLayer`](./Layers-Reference#featuremvnlayer)`{}`  
 
 #### Activation functions
- - [`Sigmoid`](./Activations-Functions)`(x)`  
- - [`Tanh`](./Activations-Functions)`(x)`  
- - [`ReLU`](./Activations-Functions)`(x)`  
- - [`Softmax`](./Activations-Functions)`(x, axis=0)`  
- - [`LogSoftmax`](./Activations-Functions)`(x)`  
+ - [`Sigmoid`](./Activation-Functions)`(x)`  
+ - [`Tanh`](./Activation-Functions)`(x)`  
+ - [`ReLU`](./Activation-Functions)`(x)`  
+ - [`Softmax`](./Activation-Functions)`(x, axis=0)`  
+ - [`LogSoftmax`](./Activation-Functions)`(x)`  
 
 #### Elementwise operations, unary
  - [`Abs`](./Unary-Operations)` (x)`  
