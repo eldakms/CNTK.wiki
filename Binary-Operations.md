@@ -70,18 +70,30 @@ This operation is useful when dealing with probabilities,
 which are often so small that only a logarithmic representation
 allows for appropriate numeric accuracy.
 
-### Example
+### Examples
 
-The standard sigmoid layer uses the elementwise binary `+`:
+#### Standard Sigmoid Layer
+This layer uses the elementwise binary `+`:
 
     z = Sigmoid (W * x + b)
 
 Note that `*` above is *not* elementwise, but stands for the [matrix product](./Times-and-TransposeTimes).
 
-Another example is that the `Softmax()` function can be written using broadcasting `Minus`:
+#### Alternative Softmax implementation
+The `Softmax()` function can be written using broadcasting `Minus`:
 
-    Softmax (z) = Exp (z - ReduceLogSum (z))
+    MySoftmax (z) = Exp (z - ReduceLogSum (z))
 
 Here, `ReduceLogSum()` reduces the vector `z` to a scalar by computing its logarithmic sum. Through broadcasting semantics
 of subtraction, this scalar is then subtracted from every input value.
 This implements the division by the sum over all values in the Softmax function.
+
+#### Elementwise Max of Two Inputs
+The elementwise maximum of two inputs can be computed as a combination of `Greater()` and `If()`:
+
+    MyElementwiseMax (a, b) = If (Greater (a, b), a, b)
+
+This would also work with broadcasting. For example, the linear rectifier can be written with this using
+a scalar constant as the second input:
+
+    MyReLU (x) = MyElementwiseMax (x, Constant(0))
