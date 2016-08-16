@@ -323,7 +323,7 @@ or test our pre-trained model as well, which you can find in the working folder:
 In the following, you will be given tasks to practice modifying CNTK configurations.
 The solutions are given at the end of this document... but please try without!
 
-### A Word About `Sequential()`
+### A Word About [`Sequential()`](./Sequential)
 
 Before jumping to the tasks, let's have a look again at the model we just ran.
 The model is described in what we call *function-composition style*.
@@ -339,7 +339,7 @@ where the colon (`:`) is BrainScript's syntax of expressing arrays. For example,
 
 You may be familiar with the "sequential" notation from other neural-network toolkits.
 If not,
-`Sequential()` is a powerful operation that,
+[`Sequential()`](./Sequential) is a powerful operation that,
 in a nutshell, allows to compactly express a very common situation in neural networks
 where an input is processed by propagating it through a progression of layers.
 `Sequential()` takes an array of functions as its argument,
@@ -361,7 +361,7 @@ and is especially convenient for expressing neural networks, which often have th
     x -->|   F   |-->|   G   |-->|   H   |--> y
          +-------+   +-------+   +-------+
 
-Coming back to our model at hand, the Sequential expression simply
+Coming back to our model at hand, the `Sequential` expression simply
 says that our model has this form:
 
          +-----------+   +----------------+   +------------+
