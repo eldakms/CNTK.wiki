@@ -4,10 +4,9 @@ First you need to install docker. It is highly recommended to follow the [instal
 
 The correspondent Docker files are in the CNTK Repository at https://github.com/Microsoft/CNTK/tree/master/Tools/docker
 
-To build a docker image with CNTK and all its dependencies, create an empty directory (e.g. `dockercntk`) copy the Dockerfile you want to build from (either CPU only or CPU and GPU) in that directory and in the parent directory 
-execute
+To build a docker image with CNTK and all its dependencies, copy the Dockerfile you want to build from (either CPU only or CPU+GPU) to a new, empty directory. For the purposes of this example we will assume the directory is named `CNTK-GPU-Image`. From the parent directory execute
 ```
-docker build dockercntk
+docker build -t cntk CNTK-GPU-Image
 ```
 If you receive errors that say `Could not resolve 'archive.ubuntu.com'`
 you will need to modify the file `/etc/default/docker`. First find
@@ -39,7 +38,7 @@ docker rm $(docker ps -a -q)
 ```
 Now try again 
 ```
-docker build dockercntk -t cntk
+docker build -t cntk CNTK-GPU-Image
 ```
 If you have a GPU you'll want to test if you can access it through a docker container once you have built the image. Try this command:
 ```
