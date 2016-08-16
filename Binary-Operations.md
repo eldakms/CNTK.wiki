@@ -7,6 +7,12 @@ Elementwise binary operators.
     Plus (x, y)
     x + y
     LogPlus (x, y)
+    Less                    = CNTK2.Less
+    Equal                   = CNTK2.Equal
+    Greater                 = CNTK2.Greater
+    GreaterEqual            = CNTK2.GreaterEqual
+    NotEqual                = CNTK2.NotEqual
+    LessEqual (x, y)               = CNTK2.LessEqual
     BS.Boolean.And (x, y)
     BS.Boolean.Or (x, y)
     BS.Boolean.Xor (x, y)
