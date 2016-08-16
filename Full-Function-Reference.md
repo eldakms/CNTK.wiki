@@ -80,7 +80,7 @@ The primitive operations and layers are declared in the global namespace. Additi
  - [`Pooling`](./Pooling)`(x, poolKind/*'max'|'average'*/, kernelShape, stride=(1), autoPadding=(true), lowerPadding=(0), upperPadding=(0), imageLayout='CHW')`  
 
 #### Learnable parameters and constants
- - [`ParameterTensor`](./Parameters-And-Constants#parametertensor)` {shape, learningRateMultiplier=1.0, init='uniform'/*|gaussian*/, initValueScale=1.0, initValue=0.0, randomSeed=-1, initFromFilePath='', initOnCPUOnly=true}`  
+ - [`ParameterTensor`](./Parameters-And-Constants#parametertensor)` {shape, learningRateMultiplier=1.0, init='uniform'/*|gaussian*/, initValueScale=1.0, initValue=0.0, randomSeed=-1, initFromFilePath=''}`  
 
  - [`Constant`](./Parameters-And-Constants#constant)` {scalarValue, rows = 1, cols = 1}`  
 
