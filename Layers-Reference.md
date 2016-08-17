@@ -1,4 +1,4 @@
-CNTK predefines a number of common "layers", which makes it very easy to write simple networks
+CNTK predefines a number of common "layers," which makes it very easy to write simple networks
 that consist of standard layers layered on top of each other.
 Layers are function objects that can be used like regular BrainScript functions but
 have additional construction parameters and hold learnable parameters.
