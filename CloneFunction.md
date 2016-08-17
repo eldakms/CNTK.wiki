@@ -1,6 +1,7 @@
 Copies a part of a model's network into a BrainScript function.
 
-    BS.Network.CloneFunction (inputNodes, outputNodes, parameters="learnable" /*|"constant"|"shared"*/)
+    BS.Network.CloneFunction (inputNodes, outputNodes,
+                              parameters="learnable" /*|"constant"|"shared"*/)
 
 ### Parameters
 
