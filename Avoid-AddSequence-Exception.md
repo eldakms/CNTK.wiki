@@ -4,7 +4,7 @@ Suppose you are training a sequence to sequence model for translating from Engli
 <s> My hovercraft is full of eels <s/> A légpárnás hajóm tele van angolnákkal </s>
 ...
 ```
-using the LMSeqauenceReader. There's a chance you'll encounter the cryptic exception
+using the LUSequenceReader. There's a chance you'll encounter the cryptic exception
 ```
 EXCEPTION occurred: AddSequence: Sequences must be a least one frame long.
 ```
