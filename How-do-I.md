@@ -5,3 +5,4 @@ How do I...
 * [Use a trained model as a feature extractor](How-do-I-use-a-trained-model-as-a-feature-extractor)?
 * [Use the built-in readers to train a network model using multiple input files](Use-built-in-readers-with-multiple-inputs)?
 * [Perform layer-wise training](Layer-wise-training)?
+* [Implement](Implement-Zoneout) [Zoneout](http://arxiv.org/abs/1606.01305) [?](Implement-Zoneout)  
