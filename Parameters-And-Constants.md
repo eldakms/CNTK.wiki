@@ -3,7 +3,7 @@
 Creates a scalar, vector, matrix, or tensor of learnable parameters.
 
     ParameterTensor {shape,
-                     init='uniform'/*|gaussian*/, initValueScale=1.0, randomSeed=-1,
+                     init='uniform'/*|gaussian|...*/, initValueScale=1.0, randomSeed=-1,
                      initValue=0.0, initFromFilePath='',
                      learningRateMultiplier=1.0}
 
@@ -29,6 +29,7 @@ The values will be initialized, depending on which optional parameter is given, 
 * random numbers, if `init` is given;
 * a constant if `initValue` is given; or
 * a tensor read from an external input file if `initFromFilePath` is given.
+The default is `init="uniform"`.
 
 To create a scalar, vector, matrix, or tensor with rank>2, pass the following as the `shape` parameter:
 * `(1)` for a scalar;
@@ -54,6 +55,8 @@ This feature is what allows CNTK's [predefined layers](./Layers-Reference) to be
 (e.g. `DenseLayer{1024}`).
 
 #### Random initialization
+
+#### Reading initial values from files
 
 #### Parameter-specific learning rate
 Parameter-specific learning rates can be realized with the optional `learningRateMultiplier` parameter.
