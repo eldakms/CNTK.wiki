@@ -9,3 +9,4 @@ How do I...
 * [Avoid the "AddSequence: Sequences must be a least one frame long." exception in sequence to sequence](Avoid-AddSequence-Exception)?
 * [Set the dropout rate to 0 during evaluation/testing](Dropout-during-evaluation)?
 * [Continue training from a previously saved (snapshot from auto adjust) model](Continue-training-from-a-previously-saved model)?
+* [Deal with "InputValue operation had its row dimension x changed by the reader to y"](Compatible-dimensions-in-reader-and-config)?
