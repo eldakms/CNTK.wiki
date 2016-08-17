@@ -8,3 +8,4 @@ How do I...
 * [Implement](Implement-Zoneout) [Zoneout](http://arxiv.org/abs/1606.01305)?
 * [Avoid the "AddSequence: Sequences must be a least one frame long." exception in sequence to sequence](Avoid-AddSequence-Exception)?
 * [Set the dropout rate to 0 during evaluation/testing](Dropout-during-evaluation)?
+* [Continue training from a previously saved (snapshot from auto adjust) model](Continue-training-from-a-previously-saved model)?
