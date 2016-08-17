@@ -233,7 +233,7 @@ NOTE: At the moment the number of lines must not exceed the length of the longes
 | ```readerType``` | Yes | one of the supported CNTK readers | | Specifies the reader flavor to load (e.g., ```CNTKTextFormatReader```) |
 | ```file``` | Yes | File path | | Path to the file containing the input dataset (Windows or Linux style) |
 | ```randomize``` | No | ```true```, ```false``` | ```true``` | Specifies whether the input should be randomized |
-| ```randomizationWindow``` | No | Positive integer | | Specifies the randomization range (in number of samples)<sup>[1](#footnote1)</sup> |
+| ```randomizationWindow``` | No | Positive integer | | Specifies the randomization range (in number of samples)<sup>[1](#footnote1)</sup>. This controls how much of the dataset resides in memory.   |
 | ```skipSequenceIds``` | No | ```true```, ```false``` | ```false``` | If `true`, the reader will ignore sequence IDs in the input file ([see section on input format below](./CNTKTextFormat-Reader#advancedinputformat)) |
 | ```maxErrors``` | No | Positive integer | ```0``` | Number of input errors after which an exception should be raised. By default, the first malformed value will trigger an exception |
 | ```traceLevel``` | No | ```0```, ```1```, ```2``` | ```1``` | Output verbosity level. ```0``` - show only errors; ```1``` - show errors and warnings; ```2``` - show all output<sup>[2](#footnote2)</sup> |
