@@ -1,6 +1,6 @@
 # ParameterTensor{}
 
-Factory function to create a scalar, vector, matrix, or tensor of learnable parameters.
+Creates a scalar, vector, matrix, or tensor of learnable parameters.
 
     ParameterTensor {shape,
                      init='uniform'/*|gaussian*/, initValueScale=1.0, randomSeed=-1,
