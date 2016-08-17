@@ -37,13 +37,28 @@ To create a scalar, vector, matrix, or tensor with rank>2, pass the following as
 * `(M:N)` for a matrix with `N` rows and `I` columns; and
 * `(I:J:K...)` for a tensor of arbitrary rank>2 (note: the maximum allowed rank is 12).
 
-A parameter-specific learning-rate factor can be specified by `learningRateMultiplier`.
-This factor is multiplied with the actual learning rate when performing parameter updates.
-If specified as 0, the parameter will not be updated, it is constant.
+#### Automatic dimension inference
+When a `ParameterTensor` is used for weights as an immediate input of specific operations, it is allowed to specify
+some dimensions as 0. For example, the [matrix product](./Times-And-TransposeTimes) `ParameterTensor{42:0} * x)`
+will automatically infer the second dimension to be equal to the dimension of `x`.
+
+This is extremely handy for inputs of layers,
+as it frees the user's BrainScript code from the burden of
+passing around the input dimensions.
+Further, in some situations it is very difficult to know the precise input dimensions of a layer,
+for example for the first fully connected layer on top of a pyramid of convolution/pooling combinations
+without padding, where each convolution and pooling operation may drop rows or columns of boundary
+pixels, and strides scale the dimensions.
+
+This feature is what allows CNTK's [predefined layers](./Layers-Reference) to be specified by their output dimension only
+(e.g. `DenseLayer{1024}`).
 
 #### Random initialization
 
-#### Other initialization options
+#### Parameter-specific learning rate
+Parameter-specific learning rates can be realized with the optional `learningRateMultiplier` parameter.
+This factor is multiplied with the actual learning rate when performing parameter updates.
+For example, if specified as 0, the parameter will not be updated, it is constant.
 
 ### Examples
 
