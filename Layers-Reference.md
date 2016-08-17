@@ -1,7 +1,7 @@
 CNTK predefines a number of common layers.
-What is special about layers is that they hold learnable parameters.
-Hence, layers are not functions but *function objects* that can be used like functions.
-For example, this is the network description for a simple 1-hidden layer model:
+Layers can be used like functions, but since they hold learnable parameters,
+they are really *function objects*.
+For example, this is the network description for a simple 1-hidden layer model using the `DenseLayer{}` layer:
 
     h = DenseLayer {1024, activation=ReLU} (features)
     p = DenseLayer {9000, activation=Softmax} (h)
