@@ -1,6 +1,6 @@
 Copies a part of a model's network into a BrainScript function.
 
-    CloneFunction (inputNodes, outputNodes, parameters="learnable" /*|"constant"|"shared"*/)
+    BS.Network.CloneFunction (inputNodes, outputNodes, parameters="learnable" /*|"constant"|"shared"*/)
 
 ### Parameters
 
@@ -39,8 +39,9 @@ Example use cases:
 
 Basic usage:
 
-    # create a BS function by copying a piece of some existing network
-    net = CloneFunction (network.features, network.logP)
+    # create a BS function by copying a piece of an existing network loaded from disk
+    network = BS.Network.Load ("some.dnn")
+    net = BS.Network.CloneFunction (network.features, network.logP)
     # apply the copy to a new input
     out = net (myFeatures)
     # This will create a copy of the subsection from network.features to network.logP
@@ -51,7 +52,7 @@ Example with multiple input and output nodes:
     # This specific example passes two input nodes --> the resulting BS function will have 2 inputs;
     # and it passes a record of output nodes --> the BS function will return a record with the same member names
     network = BS.Network.Load ("some.dnn")
-    net = CloneFunction ((network.features:network.labels), [ ce = network.ce ; errs = network.errs ])
+    net = BS.Network.CloneFunction ((network.features:network.labels), [ ce = network.ce ; errs = network.errs ])
     # 'net' is now a BrainScript function with this signature:
     #   CloneFunction (input1, input2) --> [ ce = ... ; errs = ... ]
 
@@ -67,8 +68,8 @@ A specific example: Adapting a network, while using the original network as a re
     # load network
     network = BS.Network.Load ("some.dnn")
     # create a trainable clone and a read-only reference clone
-    adaptNet = CloneFunction (network.features, [ z = network.z ], parameters="learnable")
-    refNet   = CloneFunction (network.features, [ z = network.z ], parameters="constant")
+    adaptNet = BS.Network.CloneFunction (network.features, [ z = network.z ], parameters="learnable")
+    refNet   = BS.Network.CloneFunction (network.features, [ z = network.z ], parameters="constant")
 
     # create the main network
     features = Input (42)
