@@ -1,7 +1,7 @@
 ##Overview
-Starting with release 1.5, CNTK provides a NuGet package containing the necessary dlls for creating Visual Studio C++ and .Net projects for programmatic evaluation of CNTK models. The package contains the Debug and Release versions of the CPU-only (no GPU required) evaluation engine. This package includes the ACML runtime.
+Starting with release 1.5, CNTK provides a NuGet package containing the necessary dlls for creating Visual Studio C++ and .Net projects for programmatic evaluation of CNTK models. The package contains the Debug and Release versions of the CPU-only (no GPU required) evaluation engine.
 
-**Note: The CNTK evaluation engine dll requires the project to run with an x64 platform configuration**
+**Note: The CNTK evaluation engine dll requires a x64 platform configuration**
 
 ##Setup
 From Visual Studio (2013 or 2015) create a new C# Console Application 
