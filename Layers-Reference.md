@@ -1,6 +1,8 @@
-CNTK predefines a number of common layers.
-Layers can be used like functions, but since they hold learnable parameters,
-they are really *function objects*.
+CNTK predefines a number of common "layers", which makes it very easy to write simple networks
+that consist of standard layers layered on top of each other.
+Layers are function objects that can be used like regular BrainScript functions but
+have additional construction parameters and hold learnable parameters.
+
 For example, this is the network description for a simple 1-hidden layer model using the `DenseLayer{}` layer:
 
     h = DenseLayer {1024, activation=ReLU} (features)
