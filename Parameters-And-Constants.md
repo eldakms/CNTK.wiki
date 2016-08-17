@@ -9,11 +9,11 @@ Creates a scalar, vector, matrix, or tensor of learnable parameters.
 
 ### Parameters
 
-* `shape`: shape (dimensions) of parameter as an array. E.g. `(13:42)` to create a matrix with 13 rows and 42 columns. For some operations, dimensions given as 0 are automatically inferred
-* `init`: specifies random initialization, e.g. `init='uniform'`. [See below](#random-initialization)
+* `shape`: shape (dimensions) of parameter as an array. E.g. `(13:42)` to create a matrix with 13 rows and 42 columns. For some operations, dimensions given as 0 are automatically inferred [(see here)](#automatic-dimension-inference)
+* `init`: specifies random initialization, e.g. `init='uniform'` [(see here)](#random-initialization)
 * `initValue`: specifies initialization with a constant value, e.g. `initValue=0`
 * `initFromFilePath`: specifies initialization by loading initial values from a file. E.g. `initFromFilePath="my_init_vals.txt"`
-* `learningRateMultiplier`: system learning rate will be scaled by this (0 to disable learning)
+* `learningRateMultiplier`: system learning rate will be scaled by this (0 to disable learning) [(see here)](#parameter-specific-learning-rate)
 
 ### Return Value
 
