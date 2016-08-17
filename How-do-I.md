@@ -7,3 +7,4 @@ How do I...
 * [Perform layer-wise training](Layer-wise-training)?
 * [Implement](Implement-Zoneout) [Zoneout](http://arxiv.org/abs/1606.01305) [?](Implement-Zoneout)  
 * [Avoid the "AddSequence: Sequences must be a least one frame long." exception in sequence to sequence](Avoid-AddSequence-Exception)
+* [Set the dropout rate to 0 during evaluation/testing](Dropout-during-evaluation)
