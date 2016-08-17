@@ -105,25 +105,6 @@ setx CNTK_MKL_PATH c:\local\CNTKCustomMKL
   Note: if you want to build other CNTK source versions, you may need to install alternate CNTK custom MKL versions.
   Check the tag `<CNTKCustomMKLVersion>` in the CNTK build properties file `CNTK.Cpp.props` to determine which.
 
-### DEPRECATED. ACML
-
-Note:
-Starting with CNTK release 1.6, we switch to MKL as preferred and tested math library.
-For now you may still continue to use ACML as a math library by following the steps below.
-
-Install the AMD Core Math Library (ACML):
-* Get the file `acml5.3.1-ifort64.exe` from http://developer.amd.com/tools-and-sdks/archive/amd-core-math-library-acml/acml-downloads-resources/
-* Run the installation file
-* Add the following environment variable (the example below is based on the default installation path):
-```
-setx ACML_PATH C:\AMD\acml5.3.1\ifort64_mp
-```
-* If you are using an Intel processor with FMA3 support, it may be required
-to add the following environment variable to work around a known bug in this version of the ACML library:
-```
-setx ACML_FMA 0
-```
-
 ### MS-MPI
 
 Install version 7 (7.0) of Microsoft MPI (MS-MPI), a Microsoft implementation of the Message Passing Interface standard, from [this download page](https://www.microsoft.com/en-us/download/details.aspx?id=49926). Click on the red Download button, and then select both `msmpisdk.msi` and `MSMpiSetup.exe`.
