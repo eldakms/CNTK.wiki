@@ -5,3 +5,5 @@ You could do something like:
         outputNodes = (network.YOURINTERMEDIATENODE)
     ]
 
+TODO: take care of weird names
+
