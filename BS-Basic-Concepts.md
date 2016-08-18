@@ -1,4 +1,4 @@
-# BrainScript Basic Concepts
+# BrainScript--A Walk-Through
 This section introduces the basic concepts of the "BrainScript" language. A new language? Don't worry & read on, it's very straight-forward.
 
 In CNTK, custom networks are defined using the [`BrainScriptNetworkBuilder`](./BrainScript-Network-Builder) and described in the CNTK network description language "BrainScript." Likewise, networks descriptions are called brain scripts.
