@@ -73,7 +73,7 @@ The primitive operations and layers are declared in the global namespace. Additi
 
 #### Matrix product and convolution
  - [`Times`](./Times-and-TransposeTimes)`(A, B, outputRank=1)`  
-   Note: `A * B` is short for `Times (A, B, outputRank=1)`  
+   [`A * B`](./Times-and-TransposeTimes)  
  - [`TransposeTimes`](./Times-and-TransposeTimes)`(A, B, outputRank=1)`  
 
  - [`Convolution`](./Convolution)`(weights, x, kernelShape, mapCount=(0), stride=(1), sharing=(true), autoPadding=(true), lowerPadding=(0), upperPadding=(0), imageLayout='CHW', maxTempMemSizeInSamples=0)`  
