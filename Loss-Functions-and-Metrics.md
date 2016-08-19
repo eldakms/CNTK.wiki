@@ -4,7 +4,7 @@ can be defined as BrainScript expressions.
 
 # CrossEntropy(), CrossEntropyWithSoftmax()
 
-Computes the cross entropy
+Computes the cross-entropy loss (or just the cross entropy between two probability distributions).
 
     CrossEntropy (y, p)
     CrossEntropyWithSoftmax (y, z)
@@ -35,8 +35,8 @@ When used as a loss function, CNTK's SGD process will sum up the cross-entropy v
 of all individual samples in a minibatch, and compute the per-epoch loss
 by aggregating these over an entire epoch.
 
-`CrossEntropyWithSoftmax()` is an optimization that takes advantage of the fact that for one-hot input,
-the full Softmax distribution is not needed.
+`CrossEntropyWithSoftmax()` is an optimization for the most common
+use case of cross-entropy, which takes advantage of the specific form of Softmax.
 Instead of a normalized probability, it accepts as its input the argument to the Softmax operation,
 which is the same as a non-normalized version of log Softmax, also known as "logit".
 This is the recommended way in CNTK to compute the cross-entropy criterion.
