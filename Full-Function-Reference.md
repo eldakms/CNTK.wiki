@@ -101,8 +101,8 @@ The primitive operations and layers are declared in the global namespace. Additi
 #### Loss functions and metrics
  - [`CrossEntropyWithSoftmax`](./Loss-Functions-and-Metrics#crossentropy-crossentropywithsoftmax)` (targetDistribution, nonNormalizedLogClassPosteriors)`  
    [`CrossEntropy`](./Loss-Functions-and-Metrics#crossentropy-crossentropywithsoftmax)` (targetDistribution, classPosteriors)`  
- - [`Logistic`](./Loss-Functions-and-Metrics#logistic)` (label, probability)`  
-   [`WeightedLogistic`] (./Loss-Functions-and-Metrics)`(label, probability, instanceWeight)`  
+ - [`Logistic`](./Loss-Functions-and-Metrics#logistic-weightedlogistic)` (label, probability)`  
+   [`WeightedLogistic`] (./Loss-Functions-and-Metrics#logistic-weightedlogistic)`(label, probability, instanceWeight)`  
  - [`ErrorPrediction`](./Loss-Functions-and-Metrics#errorprediction)` (labels, nonNormalizedLogClassPosteriors)`  
  - `MatrixL1Reg(matrix)`  
  - `MatrixL2Reg(matrix)`  
