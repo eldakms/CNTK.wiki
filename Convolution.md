@@ -1,7 +1,7 @@
 
     Convolution (w, input,
                  {kernel dimensions}, 
-                 mapCount = {map dimensions}, 
+                 mapDims = {map dimensions}, 
                  stride = {stride dimensions}, 
                  sharing = {sharing flags},
                  autoPadding = {padding flags (boolean)},
@@ -21,7 +21,7 @@ For example, an RGB image would have dimensions `[W x H x 3]`, i.e. a `[W x H]`-
 * `w` - convolution filter weights, stored as a matrix of dimensions `[outChannels, (M1*M2*...*Mn)]`, where `(M1*M2*...*Mn)` must be the product of the kernel dimensions, e.g. `75` for a `[5 x 5]`-sized filter on 3 input channels.
 * `input` - convolution input. A tensor with dimensions `[M1 x M2 x ... x Mn x inChannels]`.
 * `kernel dimensions` - dimensions of the filters *including* the number of input channels, given as a BrainScript vector. The last dimension must be equal to the number of input channels. E.g. `(5:5:3)` for a `[5 x 5]` filter on a 3-channel input.
-* `mapCount` - [named, optional, default is 0] number of output channels (=called `outChannels` above; same as the depth of resulting feature map). 0 means use the row dimension of `w`
+* `mapDims` - [named, optional, default is 0] number of output channels (=called `outChannels` above; same as the depth of resulting feature map). 0 means use the row dimension of `w`
 * `stride` - [named, optional, default is 1] stride dimensions. A stride > 1 means that only pixel positions that are multiples of the stride value are computed. For example, a stride of 2 will lead to a halving of the dimensions. The last stride dimension that lines up with the number of input channels must be equal to the number of input channels.
 * `sharing` - [named, optional, default is true] sharing flags for each input dimension
 * `autoPadding` - [named, optional, default is true] flags for each input dimension whether it should be padded automatically (that is, symmetrically) or not padded at all. Padding means that the convolution kernel is applied to all pixel positions, where all pixels outside the area are assumed zero ("padded with zeroes"). Without padding, the kernels are only shifted over positions where all inputs to the kernel still fall inside the area. In this case, the output dimension will be less than the input dimension. The last value that lines up with the number of input channels must be `false`.
@@ -49,16 +49,16 @@ Note: If you are using the deprecated `NDLNetworkBuilder`, there should be no tr
 The now deprecated NDL language provided a simplified 2D variant of `Convolution()`:
 
     Convolution (w, image, 
-                 kernelWidth, kernelHeight, mapCount, 
+                 kernelWidth, kernelHeight, mapDims, 
                  horizontalStride, verticalStride,
                  zeroPadding=false, maxTempMemSizeInSamples=0, imageLayout="cudnn" /* or "HWC"*/ )
 
 where:
-* `w` - convolution weight matrix, it has the dimensions of `[mapCount, kernelWidth * kernelHeight * inputChannels]`.
+* `w` - convolution weight matrix, it has the dimensions of `[mapDims, kernelWidth * kernelHeight * inputChannels]`.
 * `image` - the input image.
 * `kernelWidth` - width of the kernel
 * `kernelHeight` - height of the kernel
-* `mapCount` - depth of output feature map (number of output channels)
+* `mapDims` - depth of output feature map (number of output channels)
 * `horizontalStride` - stride in horizontal direction
 * `verticalStride` - stride in vertical direction
 * `zeroPadding` - [named optional] specifies whether the sides of the image should be padded with zeros. Default is false.
