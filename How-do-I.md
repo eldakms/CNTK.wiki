@@ -11,3 +11,4 @@ How do I...
 * [Continue training from a previously saved (snapshot from auto adjust) model](Continue-training-from-a-previously-saved model)?
 * [Deal with "InputValue operation had its row dimension x changed by the reader to y"](Compatible-dimensions-in-reader-and-config)?
 * [[Evaluate my newly trained model but output the activations at an intermediate layer]]?
+* [[Train a regression model on images]]?
