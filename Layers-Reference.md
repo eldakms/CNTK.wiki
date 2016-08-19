@@ -178,6 +178,8 @@ which in our example are:
     output shape   : [ 640 x 480   x       x   numOutputChannels  ]
     kernel shape   : [   5 x 5     x   3   x   numOutputChannels  ]
 
+This layer is a wrapper around the [`Convolution()`](./Convolution) function.
+
 #### Padding
 If padding is not enabled, then the output region will be reduced by the boundary locations to which the full
 filter extent cannot be applied. E.g. applying a `(5:5)`-extent filter to an image without padding,
