@@ -14,3 +14,4 @@ How do I...
 * [[Train a regression model on images]]?
 * [[Express a softmax with a temperature parameter]]?
 * [[Use an already trained network multiple times insider a larger network]]
+* [[Train with a multitask objective]]
