@@ -178,8 +178,6 @@ which in our example are:
     output shape   : [ 640 x 480   x       x   numOutputChannels  ]
     kernel shape   : [   5 x 5     x   3   x   numOutputChannels  ]
 
-This layer is a wrapper around the [`Convolution()`](./Convolution) function.
-
 #### Padding
 If padding is not enabled, then the output region will be reduced by the boundary locations to which the full
 filter extent cannot be applied. E.g. applying a `(5:5)`-extent filter to an image without padding,
@@ -194,6 +192,13 @@ The `stride` parameters specify the increment of filters.
 Stride values greater than one will lead to a sub-sampling of the output region.
 E.g. filtering a `[640 x 480]` image with a stride of `(2:2)` will result in a `[320 x 240]`-sized
 region with padding, and `[318 x 238]` without padding.
+
+#### Notes
+This layer is a wrapper around the [`Convolution()`](./Convolution) function.
+
+The filter kernel parameters' name as shown in the log's validation section will end in `.W`.
+The dimension will currently *not* be shown as `[ (filterShape) x (#input channels) x numOutputChannels ]`
+as described above, but instead [ numOutputChannels x ((product over filter shape) * (#input channels)) ]`.
 
 ### Example:
 
