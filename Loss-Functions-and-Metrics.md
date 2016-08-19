@@ -34,6 +34,9 @@ training criterion (loss function), where `y` is a one-hot-represented categoric
 When used as a loss function, CNTK's SGD process will sum up the cross-entropy values
 of all individual samples in a minibatch, and compute the per-epoch loss
 by aggregating these over an entire epoch.
+This is then reported in this form: `L * S` where `L` is the average loss per sample,
+and `S` the number of samples. For example, `-1.213 * 3600000`, means an average cross-entropy
+loss of -1.213, averaged over an epoch of 3,600,000 samples.
 
 `CrossEntropyWithSoftmax()` is an optimization for the most common
 use case of cross-entropy, which takes advantage of the specific form of Softmax.
@@ -82,6 +85,12 @@ The same with sparse labels:
     ce = ReduceLogSum (z) - TransposeTimes (labels, z)
     criterionNodes = (ce)
 
+# Logistic{}
+
+Computes the logistic loss function.
+
+    Logistic (y, p, weight)
+
 # ErrorPrediction{}
 
 Computes the error rate for prediction of categorical labels.
@@ -90,17 +99,29 @@ Computes the error rate for prediction of categorical labels.
 
 ### Parameters
 
-* `y`: categorical labels
+* `y`: categorical labels in one-hot form
 * `z`: vector of prediction scores, e.g. log probabilities
 
 ### Return value
 
-1 where the maximum value of `z` is at a position where `y` has a 1.
+1 if the maximum value of `z` is at a position where `y` has a 1; 0 otherwise; summed up over an entire minibatch.
 
 ### Description
 
 This function accepts a vector of posterior probabilities, logits, or other matching scores,
 where each element represents the matching score of a class or category.
-The function determines whether the highest-scoring class is equal to the 
+The function determines whether the highest-scoring class is equal to the class
+denoted by the label input `y`, by testing whether the highest-scoring position contains a 1.
 
-    ErrorPrediction_new (L, z, tag='')         = Minus (BS.Constants.One, TransposeTimes (L, Hardmax (z)), tag=tag)
+When used as an evaluation criterion, the SGD process will aggregate all values over an epoch
+and report the average, i.e. the error rate.
+
+`ErrorPrediction()` cannot be used with sparse labels.
+
+### Example
+
+    labels = Input {9000}
+    ...
+    z = W * h + b
+    errs = ErrorPrediction (labels, z)
+    evaluationNodes = (errs)
