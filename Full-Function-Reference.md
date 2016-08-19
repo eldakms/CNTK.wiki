@@ -90,7 +90,7 @@ The primitive operations and layers are declared in the global namespace. Additi
  - `BS.Constants.ZeroSequenceLike (x)`
 
 #### Inputs
- - [`Input`](./Inputs#input)` (shape, dynamicAxis='', tag='feature')`  
+ - [`Input`](./Inputs#input)` (shape, dynamicAxis='', sparse=false, tag='feature')`  
 
  - `DynamicAxis{}`
 
