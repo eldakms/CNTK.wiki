@@ -1,13 +1,13 @@
 Below we describe how to predict one or more floating point value for an input image using CNTK. An example use case is to predict a bounding box, for example as (x, y, w, h), of an object in a given image. You could also think of predicting the price for a car just by looking at an image of that car (would be interesting actually). Here we use a very simple example in which we train a network to predict the average rgb values of an image (normalized to [0, 10]). However, the same steps apply for other use cases. These steps are:
 
-a) Define both the image and the ground truth regression labels as inputs to your network
-b) Define a network that predicts a matching number of values wrt your regression labels
-c) Define a loss function that compares the predicted values with the ground truth
-d) Adapt the reader section in your .cntk config file to read both image and regression labels
+1. Define both the image and the ground truth regression labels as inputs to your network
+2. Define a network that predicts a matching number of values wrt your regression labels
+3. Define a loss function that compares the predicted values with the ground truth
+4. Adapt the reader section in your .cntk config file to read both image and regression labels
 
 Here is how you could do it (the full config file is included below):
 
-a-c) Defining inputs, network and loss function:
+1-3) Defining inputs, network and loss function:
 
 ```
     BrainScriptNetworkBuilder = [
@@ -43,7 +43,7 @@ a-c) Defining inputs, network and loss function:
     ]
 ```
 
-d) Defining a composite reader using both the ImageReader and CNTKTextFormatReader:
+4) Defining a composite reader using both the ImageReader and CNTKTextFormatReader:
 
 ```
     reader = {
