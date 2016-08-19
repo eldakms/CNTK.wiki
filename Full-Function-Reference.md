@@ -125,8 +125,6 @@ The primitive operations and layers are declared in the global namespace. Additi
 
  - `LSTMP (outputDim, cellDim=outputDim, x, inputDim=x.shape, aux=BS.Constants.None, auxDim=aux.shape, prevState, enableSelfStabilization=false)`  
 
- - `ReconcileDynamicAxis (dataInput, layoutInput)`  
-
  - `BS.Boolean.Toggle (clk, initialValue=BS.Constants.False)`
 
 #### Training operations
@@ -208,3 +206,4 @@ The primitive operations and layers are declared in the global namespace. Additi
  - `MeanVarNorm(feat) = PerDimMeanVarNormalization(feat, Mean (feat), InvStdDev (feat))`  
    `PerDimMeanVarNormalization (x, mean, invStdDev)`,  
    `PerDimMeanVarDeNormalization (x, mean, invStdDev)`    
+ - `ReconcileDynamicAxis (dataInput, layoutInput)`  
