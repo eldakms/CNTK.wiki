@@ -1,6 +1,6 @@
 # Input{}
 
-Define an input that is fed by a reader.
+Defines an input that is fed by a reader.
 
     Input (shape, sparse=false, dynamicAxis=DefaultAxis, tag='feature')
 
