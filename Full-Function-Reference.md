@@ -76,7 +76,7 @@ The primitive operations and layers are declared in the global namespace. Additi
    [`A * B`](./Times-and-TransposeTimes)  
  - [`TransposeTimes`](./Times-and-TransposeTimes)`(A, B, outputRank=1)`  
 
- - [`Convolution`](./Convolution)`(weights, x, kernelShape, mapCount=(0), stride=(1), sharing=(true), autoPadding=(true), lowerPadding=(0), upperPadding=(0), imageLayout='CHW', maxTempMemSizeInSamples=0)`  
+ - [`Convolution`](./Convolution)`(weights, x, kernelShape, mapDims=(0), stride=(1), sharing=(true), autoPadding=(true), lowerPadding=(0), upperPadding=(0), imageLayout='CHW', maxTempMemSizeInSamples=0)`  
  - [`Pooling`](./Pooling)`(x, poolKind/*'max'|'average'*/, kernelShape, stride=(1), autoPadding=(true), lowerPadding=(0), upperPadding=(0), imageLayout='CHW')`  
 
 #### Learnable parameters and constants
