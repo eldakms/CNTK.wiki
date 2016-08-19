@@ -89,7 +89,37 @@ The same with sparse labels:
 
 Computes the logistic loss function.
 
-    Logistic (y, p, weight)
+    Logistic (y, p)
+    WeightedLogistic (y, p, instanceWeight)
+
+### Parameters
+
+* `y`: ground-truth label, 0 or 1
+* `p`: posterior probability of being of class `1`
+
+### Return value
+
+Computes the (weighted) logistic loss, defined as:
+
+    ll = -sum_i { y_i * log(p_i) + (1-y_i)*log(1-p_i)) * weight }
+
+(where for `Logistic()`, the weight is 1).
+
+### Description
+
+This function is the logistic loss function.
+
+`Logistic (y, Softmax (z))` is identical to `CrossEntropyWithSoftmax (y, z)`
+for two-class problems,
+where only one of the two (complementary) ground-truth labels is given to `Logistic()`.
+
+### Example
+
+    multiLabels = Input {1000}                     # 0 or 1 for each value
+    ...
+    p = DenseLayer {1000, activation=Sigmoid} (h)  # element-wise predictor for 1000 values
+    ll = Logistic (multiLabels, p)
+    trainingCriterion = (ll)
 
 # ErrorPrediction{}
 
