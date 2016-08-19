@@ -13,5 +13,5 @@ How do I...
 * [[Evaluate my newly trained model but output the activations at an intermediate layer]]?
 * [[Train a regression model on images]]?
 * [[Express a softmax with a temperature parameter]]?
-* [[Use an already trained network multiple times insider a larger network]]
-* [[Train with a multitask objective]]
+* [[Use an already trained network multiple times insider a larger network]]?
+* [[Train with a multitask objective]]?
