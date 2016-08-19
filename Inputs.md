@@ -75,13 +75,13 @@ To read a whole window including 10 left and 10 right neighbor frames:
 
     features = Input{33124, sparse=true}
 
-with corresponding reader definition:
+with corresponding reader definition (to read them from a CTF file):
 
     reader = {
         readerType = "CNTKTextFormatReader"
         file = "my_text_corpus.ctf"
         randomize = true
-        input = { words = { alias = "w" ; dim = $33124$ ;  format = "sparse" }}
+        input = { words = { alias = "w" ; dim = 33124 ;  format = "sparse" }}
     }
 
 #### CIFAR-10 Images
