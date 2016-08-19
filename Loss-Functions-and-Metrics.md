@@ -30,6 +30,10 @@ with `i` iterating over all elements of `y` and `p`. For `CrossEntropyWithSoftma
 These functions compute the cross-entropy of two probability distributions. This is the most common
 training criterion (loss function), where `y` is a one-hot-represented categorical label.
 
+When used as a loss function, CNTK's SGD process will sum up the cross-entropy values
+of all individual samples in a minibatch, and compute the per-epoch loss
+by aggregating these over an entire epoch.
+
 `CrossEntropyWithSoftmax()` is an optimization that takes advantage of the fact that for one-hot input,
 the full Softmax distribution is not needed.
 Instead of a normalized probability, it accepts as its input the argument to the Softmax operation,
