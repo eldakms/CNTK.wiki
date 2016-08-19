@@ -90,19 +90,13 @@ The primitive operations and layers are declared in the global namespace. Additi
  - `BS.Constants.ZeroSequenceLike (x)`
 
 #### Inputs
- - `DynamicAxis{}`
+ - [`Input`](./Inputs#input)` (shape, dynamicAxis='', tag='feature')`  
 
- - `Input (shape, dynamicAxis='', tag='feature')`  
-   `SparseInput (shape, dynamicAxis='', tag='feature')`  
-   `ImageInput (imageWidth, imageHeight, imageChannels, imageLayout='CHW', dynamicAxis='', tag='feature')`  
-   `SparseImageInput (imageWidth, imageHeight, imageChannels, imageLayout='CHW', dynamicAxis='', tag='feature')`  
+ - `DynamicAxis{}`
 
  - `EnvironmentInput (propertyName)`  
 
- - `MeanVarNorm(feat) = PerDimMeanVarNormalization(feat, Mean (feat), InvStdDev (feat))`  
    `Mean (x)`, `InvStdDev (x)`  
-   `PerDimMeanVarNormalization (x, mean, invStdDev)`,
-   `PerDimMeanVarDeNormalization (x, mean, invStdDev)`    
 
 #### Reductions
  - `ReduceSum (z, axis=0)`  
@@ -209,3 +203,9 @@ The primitive operations and layers are declared in the global namespace. Additi
    `DiagWeightParam (outputDim)       = ParameterTensor ((outputDim), init='uniform', initValueScale=1, initOnCPUOnly=true, randomSeed=1)`  
    `BiasParam (dim)                   = ParameterTensor ((dim), init='fixedValue', value=0.0)`  
    `ScalarParam()                     = BiasParam (1)`  
+ - `SparseInput (shape, dynamicAxis='', tag='feature')`  
+   `ImageInput (imageWidth, imageHeight, imageChannels, imageLayout='CHW', dynamicAxis='', tag='feature')`  
+   `SparseImageInput (imageWidth, imageHeight, imageChannels, imageLayout='CHW', dynamicAxis='', tag='feature')`  
+ - `MeanVarNorm(feat) = PerDimMeanVarNormalization(feat, Mean (feat), InvStdDev (feat))`  
+   `PerDimMeanVarNormalization (x, mean, invStdDev)`,  
+   `PerDimMeanVarDeNormalization (x, mean, invStdDev)`    
