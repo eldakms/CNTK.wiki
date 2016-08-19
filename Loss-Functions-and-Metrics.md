@@ -39,7 +39,8 @@ This is the recommended way in CNTK to compute the cross-entropy criterion.
 The function's result is undefined if the distributions `y` and `p` (not for `CrossEntropyWithSoftmax()`) do not sum up to 1.
 Specifically, this function *cannot* be used for multi-class labels, where `y` contains more than one position
 containing a 1.
-For this case, consider a [`Sigmoid`](./Activation-Functions)`()` with [`Logistic`](#logistic)`()` loss.
+For this case, consider using [`Sigmoid()`](./Activation-Functions) instead of Softmax,
+with a [`Logistic()`](#logistic) loss.
 
 #### Alternative definition
 `CrossEntropyWithSoftmax()` is currently a CNTK primitive which has limitations.
