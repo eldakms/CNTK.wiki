@@ -1,5 +1,6 @@
 Here you can find CNTK and Deep Learning related presentations:
 
+* Frank Seide and Amit Agarwal. **CNTK: Microsoft's Open-Source Deep-Learning Toolkit**. [KDD 2016](http://www.kdd.org/kdd2016/). August 16, 2016. Video and Slides to be posted soon.
 * Frank Seide. **CNTK: Microsoft's Open-Source Deep-Learning Toolkit**. [Microsoft Research Latin American Faculty Summit](http://research.microsoft.com/en-us/events/latamfacsum2016/). May 19, 2016. [Video](https://www.youtube.com/watch?v=TK671HxrufE&feature=youtu.be) and <a href="./ppt/LATAM_Frank_Seide_CNTK, 2016-5-19, Print.pptx" target="_blank">Slides</a>. The 1-hour talk covers the following topics:
     * *what*: ...is CNTK? Including an introduction into the core concept of CNTK, the "computational network."
     * *how*: ...does a typical use of CNTK look like? Configuration of key components, workflow.
