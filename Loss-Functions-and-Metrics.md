@@ -37,8 +37,9 @@ which is the same as a non-normalized version of log Softmax, also known as "log
 This is the recommended way in CNTK to compute the cross-entropy criterion.
 
 The function's result is undefined if the distributions `y` and `p` (not for `CrossEntropyWithSoftmax()`) do not sum up to 1.
-Specifically, this function *cannot* be used for multi-class labels, where `y` contains more than one 1.
-In this case you should consider a [`Sigmoid`](./Activations)`()` with `Logistic()` loss.
+Specifically, this function *cannot* be used for multi-class labels, where `y` contains more than one position
+containing a 1.
+For this case, consider a [`Sigmoid`](./Activation-Functions)`()` with [`Logistic`](#logistic)`()` loss.
 
 #### Alternative definition
 `CrossEntropyWithSoftmax()` is currently a CNTK primitive which has limitations.
