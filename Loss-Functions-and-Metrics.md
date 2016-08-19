@@ -27,7 +27,7 @@ with `i` iterating over all elements of `y` and `p`. For `CrossEntropyWithSoftma
 
 ### Description
 
-These functions compute the cross-entropy of two probability distributions, which is the most common
+These functions compute the cross-entropy of two probability distributions. This is the most common
 training criterion (loss function), where `y` is a one-hot-represented categorical label.
 
 `CrossEntropyWithSoftmax()` is an optimization that takes advantage of the fact that for one-hot input,
