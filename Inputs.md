@@ -63,9 +63,13 @@ It is up to the specific input data and reader whether an input receives individ
 
 ### Examples
 
-#### A 40-dimensional feature vector (e.g. speech)
+#### 40-dimensional speech feature vectors
 
     features = Input{40}
+
+To read a whole window including 10 left and 10 right neighbor frames:
+
+    features = Input{(40:21)}
 
 #### Word sequences, vocabulary size 33124
 
