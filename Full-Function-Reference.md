@@ -98,6 +98,16 @@ The primitive operations and layers are declared in the global namespace. Additi
 
    `Mean (x)`, `InvStdDev (x)`  
 
+#### Criterion operations
+ - [`CrossEntropyWithSoftmax`](./Loss-Functions-and-Metrics#crossentropy-crossentropywithsoftmax)` (targetDistribution, nonNormalizedLogClassPosteriors)`  
+   [`CrossEntropy`](./Loss-Functions-and-Metrics#crossentropy-crossentropywithsoftmax)` (targetDistribution, classPosteriors)`  
+ - [`ErrorPrediction`](./Loss-Functions-and-Metrics#errorprediction)` (labels, nonNormalizedLogClassPosteriors)`  
+ - [`Logistic`](./Loss-Functions-and-Metrics#logistic)` (label, probability)`  
+   [`WeightedLogistic`] (./Loss-Functions-and-Metrics)`(label, probability, instanceWeight)`  
+ - `MatrixL1Reg(matrix)`  
+ - `MatrixL2Reg(matrix)`  
+ - `SquareError (x, y)`  
+
 #### Reductions
  - `ReduceSum (z, axis=0)`  
    `ReduceLogSum (z)`  
@@ -128,17 +138,6 @@ The primitive operations and layers are declared in the global namespace. Additi
 
  - `Stabilize (x, enabled=true)`  
    `StabilizeElements (x, inputDim=x.dim, enabled=true)`  
-
-#### Criterion operations
- - `CrossEntropyWithSoftmax (targetDistribution, nonNormalizedLogClassPosteriors)`  
-   `CrossEntropy (targetDistribution, classPosteriors)`  
- - `ErrorPrediction (labels, nonNormalizedLogClassPosteriors)`  
- - `MatrixL1Reg(matrix)`  
- - `MatrixL2Reg(matrix)`  
- - `SquareError (x, y)`  
- - `Logistic(label, probability)`  
-   `WeightedLogistic(label, probability, instanceWeight)`  
-
 
 #### Reshaping operations
  - `CNTK2.Reshape (x, shape, beginAxis=0, endAxis=0)`  
