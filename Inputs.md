@@ -73,7 +73,7 @@ To read a whole window including 10 left and 10 right neighbor frames:
 
 #### Word sequences, vocabulary size 33124
 
-    features = Input{33124, sparse=true}
+    words = Input{33124, sparse=true}
 
 with corresponding reader definition (to read them from a CTF file):
 
@@ -86,7 +86,8 @@ with corresponding reader definition (to read them from a CTF file):
 
 #### CIFAR-10 Images
 
-    features = Input{(32:32:3)}
+    images = Input{(32:32:3)}
+    labels = Input{10}
 
 with corresponding reader definition:
 
@@ -96,7 +97,7 @@ with corresponding reader definition:
             type = "ImageDeserializer" ; module = "ImageReader"
             file = "$dataDir$/cifar-10-batches-py/train_map.txt"
             input = {
-                features = { transforms = (
+                images = { transforms = (
                     { type = "Crop" ; cropType = "random" ; cropRatio = 0.8 ; jitterType = "uniRatio" } :
                     { type = "Scale" ; width = 32 ; height = 32 ; channels = 3 ; interpolations = "linear" } :
                     { type = "Transpose" }
