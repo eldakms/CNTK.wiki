@@ -29,7 +29,10 @@ with `i` iterating over all elements of `y` and `p`. For `CrossEntropyWithSoftma
 ### Description
 
 These functions compute the [cross-entropy](https://en.wikipedia.org/wiki/Cross_entropy) of two probability distributions. This is the most common
-training criterion (loss function), where `y` is a one-hot-represented categorical label.
+training criterion (loss function) for single-class classification,
+where `y` encodes a categorical label as a one-hot vector.
+Another use is as a criterion for probability distribution regression, where `y` is a target distribution
+that `p` shall match.
 
 When used as a loss function, CNTK's SGD process will sum up the cross-entropy values
 of all individual samples in a minibatch, and compute the per-epoch loss
