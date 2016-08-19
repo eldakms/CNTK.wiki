@@ -17,9 +17,10 @@ Computes the cross entropy
 
 ### Return value
 
-This operation computes the cross-entropy between `y` and `p`, which is defined as:
+This operation computes the cross-entropy between two probability distributions
+`y` and `p`, defined as:
 
-    ce = sum_i y_i log p_i
+    ce = E_y{-log p} = -sum_i y_i log p_i
 
 with `i` iterating over all elements of `y` and `p`. For `CrossEntropyWithSoftmax()`, `p` is computed from the input parameter `z` as
 
@@ -27,7 +28,7 @@ with `i` iterating over all elements of `y` and `p`. For `CrossEntropyWithSoftma
 
 ### Description
 
-These functions compute the cross-entropy of two probability distributions. This is the most common
+These functions compute the [cross-entropy](https://en.wikipedia.org/wiki/Cross_entropy) of two probability distributions. This is the most common
 training criterion (loss function), where `y` is a one-hot-represented categorical label.
 
 When used as a loss function, CNTK's SGD process will sum up the cross-entropy values
@@ -40,9 +41,9 @@ Instead of a normalized probability, it accepts as its input the argument to the
 which is the same as a non-normalized version of log Softmax, also known as "logit".
 This is the recommended way in CNTK to compute the cross-entropy criterion.
 
-The function's result is undefined if the distributions `y` and `p` (not for `CrossEntropyWithSoftmax()`) do not sum up to 1.
-Specifically, this function *cannot* be used for multi-class labels, where `y` contains more than one position
-containing a 1.
+Due to optimizations, the function's result may be undefined if `y` and, for `CrossEntropy()`, `p` do not sum up to 1.
+Specifically, cross-entropy is not a suitable loss function for multi-class labels,
+where `y` contains more than one position containing a 1.
 For this case, consider using [`Sigmoid()`](./Activation-Functions) instead of Softmax,
 with a [`Logistic()`](#logistic) loss.
 
