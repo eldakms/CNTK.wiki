@@ -47,8 +47,8 @@ Note that input data of rank>1 cannot be represented in sparse format.
 Like sparse inputs, word or other categorical labels can be represented in sparse form.
 
 Note, however, that sparse labels are currently not supported by the direct form of
-the [`CrossEntropyWithSoftmax()`](./Loss-Functions#crossentropy-crossentropywithsoftmax).
-Instead, a manually-written form must be used, as [given here](./Loss-Functions#sparse-labels)
+the [`CrossEntropyWithSoftmax()`](./Loss-Functions-and-Metrics#crossentropy-crossentropywithsoftmax).
+Instead, a manually-written form must be used, as [given here](./Loss-Functions-and-Metrics#sparse-labels)
 
 Note that labels data of rank>1 cannot be represented in sparse format.
 
