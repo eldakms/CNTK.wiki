@@ -17,3 +17,4 @@ How do I...
 * [[Train with a multitask objective]]?
 * [[Express a gating mechanism]]?
 * [[Deal with the error "No node named 'x'; skipping"]]?
+* [[Adapt a model I trained on one task to another]]?
