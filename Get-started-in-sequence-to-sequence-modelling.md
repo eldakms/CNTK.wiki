@@ -8,4 +8,4 @@ and will execute beam search with the specified beam size. For a beam size of 1 
 ```
 BrainScriptNetworkBuilder = (BS.Seq2Seq.GreedySequenceDecoderFrom(BS.Network.Load(decodeModelPath)))
 ```
-Another useful sequence to sequence example is the [G2P example](blob/master/Examples/SequenceToSequence/CMUDict/Config/G2P.cntk)
+Another useful sequence to sequence example is the [G2P example](https://github.com/Microsoft/CNTK/blob/master/Examples/SequenceToSequence/CMUDict/Config/G2P.cntk#L437)
