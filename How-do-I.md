@@ -18,3 +18,4 @@ How do I...
 * [[Express a gating mechanism]]?
 * [[Deal with the error "No node named 'x'; skipping"]]?
 * [[Adapt a model I trained on one task to another]]?
+* [[Get started in sequence to sequence modelling]]?
