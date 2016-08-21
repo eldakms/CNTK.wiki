@@ -9,7 +9,7 @@ The primitive operations and layers are declared in the global namespace. Additi
  - [`ConvolutionalLayer`](./Layers-Reference#convolutionallayer)` {numOutputChannels, filterShape, activation = Identity,`  
                       `init = "uniform", initValueScale = 1,`  
                       `stride = 1, pad = false, lowerPad = 0, upperPad = 0,` 
-                      `bias=true,  
+                      `bias=true,`  
                       ` maxTempMemSizeInSamples = 0}`  
  - [`MaxPoolingLayer`](./Layers-Reference#maxpoolinglayer-averagepoolinglayer)` {filterShape, stride = 1, pad = false, lowerPad = 0, upperPad = 0}`  
  - [`AveragePoolingLayer`](./Layers-Reference#maxpoolinglayer-averagepoolinglayer)` {filterShape, stride = 1, pad = false, lowerPad = 0, upperPad = 0}`  
