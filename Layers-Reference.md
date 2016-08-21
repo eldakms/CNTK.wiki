@@ -400,7 +400,7 @@ Factory functions to create layers for batch normalization, layer normalization,
     BatchNormalizationLayer {spatialRank = 0,
                              normalizationTimeConstant = 0, blendTimeConstant = 0,
                              initialScale = 1, epsilon = 0.00001, useCntkEngine = true}
-    LayerNormalizationLayer {initScale = 1, initBias = 0}
+    LayerNormalizationLayer {initialScale = 1, initialBias = 0}
     StabilizerLayer{}
 
 ### Parameters
