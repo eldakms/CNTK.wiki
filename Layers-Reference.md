@@ -400,7 +400,7 @@ Factory functions to create layers for batch normalization, layer normalization,
     BatchNormalizationLayer {spatialRank = 0,
                              normalizationTimeConstant = 0, blendTimeConstant = 0,
                              initialScale = 1, epsilon = 0.00001, useCntkEngine = true}
-    LayerNormalizationLayer {dim = None, initScale = 1, initBias = 0}
+    LayerNormalizationLayer {initScale = 1, initBias = 0}
     StabilizerLayer{}
 
 ### Parameters
@@ -420,9 +420,8 @@ from current minibatch
 
 `LayerNormalizationLayer`:
 
-* `dim`: if given, allows to specify a different tensor shape for the parameters. Axes with
-dimension 1 will use pooled parameters.
-* `initBias`: initial value of bias parameter
+* `initialScale`: initial value of scale parameter
+* `initialBias`: initial value of bias parameter
 
 ### Return Value
 
