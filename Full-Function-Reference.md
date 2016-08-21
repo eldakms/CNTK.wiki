@@ -56,14 +56,12 @@ The primitive operations and layers are declared in the global namespace. Additi
  - [`Plus`](./Binary-Operations)` (x, y)`  
    [`x + y`](./Binary-Operations)`  
  - [`LogPlus`](./Binary-Operations)` (x, y)`  
-
  - [`Less`](./Binary-Operations)` (x, y)`  
  - [`Equal`](./Binary-Operations)` (x, y)`  
  - [`Greater`](./Binary-Operations)` (x, y)`  
  - [`GreaterEqual`](./Binary-Operations)` (x, y)`  
  - [`NotEqual`](./Binary-Operations)` (x, y)`  
  - [`LessEqual`](./Binary-Operations)` (x, y)`  
-
  - [`BS.Boolean.And`](./Binary-Operations)` (a, b)`  
    [`BS.Boolean.Or`](./Binary-Operations)` (a, b)`  
    [`BS.Boolean.Xor`](./Binary-Operations)` (a, b)`  
@@ -75,15 +73,12 @@ The primitive operations and layers are declared in the global namespace. Additi
  - [`Times`](./Times-and-TransposeTimes)`(A, B, outputRank=1)`  
    [`A * B`](./Times-and-TransposeTimes)  
  - [`TransposeTimes`](./Times-and-TransposeTimes)`(A, B, outputRank=1)`  
-
  - [`Convolution`](./Convolution)`(weights, x, kernelShape, mapDims=(0), stride=(1), sharing=(true), autoPadding=(true), lowerPadding=(0), upperPadding=(0), imageLayout='CHW', maxTempMemSizeInSamples=0)`  
  - [`Pooling`](./Pooling)`(x, poolKind/*'max'|'average'*/, kernelShape, stride=(1), autoPadding=(true), lowerPadding=(0), upperPadding=(0), imageLayout='CHW')`  
 
 #### Learnable parameters and constants
  - [`ParameterTensor`](./Parameters-And-Constants#parametertensor)` {shape, learningRateMultiplier=1.0, init='uniform'/*|gaussian*/, initValueScale=1.0, initValue=0.0, randomSeed=-1, initFromFilePath=''}`  
-
  - [`Constant`](./Parameters-And-Constants#constant)` {scalarValue, rows = 1, cols = 1}`  
-
  - `BS.Constants.Zero`, `BS.Constants.One`  
    `BS.Constants.True`, `BS.Constants.False`, `BS.Constants.None`  
  - `BS.Constants.OnesTensor (shape)`  
@@ -91,11 +86,8 @@ The primitive operations and layers are declared in the global namespace. Additi
 
 #### Inputs
  - [`Input`](./Inputs#input)` (shape, dynamicAxis='', sparse=false, tag='feature')`  
-
  - `DynamicAxis{}`
-
  - `EnvironmentInput (propertyName)`  
-
    `Mean (x)`, `InvStdDev (x)`  
 
 #### Loss functions and metrics
@@ -109,51 +101,34 @@ The primitive operations and layers are declared in the global namespace. Additi
  - `SquareError (x, y)`  
 
 #### Reductions
- - `ReduceSum (z, axis=0)`  
-   `ReduceLogSum (z)`  
-
+ - `ReduceSum (z, axis=None)`  
+   `ReduceLogSum (z, axis=None)`  
+   `ReduceMean (z, axis=None)`  
+   `ReduceMin (z, axis=None)`  
+   `ReduceMax (z, axis=None)`  
  - `Hardmax (z)`  
  - `CosDistance (x, y)`  
-
  - `SumElements (z)`  
-
-#### Recurrence
- - `BS.Loop.Previous (x, timeStep=1, defaultHiddenActivation=0)`  
-   `PastValue (shape, x, defaultHiddenActivation=0.1, ...) = BS.Loop.Previous (0, shape, ...)`  
- - `BS.Loop.Next (x, timeStep=1, defaultHiddenActivation=0)`  
-   `FutureValue (shape, x, defaultHiddenActivation=0.1, ...) = BS.Loop.Next (0, shape, ...)`  
-
- - `LSTMP (outputDim, cellDim=outputDim, x, inputDim=x.shape, aux=BS.Constants.None, auxDim=aux.shape, prevState, enableSelfStabilization=false)`  
-
- - `BS.Boolean.Toggle (clk, initialValue=BS.Constants.False)`
 
 #### Training operations
  - [`BatchNormalization (input, scale, bias, runMean, runInvStdDev, spatial, normalizationTimeConstant = 0, blendTimeConstant = 0, epsilon = 0.00001, useCntkEngine = true, imageLayout='CHW')`](./BatchNormalization)  
-
- - `CosDistanceWithNegativeSamples (x, y, numShifts, numNegSamples)`  
-
  - `Dropout (x)`  
-
  - `Stabilize (x, enabled=true)`  
    `StabilizeElements (x, inputDim=x.dim, enabled=true)`  
+ - `CosDistanceWithNegativeSamples (x, y, numShifts, numNegSamples)`  
 
 #### Reshaping operations
  - `CNTK2.Reshape (x, shape, beginAxis=0, endAxis=0)`  
    `ReshapeDimension (x, axis, shape) = CNTK2.Reshape (x, shape, beginAxis=axis, endAxis=axis + 1) `  
    `FlattenDimensions (x, axis, num) = CNTK2.Reshape (x, 0, beginAxis=axis, endAxis=axis + num)`  
    `SplitDimension (x, axis, N) = ReshapeDimension (x, axis, 0:N)`  
-
  - `Slice (beginIndex, endIndex, input, axis=1)`  
    `BS.Sequences.First (x) = Slice (0,  1, x,  axis=-1)`  
    `BS.Sequences.Last (x)  = Slice (-1, 0, x,  axis=-1)`  
-
  - `Splice (inputs, axis=1)`  
-
  - `TransposeDimensions (x, axis1, axis2)`  
    `Transpose (x) = TransposeDimensions (x, 1, 2)`  
-
  - `BS.Sequences.BroadcastSequenceAs (type, data1)`  
-
  - [`BS.Sequences.Gather (where, x)`](BS.Sequences.Gather)  
    `BS.Sequences.Scatter (where, y)`  
    `Where (cond)`  
@@ -161,8 +136,13 @@ The primitive operations and layers are declared in the global namespace. Additi
    `IsLast (x)`  
 
 #### Recurrence
+ - `BS.Loop.Previous (x, timeStep=1, defaultHiddenActivation=0)`  
+   `PastValue (shape, x, defaultHiddenActivation=0.1, ...) = BS.Loop.Previous (0, shape, ...)`  
+ - `BS.Loop.Next (x, timeStep=1, defaultHiddenActivation=0)`  
+   `FutureValue (shape, x, defaultHiddenActivation=0.1, ...) = BS.Loop.Next (0, shape, ...)`  
+ - `LSTMP (outputDim, cellDim=outputDim, x, inputDim=x.shape, aux=BS.Constants.None, auxDim=aux.shape, prevState, enableSelfStabilization=false)`  
+ - `BS.Boolean.Toggle (clk, initialValue=BS.Constants.False)`
  - `BS.RNNs.RecurrentLSTMP (outputDim, cellDim=outputDim, x, inputDim=x.shape, previousHook=BS.RNNs.PreviousHC, augmentInputHook=NoAuxInputHook, augmentInputDim=0, layerIndex=0, enableSelfStabilization=false)`  
-
  - `BS.RNNs.RecurrentLSTMPStack (layerShapes, cellDims=layerShapes, input, inputShape=input.shape, previousHook=PreviousHC, augmentInputHook=NoAuxInputHook, augmentInputShape=0, enableSelfStabilization=false)`  
  - `BS.RNNs.RecurrentBirectionalLSTMPStack (layerShapes, cellDims=layerShapes, input, inputShape=input.dim, previousHook=PreviousHC, nextHook=NextHC, enableSelfStabilization=false)`  
 
