@@ -20,7 +20,7 @@ The primitive operations and layers are declared in the global namespace. Additi
  - [`BatchNormalizationLayer`](./Layers-Reference#batchnormalizationlayer-layernormalizationlayer-stabilizerlayer)` {spatialRank = 0, initialScale = 1,  
                          normalizationTimeConstant = 0, blendTimeConstant = 0,  
                          epsilon = 0.00001, useCntkEngine = true}`  
- - [`LayerNormalizationLayer`](./Layers-Reference#batchnormalizationlayer-layernormalizationlayer-stabilizerlayer)` {initScale = 1, initBias = 0}`  
+ - [`LayerNormalizationLayer`](./Layers-Reference#batchnormalizationlayer-layernormalizationlayer-stabilizerlayer)` {initialScale = 1, initialBias = 0}`  
  - [`StabilizerLayer{}`](./Layers-Reference#batchnormalizationlayer-layernormalizationlayer-stabilizerlayer)  
  - [`FeatureMVNLayer{}`](./Layers-Reference#featuremvnlayer)  
 
