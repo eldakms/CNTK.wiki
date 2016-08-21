@@ -90,10 +90,10 @@ For maximum effeciency, the technique should be combined with *automatic minibat
                 gradientBits = 1
             ]
             parallelizationStartEpoch = 2  # warm start: don't use 1-bit SGD for first epoch
-            AutoAdjust = [
-                autoAdjustMinibatch = true       # enable automatic growing of minibatch size
-                minibatchSizeTuningFrequency = 3 # try to enlarge after this many epochs
-            ]
+        ]
+        AutoAdjust = [
+            autoAdjustMinibatch = true       # enable automatic growing of minibatch size
+            minibatchSizeTuningFrequency = 3 # try to enlarge after this many epochs
         ]
     ]
 
