@@ -22,3 +22,4 @@ How do I...
 * [[Associate an id with a prediction]]?
 * [[Specify multiple label streams with the HTKMLFReader]]?
 * [[Deal with the error "Reached the maximum number of allowed errors"]]?
+* [[Express a softmax over a dynamic axis]]?
