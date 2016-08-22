@@ -1,5 +1,6 @@
 The HTKMLFReader can be configured to read multiple label streams. The example below is taken from 
-[TrainMultiTask.cntk](../Examples/Speech/Miscellaneous/TIMIT/config/TIMIT_TrainMultiTask.cntk)
+[TIMIT_TrainMultiTask.cntk](https://github.com/Microsoft/CNTK/blob/master/Examples/Speech/Miscellaneous/TIMIT/config/TIMIT_TrainMultiTask.cntk)
+in the Examples directory
 ```
     reader=[
         readerType=HTKMLFReader
