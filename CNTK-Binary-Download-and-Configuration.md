@@ -44,6 +44,7 @@ If the sample runs, i.e. if there are no error messages, you will get an output 
 ### Linux
 
 ##### Download
+For Docker use, read the [corresponding section](./CNTK-Docker-Containers). If not Docker, then continue reading.
 
 Download the required binary package from [CNTK Releases page](../releases) and extract it to your machine.
 
