@@ -69,7 +69,7 @@ dataset size is used.
 
 * `gradientClippingWithTruncation`: whether to use the truncation based gradient clipping to control gradient explosion. Valid values are `true` (default) and `false`. If it is false the norm based clipping will be used instead which is more expensive.
 
-* `clippingThresholdPerSample`: the clipping thread for each sample. Default value is `1#INF` which means infinity (i.e., clipping is turned off).
+* `clippingThresholdPerSample`: the clipping threshold for each sample. Default value is `1#INF` which means infinity (i.e., clipping is turned off).
 
 * `L2RegWeight`: the L2 regularization weight. Default is `0`.
 
