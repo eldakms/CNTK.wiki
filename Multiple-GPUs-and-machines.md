@@ -306,9 +306,9 @@ For Linux-based MPI installations, consult the documentation of your MPI version
 
 [1] F. Seide, Hao Fu, Jasha Droppo, Gang Li, and Dong Yu, "*1-bit stochastic gradient descent and its application to data-parallel distributed training of speech DNNs*," in Proceedings of Interspeech, 2014.
 
-[2] K. Chen and Q. Huo, "*Scalable training of deep learning
+[2] K. Chen and Q. Huo, ["*Scalable training of deep learning
 machines by incremental block training with intra-block
-parallel optimization and blockwise model-update filtering*,"
+parallel optimization and blockwise model-update filtering*,"](./bmuf.pdf)
 in Proceedings of ICASSP, 2016.
 
 [3]  M. Zinkevich, M. Weimer, L. Li, and A. J. Smola, "*Parallelized
