@@ -12,7 +12,7 @@ Today ```configure``` and ```Makefile``` scripts support only limited set of ins
 
 ```configure``` looks for all dependency components among the paths listed in ```default_path_list``` variable defined within the script. 
 
-**IMPORTANT!** If you want to modify ```default_path_list``` variable in ```configure``` to add a custom path for a certain dependancy component be sure to check the correspondent section of ```Makefile```. Otherwise you may get build errors due to inability of finding INCLUDE files, libraries, etc.
+**IMPORTANT!** If you want to modify ```default_path_list``` variable in ```configure``` to add a custom path for a certain dependency component be sure to check the correspondent section of ```Makefile```. Otherwise you may get build errors due to inability of finding INCLUDE files, libraries, etc.
 
 #### Installation methods and paths of dependency components
 Below we list all dependency components required to build CNTK and explain how to install them. We understand that there are many other ways to get the same components. However, if you prefer an alternative way of installation, please ensure that **you get the same thing**, because quite often alternative installation sources, namely network distibution  packagespackages (like Debian, RPM, etc.) contain older versions of the software, miss some libraries, etc. In some sections below we specifically highlight these limitations, but please take it as a general precaution.
