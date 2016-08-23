@@ -84,7 +84,7 @@ The task of the neural network is to look at the query (column `S0`) and predict
 slot label (column `S2`).
 As you can see, each word in the input gets assigned either an empty label `O`
 or a slot label that begins with `B-` for the first word, and with `I-` for any
-additional consecutive word that belongs to the same slot. ix 
+additional consecutive word that belongs to the same slot.
 
 The model we will use is a recurrent model consisting of an embedding layer,
 a recurrent LSTM cell, and a dense layer to compute the posterior probabilities:
