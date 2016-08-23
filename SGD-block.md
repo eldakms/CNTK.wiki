@@ -1,7 +1,6 @@
 The behavior of the SGD algorithm (Stochastic Gradient Descent Learner) is controlled by the SGD block of the options. When an option is omitted the default value is assumed. We provide a concise example first and list all parameters and options below.
 
     SGD = [
-        modelPath = "$ModelDir$/myModel.dnn"
         epochSize = 60000
         minibatchSize = 32
         learningRatesPerMB = 0.1
@@ -11,7 +10,6 @@ The behavior of the SGD algorithm (Stochastic Gradient Descent Learner) is contr
 As usual, parameters that are not explicitly specified are left to the default values. The SGD block has the following parameters:
 
 ## Training process control
-* `modelPath`: the full path to save the final model. Must be provided and points to a valid file name.
 
 * `trainCriterionNodeName`: the name of the training criterion node. If not provided the default training criterion node in the network will be used.
 
