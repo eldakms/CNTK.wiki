@@ -9,6 +9,8 @@ trainingCriterion = (logisticLoss)
 Apart from the loss itself you might want to monitor other metrics such as the number of incorrect predictions. There is no builtin expression for this but it can be expressed as
 ```
 ...
-hammingLoss(y,z) = SumElements(If(Greater(y.*Constant(2) - Constant(1)).*(z-Constant(0.5)), Constant(0)), Constant(0), Constant(1)))
+hammingLoss(y,p) = SumElements(If(Greater(y.*Constant(2) - Constant(1)).*(p-Constant(0.5)), Constant(0)), Constant(0), Constant(1)))
+hl = hammingLoss(multiLabels,probabilities)
+evaluationNodes = (hl)
 ...
 ```
