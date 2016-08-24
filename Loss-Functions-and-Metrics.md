@@ -50,7 +50,7 @@ This is the recommended way in CNTK to compute the categorical  cross-entropy cr
 Note that categorical cross-entropy is not a suitable loss function for multi-class labels,
 where `y` contains more than one position containing a 1.
 For this case, consider using [`Sigmoid()`](./Activation-Functions) instead of Softmax,
-with a [`Logistic()`](#logistic-weightedlogistic) loss. See the example below.
+with a [`Logistic()`](#logistic-weightedlogistic) loss.
 
 #### Alternative definition
 `CrossEntropyWithSoftmax()` is currently a CNTK primitive which has limitations.
