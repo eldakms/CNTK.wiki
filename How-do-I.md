@@ -30,7 +30,7 @@ Read things
 * [[Specify multiple label streams with the HTKMLFReader]]?
 * [Use the built-in readers to train a network model using multiple input files](Use-built-in-readers-with-multiple-inputs)?
 
-Deal with Errors
+Deal with errors
 * [[Deal with the error "No node named 'x'; skipping"]]?
 * [Avoid the "AddSequence: Sequences must be a least one frame long." exception in sequence to sequence](Avoid-AddSequence-Exception)?
 * [[Deal with the "No Output nodes found" error]]?
