@@ -4,7 +4,7 @@ can be defined as BrainScript expressions.
 
 # CrossEntropy(), CrossEntropyWithSoftmax()
 
-Computes the cross-entropy loss (or just the cross entropy between two probability distributions).
+Computes the categorical cross-entropy loss (or just the cross entropy between two probability distributions).
 
     CrossEntropy (y, p)
     CrossEntropyWithSoftmax (y, z)
@@ -28,7 +28,7 @@ with `i` iterating over all elements of `y` and `p`. For `CrossEntropyWithSoftma
 
 ### Description
 
-These functions compute the [cross-entropy](https://en.wikipedia.org/wiki/Cross_entropy) of two probability distributions. This is the most common
+These functions compute the [cross-entropy](https://en.wikipedia.org/wiki/Cross_entropy) of two probability distributions. Categorical cross-entropy is the most common
 training criterion (loss function) for single-class classification,
 where `y` encodes a categorical label as a one-hot vector.
 Another use is as a criterion for probability distribution regression, where `y` is a target distribution
@@ -42,16 +42,15 @@ and `S` the number of samples. For example, `-1.213 * 3600000`, means an average
 loss of -1.213, averaged over an epoch of 3,600,000 samples.
 
 `CrossEntropyWithSoftmax()` is an optimization for the most common
-use case of cross-entropy, which takes advantage of the specific form of Softmax.
+use case of categorical cross-entropy, which takes advantage of the specific form of Softmax.
 Instead of a normalized probability, it accepts as its input the argument to the Softmax operation,
 which is the same as a non-normalized version of log Softmax, also known as "logit".
-This is the recommended way in CNTK to compute the cross-entropy criterion.
+This is the recommended way in CNTK to compute the categorical  cross-entropy criterion.
 
-Due to optimizations, the function's result may be undefined if `y` and, for `CrossEntropy()`, `p` do not sum up to 1.
-Specifically, cross-entropy is not a suitable loss function for multi-class labels,
+Note that categorical cross-entropy is not a suitable loss function for multi-class labels,
 where `y` contains more than one position containing a 1.
 For this case, consider using [`Sigmoid()`](./Activation-Functions) instead of Softmax,
-with a [`Logistic()`](#logistic-weightedlogistic) loss.
+with a [`Logistic()`](#logistic-weightedlogistic) loss. See the example below.
 
 #### Alternative definition
 `CrossEntropyWithSoftmax()` is currently a CNTK primitive which has limitations.
