@@ -2,30 +2,35 @@ On this page, we are collecting specific questions on how to implement or realiz
 
 How do I...
 
-Express
-* [[a softmax with a temperature parameter]]?
-* [[a gating mechanism]]?
-* [[a softmax over a dynamic axis]]?
+Express things
+* [[Express a softmax with a temperature parameter]]?
+* [[Express a gating mechanism]]?
+* [[Express a softmax over a dynamic axis]]?
 * [Zoneout](Implement-Zoneout) (http://arxiv.org/abs/1606.01305)?
 
+Train models
 * [Perform layer-wise training](Layer-wise-training)?
 * [[Train with a multitask objective]]?
 * [[Train a regression model on images]]?
 * [[Train a multilabel classifier]]?
 * [[Get started in sequence to sequence modelling]]?
 
+Evaluate models
 * [Set the dropout rate to 0 during evaluation/testing](Dropout-during-evaluation)?
 * [[Evaluate my newly trained model but output the activations at an intermediate layer]]?
 * [[Associate an id with a prediction]]?
 
+Adapt models
 * [Use a trained model as a feature extractor](How-do-I-use-a-trained-model-as-a-feature-extractor)?
 * [[Use an already trained network multiple times insider a larger network]]?
 * [[Adapt a model I trained on one task to another]]?
 * [Continue training from a previously saved (snapshot from auto adjust) model](Continue-training-from-a-previously-saved model)?
 
+Read things
 * [[Specify multiple label streams with the HTKMLFReader]]?
 * [Use the built-in readers to train a network model using multiple input files](Use-built-in-readers-with-multiple-inputs)?
 
+Deal with Errors
 * [[Deal with the error "No node named 'x'; skipping"]]?
 * [Avoid the "AddSequence: Sequences must be a least one frame long." exception in sequence to sequence](Avoid-AddSequence-Exception)?
 * [[Deal with the "No Output nodes found" error]]?
