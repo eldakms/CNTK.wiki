@@ -19,8 +19,7 @@ Execution Engine Running'. In the Test Explorer window select Group by Traits
 the Test Explorer. You can run and debug using the context menu.
 
 ### On Linux
-Make sure you set up the Boost libraries and environment variables as well as the Boost test runner
-for Visual Studio. For instructions see [here](https://github.com/Microsoft/CNTK/wiki/Setup-CNTK-on-Linux#boost). 
+Make sure you set up the Boost libraries and environment variables. For instructions see [here](https://github.com/Microsoft/CNTK/wiki/Setup-CNTK-on-Linux#boost). 
 
 The unit test binaries are built by "make -j all", and available in the same folder as the CNTK binary. The following unit tests are currently available: 
 * mathtests -- unit tests for math operations
@@ -28,7 +27,8 @@ The unit test binaries are built by "make -j all", and available in the same fol
 * networktests -- unit tests for network operations
 * brainscripttests -- unit tests for brainscript 
 * evaltests -- unit tests for Eval
-You can launch each unit test by starting the corresponding binary file. You can use runtime parameters of Boost Unit Test Framework  to cotnrol running tests and test output. 
+
+You can launch each unit test by running the corresponding binary file. You can also use command line parameters described by Boost Unit Test Framework to cotnrol running tests and test output. 
 
 ## End-to-end tests
 

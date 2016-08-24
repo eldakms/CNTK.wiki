@@ -307,10 +307,10 @@ This completes GPU Specific section
 If you want to build unit tests or build the **CNTK Image Reader**, you need to install [Boost Library](http://www.boost.org/).
 Use the following commands:
 ```
-    wget -q -O - https://sourceforge.net/projects/boost/files/boost/1.60.0/boost_1_60_0.tar.gz/download | tar -xzf - 
-    cd boost_1_60_0 
-    ./bootstrap.sh --prefix=/usr/local/boost-1.60.0
-    ./b2 -d0 -j"$(nproc)" install  
+wget -q -O - https://sourceforge.net/projects/boost/files/boost/1.60.0/boost_1_60_0.tar.gz/download | tar -xzf - 
+cd boost_1_60_0 
+./bootstrap.sh --prefix=/usr/local/boost-1.60.0
+./b2 -d0 -j"$(nproc)" install  
 ```
 
 ### OPTIONAL. OpenCV
