@@ -1,0 +1,14 @@
+For multilabel classification you should avoid using CrossEntropy as it can only handle input vectors that sum to 1. A sensible alternative is to use a sum of logistic loss functions, one for each output
+```
+...
+probabilities = DenseLayer {outputSize, activation=Sigmoid} (hidden)
+logisticLoss = Logistic (multiLabels, probabilities)
+trainingCriterion = (logisticLoss)
+...
+```
+Apart from the loss itself you might want to monitor other metrics such as the number of incorrect predictions. There is no builtin expression for this but it can be expressed as
+```
+...
+hammingLoss(y,z) = SumElements(If(Greater(y.*Constant(2) - Constant(1)).*(z-Constant(0.5)), Constant(0)), Constant(0), Constant(1)))
+...
+```
