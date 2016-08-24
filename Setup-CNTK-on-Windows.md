@@ -28,8 +28,8 @@ setx           CUDA_PATH "C:\Program Files\NVIDIA GPU Computing Toolkit\CUDA\v7.
 setx      CUDA_PATH_V7_5 "C:\Program Files\NVIDIA GPU Computing Toolkit\CUDA\v7.5"
 setx            CUB_PATH c:\src\cub-1.4.1\
 setx          CUDNN_PATH C:\NVIDIA\cudnn-4.0\cuda
-setx  BOOST_INCLUDE_PATH c:\local\boost_1_59_0
-setx      BOOST_LIB_PATH c:\local\boost_1_59_0\lib64-msvc-12.0
+setx  BOOST_INCLUDE_PATH c:\local\boost_1_60_0
+setx      BOOST_LIB_PATH c:\local\boost_1_60_0\lib64-msvc-12.0
 setx       CNTK_MKL_PATH c:\local\CNTKCustomMKL
 setx     OPENCV_PATH_V31 C:\src\opencv\build
 setx           ZLIB_PATH C:\zip
@@ -116,14 +116,14 @@ Install version 7 (7.0) of Microsoft MPI (MS-MPI), a Microsoft implementation of
 ### Boost Library
 
 We are using the [Boost Library](http://www.boost.org/) for unit tests. We are probably going to incorporate the Boost library into CNTK code in the future. But today you are required to install it manually:
-* Download and install Boost version 1.59 (you need `msvc-12.0` binaries) from this <a href="http://sourceforge.net/projects/boost/files/boost-binaries/1.59.0/boost_1_59_0-msvc-12.0-64.exe/download" target="_blank">download location</a> on Sourceforge.
+* Download and install Boost version 1.60 (you need `msvc-12.0` binaries) from this <a href="http://sourceforge.net/projects/boost/files/boost-binaries/1.60.0/boost_1_60_0-msvc-12.0-64.exe/download" target="_blank">download location</a> on Sourceforge.
 * Set the environment variable `BOOST_INCLUDE PATH` to your Boost installation, e.g.:
 ```
-setx BOOST_INCLUDE_PATH c:\local\boost_1_59_0
+setx BOOST_INCLUDE_PATH c:\local\boost_1_60_0
 ```
 * Set the environment variable `BOOST_LIB_PATH` to the Boost libraries, e.g.:
 ```
-setx BOOST_LIB_PATH c:\local\boost_1_59_0\lib64-msvc-12.0
+setx BOOST_LIB_PATH c:\local\boost_1_60_0\lib64-msvc-12.0
 ```
 * To integrate Boost into the Visual Studio Test Framework you can install a runner for Boost tests in Visual Studio from the <a href="https://visualstudiogallery.msdn.microsoft.com/5f4ae1bd-b769-410e-8238-fb30beda987f" target="_blank">Visual Studio Gallery</a>.
 
