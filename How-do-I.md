@@ -2,10 +2,11 @@ On this page, we are collecting specific questions on how to implement or realiz
 
 How do I...
 
-* [[Express a softmax with a temperature parameter]]?
-* [[Express a gating mechanism]]?
-* [[Express a softmax over a dynamic axis]]?
-* [Express](Implement-Zoneout) [Zoneout](http://arxiv.org/abs/1606.01305)?
+Express
+* [[a softmax with a temperature parameter]]?
+* [[a gating mechanism]]?
+* [[a softmax over a dynamic axis]]?
+* [Zoneout](Implement-Zoneout) (http://arxiv.org/abs/1606.01305)?
 
 * [Perform layer-wise training](Layer-wise-training)?
 * [[Train with a multitask objective]]?
