@@ -6,7 +6,7 @@ tests for your platform locally to verify that your code changes didn't break an
 
 ## Unit tests
 
-Unit test are currently only supported (and checked) only for GPU builds.
+Unit test are currently only supported (and checked) for GPU builds.
 
 ### On Windows
 Make sure you set up the Boost libraries and environment variables as well as the Boost test runner
@@ -28,7 +28,7 @@ The unit test binaries are built by "make -j all", and available in the same fol
 * brainscripttests -- unit tests for brainscript 
 * evaltests -- unit tests for Eval
 
-You can launch each unit test by running the corresponding binary file. You can also use command line parameters described by Boost Unit Test Framework to cotnrol running tests and test output. 
+You can launch each unit test by running the corresponding binary file. You can also use command line parameters described by Boost Unit Test Framework to control running tests and test output. 
 
 ## End-to-end tests
 
