@@ -5,19 +5,19 @@ Below we describe how to predict one or more floating point value for an input i
 3. Define a loss function that compares the predicted values with the ground truth
 4. Adapt the reader section in your .cntk config file to read both image and regression labels
 
-Here is how you could do it (the full config file is included below):
+Below is described how you could do it. The full config file is included in the Examples folder at [Examples/Image/Miscellaneous/CIFAR-10/06_RegressionSimple.cntk](https://github.com/Microsoft/CNTK/blob/master/Examples/Image/Miscellaneous/CIFAR-10/06_RegressionSimple.cntk). That folder also contains the scripts to download the image data and generate the regression ground truth for training and testing.
 
 1-3) Defining inputs, network and loss function:
 
 ```
     BrainScriptNetworkBuilder = [
         imageShape = 32:32:3
-        featScale = Constant(0.00390625)
+        featScale = Constant(1/256)
         labelDim = 3
 
         model (features) = {
             featNorm = Scale(features, featScale)
-            h1 = LinearLayer {100, init="gaussian", initValueScale=1.5} (featNorm)
+            h1 = LinearLayer {100,      init="gaussian", initValueScale=1.5} (featNorm)
             ol = LinearLayer {labelDim, init="gaussian", initValueScale=1.5} (h1)
         }.ol
 
@@ -30,10 +30,8 @@ Here is how you could do it (the full config file is included below):
 
         # define regression loss
         # rmse = sqrt(SquareError(regrLabels, ol) / labelDim)
-        lossScale = Constant(0.333333)
-        sqerr = SquareError(regrLabels, ol)
-        mse = ElementTimes (lossScale, sqerr)
-        rmse = Sqrt(mse)
+        sqerr = SquareError (regrLabels, ol)
+        rmse = Sqrt (Constant(1/labelDim).* sqerr)
 
         featureNodes    = (features)
         labelNodes      = (regrLabels)
@@ -68,122 +66,6 @@ Here is how you could do it (the full config file is included below):
     }
 ```
 
-Below is the full config file, it is meant to run on the CIFAR-10 example. We'll check in soon and post it here.
+The reader is a composite reader that uses the ImageReader to read image and the CNTKTextFormatReader to read the regression ground truth labels. It does so by defining an array of deserializers (using `{...} : {...}`) and assigning the inputs as defined in the network above (cf. features and regrLabels).
 
-```
-# CNTK Configuration File for training a simple CIFAR-10 convnet.
-# During the hands-on tutorial, this will be fleshed out into a ResNet-20 model.
-
-command = TrainConvNet:Write
-
-makeMode = false ; traceLevel = 1 ; deviceId = "auto"
-
-rootDir = "." ; configDir = "$rootDir$" ; dataDir  = "$rootDir$" ;
-outputDir = "$rootDir$/Output" ; modelDir = "$outputDir$/Models"
-
-modelPath = "$ModelDir$/06_RegressionSimple.cmf"
-
-# Training action for a convolutional network
-TrainConvNet = {
-    action = "train"
-
-    BrainScriptNetworkBuilder = [
-        imageShape = 32:32:3
-        featScale = Constant(0.00390625)
-        labelDim = 3
-
-        model (features) = {
-            featNorm = Scale(features, featScale)
-            h1 = LinearLayer {100, init="gaussian", initValueScale=1.5} (featNorm)
-            ol = LinearLayer {labelDim, init="gaussian", initValueScale=1.5} (h1)
-        }.ol
-
-        # inputs
-        features = Input {imageShape}
-        regrLabels = Input {labelDim}
-        
-        # apply model to features
-        ol = model (features)
-
-        # define regression loss
-        # rmse = sqrt(SquareError(regrLabels, ol) / labelDim)
-        lossScale = Constant(0.333333)
-        sqerr = SquareError(regrLabels, ol)
-        mse = ElementTimes (lossScale, sqerr)
-        rmse = Sqrt(mse)
-
-        featureNodes    = (features)
-        labelNodes      = (regrLabels)
-        criterionNodes  = (rmse)
-        evaluationNodes = (rmse)
-        OutputNodes     = (ol)
-    ]
-
-    SGD = {
-        epochSize = 0
-
-        maxEpochs = 4
-        minibatchSize = 128
-        learningRatesPerSample = 0.0005
-        momentumAsTimeConstant = 1024
-
-        firstMBsToShowResult = 5 ; numMBsToShowResult = 50
-    }
-
-    reader = {
-        verbosity = 0 ; randomize = true
-        deserializers = ({
-            type = "ImageDeserializer" ; module = "ImageReader"
-            file = "$dataDir$/cifar-10-batches-py/train_map.txt"
-            input = {
-                features = { transforms = (
-                    { type = "Scale" ; width = 32 ; height = 32 ; channels = 3 ; interpolations = "linear" } :
-                    { type = "Transpose" }
-                )}
-                ignored = { labelDim = 10 }
-            }
-        } : {
-            type = "CNTKTextFormatDeserializer" ; module = "CNTKTextFormatReader"
-            file = "$dataDir$/cifar-10-batches-py/train_regrLabels.txt"
-            input = {
-                regrLabels = { dim = 3 ; format = "dense" }
-            }
-        })
-    }
-}
-
-# Write action
-Write = {
-    action = "write"
-    minibatchSize = 1
-    outputNodeNames = (ol, regrLabels, rmse)
-    outputPath = "$OutputDir$/06_RegressionSimple"
-    
-    reader = {
-        verbosity = 0 ; randomize = true
-        deserializers = ({
-            type = "ImageDeserializer" ; module = "ImageReader"
-            file = "$dataDir$/cifar-10-batches-py/test_map.txt"
-            input = {
-                features = { transforms = (
-                    { type = "Scale" ; width = 32 ; height = 32 ; channels = 3 ; interpolations = "linear" } :
-                    { type = "Transpose" }
-                )}
-                ignored = { labelDim = 10 }
-            }
-        } : {
-            type = "CNTKTextFormatDeserializer" ; module = "CNTKTextFormatReader"
-            file = "$dataDir$/cifar-10-batches-py/test_regrLabels.txt"
-            input = {
-                regrLabels = { dim = 3 ; format = "dense" }
-            }
-        })
-    }
-}
-```
-
-
-
-
-
-
+See [Examples/Image/Miscellaneous/CIFAR-10/06_RegressionSimple.cntk](https://github.com/Microsoft/CNTK/blob/master/Examples/Image/Miscellaneous/CIFAR-10/06_RegressionSimple.cntk) for the full config file and the corresponding Readme in that folder for running the example.
