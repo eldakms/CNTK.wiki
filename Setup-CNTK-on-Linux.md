@@ -304,7 +304,7 @@ This completes GPU Specific section
 ----------
 ### OPTIONAL. Boost Library
 
-We are using [Boost Library](http://www.boost.org/) for unit tests and for the CNTK Image Reader. We are probably going to incorporate the Boost library into CNTK code in the future. But today you are required to install it manually by e following commands:
+We are using [Boost Library](http://www.boost.org/) for unit tests and for the CNTK Image Reader. We are probably going to incorporate the Boost library into CNTK code in the future. But today you are required to install it manually by the following commands:
 ```
 wget -q -O - https://sourceforge.net/projects/boost/files/boost/1.60.0/boost_1_60_0.tar.gz/download | tar -xzf - 
 cd boost_1_60_0 
@@ -460,6 +460,10 @@ Note that GPU id may be different. ```deviceId``` parameter defines what process
 * ```deviceId=-1``` means use CPU. Default value
 * ```deviceId=X``` where X is an integer >=0 means use GPU X, i.e. ```deviceId=0``` means GPU 0, etc.
 * ```deviceId=auto``` means use GPU, select GPU automatically
+
+### Contributing to CNTK code
+
+If you plan modifications to the code you should read the information on [[Developing and Testing]] in this Wiki.
 
 **Next steps**
 * [[Enabling 1bit SGD]]
