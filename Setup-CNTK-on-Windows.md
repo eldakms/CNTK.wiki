@@ -21,13 +21,13 @@ Almost all installation procedures described below involve some manual environme
 mkdir c:\src
 mkdir c:\local
 mkdir c:\AMD
-mkdir c:\NVIDIA\cudnn-4.0
+mkdir c:\NVIDIA\cudnn-5.1
 mkdir c:\zip
 mkdir c:\local\CNTKCustomMKL
 setx           CUDA_PATH "C:\Program Files\NVIDIA GPU Computing Toolkit\CUDA\v7.5"
 setx      CUDA_PATH_V7_5 "C:\Program Files\NVIDIA GPU Computing Toolkit\CUDA\v7.5"
 setx            CUB_PATH c:\src\cub-1.4.1\
-setx          CUDNN_PATH C:\NVIDIA\cudnn-4.0\cuda
+setx          CUDNN_PATH C:\NVIDIA\cudnn-5.1\cuda
 setx  BOOST_INCLUDE_PATH c:\local\boost_1_60_0
 setx      BOOST_LIB_PATH c:\local\boost_1_60_0\lib64-msvc-12.0
 setx       CNTK_MKL_PATH c:\local\CNTKCustomMKL
@@ -179,12 +179,13 @@ Install [NVIDIA CUDA Deep Neural Network library (cuDNN)](https://developer.nvid
 
 **IMPORTANT!** Install cuDNN using the exact version specified below. This is necessary because it is expected by the CNTK build configuration program.
 
-* Download the Windows version of cuDNN v4 using [this download link](http://developer.download.nvidia.com/compute/redist/cudnn/v4/cudnn-7.0-win-x64-v4.0-prod.zip)
-* Extract the archive to a folder on your local disk, e.g. to `c:\NVIDIA\cudnn-4.0` and set the environment variable `CUDNN_PATH` pointing to that location, e.g.:
+* Download the Windows version of cuDNN v5.1 for [Windows 10](http://developer.download.nvidia.com/compute/redist/cudnn/v5.1/cudnn-7.5-windows10-x64-v5.1.zip) or [Windows 7](http://developer.download.nvidia.com/compute/redist/cudnn/v5.1/cudnn-7.5-windows7-x64-v5.1.zip).
+
+* Extract the archive to a folder on your local disk, e.g. to `c:\NVIDIA\cudnn-5.1` and set the environment variable `CUDNN_PATH` pointing to that location, e.g.:
 ```
-setx CUDNN_PATH C:\NVIDIA\cudnn-4.0\cuda
+setx CUDNN_PATH C:\NVIDIA\cudnn-5.1\cuda
 ```
-* Quick installation check. If you followed the instruction above and used the same paths, the command `dir C:\NVIDIA\cudnn-4.0\cuda\include\cudnn.h` should succeed.
+* Quick installation check. If you followed the instruction above and used the same paths, the command `dir C:\NVIDIA\cudnn-5.1\cuda\include\cudnn.h` should succeed.
 
 ----------
 

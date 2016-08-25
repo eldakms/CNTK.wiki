@@ -16,7 +16,7 @@ Here are the current configurations that are used in CNTK team environment for a
 
 ### NVIDIA Components
 * NVIDIA CUDA 7.5
-* NVIDIA cuDNN 4.0
+* NVIDIA cuDNN 5.1
 * NVIDIA CUB 1.4.1
 
 ### OpenCV
@@ -43,7 +43,7 @@ Here are the current configurations that are used in CNTK team environment for a
 
 ### NVIDIA Components
 * NVIDIA CUDA 7.5
-* NVIDIA cuDNN 4.0
+* NVIDIA cuDNN 5.1
 * NVIDIA CUB 1.4.1
 
 ### OpenCV
