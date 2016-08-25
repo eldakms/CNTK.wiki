@@ -14,4 +14,4 @@ hl = hammingLoss(multiLabels,probabilities)
 evaluationNodes = (hl)
 ...
 ```
-where p is the output of your last layer before you pass it through a sigmoid. This just checks whether p[i] has the same sign as 2*y[i]-1 (i.e. -1 or 1). If so, it evaluates to 0, otherwise to 1. Then it sums up all the outputs. 
+This just produce a 1 if  p[i]-0.5 has different sign from 2*y[i]-1 (i.e. -1 or 1) and 0 otherwise. Then it sums up all the outputs. 
