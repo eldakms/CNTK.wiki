@@ -304,8 +304,7 @@ This completes GPU Specific section
 ----------
 ### OPTIONAL. Boost Library
 
-If you want to build unit tests or build the **CNTK Image Reader**, you need to install [Boost Library](http://www.boost.org/).
-Use the following commands:
+We are using [Boost Library](http://www.boost.org/) for unit tests and for the CNTK Image Reader. We are probably going to incorporate the Boost library into CNTK code in the future. But today you are required to install it manually by e following commands:
 ```
 wget -q -O - https://sourceforge.net/projects/boost/files/boost/1.60.0/boost_1_60_0.tar.gz/download | tar -xzf - 
 cd boost_1_60_0 
