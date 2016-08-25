@@ -10,4 +10,20 @@ Training the model usually has a `minibatchSize` property set in its CNTK config
 
 There is a bug in ACML with regards to some Intel chips.
 We removed ACML from the CNTK build and will not support it any further. If you are still using an older version of CNTK which is using ACML, we strongly recommend switching to a CNTK version linked against MKL.
-If you want to continue using ACML, add `ACML_FMA=0` to the system's environment variables to remove this issue. (cf. Issues #465, #506, #519). If the issue still remains you can also try different learning rates (try 0.1, 0.01, 0.001, ... for example), in some cases smaller learning rates are the key
+If you want to continue using ACML, add `ACML_FMA=0` to the system's environment variables to remove this issue. (cf. Issues #465, #506, #519). If the issue still remains you can also try different learning rates (try 0.1, 0.01, 0.001, ... for example), in some cases smaller learning rates are the key.
+
+#### I have just downloaded and installed CNTK **binary package** and want to run a job, but get weird errors, like missing CUDA 7.0 libraries (and I have downloaded **CPU-only** version!)
+Please, check carefully what you have in your `PATH`. Especially, if it is a *shared* development machine. With high probability such errors are caused by a "forgotten" CNTK.exe file from a previous release or built from not very recent sources, that is reachable in the `PATH`.
+
+#### On Widows I installed a new version of NVIDIA driver and now CNTK build fails with the errors like ``` ..\Common\BestGpu.cpp(24): fatal error C1083: Cannot open include file: 'nvml.h': No such file or directory```
+You have selected *Perform a clean installation* option in NVIDIA Driver Installer. That results in the removal of *GPU Deployment Kit (GDK)*. To repair the system, perform the following steps:
+
+* Launch CUDA Installer
+* Select *Custom (Advanced)* Installation
+* Unselect all installation options, except *GPU Deployment Kit*
+* This will automatically select *Graphics Driver* option - it is expected. Leave it selected
+* Proceed with CUDA installation
+* After successful CUDA installation launch the installation of the desired Graphics Driver version
+* Select *Custom (Advanced)* Installation
+* Ensure that *Perform a clean installation* is **NOT** selected and proceed with the installation
+
