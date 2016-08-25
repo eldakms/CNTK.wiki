@@ -115,7 +115,7 @@ Install version 7 (7.0) of Microsoft MPI (MS-MPI), a Microsoft implementation of
 
 ### Boost Library
 
-We are using the [Boost Library](http://www.boost.org/) for unit tests. We are probably going to incorporate the Boost library into CNTK code in the future. But today you are required to install it manually:
+We are using the [Boost Library](http://www.boost.org/) for unit tests and for the Image Reader. We are probably going to incorporate the Boost library into CNTK code in the future. But today you are required to install it manually:
 * Download and install Boost version 1.60 (you need `msvc-12.0` binaries) from this <a href="http://sourceforge.net/projects/boost/files/boost-binaries/1.60.0/boost_1_60_0-msvc-12.0-64.exe/download" target="_blank">download location</a> on Sourceforge.
 * Set the environment variable `BOOST_INCLUDE PATH` to your Boost installation, e.g.:
 ```
