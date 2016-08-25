@@ -10,4 +10,4 @@ Training the model usually has a `minibatchSize` property set in its CNTK config
 
 There is a bug in ACML with regards to some Intel chips.
 We removed ACML from the CNTK build and will not support it any further. If you are still using an older version of CNTK which is using ACML, we strongly recommend switching to a CNTK version linked against MKL.
-If you want to continue using ACML, add `ACML_FMA=0` to the system's environment variables to remove this issue. (cf. Issues #465, #506, #519)
+If you want to continue using ACML, add `ACML_FMA=0` to the system's environment variables to remove this issue. (cf. Issues #465, #506, #519). If the issue still remains you can also try different learning rates (try 0.1, 0.01, 0.001, ... for example), in some cases smaller learning rates are the key
