@@ -7,6 +7,9 @@ Training the model usually has a `minibatchSize` property set in its CNTK config
 #### When I compile CNTK using VS2013, I see a compiler error, what is wrong?
 You must upgrade VS2013 to "update 5". [Setting up CNTK on Windows](./Setup-CNTK-on-Windows)
 
+#### I enabled Image Reader with zip support and get "Plugin not found: 'ImageReader.dll'" error when running Image Reader unit tests or trying to use the reader. What might be wrong?
+Check that you have correctly installed [zlib and libzip](https://github.com/Microsoft/CNTK/wiki/Setup-CNTK-on-Windows#optional-zlib-and-libzip), especially that you have not forgotten to [rename `zlib.dll` to `zlib1.dll`](https://github.com/Microsoft/CNTK/wiki/Setup-CNTK-on-Windows#preparing-the-environment).
+
 #### Evaluating a model returns the same values, regardless of input
 
 There is a bug in ACML with regards to some Intel chips.
