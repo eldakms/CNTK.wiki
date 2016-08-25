@@ -51,7 +51,7 @@ Note that categorical cross-entropy is not a suitable loss function for multi-cl
 where `y` contains more than one position containing a 1.
 For this case, consider using [`Sigmoid()`](./Activation-Functions) instead of Softmax,
 with a [`Logistic()`](#logistic-weightedlogistic) loss.
-See [this article](./Train-a-multilabel-classifier).
+See also [this article](./Train-a-multilabel-classifier).
 
 #### Alternative definition
 `CrossEntropyWithSoftmax()` is currently a CNTK primitive which has limitations.
