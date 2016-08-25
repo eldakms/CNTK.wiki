@@ -4,6 +4,9 @@ This page collects some of the most frequent pitfalls users encounter.
 
 Training the model usually has a `minibatchSize` property set in its CNTK configuration file. When evaluating the model using CNTK.exe, ensure that the `minibatchSize` is appropriate. To quickly determine if this property is causing the issue, set the property to a low value (e.g. `minibatchSize=2`) in the configuration file for the evaluation command. (cf. Issue #468)
 
+#### When I compile CNTK using VS2013, I see a compiler error, what is wrong?
+You must upgrade VS2013 to "update 5". [Setting up CNTK on Windows](./Setup-CNTK-on-Windows)
+
 #### Evaluating a model returns the same values, regardless of input
 
 There is a bug in ACML with regards to some Intel chips.
