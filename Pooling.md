@@ -6,7 +6,7 @@
              lowerPad = {lower padding (int)},
              upperPad = {upper padding (int)})
 
-The pooling operations compute a new matrix by selecting the maximum (max pooling) or average value in the pooling input.
+The pooling operations compute a new matrix by selecting the maximum (max pooling) or average value in the pooling input. In the case of average pooling, count of average does not include padded values. 
 
 N-dimensional pooling allows to create max or average pooling of any dimensions, stride or padding. The syntax is:
 
