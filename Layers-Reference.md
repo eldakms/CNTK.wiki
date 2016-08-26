@@ -217,7 +217,7 @@ Factory functions to create a max- or average-pooling layer.
 * `stride`: increment when sliding the pool over the input. E.g. `(2:2)` to reduce the dimensions by 2
 * `pad`: if not set (default), then the pool will be shifted over the "valid" area of input, that is, no value outside
 the area is used. If `pad` is set on the other hand, the pool will be applied to all input positions,
-and values outside the valid region will be considered zero.
+and values outside the valid region will be considered zero. For average pooling, count for average does not include padded values. 
 * `lowerPad`, `upperPad`: explicitly specify different margins for padding. Filters will
 be shifted over a valid region that is (virtually) augmented with zeroes. E.g. `lowerPad=(1:2)` will append a
 column of zeroes and two rows of zeroes.
