@@ -9,9 +9,9 @@ trainingCriterion = (logisticLoss)
 Apart from the loss itself you might want to monitor other metrics such as the number of incorrect predictions. There is no builtin expression for this but it can be expressed as
 ```
 ...
-hammingLoss (y, p) = ReduceSum (BS.Boolean.XOR (y, Greater (p, Constant(0.5))))
+hammingLoss (y, p) = ReduceSum (BS.Boolean.Xor (y, Greater (p, Constant(0.5))))
 hl = hammingLoss(multiLabels,probabilities)
 evaluationNodes = (hl)
 ...
 ```
-The XOR produces a 1 if  p[i]>0.5 and y[i]=0 or p[i]<=0.5 and y[i]=1. It produces 0 otherwise. Then we sum up all the outputs. 
+The Xor produces a 1 if  p[i]>0.5 and y[i]=0 or p[i]<=0.5 and y[i]=1. It produces 0 otherwise. Then we sum up all the outputs. 
