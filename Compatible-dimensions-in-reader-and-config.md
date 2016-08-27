@@ -5,5 +5,5 @@ NotifyFunctionValuesMBSizeModified: labels InputValue operation had its row dime
 This is most likely due to only updating the network definition part of your config file but not your reader definition.
 Please double-check:
 
-* all [`Input{}`](./Input#input) nodes have corresponding streams in the reader section with the same name
+* all [`Input{}`](./Inputs#input) nodes have corresponding streams in the reader section with the same name
 * the dimensions match
