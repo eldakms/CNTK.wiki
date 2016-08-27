@@ -59,7 +59,7 @@ while in the former, the two layers have separate sets of parameters.
 Standard 4-hidden layer feed-forward network as used in the earlier deep-neural network
 work on speech recognition:
 
-    model = Sequential (
+    myModel = Sequential (
         DenseLayer{2048, activation=Sigmoid} :  # four hidden layers
         DenseLayer{2048, activation=Sigmoid} : 
         DenseLayer{2048, activation=Sigmoid} : 
@@ -67,4 +67,4 @@ work on speech recognition:
         DenseLayer{9000, activation=Softmax}    # last is a Softmax 
     )
     features = Input{40}
-    p = model (features)
+    p = myModel (features)
