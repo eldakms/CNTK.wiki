@@ -110,7 +110,7 @@ Factory function to create a fully-connected layer. `DenseLayer{}` takes with an
 
 * `outDim`: output dimension of this layer
 * `activation` (`DenseLayer{}` only): pass a function here to be used as the activation function, such as `activation=ReLU`
-* `init` ("uniform"|"gaussian"|"zero"): type of initialization for the weights. [See here](./Parameters-And-Constants#random-initialization) for a full list of initialization options.
+* `init` ("uniform"|"heNormal"|"..."): type of initialization for the weights. [See here](./Parameters-And-Constants#random-initialization) for a full list of initialization options.
 * `initValueScale`: the variance random initialization is multiplied with this
 * `bias`: if false, do not include a bias parameter
 
@@ -171,7 +171,7 @@ Creates a convolution layer with optional non-linearity.
 * `filterShape`: *spatial* extent of the filter, e.g. `(5:5)` for a 2D filter. The input-channel dimension
 is *not* to be included here.
 * `activation`: optional non-linearity, e.g. `activation=ReLU`
-* `init` ("uniform"|"gaussian"|"zero"): type of initialization for the weights
+* `init` ("uniform"|"heNormal"|"...): type of random initialization for the weights. [See here](./Parameters-And-Constants#random-initialization) for a full list of random-initialization options.
 * `initValueScale`: the variance random initialization is multiplied with this
 * `stride`: increment when sliding the filter over the input. E.g. `(2:2)` to reduce the dimensions by 2
 * `pad`: if not set (default), then the filter will be shifted over the "valid" area of input, that is, no value outside
@@ -250,7 +250,7 @@ as described above, but instead [ numOutputChannels x ((product over filter shap
 
 ### Example:
 
-    c = ConvolutionalLayer {64, (3:3), pad = true, stride = (1:1), bias=false, gaussian"} (x)
+    c = ConvolutionalLayer {64, (3:3), pad = true, stride = (1:1), bias=false} (x)
 
 # MaxPoolingLayer{}, AveragePoolingLayer{}
 
@@ -296,11 +296,14 @@ see [`ConvolutionalLayer{}`](#convolutionallayer) for more detail.
 # EmbeddingLayer{}
 
     EmbeddingLayer {outDim,
+                    init='heNormal', initValueScale=1,
                     embeddingPath = '', transpose = false}
 
 ### Parameters
 
 * `outDim`: the dimension of the desired embedding vector
+* `init` ("uniform"|"heNormal"|"..."): type of initialization for the weights. [See here](./Parameters-And-Constants#random-initialization) for a full list of initialization options.
+* `initValueScale`: the variance random initialization is multiplied with this
 * `embeddingPath`: if given, embeddings are not learned but loaded from a file and not updated further during training
 * `transpose`: allows to load embeddings that are stored in transposed form
 
@@ -361,13 +364,21 @@ the matrix on the fly.
 
 Factory function to create an recurrent LSTM layer.
 
-    RecurrentLSTMLayer {outDim, goBackwards = false, cellShape = None, enableSelfStabilization = false}
+    RecurrentLSTMLayer {outDim, cellShape = None,
+                        goBackwards = false,
+                        usePeepholes = false,
+                        init = 'heNormal', initValueScale = 1,
+                        enableSelfStabilization = false,
+                        allowOptimizedEngine = false}
 
 ### Parameters
 
 * `outDim`: dimension of the network's output. To denote a tensor of rank>1, this can be a vector, e.g. `(40:2)`
+* `cellShape` (optional): the dimension of the LSTM's cell. Normally this is identical to `outDim`. If a different value is given, an additional linear projection will be inserted to convert from the cell dimension to the output.
 * `goBackwards` (optional): if true, the recurrence is run backwards
-* `cellDim` (optional): the dimension of the LSTM's cell. Normally this is identical to `outDim`. If a different value is given, an additional linear projection will be inserted to convert from the cell dimension to the output.
+* `usePeekholes` (optional): if true, then use peephole connections in the LSTM
+* `init` ("uniform"|"heNormal"|"..."): type of initialization for the weights. [See here](./Parameters-And-Constants#random-initialization) for a full list of initialization options.
+* `initValueScale`: the variance random initialization is multiplied with this
 * `enableSelfStabilization` (optional): if true, insert a "stabilizer" operation similar to [`StabilizerLayer{}`](./#batchnormalizationlayer-layernormalizationlayer-stabilizerlayer)
 
 ### Return Value
