@@ -60,16 +60,15 @@ This feature is what allows CNTK's [predefined layers](./Layers-Reference) to be
 #### Random initialization
 Random initialization is selected by the `init` parameter, as follows:
 
-| `init`          | distribution  | scale  |
-| --------------- |:-------------:| -----:|
-| 'glorotNormal'  | normal        | sqrt(2 / (fanin+fanout)) |
-| 'glorotUniform' | uniform       | sqrt(6 / (fanin+fanout)) |
-| 'heNormal'      | normal        | sqrt(2 / fanin) |
-| 'heUniform'     | uniform       | sqrt(6 / fanin) |
-| --------------- |:-------------:| -----:|
-| 'uniform'       | uniform       | 1/20 |
-| 'gaussian'      | normal        | sqrt(0.04 / fanin) |
-| 'xavier'        | uniform       | sqrt(3 / fanin) |
+| value of `init` | distribution  | scale                     |
+| --------------- |:-------------:| ------------------------- |
+| 'glorotNormal'  | normal        | sqrt (2 / (fanIn+fanOut)) |
+| 'glorotUniform' | uniform       | sqrt (6 / (fanIn+fanOut)) |
+| 'heNormal'      | normal        | sqrt (2 / fanIn)          |
+| 'heUniform'     | uniform       | sqrt (6 / fanIn)          |
+| 'xavier'        | uniform       | sqrt (3 / fanIn)          |
+| 'uniform'       | uniform       | 1/20                      |
+| 'gaussian'      | normal        | sqrt (0.04 / fanIn)       |
 
 #### Fan-in and fan-out for random initialization
 
