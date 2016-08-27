@@ -115,7 +115,7 @@ The primitive operations and layers are declared in the global namespace. Additi
 
 #### Training operations
  - [`BatchNormalization (input, scale, bias, runMean, runInvStdDev, spatial, normalizationTimeConstant = 0, blendTimeConstant = 0, epsilon = 0.00001, useCntkEngine = true, imageLayout='CHW')`](./BatchNormalization)  
- - `Dropout (x)`  
+ - [`Dropout`](./Dropout) `(x)`  
  - `Stabilize (x, enabled=true)`  
    `StabilizeElements (x, inputDim=x.dim, enabled=true)`  
  - `CosDistanceWithNegativeSamples (x, y, numShifts, numNegSamples)`  
