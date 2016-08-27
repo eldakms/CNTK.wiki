@@ -40,9 +40,7 @@ and is especially convenient for expressing neural networks, which often have th
     x -->|   F   |-->|   G   |-->|   H   |--> y
          +-------+   +-------+   +-------+
 
-which is perfectly expressed by
-
-    Sequential (F:G:H)
+which is perfectly expressed by `Sequential (F:G:H)`.
 
 Lastly, please be aware that the following expression:
 
