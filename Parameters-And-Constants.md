@@ -94,7 +94,7 @@ Here, `initOutputRank=2` specifies that in scaling the random initialization val
 the fan-out is `I*J` and the fan-in `K`.
 
 Negative values for `initOutputRank` indicate that the fan-out axes are trailing axes. For example,
-the filter kernel of the `ConvolutionalLayer{}` and the underlying `Convolution()`  operation
+the filter kernel of the [`ConvolutionalLayer{}`](./Layers-Reference#convolutionallayer) and the underlying [`Convolution()`](./Convolution)  operation
 for a typical image-processing setup
 has a shape `[W x H x C x K]`, where `K` is the fan-out, while the fan-in is `W*H*C`.
 This is specified by `initOutputRank=-1`.
