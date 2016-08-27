@@ -9,10 +9,17 @@ Functions are first-class data types in the sense that functions can accept and 
 There are two ways to define functions, standard syntax and anonymous lambda syntax.
 
 ### Standard Syntax
-Named functions are record members that are defined as record-member assignments of this form:
-```
-   f (arg1, arg2, ..., optionalArg1=optionalArg1Default, ...) = expression of args and optional args
-```
+Named functions are record members that are defined as record-member assignments of of these
+two forms:
+
+   f (arg1, arg2, ..., optionalArg1=optionalArg1Default, ...) = expression of args
+   f {arg1, arg2, ..., optionalArg1=optionalArg1Default, ...} = expression of args
+
+The two forms are syntactically identical,
+but by convention, the curly-brace form is used for functions
+that return function objects with built-in learnable parameters,
+such as CNTK's [predefined layers](./Layers-Referece).
+
 The function arguments create a name scope like a record; i.e. function arguments are as if they were defined as members in an enclosing record.
 
 #### Optional parameters
