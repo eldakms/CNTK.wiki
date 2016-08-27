@@ -220,39 +220,33 @@ So, what does this output? The values written are the probabilities that a sampl
 
 The `Test` command performs the action `test`. It will compute the values of specified `evaluationNodes` from our network description. Just as above with the `Output` command, we will specify a reader for some test data. However, unlike `Output` which simply wrote the prediction probabilities for each test sample to file, it will compute the specified error metric for the test set. In our example, that is the function `SquareError()` as specified in the configuration. Here is the description of the `Test` command:
 
-    Test = [
+    Test = {
         action = "test"
-        reader = [
+        reader = {
             readerType = "CNTKTextFormatReader"
             file = "Test_cntk_text.txt"
-            input = [
-                features = [
-                    dim = $dimension$
-                    format = "dense"
-                ]
-                labels = [
-                    dim = 1
-                    format = "dense"
-                ]
-            ]
-        ]
-    ]
+            input = {
+                features = { dim = $dimension$ ; format = "dense" }
+                labels   = { dim = 1           ; format = "dense" }
+            }
+        }
+    }
 
 While `Logistic` measured the training loss and guided the model parameter updates, we use `SquareError` to measure the classification error after each iteration on the test set (this might normally be done with a separate validation set). It takes the matrix `p`, which is the prediction probability for class `1` of our model, and compares it to the correct labels. The final output will give the error per sample of our network on the test/validation data.
 
 Remember that in our CNTK configuration file it looks like this:
 
-      err = SquareError (labels, p)
-      evaluationNodes = (err)
+    err = SquareError (labels, p)
+    evaluationNodes = (err)
 
 ##### Command `DumpNodeInfo`
 
 The `DumpNodeInfo` command in our example is defined as follows:
 
-    DumpNodeInfo = [
+    DumpNodeInfo = {
         action = "dumpNode"
         printValues = true
-    ]
+    }
 
 This command simply outputs all model parameters in the network. This can be useful for debugging and for doing further processing with what your network learned. For example, for the synthetic data described above, CNTK will learn the parameters `w` and the bias `b`. We can use CNTK to perform prediction on a test set (as described below), but we might also be interested in visualizing what decision boundary is described by our model. Let's do that here.
 
@@ -281,12 +275,12 @@ Finally, to be able to learn the parameters that we used above, CNTK needs to ma
 
 Optimizing parameters for neural nets is in general not a convex optimization problem, so for all but the simplest cases there is not a single global optimum. By looking at a minibatch instead of the full data, every update follows just a rough approximation of the final training target. SGDs "stochastic" nature helps jumping out of local optima and has proven to be both simple and effective for finding good solutions. Using CNTK's implementation of SGD allows a number of settings to fit the problem at hand. For our simple problem, we set up SGD in the ```.cntk``` file as follows:
 
-    SGD = [	
+    SGD = {
         epochSize = 0
+        maxEpochs = 50
         minibatchSize = 25
         learningRatesPerSample = 0.04
-        maxEpochs = 50
-    ]
+    }
 
 The `epochSize` determines how many examples will be examined per *epoch*. If it is set to 0 then that means all of the training data will be examined for every epoch (also can be thought of as *iteration*). Within each iteration, *minibatches* of samples (in this case 25) are examined together and their gradients are computed. At the end of the mini-batch, the sum over all 25 gradients is used to alter the parameters.
 
@@ -309,20 +303,14 @@ Finally, `maxEpochs` gives the maximum number of epochs to perform before termin
 #### How to read and write data (Data Readers)
 Reading and writing data is performed using *Data Readers*. A reader is defined as a sub-block in the configuration file, within a command. The following reader definition is the one used in our example:
 
-	reader = [
+    reader = {
         readerType = "CNTKTextFormatReader"
         file = "Train_cntk_text.txt"
-        input = [
-            features = [
-                dim = 2
-                format = "dense"
-            ]
-            labels = [
-                dim = 1
-                format = "dense"
-            ]
-        ]
-    ]
+        input = {
+            features = { dim = 2 ; format = "dense" }
+            labels   = { dim = 1 ; format = "dense" }
+        }
+    }
 
 In our example we use the following parameters:
 
@@ -409,12 +397,12 @@ Here's our new network:
         SDim = $dimension$      # defined as 2 outside
         LDim = $labelDimension$ # defined as 3 outside
 
-        features = Input (SDim)
-        labels   = Input (LDim)
+        features = Input {SDim}
+        labels   = Input {LDim}
 
         # parameters to learn
-        b = Parameter (LDim, 1)
-        w = Parameter (LDim, SDim)
+        b = ParameterTensor {LDim}
+        w = ParameterTensor {(LDim:SDim)}
 
         # operations
         z = w * features + b
