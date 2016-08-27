@@ -37,6 +37,8 @@ If you say
 `h1` and `h2` will *share the same parameters*, as `lay()` is the *same function* in both cases.
 In the above case this is probably
 not what was desired, so be aware.
+If both invocations of `lay()` above are meant to have different parameters,
+remember to define two separate instances, for example `lay1 = DenseLayer{...}` and `lay2 = DenseLayer{...}`.
 
 So why this behavior?
 Layers allow to share parameters across sections of a model.
