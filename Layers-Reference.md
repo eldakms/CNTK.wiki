@@ -16,14 +16,14 @@ which can then, e.g., be used for training against a cross-entropy criterion:
 If your network is a straight concatenation of operations (many are), you can use the alternative `Sequential()`
 notation:
 
-    model = Sequential (
+    myModel = Sequential (
         DenseLayer {1024, activation=ReLU} :
         DenseLayer {9000, activation=Softmax}
     )
 
 and invoke it like this:
 
-    p = model (features)
+    p = myModel (features)
 
 #### Parameter sharing
 If you assign a layer to a variable and use it in multiple places,
