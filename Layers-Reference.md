@@ -34,7 +34,8 @@ If you say
     h1 = lay (x)
     h2 = lay (h1)  # same weights as `h1`
 
-`h1` and `h2` will *share the same parameters*. In the above case this is probably
+`h1` and `h2` will *share the same parameters*, as `lay()` is the *same function* in both cases.
+In the above case this is probably
 not what was desired, so be aware.
 
 So why this behavior?
