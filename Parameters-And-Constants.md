@@ -58,9 +58,11 @@ This feature is what allows CNTK's [predefined layers](./Layers-Reference) to be
 (e.g. `DenseLayer{1024}`).
 
 #### Random initialization
-Random initialization is selected by the `init` parameter, as follows:
+Random initialization is selected by the `init` parameter,
+which chooses between uniform and normal distribution,
+where the range/standard deviation is computed as a function of fan-in and fan-out:
 
-| value of `init` | distribution  | scale                     |
+| value of `init` | distribution  | range/standard deviation  |
 | --------------- |:-------------:| ------------------------- |
 | 'heNormal'      | normal        | sqrt (2 / fanIn)          |
 | 'heUniform'     | uniform       | sqrt (6 / fanIn)          |
@@ -69,6 +71,9 @@ Random initialization is selected by the `init` parameter, as follows:
 | 'xavier'        | uniform       | sqrt (3 / fanIn)          |
 | 'uniform'       | uniform       | 1/20                      |
 | 'gaussian'      | normal        | sqrt (0.04 / fanIn)       |
+| 'zero'          | n/a           | 0                         |
+
+(Where `zero` is a sometimes convenient alternative to specifying `initValue=0`.)
 
 #### Fan-in and fan-out for random initialization
 Random initialization assumes that the parameters are part of some form of matrix-product like operation
