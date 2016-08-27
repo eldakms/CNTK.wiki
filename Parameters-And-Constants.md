@@ -62,10 +62,10 @@ Random initialization is selected by the `init` parameter, as follows:
 
 | value of `init` | distribution  | scale                     |
 | --------------- |:-------------:| ------------------------- |
-| 'glorotNormal'  | normal        | sqrt (2 / (fanIn+fanOut)) |
-| 'glorotUniform' | uniform       | sqrt (6 / (fanIn+fanOut)) |
 | 'heNormal'      | normal        | sqrt (2 / fanIn)          |
 | 'heUniform'     | uniform       | sqrt (6 / fanIn)          |
+| 'glorotNormal'  | normal        | sqrt (2 / (fanIn+fanOut)) |
+| 'glorotUniform' | uniform       | sqrt (6 / (fanIn+fanOut)) |
 | 'xavier'        | uniform       | sqrt (3 / fanIn)          |
 | 'uniform'       | uniform       | 1/20                      |
 | 'gaussian'      | normal        | sqrt (0.04 / fanIn)       |
