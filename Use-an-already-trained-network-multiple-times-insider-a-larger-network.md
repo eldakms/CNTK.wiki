@@ -1,4 +1,4 @@
-Use the [[CloneFunction]] operation. 
+Use the [[`CloneFunction`]]() operation. 
 ```
 BrainScriptNetworkBuilder = {
         smallnet = BS.Network.Load ("pathToYourModel")
