@@ -58,7 +58,13 @@ This feature is what allows CNTK's [predefined layers](./Layers-Reference) to be
 
 #### Random initialization
 
+#### Fan-in and fan-out for random initialization
+
 #### Reading initial values from files
+The initial values can be read from a text file. To do this, pass a pathname for the optional
+parameter `initFromFilePath`.
+The text file is expected to consist of one line per matrix rows, which consist of space-separated numbers, one per column.
+The row and column dimensions in the file must match `shape`.
 
 #### Parameter-specific learning rate
 Parameter-specific learning rates can be realized with the optional `learningRateMultiplier` parameter.
