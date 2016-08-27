@@ -77,7 +77,7 @@ where the range/standard deviation is computed as a function of fan-in and fan-o
 (Where `zero` is a sometimes convenient alternative to specifying `initValue=0`.)
 
 Note that the default for `init` is `uniform` when using `ParameterTensor{}` directly.
-However, default is `heNormal` for [layers](./Layers-Reference) that contain parameters inside, such as [`DenseLayer`](./Layers-Reference#denselayer-linearlayer) and [`ConvolutionalLayer{}`](./Layers-Reference#convolutionallayer).
+However, default is `heNormal` for [layers](./Layers-Reference) that contain parameters inside, such as [`DenseLayer{}`](./Layers-Reference#denselayer-linearlayer) and [`ConvolutionalLayer{}`](./Layers-Reference#convolutionallayer).
 
 #### Fan-in and fan-out for random initialization
 Random initialization assumes that the parameters are part of some form of matrix-product like operation
