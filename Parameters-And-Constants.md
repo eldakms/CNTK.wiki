@@ -88,7 +88,7 @@ semantics of the regular matrix product.
 The optional parameter `initOutputRank` can be used to specify the number of leading axes that
 should be considered fan-out.
 For example, for a matrix product in [CNTK's extended tensor interpretation](./Times-and-TransposeTimes#extended-interpretation-of-matrix-product-for-tensors-of-rank--2) that maps a `[K]`-dimensional vector `x`
-to a `[I x J]`-dimensional rank-2 object can be written as `Times (W, x, outputRank=2)`,
+to a `[I x J]`-dimensional rank-2 object can be written as [`Times`](./Times-and-TransposeTimes)` (W, x, outputRank=2)`,
 where `W` has the shape `[I x J x K]`.
 Here, `initOutputRank=2` specifies that in scaling the random initialization values,
 the fan-out is `I*J` and the fan-in `K`.
