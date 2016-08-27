@@ -3,8 +3,8 @@ Reduce an input, e.g. compute sum or mean over elements.
     ReduceSum (x, axis=None)
     ReduceLogSum (x, axis=None)
     ReduceMean (x, axis=None)
-    ReduceMin (x, axis=None)
     ReduceMax (x, axis=None)
+    ReduceMin (x, axis=None)
 
 ### Parameters
 
@@ -23,8 +23,8 @@ Available aggregations are:
 * `ReduceSum()`: the sum over the elements
 * `ReduceLogSum()`: the sum over elements in log representations (`logC = log (exp (logA) + exp (logB))`)
 * `ReduceMean()`: the mean over the elements
-* `ReduceSum()`: the maximum value of the elements
-* `ReduceSum()`: the minimum value
+* `ReduceMax()`: the maximum value of the elements
+* `ReduceMin()`: the minimum value
 
 By default, aggregation is done over all elements.
 In case of a tensor with rank>1, the optional `axis` parameter specifies a single axis
