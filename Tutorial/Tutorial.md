@@ -82,18 +82,18 @@ To describe our Computational Network, we use CNTK's network-description languag
 
 Let's go through them each in turn. First, though, here is the ```.cntk``` block that describes our network:
 
-    BrainScriptNetworkBuilder = [
+    BrainScriptNetworkBuilder = {
 
         # sample and label dimensions
         SDim = $dimension$      defined as 2 outside
         LDim = 1
 
-        features = Input (SDim)
-        labels   = Input (LDim)
+        features = Input {SDim}
+        labels   = Input {LDim}
 
         # parameters to learn
-        b = Parameter (LDim, 1)     # bias
-        w = Parameter (LDim, SDim)  # weights
+        b = ParameterTensor {LDim}         # bias
+        w = ParameterTensor {(LDim:SDim)}  # weights
 
         # operations
         p = Sigmoid (w * features + b)    
@@ -107,11 +107,11 @@ Let's go through them each in turn. First, though, here is the ```.cntk``` block
         criterionNodes  = (lr)
         evaluationNodes = (err)
         outputNodes     = (p)
-    ]   
+    }
 
 ##### Input features and labels
 
-The two principal inputs to the network are the features and the labels. Because we have two-dimensional data, we set the features to be of type `Input` where the dimension of a sample is 2. All objects are matrices so we defined a single sample of our features to be a matrix with `SDim` (2) rows and 1 column.
+The two principal inputs to the network are the features and the labels. Because we have two-dimensional data, we set the features to be of type `Input{}` where the dimension of a sample is 2. All objects are matrices so we defined a single sample of our features to be a matrix with `SDim` (2) rows and 1 column.
 
 We must also define the possible labels. Because we are performing binary classification, we could set this up either as a multi-class classification problem where we will predict the probability of label 0 and the probability of label 1, or we can see the problem as the equivalent true binary classification problem that only wants to predict one of the labels. In the latter case, the probability of the other label is of course *p*(*y*=0) = 1 - *p*(*y*=1). In this tutorial we match the original definition of LR and go with the one label prediction.
 
@@ -170,24 +170,24 @@ Each of the commands is separated by a `:` and you can have as many commands as 
 ##### Command `Train`
 
     # training config
-    Train = [             # command=Train --> CNTK will look for a parameter named Train
-	    action = "train"  # execute CNTK's 'train' routine
+    Train = {             # command=Train --> CNTK will look for a parameter named Train
+        action = "train"  # execute CNTK's 'train' routine
 
         # network description
-	    BrainScriptNetworkBuilder = [
+        BrainScriptNetworkBuilder = {
             ...
-	    ]
+        }
 
         # configuration parameters of the SGD procedure
-	    SGD = [
+        SGD = {
             ...
-	    ]
+        }
 
         # configuration of data reading
-	    reader = [
+        reader = {
             ...
-        ]
-    ]
+        }
+    }
 
 We first specify that the *action* of this command is to "train". The `action` parameter selects one of several pre-defined CNTK procedures to be executed. (There is, however, nothing special about the *command* name "Train" itself.) The `Train` command has three major components that must be configured:
 * our network (as discussed in the previous section),
@@ -199,24 +199,18 @@ We first specify that the *action* of this command is to "train". The `action` p
 The `Output` command is defined in our CNTK configuration file as follows:
 
     # output the results
-    Output = [
+    Output = {
         action = "write"
-        reader = [
+        reader = {
             readerType = "CNTKTextFormatReader"
             file = "Test_cntk_text.txt"
-            input = [
-                features = [
-                    dim = $dimension$  # $$ means variable substitution
-                    format = "dense"
-                ]
-                labels = [
-                    dim = 1
-                    format = "dense"
-                ]
-            ]
-        ]
+            input = {
+                features = { dim = $dimension$ ; format = "dense" }  # $$ means variable substitution
+                labels   = { dim = 1           ; format = "dense" }
+            }
+        }
         outputPath = "LR.txt"  # dump the output to this text file
-    ]
+    }
 
 Again, there is nothing special about the name `Output`, while the `action` parameter selects the CNTK `write` procedure, which has the purpose of applying a network to data read, writing the output(s) to a file. For that, we specify the reader (details explained below) and the `outputPath`. The `outputPath` gives the prefix for the file that will be written; the actual file will have the name of the output variable appended to the end.
 
