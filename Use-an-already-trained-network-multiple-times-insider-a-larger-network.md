@@ -11,4 +11,4 @@ Use the [`CloneFunction`](./CloneFunction)`()` operation. E.g.:
 
 `subnet1()` will get a copy of its learnable parameters, which will continue to be updated in training.
 `subnet2()` will get a read-only copy of learnable parameters.
-`subnet3()` will share the same set of learnable parameters, which will get updated jointly during training.
+`subnet3()` and `subnet4()` will share the same set of learnable parameters, which will get updated jointly during training.
