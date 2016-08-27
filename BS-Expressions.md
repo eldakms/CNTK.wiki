@@ -4,7 +4,7 @@ This section is the specification of BrainScript expressions, although we intent
 Every brain script is an expression, which in turn consists of expressions assigned to record member variables. The outermost level of a network description is an implied record expression. BrainScript has the following kinds of expressions:
 
 * literals like numbers and strings
-* math-like infix and unary operations like `a + b`
+* math-like infix and unary operations like [`a + b`](./Binary-Operations)
 * a ternary conditional expression
 * function invocations
 * records, record-member accesses
@@ -62,7 +62,7 @@ String literals may use single or double quotes, but have no way of escaping quo
 ### Infix and Unary Operations
 BrainScript supports the operators given below. BrainScript operators are chosen to mean what one would expect coming from popular languages, with the exception of `.*` (element-wise product), `*` (matrix product), and special broadcasting semantics of element-wise operations.
 
-#### Numeric Infix Operators `+`, `-`, `*`, `/`, `.*`
+#### Numeric [Infix Operators](./Binary-Operators) `+`, `-`, `*`, `/`, `.*`
 * `+`, `-`, and `*` apply to scalars, matrices, and tensors.
 * `.*` denotes an element-wise product. Note for Python users: This is the equivalent of numpy's `*`.
 * `/` is only supported for scalars. An element-wise division can be written using built-in `Reciprocal(x)` computes an element-wise `1/x`.
@@ -71,12 +71,12 @@ BrainScript supports the operators given below. BrainScript operators are chosen
 These denote Boolean AND and OR, respectively.
 
 #### String Concatenation (`+`)
-Strings are concatenated with `+`. Example: `LoadModel (dir + "/model.dnn")`.
+Strings are concatenated with `+`. Example: `BS.Networks.Load (dir + "/model.dnn")`.
 
 #### Comparison Operators
 The six comparison operators are `<`, `==`, `>`, and their negations `>=`, `!=`, `<=`. They can be applied to all immediate values as expected; their result is a Boolean.
 
-To apply comparison operators to tensors, one must use built-in functions instead.
+To apply comparison operators to tensors, one must use built-in functions instead, such as [`Greater()`](./Binary-Operations).
 
 #### Unary `-`, `!`
 These denote negation and logical negation, respectively. `!` can currently only be used for scalars.
