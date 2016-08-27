@@ -15,7 +15,7 @@ two forms:
     f {arg1, arg2, ..., optionalArg1=optionalArg1Default, ...} = expression of args
 
 The two forms are syntactically identical,
-but by convention, the curly-brace form is used for functions
+but by convention, the second one (using curly braces `{ }`) form is used for functions
 that return function objects with built-in learnable parameters,
 such as CNTK's [predefined layers](./Layers-Referece).
 
@@ -29,14 +29,22 @@ Here is an example for a Softplus function that takes an optional steepness para
     Softplus (x, steepness=1) =
         if steepness == 1                # use the simpler formula if no steepness specified
         then Log (Constant(1) + Exp (x)) # softplus(x)
-        else [                           # version with steepness: 1/s softplus (s x)
+        else {                           # version with steepness: 1/s softplus (s x)
             steepnessAsConstant = Constant (steepness)
             y = Reciprocal (steepnessAsConstant) .* Softplus (steepnessAsConstant .* x)
             # Note: .* denotes an elementwise product
-        ].y
+        }.y
 
+Note: The default values of optional parameters cannot access other parameters.
+E.g., if for the above Softplus function you have a variable that defines steepness
+which you want to pass to the function, just say:
 
-Note: The current BrainScript version has a problem with passing an optional parameter's value to a function as an optional parameter of the same name. E.g. to pass the value of a variable `tag` to a function's optional parameter which is also named `tag` one would say `f(tag=tag)`, causing a circular reference. Currently, one should first assign the value to a different name, and use that; for example: `tag1 = tag; f(tag = tag1)`. This is planned to be addressed in an upcoming update.
+    steepness = 4
+    z = Softplus (x, steepness=steepness)
+
+where the first `steepness` is the name of the parameter, and the second
+is the expression for the value to pass too it.
+The names will not conflict.
 
 ### Lambda Syntax
 In addition to the function-definition syntax, BrainScript allows anonymous lambdas using the syntax `(x => f(x))`, which is meant to mimic C#. The following two definitions are equivalent:
@@ -51,13 +59,16 @@ The lambda syntax is currently constrained to one parameter, and also does not s
 ## Invoking Functions
 Functions are invoked as you expect: By passing the arguments in parentheses; and passing optional arguments as named parameters. For example, a self-stabilizer (a scaling technique somewhat similar to batch normalization) using Softplus with steepness 4 would be written with the following two function invocations:
 
-    beta = ParameterTensor (1, init='fixedValue', value=1)
+    beta = ParameterTensor {1, initValue=1}
     xStabilized = x .* Softplus (beta, steepness=4)
 
-Functions are executed upon invocation. Specifically, if a function defines model parameters inside (that is, the variants of the `Parameter()` function and any function that has calls to it inside), each invocation of the function yields an independent instance of these model parameters. Often, the result of a function invocation is then assigned to a variable or passed as a function argument. Multiple uses of such value do not result in repeated execution.
+Functions are lazily executed upon invocation. Specifically, if a function defines model parameters inside (that is, the variants of `ParameterTensor{}` and any function that has calls to it inside), each invocation of the function yields an independent instance of these model parameters. Often, the result of a function invocation is then assigned to a variable or passed as a function argument. Multiple uses of such value do not result in repeated execution.
 
 #### Purity/Referential Transparency
-Although BrainScript has commonalities with functional languages, be aware that BrainScript functions are not entirely pure, in that can have one very specific side effect: that of instantiating new model parameters. For example, while the expression `2 * sqr(x)` is equivalent to `sqr(x) + sqr(x)` (with `sqr(x) = x*x`), that is not the case for `2 * Parameter(N)` vs. `Parameter(N) + Parameter(N)`.
+Although BrainScript has commonalities with functional languages, be aware that BrainScript functions are not entirely pure, in that can have one very specific side effect: that of instantiating new model parameters. For example, while the expression `2 * sqr(x)` is equivalent to `sqr(x) + sqr(x)` (with `sqr(x) = x*x`), that is not the case for `2 * ParameterTensor{N}` vs. `ParameterTensor{N} + ParameterTensor{N}`.
+
+By convention, use round parentheses `( )` where referential transparency is given,
+but curly braces `{ }` to indicate where it is not.
 
 ## Functions as Values
 In BrainScript, functions are values. A named function can be assigned to a variable and passed as an argument. In fact, named functions are just record members that have the type "function." Function-name lookup is the same as record-member lookup. This allows, for example, to group functions into "namespaces" by defining them inside a record expression.
@@ -68,17 +79,17 @@ If a function name is used without following parentheses, it will refer to the f
 ### Partial Application/Currying
 BrainScript currently does not have syntactic support partial application or currying. To achieve a similar effect, one can define a new function that calls another function with bound/captured parameters:
 
-    Layer (x, m, n, f) = f (Parameter (m, n) * x + Parameter (n))
+    Layer (x, m, n, f) = f (ParameterTensor {(m:n)} * x + ParameterTensor {n})
     Sigmoid512Layer (x) = Layer (x, 512, 512, Sigmoid)
 
 ## Examples
 The following example defines a simple hierarchy of common network layer types: 
 
-    Layers = [
+    Layers = {
         # base feed-forward without and with parameterized energy function
         # AffineLayer() defines model parameters inside.
-        AffineLayer (x, m, n) = Parameter (m, n, init='uniform') * x
-                                + Parameter (n, init='fixedValue', value=0)
+        AffineLayer (x, m, n) = ParameterTensor {(m:n), init='heNormal'} * x
+                                + ParameterTensor {n, initValue=0}
         # NLLayer applies a non-linearity on top of an affine layer
         NLLayer (x, m, n, f) = f (AffineLayer (x, m, n))
         # a few non-linearities
@@ -86,7 +97,7 @@ The following example defines a simple hierarchy of common network layer types:
         SoftplusLayer (x, m, n) = NLLayer (x, m, n, (x => Log (Constant(1) + Exp(x)))/*Softplus as lambda*/)
         ReLULayer (x, m, n)     = NLLayer (x, m, n, RectifiedLinear)
         SoftmaxLayer (x, m, n)  = NLLayer (x, m, n, Softmax)
-    ]
+    }
 
 which could be used like this:
 
