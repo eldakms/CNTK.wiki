@@ -108,7 +108,7 @@ Factory function to create a fully-connected layer. `DenseLayer{}` takes with an
 
 * `outDim`: output dimension of this layer
 * `activation` (`DenseLayer{}` only): pass a function here to be used as the activation function, such as `activation=ReLU`
-* `init` ("heNormal"|"glorotUniform"|"..."): type of initialization for the weights. [See here](./Parameters-And-Constants#random-initialization) for a full list of initialization options.
+* `init` (`'heNormal'`|`'glorotUniform'`|...): type of initialization for the weights. [See here](./Parameters-And-Constants#random-initialization) for a full list of initialization options.
 * `initValueScale`: the variance random initialization is multiplied with this
 * `bias`: if false, do not include a bias parameter
 
@@ -508,8 +508,7 @@ A typical layer in a convolutional network with batch normalization:
 
     MyLayer (x, depth, initValueScale) =
     {
-        c = ConvolutionalLayer {depth, (5:5), pad = true,
-                                init = "gaussian", initValueScale = initValueScale} (x)
+        c = ConvolutionalLayer {depth, (5:5), pad=true, initValueScale=initValueScale} (x)
         b = BatchNormalizationLayer {spatialRank = 2} (c)    #####
         r = ReLU (b)
         p = MaxPoolingLayer {(3:3), stride = (2:2)} (r)
