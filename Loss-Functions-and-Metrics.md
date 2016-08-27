@@ -1,5 +1,6 @@
-CNTK contains a number of common predefined loss functions.
-In addition, custom loss functions
+CNTK contains a number of common predefined *loss functions* (or *training criteria*, to optimize for in training),
+and *metrics* (or *evaluation criteria*, for performance tracking).
+In addition, custom loss functions/metrics
 can be defined as BrainScript expressions.
 
 # CrossEntropy(), CrossEntropyWithSoftmax()
