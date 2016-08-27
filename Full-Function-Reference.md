@@ -4,7 +4,7 @@ The declarations of all built-in functions can be found in the [`CNTK.core.bs`](
 
 The primitive operations and layers are declared in the global namespace. Additional operations are declared in namespaces, and will be given with the respective prefix (e.g. `BS.RNN.LSTMP`).
 
-#### Layers (note: requires latest master build, or 1.7 binaries available mid August)
+#### Layers
  - [`DenseLayer`](./Layers-Reference#denselayer-linearlayer)` {outDim, bias= true, activation=Identity, init='uniform', initValueScale=1}`  
  - [`ConvolutionalLayer`](./Layers-Reference#convolutionallayer)` {numOutputChannels, filterShape, activation = Identity,`  
                       `init = "uniform", initValueScale = 1,`  
@@ -23,6 +23,7 @@ The primitive operations and layers are declared in the global namespace. Additi
  - [`LayerNormalizationLayer`](./Layers-Reference#batchnormalizationlayer-layernormalizationlayer-stabilizerlayer)` {initialScale = 1, initialBias = 0}`  
  - [`StabilizerLayer{}`](./Layers-Reference#batchnormalizationlayer-layernormalizationlayer-stabilizerlayer)  
  - [`FeatureMVNLayer{}`](./Layers-Reference#featuremvnlayer)  
+ - [`Sequential()`](./Sequential)  
 
 #### Activation functions
  - [`Sigmoid`](./Activation-Functions)`(x)`  
