@@ -128,7 +128,7 @@ An embedding matrix that should be read from a file and kept constant:
 
 Create a constant tensor.
 
-    Constant {scalarValue, rows = 1, cols = 1}
+    Constant {scalarValue, rows=1, cols=1}
 
 #### Parameters
 
