@@ -72,17 +72,24 @@ Random initialization is selected by the `init` parameter, as follows:
 
 #### Fan-in and fan-out for random initialization
 Random initialization assumes that the parameters are part of some form of matrix-product like operation
-which has a well-defined fan-in and fan-out.
+which has a well-defined fan-in and fan-out, which are used in determining the scaling of the random values
+per above table.
 By default, the first axis is considered fan-out, and the remaining axis/axes are fan-in, matching
 semantics of the regular matrix product.
 
 The optional parameter `initOutputRank` can be used to specify the number of leading axes that
 should be considered fan-out.
-For example, for a matrix product in [CNTK's extended tensor interpretation](./Times-and-TransposeTimes#extended-interpretation-of-matrix-product-for-tensors-of-rank--2) that maps a `[K]`-dimensional vector to a `[I x J]`-dimensional
-rank-2 object can be written as `Times (W, x, outputRank=2)`, where `A` has the shape `[I x J x K]`.
-Here, `initOutputRank=2` specifies that the fan-out is `I*J` and the fan-in `K`.
+For example, for a matrix product in [CNTK's extended tensor interpretation](./Times-and-TransposeTimes#extended-interpretation-of-matrix-product-for-tensors-of-rank--2) that maps a `[K]`-dimensional vector `x`
+to a `[I x J]`-dimensional rank-2 object can be written as `Times (W, x, outputRank=2)`,
+where `W` has the shape `[I x J x K]`.
+Here, `initOutputRank=2` specifies that in scaling the random initialization values,
+the fan-out is `I*J` and the fan-in `K`.
 
-
+Negative values for `initOutputRank` indicate that the fan-out axes are trailing axes. For example,
+the filter kernel of the `ConvolutionalLayer{}` and the underlying `Convolution()`  operation
+for a typical image-processing setup
+has a shape `[W x H x C x K]`, where `K` is the fan-out, while the fan-in is `W*H*C`.
+This is specified by `initOutputRank=-1`.
 
 #### Reading initial values from files
 The initial values can be read from a text file. To do this, pass a pathname for the optional
