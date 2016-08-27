@@ -47,7 +47,7 @@ Normalize a value by subtracting the mean of its elements (e.g. as part of [laye
     mean = ReduceMean (x)
     xNorm = x - mean
 
-Or, the [cross-entropy with softmax](/Loss-Functions-and-Metrics#crossentropy-crossentropywithsoftmax) criterion can be
+Or, the [cross-entropy with softmax](./Loss-Functions-and-Metrics#crossentropy-crossentropywithsoftmax) criterion can be
 manually be defined using `ReduceLogSum()`:
 
     myCrossEntropyWithSoftmax (y/*label*/, z/*logit*/) = ReduceLogSum (z) - ReduceSum (y .* z)
