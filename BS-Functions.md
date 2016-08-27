@@ -2,7 +2,6 @@ Functions are BrainScript's way of creating reusable modules. Functions are para
 
     Sqr (x) = x * x
 
-
 Functions are first-class data types in the sense that functions can accept and return other functions. 
 
 ## Defining Functions
@@ -12,8 +11,8 @@ There are two ways to define functions, standard syntax and anonymous lambda syn
 Named functions are record members that are defined as record-member assignments of of these
 two forms:
 
-   f (arg1, arg2, ..., optionalArg1=optionalArg1Default, ...) = expression of args
-   f {arg1, arg2, ..., optionalArg1=optionalArg1Default, ...} = expression of args
+    f (arg1, arg2, ..., optionalArg1=optionalArg1Default, ...) = expression of args
+    f {arg1, arg2, ..., optionalArg1=optionalArg1Default, ...} = expression of args
 
 The two forms are syntactically identical,
 but by convention, the curly-brace form is used for functions
