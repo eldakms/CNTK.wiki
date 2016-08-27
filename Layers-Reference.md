@@ -13,7 +13,8 @@ which can then, e.g., be used for training against a cross-entropy criterion:
 
     ce = CrossEntropy (labels, p)
 
-If your network is a straight concatenation of operations (many are), you can use the alternative `Sequential()`
+If your network is a straight concatenation of operations (many are), you can use the alternative
+[`Sequential()`](./Sequential)
 notation:
 
     myModel = Sequential (
