@@ -1,5 +1,5 @@
 The simplest way is to use 
 
-[`If`](./If)` (condition, thenExpression, elseExpression)`
+[`If`](./If-Operation)` (condition, thenExpression, elseExpression)`
 
-which works with scalars as well as tensors.
+which works with scalars as well as tensors (all arguments can [broadcast](./Binary-Operations#broadcasting-semantics)).
