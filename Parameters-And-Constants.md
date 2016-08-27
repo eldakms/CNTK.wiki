@@ -12,7 +12,7 @@ Creates a scalar, vector, matrix, or tensor of learnable parameters.
 
 * `shape`: shape (dimensions) of parameter as an array. E.g. `(13:42)` to create a matrix with 13 rows and 42 columns. For some operations, dimensions given as 0 are automatically inferred [(see here)](#automatic-dimension-inference)
 * `init` (default 'uniform'): specifies random initialization, e.g. `init='heNormal'` [(see here)](#random-initialization)
-* `initOutputRank` (default 1): specifies number of leading fan-out axes. If negative, -number of fan-out trailing axes [(see here)](#fan-in-and-fan-out-for-random-initialization)
+* `initOutputRank` (default 1): specifies number of leading fan-out axes. If negative, -number of trailing fan-out axes [(see here)](#fan-in-and-fan-out-for-random-initialization)
 * `initValueScale` (default 1): additional scaling factor applied to random initialization values
 * `randomSeed` (default -1): if positive, use this random seed for random initialization. If negative, use a counter that gets increased for each `ParameterTensor{}`
 * `initValue`: specifies initialization with a constant value, e.g. `initValue=0`
