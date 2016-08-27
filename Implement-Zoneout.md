@@ -2,7 +2,7 @@ You might be wondering if Dropout applied to a Constant is dynamically evaluated
 ```
 Zoneout (x, xprev) =
 {
-  mask = Dropout (BS.Constants.OnesLike (x))
-  res = (Constant (1) - mask) .* x + mask .* xprev
+    mask = Dropout (BS.Constants.OnesLike (x))
+    res = BS.Boolean.If (mask, xprev, x)
 }.res
 ```
