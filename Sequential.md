@@ -44,7 +44,9 @@ which is perfectly expressed by `Sequential (F:G:H)`.
 
 Lastly, please be aware that the following expression:
 
-    z = Sequential (DenseLayer{1024} : DenseLayer{1024}) (x)
+    layer1 = DenseLayer{1024}
+    layer2 = DenseLayer{1024}
+    z = Sequential (layer1 : layer2) (x)
 
 means something different from:
 
