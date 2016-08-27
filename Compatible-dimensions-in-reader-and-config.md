@@ -3,3 +3,7 @@ When you modify a working config file to change the dimensionality of the output
 NotifyFunctionValuesMBSizeModified: labels InputValue operation had its row dimension 7 changed by the reader to 5
 ```
 This is most likely due to only updating the network definition part of your config file but not your reader definition.
+Please double-check:
+
+* all [`Input{}`](./Input) nodes have corresponding streams in the reader section with the same name
+* the dimensions match
