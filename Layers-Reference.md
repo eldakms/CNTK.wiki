@@ -73,14 +73,12 @@ Consider a DSSM model which processes two input images, say `doc` and `query`
 identically with the same processing chain, and compares the resulting hidden vectors:
 
     imageToVec = Sequential (
-        ConvolutionalLayer {32, (5:5), pad = true, activation = ReLU,
-                            init = "gaussian", initValueScale = 0.0043} :
+        ConvolutionalLayer {32, (5:5), pad = true, activation = ReLU} :
         MaxPoolingLayer {(3:3), stride = (2:2)} :
-        ConvolutionalLayer {64, (5:5), pad = true, activation = ReLU,
-                            init = "gaussian", initValueScale = 1.414} :
+        ConvolutionalLayer {64, (5:5), pad = true, activation = ReLU} :
         MaxPoolingLayer {(3:3), stride = (2:2)} :
-        DenseLayer {64, activation = ReLU, init = "gaussian", initValueScale = 12} :
-        LinearLayer {10, init = "gaussian", initValueScale = 1.5}
+        DenseLayer {64, activation = ReLU} :
+        LinearLayer {10}
     )
     zDoc   = imageToVec (doc)
     zQuery = imageToVec (query)  # same model as for zDoc
@@ -380,6 +378,7 @@ Factory function to create an recurrent LSTM layer.
 * `init` ("uniform"|"heNormal"|"..."): type of initialization for the weights. [See here](./Parameters-And-Constants#random-initialization) for a full list of initialization options.
 * `initValueScale`: the variance random initialization is multiplied with this
 * `enableSelfStabilization` (optional): if true, insert a "stabilizer" operation similar to [`StabilizerLayer{}`](./#batchnormalizationlayer-layernormalizationlayer-stabilizerlayer)
+* `allowOptimizedEngine` (optional, default false): if true, then use cudnn5's optimized RNN engine where possible
 
 ### Return Value
 
@@ -390,6 +389,21 @@ A function that implements the desired layer that applied a recurrent LSTM to it
 This implements a recurrent LSTM that is applied to a sequence of inputs.
 This operation automatically handles variable-length input.
 The initial value of the hidden state and cell are 0.
+
+#### Using the CuDNN5 RNN engine
+This function will automatically use CuDNN5's optimized RNN engine if all stars are aligned, i.e.
+
+* the specified model is one that can be implemented by CuDNN5's function
+  * no projection (no `cellShape` parameter)
+  * no peep-hole connections
+  * no self-stabilization
+  * not going backwards
+* `allowOptimizedEngine=true`
+
+Specifically, CNTK requires to enable `allowOptimizedEngine=true`.
+This is because the CuDNN5 RNN is implemented as a CNTK primitive operation that requires a GPU.
+However, many real systems use GPUs for training but CPU-only servers in deployment.
+The CuDNN5 RNN is not suitable here.
 
 ### Example
 
