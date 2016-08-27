@@ -26,9 +26,21 @@ and invoke it like this:
     p = model (features)
 
 #### Parameter sharing
+If you assign a layer to a variable and use it in multiple places,
+*the parameters will be shared*.
+If you say
+
+    lay = DenseLayer {1024, activation=Sigmoid}
+    h1 = lay (x)
+    h2 = lay (h1)  # same weights as `h1`
+
+`h1` and `h2` will *share the same parameters*. In the above case this is probably
+not what was desired, so be aware.
+
+So why this behavior?
 Layers allow to share parameters across sections of a model.
 Consider a DSSM model which processes two input images, say `doc` and `query`
-identically, and compares the resulting hidden vectors:
+identically with the same processing chain, and compares the resulting hidden vectors:
 
     imageToVec = Sequential (
         ConvolutionalLayer {32, (5:5), pad = true, activation = ReLU,
@@ -41,15 +53,18 @@ identically, and compares the resulting hidden vectors:
         LinearLayer {10, init = "gaussian", initValueScale = 1.5}
     )
     zDoc   = imageToVec (doc)
-    zQuery = imageToVec (query)
+    zQuery = imageToVec (query)  # same model as for zDoc
     sim = CosDistance (zdoc, zQuery)
 
 where `imageToVec` is the part of the model that converts images into flat vector.
 `imageToVec` is a function object that in turn contains several function objects (e.g. three instances of
 `ConvolutionalLayer{}`).
-`imageToVec` is instantiated once, and this instance holds the learnable parameters of all
+`imageToVec` is instantiated *once*, and this instance holds the learnable parameters of all
 the included function objects. Both invocations of `model()` will share
 these parameters in application, and their gradients will be the sum of both invocations.
+
+Lastly, note that if in the above example `query` and `doc` do not have the same dimension,
+then this network is malformed; validation will fail with an error.
 
 # DenseLayer{}, LinearLayer{}
 
