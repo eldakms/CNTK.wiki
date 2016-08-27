@@ -107,17 +107,23 @@ which could be used like this:
     HDim = 256   # hidden dimension
     LDim = 10    # number of classes
 
-    features = Input (SDim, tag='feature')
-    labels   = Input (LDim, tag='label')
+    features = Input {SDim}
+    labels   = Input {LDim}
 
     # layers
     h = Layers.ReLULayer (features, HDim, SDim)
     z = Layers.AffineLayer (h, LDim, HDim) # input to softmax; same as log softmax without normalization  
 
     # output and criteria
-    P    = Softmax (z, tag='output')
-    ce   = CrossEntropyWithSoftmax (labels, z, tag='criterion')
-    errs = ErrorPrediction         (labels, z, tag='evaluation')
+    P    = Softmax (z)
+    ce   = CrossEntropyWithSoftmax (labels, z)
+    errs = ErrorPrediction         (labels, z)
+
+    featureNodes    = (features)
+    labelNodes      = (labels)
+    criterionNodes  = (ce)
+    evaluationNodes = (errs)
+    outputNodes     = (P)
 
 This is the same as the initial example in [Basic Concepts](./BS-Basic-Concepts.md), but using functions.
 
@@ -127,17 +133,17 @@ Next: Find out about [Model Editing](./BS-Model-Editing) or go straight to [[Ful
 Earlier versions of CNTK used the now deprecated `NDLNetworkBuilder` instead of `BrainScriptNetworkBuilder`. `NDLNetworkBuilder`'s function definition differed in a few ways. The following definition is valid in `NDLNetworkBuilder`:
 
     FF (X1, W1, B1) # no equal sign
-    { # both curly braces and brackets are allowed
+    [ # both curly braces and brackets are allowed
         T = Times (W1, X1)
         FF = Plus (T, B1)
-    } # return value is FF, and not the entire record
+    ] # return value is FF, and not the entire record
 
 Especially, the return value is returned via the local variable that has the same name as the function; or if no such variable is found, the variable defined last will be returned. In BrainScript this must now be written as: 
 
     FF (X1, W1, B1) =
-    [
+    {
         T = Times (W1, X1)
         Y = Plus (T, B1)
-    ].Y
+    }.Y
 
 Especially, the return value `Y` must be explicitly selected at the end using `.` syntax, otherwise the function's value would be the entire record. 
