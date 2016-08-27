@@ -169,7 +169,7 @@ Creates a convolution layer with optional non-linearity.
 * `filterShape`: *spatial* extent of the filter, e.g. `(5:5)` for a 2D filter. The input-channel dimension
 is *not* to be included here.
 * `activation`: optional non-linearity, e.g. `activation=ReLU`
-* `init` ("heNormal"|"glorotUniform"|"...): type of random initialization for the weights. [See here](./Parameters-And-Constants#random-initialization) for a full list of random-initialization options.
+* `init` (`'heNormal'`|`'glorotUniform'`|...): type of random initialization for the weights. [See here](./Parameters-And-Constants#random-initialization) for a full list of random-initialization options.
 * `initValueScale`: the variance random initialization is multiplied with this
 * `stride`: increment when sliding the filter over the input. E.g. `(2:2)` to reduce the dimensions by 2
 * `pad`: if not set (default), then the filter will be shifted over the "valid" area of input, that is, no value outside
@@ -300,7 +300,7 @@ see [`ConvolutionalLayer{}`](#convolutionallayer) for more detail.
 ### Parameters
 
 * `outDim`: the dimension of the desired embedding vector
-* `init` ("heNormal"|"glorotUniform"|"..."): type of initialization for the weights. [See here](./Parameters-And-Constants#random-initialization) for a full list of initialization options.
+* `init` (`'heNormal'`|`'glorotUniform'`|...): type of initialization for the weights. [See here](./Parameters-And-Constants#random-initialization) for a full list of initialization options.
 * `initValueScale`: the variance random initialization is multiplied with this
 * `embeddingPath`: if given, embeddings are not learned but loaded from a file and not updated further during training
 * `transpose`: allows to load embeddings that are stored in transposed form
@@ -375,7 +375,7 @@ Factory function to create an recurrent LSTM layer.
 * `cellShape` (optional): the dimension of the LSTM's cell. Normally this is identical to `outDim`. If a different value is given, an additional linear projection will be inserted to convert from the cell dimension to the output.
 * `goBackwards` (optional): if true, the recurrence is run backwards
 * `usePeekholes` (optional): if true, then use peephole connections in the LSTM
-* `init` ("heNormal"|"glorotUniform"|"..."): type of initialization for the weights. [See here](./Parameters-And-Constants#random-initialization) for a full list of initialization options.
+* `init` (`'heNormal'`|`'glorotUniform'`|...): type of initialization for the weights. [See here](./Parameters-And-Constants#random-initialization) for a full list of initialization options.
 * `initValueScale`: the variance random initialization is multiplied with this
 * `enableSelfStabilization` (optional): if true, insert a "stabilizer" operation similar to [`StabilizerLayer{}`](./#batchnormalizationlayer-layernormalizationlayer-stabilizerlayer)
 * `allowOptimizedEngine` (optional, default false): if true, then use cudnn5's optimized RNN engine where possible
