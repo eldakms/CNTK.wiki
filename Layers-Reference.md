@@ -66,8 +66,11 @@ where `imageToVec` is the part of the model that converts images into flat vecto
 the included function objects. Both invocations of `model()` will share
 these parameters in application, and their gradients will be the sum of both invocations.
 
-Lastly, note that if in the above example `query` and `doc` do not have the same dimension,
-then this network is malformed; validation will fail with an error.
+Lastly, note that if in the above example `query` and `doc` must have the same dimensions,
+since they are processed through the same function object, and that function object's first
+layer has its input dimension inferred to match that of both `query` and `doc`.
+If their dimensions differ,
+then this network is malformed, and dimension inference/validation will fail with an error message.
 
 # DenseLayer{}, LinearLayer{}
 
