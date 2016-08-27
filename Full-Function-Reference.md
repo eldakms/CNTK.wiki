@@ -72,7 +72,7 @@ The primitive operations and layers are declared in the global namespace. Additi
 #### Elementwise operations, ternary
  - [`If`](./If-Operation)` (condition, thenVal, elseVal)`  
 
-#### Matrix product and convolution
+#### Matrix product and convolution operations
  - [`Times`](./Times-and-TransposeTimes)`(A, B, outputRank=1)`  
    [`A * B`](./Times-and-TransposeTimes)  
  - [`TransposeTimes`](./Times-and-TransposeTimes)`(A, B, outputRank=1)`  
