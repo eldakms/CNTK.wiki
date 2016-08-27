@@ -25,6 +25,30 @@ and invoke it like this:
 
     p = myModel (features)
 
+#### Example models
+
+This example is a slot tagger that embeds a word sequence, processes it with a recurrent LSTM,
+and then classifies each word:
+
+    taggingModel = Sequential (
+        EmbeddingLayer {150} :      # embed into a 150-dimensional vector
+        RecurrentLSTMLayer {300} :  # forward LSTM
+        DenseLayer {labelDim}       # word-wise classification
+    )
+
+And the following shows a simple convolutional network for image recognition:
+
+    convNet = Sequential (
+        ConvolutionalLayer {32, (5:5), pad=true, activation=ReLU} :
+        MaxPoolingLayer {(3:3), stride=(2:2)} :
+        ConvolutionalLayer {32, (5:5), pad=true, activation=ReLU} :
+        MaxPoolingLayer {(3:3), stride=(2:2)} :
+        ConvolutionalLayer {64, (5:5), pad=true, activation=ReLU} :
+        MaxPoolingLayer {(3:3), stride=(2:2)} :
+        DenseLayer {64, activation=ReLU} :
+        LinearLayer {10}
+    )
+
 #### Parameter sharing
 If you assign a layer to a variable and use it in multiple places,
 *the parameters will be shared*.
