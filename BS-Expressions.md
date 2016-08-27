@@ -62,7 +62,7 @@ String literals may use single or double quotes, but have no way of escaping quo
 ### Infix and Unary Operations
 BrainScript supports the operators given below. BrainScript operators are chosen to mean what one would expect coming from popular languages, with the exception of `.*` (element-wise product), `*` (matrix product), and special broadcasting semantics of element-wise operations.
 
-#### Numeric [Infix Operators](./Binary-Operators) `+`, `-`, `*`, `/`, `.*`
+#### Numeric [Infix Operators](./Binary-Operations) `+`, `-`, `*`, `/`, `.*`
 * `+`, `-`, and `*` apply to scalars, matrices, and tensors.
 * `.*` denotes an element-wise product. Note for Python users: This is the equivalent of numpy's `*`.
 * `/` is only supported for scalars. An element-wise division can be written using built-in `Reciprocal(x)` computes an element-wise `1/x`.
@@ -78,19 +78,20 @@ The six comparison operators are `<`, `==`, `>`, and their negations `>=`, `!=`,
 
 To apply comparison operators to tensors, one must use built-in functions instead, such as [`Greater()`](./Binary-Operations).
 
-#### Unary `-`, `!`
+#### [Unary](./Unary-Operations) `-`, `!`
 These denote negation and logical negation, respectively. `!` can currently only be used for scalars.
 
-#### Elementwise Operations and Broadcasting Semantics
+#### [Elementwise Operations](./Binary-Operations) and [Broadcasting Semantics](./Binary-Operations#broadcasting-semantics)
 When applied to matrices/tensors, `+`, `-`, and `.*` are applied element-wise.
 
-All element-wise operations support *broadcasting semantics*. Broadcasting means that any dimension that is specified as 1 will automatically repeated to match any dimension.
+All element-wise operations support [*broadcasting semantics*](./Binary-Operations#broadcasting-semantics).
+Broadcasting means that any dimension that is specified as 1 will automatically repeated to match any dimension.
 
 For example, a row vector of dimension `[1 x N]` can directly be added to a matrix of dimension `[M x N]`. The `1` dimension will automatically repeated `M` times. Further, tensor dimensions are automatically padded with `1` dimensions. For example, it is allowed to add a column vector of dimension `[M]` a `[M x N]` matrix. In this case, the column vector's dimensions are automatically padded to `[M x 1]` to match the rank of the matrix.
 
 Note to Python users: Unlike numpy, broadcasting dimensions are left-aligned.
 
-#### The Matrix-Product Operator `*`
+#### The [Matrix-Product Operator](./Times-And-TransposeTimes) `*`
 The `A * B` operation denotes the matrix product. It can also be applied to sparse matrices, which improves efficiency for handling text inputs or labels that are represented as one-hot vectors. In CNTK, the matrix product has an extended interpretation that allows it to be used with tensors of rank > 2. It is, for example, possible to multiply every column in a rank-3 tensor individually with a matrix.
 
 The matrix product and its tensor extension are described in detail [here](./Times-and-TransposeTimes).
@@ -102,7 +103,7 @@ Python users be advised that `numpy` uses the `*` operator for the *element-wise
 #### The Conditional Operator `if`
 Conditionals in BrainScript are expressions, like the C++ `?` operator. The BrainScript syntax is `if COND then TVAL else EVAL`, where `COND` must be an immediate Boolean expression, and the result of the expression is `TVAL` if `COND` is true, and `EVAL` otherwise. The `if` expression is useful for implementing multiple similar flag-parameterized configurations in the same BrainScript, and also for recursion.
 
-(The `if` operator only works for immediate scalar values. To implement conditionals for deferred objects, use the built-in function `If()`, which allows to select a value from one of two tensors based on a flag tensor. It has the form `If (cond, tval, eval)`.)
+(The `if` operator only works for immediate scalar values. To implement conditionals for deferred objects, use the built-in function [`BS.Boolean.If()`](./If-Operation), which allows to select a value from one of two tensors based on a flag tensor. It has the form `If (cond, tval, eval)`.)
 
 #### Function Invocations
 BrainScript has three kinds of [functions](./BS-Functions): built-in primitives (with C++ implementations), library functions (written in BrainScript), and user-defined (BrainScript). Examples of built-in functions are `Sigmoid()` and `MaxPooling()`. Library and user-defined functions are mechanically the same, just saved in different source files. All kinds are invoked, similarly to math and common languages, using the form `f (arg1, arg2, ...)`.
@@ -119,14 +120,27 @@ Functions can be invoked recursively, for example:
 
 Note how the `if` operator is used to end the recursion.
 
+#### [Layers](./Layers-Reference)
+Functions can create entire layers or models that are function objects which behave like functions as well.
+By convention, a function that creates a layer with learnable parameters
+uses curly braces `{ }` instead of parentheses `( )`.
+You will encounter expressions like this:
+
+    h = DenseLayer {1024} (v)
+
+Here, two invocations are at play. The first, `DenseLayer{1024}`, is a function call that creates
+a function object, which then in turn is applied to data `(v)`.
+Since `DenseLayer{}` returns a function object with learnable parameters,
+it uses `{ }` to denote this.
+
 #### Records and Record-Member Access
 Record expressions are assignments surrounded by angle brackets. For example:
 
-    [
+    {
         x = 13
         y = x * factorParameter
         f (z) = y + z
-    ]
+    }
 
 This expression defines a record with three members, `x`, `y`, and `f`, where `f` is a function.
 Inside the record, expressions can reference other record members just by their name, like `x` is accessed above in the assignment of `y`.
@@ -142,10 +156,10 @@ From outside, record members are accessed using the `.` operator. E.g. if we had
 #### Arrays and Array Access
 BrainScript has a one-dimensional array type for immediate values (not to be confused with tensors). Arrays are indexed using `[index]`. Multi-dimensional arrays can be emulated as arrays of arrays.
 
-Arrays of at least 2 elements can be declared using the `:` operator. For example, the following declares a 3-dimensional array named `imageDims` which then gets passed to `ParameterTensor()` to declare a rank-3 parameter tensor:
+Arrays of at least 2 elements can be declared using the `:` operator. For example, the following declares a 3-dimensional array named `imageDims` which then gets passed to `ParameterTensor{}` to declare a rank-3 parameter tensor:
 
     imageDims = (256 : 256 : 3)
-    inputFilter = ParameterTensor (imageDims)
+    inputFilter = ParameterTensor {imageDims}
 
 It is also possible to declare arrays whose values reference each other. For this, one must use the somewhat more involved array assignment syntax:
 
@@ -173,7 +187,7 @@ Note: Currently there is no way to declare an array of 0 elements. This will be 
 #### Functions Expressions and Lambdas
 In BrainScript, functions are values. A named function can be assigned to a variable and passed as an argument, e.g.:
 
-    Layer (x, m, n, f) = f (Parameter (m, n) * x + Parameter (n))
+    Layer (x, m, n, f) = f (ParameterTensor {(m:n)} * x + ParameterTensor {n})
     h = Layer (x, 512, 40, Sigmoid)
 
 where `Sigmoid` is passed as a function which is used inside `Layer()`. Alternatively, a C#-like lambda syntax `(x => f(x))` allows to create anonymous functions inline. For example, this defines a network layer with a Softplus activation:
@@ -182,16 +196,38 @@ where `Sigmoid` is passed as a function which is used inside `Layer()`. Alternat
 
 The lambda syntax is currently limited to functions with a single parameter.
 
+#### Layer pattern
+The above `Layer()` example combines parameter creation and function application.
+A preferred pattern is to separate these into two steps:
+* create parameters and returns a function object that holds these parameters
+* create the function that applies the parameters to an input
+
+Specifically, the latter is a member of the function object as well.
+The above example could be rewritten as:
+
+    Layer {m, n, f} = {
+        W = ParameterTensor {(m:n)}  # parameter creation
+        b = ParameterTensor {n}
+        apply (x) = f (W * x + b)    # the function to apply to data
+    }.apply
+
+and would be invoked as:
+
+    h = Layer {512, 40, Sigmoid} (x)
+
+The reason for this pattern is that typical network types consist of
+applying one function after another to an input,
+which can be written more easily using the [`Sequential()`](./Sequential) function.
+
 #### Constructing Built-in C++ CNTK Objects
 Ultimately, all BrainScript values are C++ objects. The special BrainScript operator `new` is used for interfacing with the underlying CNTK C++ objects. It has the form `new TYPE ARGRECORD` where `TYPE` is one of a hard-coded set of the predefined C++ objects exposed to BrainScript, and `ARGRECORD` is a record expression that is passed to the C++ constructor.
 
-You will likely ever only get to see this form if you are using the parenthesis form of `BrainScriptNetworkBuilder`, i.e. `BrainScriptNetworkBuilder = (new ComputationNetwork [ ... ])`, as [described here](./BrainScript-Network-Builder).
-But now you know what it means: `new ComputationNetwork` creates a new C++ object of type `ComputationNetwork`, where `[ ... ]` simply defines a record that is passed to the C++ constructor of the internal `ComputationNetwork` C++ object, which will then look for 5 specific members `featureNodes`, `labelNodes`, `criterionNodes`, `evaluationNodes`, and `outputNodes`, as [explained here](./BS-Basic-Concepts#summary-of-special-names).
+You will likely ever only get to see this form if you are using the parenthesis form of `BrainScriptNetworkBuilder`, i.e. `BrainScriptNetworkBuilder = (new ComputationNetwork { ... })`, as [described here](./BrainScript-Network-Builder).
+But now you know what it means: `new ComputationNetwork` creates a new C++ object of type `ComputationNetwork`, where `{ ... }` simply defines a record that is passed to the C++ constructor of the internal `ComputationNetwork` C++ object, which will then look for 5 specific members `featureNodes`, `labelNodes`, `criterionNodes`, `evaluationNodes`, and `outputNodes`, as [explained here](./BS-Basic-Concepts#summary-of-special-names).
 
 Under the hood, all built-in functions are really `new` expressions that construct objects of the CNTK C++ class `ComputationNode`. For illustration, see how the `Tanh()` built-in is actually defined as creating a C++ object:
-```
-   Tanh (z, tag='') = new ComputationNode [ operation = 'Tanh' ; inputs = z /*plus the function args*/ ]
-```
+
+   Tanh (z, tag='') = new ComputationNode { operation = 'Tanh' ; inputs = z /*plus the function args*/ }
 
 ### Expression Evaluation Semantics
 BrainScript expressions are evaluated upon first use. Since the primary purpose of BrainScript is to describe the network, the value of an expression is often a node in a computation graph for deferred computation. For example, from the BrainScript angle, `W1 * r + b1` in the example above 'evaluates' to a `ComputationNode` object rather than a numerical value; whereas the actual numerical values involved will get computed by the graph execution engine. Only BrainScript expressions of scalars (e.g. `28*28`) are 'computed' at the time the BrainScript is parsed. Expressions that are never used (e.g. due to a condition) are never evaluated (nor checked for type errors).
@@ -202,28 +238,28 @@ Below are some common patterns used with BrainScript.
 #### Namespaces for Functions
 By grouping function assignments into records, one can achieve a form of namespacing. For example:
 
-    Layers = [
-        Affine (x, m, n) = Parameter (m, n) * x + Parameter (n)
+    Layers = {
+        Affine (x, m, n) = ParameterTensor {(m:n)} * x + ParameterTensor {n}
         Sigmoid (x, m, n) = Sigmoid (Affine (x, m, n))
         ReLU (x, m, n) = RectifiedLinear (Affine (x, m, n))
-    ]
+    }
     # 1-hidden layer MLP
     ce = CrossEntropyWithSoftmax (Layers.Affine (Layers.Sigmoid (feat, 512, 40), 9000, 512))
 
 #### Locally scoped variables
 Sometimes it is desirable to have locally scoped variables and/or functions for more complex expressions. This can be achieved by enclosing the entire expression in a record, and immediately accessing its result value. For example:
 
-    [ x = 13 ; y = x * x ].y
+    { x = 13 ; y = x * x }.y
 
 will create a 'temporary' record with a member `y` which is immediately read out. This record is 'temporary' since it is not assigned to a variable, and thus its members are not accessible except for `y`.
 
 This pattern is often used for making NN layers with built-in parameters more readable, for example:
 
-    Sigmoid (m, n, x) = [
+    SigmoidLayer (m, n, x) = {
         W = Parameter (m, n, init='uniform')
         b = Parameter (m, 1, init='value', initValue=0)
         h = Sigmoid (W * x + b)
-    ].h
+    }.h
 
 Here, `h` can be thought of the 'return value' of this function.
 
