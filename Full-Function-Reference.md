@@ -23,6 +23,8 @@ The primitive operations and layers are declared in the global namespace. Additi
  - [`LayerNormalizationLayer`](./Layers-Reference#batchnormalizationlayer-layernormalizationlayer-stabilizerlayer)` {initialScale = 1, initialBias = 0}`  
  - [`StabilizerLayer{}`](./Layers-Reference#batchnormalizationlayer-layernormalizationlayer-stabilizerlayer)  
  - [`FeatureMVNLayer{}`](./Layers-Reference#featuremvnlayer)  
+
+#### Layer building
  - [`Sequential()`](./Sequential)  
 
 #### Activation functions
