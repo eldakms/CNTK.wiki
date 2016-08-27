@@ -5,8 +5,8 @@ demonstrates an actual sequence-to-sequence task.
 An important issue for sequence-to-sequence modeling is how to decode test data with beam search.
 This can be done with in a section of your config where the top level action is "write". Decoding requires a search for the most probable sequence of outputs. CNTK has a [beam search](https://en.wikipedia.org/wiki/Beam_search) decoder while you can call like this
 ```
-BrainScriptNetworkBuilder = (BS.Seq2Seq.BeamSearchSequenceDecoderFrom (BS.Network.Load(decodeModelPath),
-                                                                       beamSize))
+BrainScriptNetworkBuilder = (BS.Seq2Seq.BeamSearchSequenceDecoderFrom (
+                                BS.Network.Load(decodeModelPath), beamSize))
 ```
 and will execute beam search with the specified beam size. For a beam size of 1 there is a specialized greedy decoder
 ```
