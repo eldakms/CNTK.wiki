@@ -12,26 +12,26 @@ The following example shows the network description of a simple Neural Network w
 Before you move on, maybe spend a few minutes with the example and try to guess what it means.
 You may find, as you read on, that you guessed most of it correctly.
 
-    BrainScriptNetworkBuilder = [   # (we are inside the train section of the CNTK config file)
+    BrainScriptNetworkBuilder = {   # (we are inside the train section of the CNTK config file)
 
         SDim = 28*28 # feature dimension
         HDim = 256   # hidden dimension
         LDim = 10    # number of classes
 
         # define the model function. We choose to name it 'model()'.
-        model (features) = [
+        model (features) = {
             # model parameters
-            W0 = Parameter (HDim, SDim) ; b0 = Parameter (HDim, 1)  
-            W1 = Parameter (LDim, HDim) ; b1 = Parameter (LDim, 1)
+            W0 = ParameterTensor {(HDim:SDim)} ; b0 = ParameterTensor {HDim}
+            W1 = ParameterTensor {(LDim:HDim)} ; b1 = ParameterTensor {LDim}
 
             # model formula
             r = RectifiedLinear (W0 * features + b0) # hidden layer
             z = W1 * r + b1                          # unnormalized softmax
-        ].z
+        }.z
 
         # define inputs
-        features = Input (SDim)
-        labels   = Input (LDim) 
+        features = Input {SDim}
+        labels   = Input {LDim} 
 
         # apply model to features
         z = model (features)
@@ -47,7 +47,7 @@ You may find, as you read on, that you guessed most of it correctly.
         criterionNodes  = (ce)
         evaluationNodes = (errs)
         outputNodes     = (P)
-    ]
+    }
 
 ## BrainScript Syntax Basics
 Before we dig right in, a few general notes about BrainScript's syntax.
@@ -76,7 +76,7 @@ Next, you need to know about BrainScript expressions--the formulas that describe
 [BrainScript expressions](./BS-Expressions) 
 are written math-like in a syntax similar to popular programming languages. The simplest expressions are literals, e.g. numbers and strings. A math-like example is `W1 * r + b`, where `*` refers to a scalar, matrix, or tensor product depending on the type of the variables. Another common kind of expression is the function invocation, e.g. `RectifiedLinear (.)`.
 
-BrainScript is a dynamically-typed language. An important expression type is the *record*, defined using the `[ ]` syntax, and accessed through the dot syntax. For example, `r = [ x = 13 ; y = 42 ]` assigns a record with two members to `r`, where the first member can be accessed as `r.x`.
+BrainScript is a dynamically-typed language. An important expression type is the *record*, defined using the `{...}` syntax, and accessed through the dot syntax. For example, `r = { x = 13 ; y = 42 }` assigns a record with two members to `r`, where the first member can be accessed as `r.x`.
 
 In addition to the usual math operators, BrainScript has a conditional expression (`if c then t else f`), an array expression, and simple lambdas. Lastly, to interface with the CNTK C++ code, BrainScript can directly instantiate a limited set of predefined C++ objects, predominantly the `ComputationNode` that computational networks are composed of. For more details, see [Expressions](./BS-Expressions).
 
@@ -108,27 +108,29 @@ The *model function* contains the actual network formulas and the respective mod
 
 *Model parameters* are matrices, bias vectors, or any other tensor that constitute the learned model upon completion of training. The model-parameter tensors are used in transforming the input sample data into the desired output, and are updated by the learning process. The example network above contains the following matrix parameters:
 
-    W0 = Parameter (HDim, SDim)
-    b0 = Parameter (HDim, 1)  
+    W0 = ParameterTensor {(HDim:SDim)}
+    b0 = ParameterTensor {(HDim)}
 
-In this case, `W0` is the weight matrix and `b0` is the bias vector. `Parameter()` denotes a special CNTK primitive, which instantiates a matrix, and takes two dimension parameters. A vector can be declared as a matrix with 1 column. (Alternatively, parameter tensors of arbitrary-rank are instantiated using `ParameterTensor()`.) By default, Parameters are initialized with uniform random numbers, but other options exist (see [Function Reference](./Full-Function-reference)).
+In this case, `W0` is the weight matrix and `b0` is the bias vector. `Parameter{}` denotes a special CNTK primitive, which instantiates a vector, matrix, or arbitrary-rank tensor, and takes the dimension parameters as a BrainScript
+array (numbers concatenated by a colon `:`). A vector's dimension is a single number, while
+a matrix dimension should be specified as `(numRows:numCols)`. By default, Parameters are initialized with uniform random numbers, but other options exist (see [Function Reference](./Full-Function-reference)).
 
 This is then all wrapped into a BrainScript function. BrainScript functions are declared in the form `f(x) = an expression of x`. For example, `Sqr (x) = x * x` is a valid BrainScript function declaration. Could not be much simpler and direct, right?
 
 Now, the actual model function of our example above is a bit more complex:
 
-    model (features) = [
+    model (features) = {
         # model parameters
-        W0 = Parameter (HDim, SDim) ; b0 = Parameter (HDim, 1)  
-        W1 = Parameter (LDim, HDim) ; b1 = Parameter (LDim, 1)
+        W0 = Parameter {(HDim:SDim)} ; b0 = Parameter {HDim}  
+        W1 = Parameter {(LDim:HDim)} ; b1 = Parameter {LDim}
 
         # model formula
         r = RectifiedLinear (W0 * features + b0) # hidden layer
         z = W1 * r + b1                          # unnormalized softmax
-    ].z
+    }.z
 
-The `[ ... ]` and that final `.z` deserves some explanation. The brackets `[ ... ]` and their content actually define a record with 6 record members (`W0`, `b0`, `W1`, `b1`, `r`, and `z`). However, the model function's value is just `z`; all others are internal to the function. Hence, we use `.z` to select the record member we care to return. This is just the dot syntax for accessing record members. This way, the other record members are not accessible from outside. But they continue to exist as part of the expression to compute `z`.
-The `[ ... ; x = ... ].x` pattern is a way of using local variables.
+The `{ ... }` and that final `.z` deserves some explanation. The brackets `{ ... }` and their content actually define a record with 6 record members (`W0`, `b0`, `W1`, `b1`, `r`, and `z`). However, the model function's value is just `z`; all others are internal to the function. Hence, we use `.z` to select the record member we care to return. This is just the dot syntax for accessing record members. This way, the other record members are not accessible from outside. But they continue to exist as part of the expression to compute `z`.
+The `{ ... ; x = ... }.x` pattern is a way of using local variables.
 
 Note that the record syntax is not necessary. Alternatively, `model(features)` could also have been declared without the detour via the record, as a single expression:
 
@@ -140,10 +142,10 @@ This is much harder to read, and, more importantly, will not allow to use the sa
 #### Inputs
 *Inputs* into the network are defined by the sample data and the labels associated with the samples:
 
-    features = Input (SDim)
-    labels   = Input (LDim)
+    features = Input {SDim}
+    labels   = Input {LDim}
 
-`Input()` is the second special CNTK primitive needed for model definition (the first being `Parameter()`). It creates a variable that receives input from outside the network: from the reader. The argument of `Input()` is the data dimension. In this example, the `features` input will have the dimensions of the sample data (which we defined in variable `SDim`), and the `labels` input will have the dimensions of the labels. The variable names of the inputs are expected to match corresponding entries in the reader definition.
+`Input{}` is the second special CNTK primitive needed for model definition (the first being `Parameter{}`). It creates a variable that receives input from outside the network: from the reader. The argument of `Input{}` is the data dimension. In this example, the `features` input will have the dimensions of the sample data (which we defined in variable `SDim`), and the `labels` input will have the dimensions of the labels. The variable names of the inputs are expected to match corresponding entries in the reader definition.
 
 #### Training Criteria and Network Outputs
 We still need to declare how the network's output interacts with the world.
