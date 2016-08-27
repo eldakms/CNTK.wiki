@@ -36,6 +36,13 @@ Example use cases:
  - image: lower layers of ImageNet networks serve as immutable feature extractors for another image task
  - DSSM: applying the same network subsection to two inputs
 
+#### Problems with node names with `.` `[` and `]`
+To reference a node in a network that contains `.` or `[` or `]`, replace those characters by `_`.
+E.g., if `network` contains a node called `result.z`, `network.result.z` will fail;
+instead say `network.result_z`.
+
+#### Implementation note
+`CloneFunction()` does not actually create BrainScript code under the hood. Instead, it creates a C++ object that behaves like a BrainScript function. `CloneFunction()` itself also does not clone the originating network. It only holds a reference. The actual cloning happens when the function that `CloneFunction()` returns is called.
 ### Examples
 
 Basic usage:
@@ -86,5 +93,3 @@ A specific example: Adapting a network, while using the original network as a re
     errs = ErrorPrediction (labels, z)          # errors are of course still counted against the actual labels 
     criterionNodes = (ce)
     evaluationNodes = (errs)
-
-Implementation note: `CloneFunction()` does not actually create BrainScript code under the hood. Instead, it creates a C++ object that behaves like a BrainScript function. `CloneFunction()` itself also does not clone the originating network. It only holds a reference. The actual cloning happens when the function that `CloneFunction()` returns is called.
