@@ -105,10 +105,10 @@ The primitive operations and layers are declared in the global namespace. Additi
 
 #### Reductions
  - [`ReduceSum`](./Reduction-Operations)` (z, axis=None)`  
-   [`ReduceLogSum`]` (z, axis=None)`  
-   [`ReduceMean`]` (z, axis=None)`  
-   [`ReduceMin`]` (z, axis=None)`  
-   [`ReduceMax`]` (z, axis=None)`  
+   [`ReduceLogSum`](./Reduction-Operations)` (z, axis=None)`  
+   [`ReduceMean`](./Reduction-Operations)` (z, axis=None)`  
+   [`ReduceMin`](./Reduction-Operations)` (z, axis=None)`  
+   [`ReduceMax`](./Reduction-Operations)` (z, axis=None)`  
  - `Hardmax (z)`  
  - `CosDistance (x, y)`  
  - `SumElements (z)`  
