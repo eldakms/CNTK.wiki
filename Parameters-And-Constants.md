@@ -58,6 +58,18 @@ This feature is what allows CNTK's [predefined layers](./Layers-Reference) to be
 (e.g. `DenseLayer{1024}`).
 
 #### Random initialization
+Random initialization is selected by the `init` parameter, as follows:
+
+| `init`          | distribution  | scale  |
+| --------------- |:-------------:| -----:|
+| 'glorotNormal'  | normal        | sqrt(2 / (fanin+fanout)) |
+| 'glorotUniform' | uniform       | sqrt(6 / (fanin+fanout)) |
+| 'heNormal'      | normal        | sqrt(2 / fanin) |
+| 'heUniform'     | uniform       | sqrt(6 / fanin) |
+| --------------- |:-------------:| -----:|
+| 'uniform'       | uniform       | 1/20 |
+| 'gaussian'      | normal        | sqrt(0.04 / fanin) |
+| 'xavier'        | uniform       | sqrt(3 / fanin) |
 
 #### Fan-in and fan-out for random initialization
 
