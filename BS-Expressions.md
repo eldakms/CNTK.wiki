@@ -219,6 +219,8 @@ The reason for this pattern is that typical network types consist of
 applying one function after another to an input,
 which can be written more easily using the [`Sequential()`](./Sequential) function.
 
+CNTK comes with a rich set of predefined layers, which are [described here](./Layers-Reference).
+
 #### Constructing Built-in C++ CNTK Objects
 Ultimately, all BrainScript values are C++ objects. The special BrainScript operator `new` is used for interfacing with the underlying CNTK C++ objects. It has the form `new TYPE ARGRECORD` where `TYPE` is one of a hard-coded set of the predefined C++ objects exposed to BrainScript, and `ARGRECORD` is a record expression that is passed to the C++ constructor.
 
