@@ -1,4 +1,4 @@
-# Sigmoid(), Tanh(), ReLU(), Softmax(), LogSoftmax()
+# Sigmoid(), Tanh(), ReLU(), Softmax(), LogSoftmax(), Hardmax()
 
 Non-linear activation functions for neural networks.
 
