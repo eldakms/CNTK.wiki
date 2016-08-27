@@ -5,4 +5,4 @@ You could do something like:
         outputNodes = (network.yourIntermediateNode)
     }
 ```
-If `yourIntermediateNode` contains periods (`.`), please replace them with underscores (`_`). If your network contained dynamic axes, you might have to redefine them.
+If `yourIntermediateNode` contains periods (`.`) or brackets (`[ ]`), please replace them with underscores (`_`). If your network contained dynamic axes, you might have to redefine them.
