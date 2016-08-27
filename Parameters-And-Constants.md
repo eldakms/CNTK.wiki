@@ -112,6 +112,18 @@ For example, if specified as 0, the parameter will not be updated, it is constan
 
 ### Examples
 
+A regular parameter matrix that will be initialized as `heNormal`:
+
+    W = ParameterTensor {(outDim:inDim), init=`heNormal`}
+
+A regular bias parameter that will be initialized as zero:
+
+    b = ParameterTensor {outDim, initValue=0}
+
+An embedding matrix that should be read from a file and kept constant:
+
+    E = ParameterTensor {(embedDim:vocabSize), initFromFilePath='./EmbeddingMatrix.txt', learningRateMultiplier=0}
+
 # Constant{}
 
 Create a constant tensor.
@@ -120,9 +132,30 @@ Create a constant tensor.
 
 #### Parameters
 
+* `scalarValue`: value of this constant
+* `rows` (default: 1): number of rows, if constant is not a scalar
+* `cols` (default: 1): number of cols, if constant is not a scalar
+
 ### Return Value
+
+A constant, either a scalar or a rank-1 or rank-2 object of dimension `[rows x cols]`, where all elements are
+filled with `scalarValue`.
 
 ### Description
 
+A constant value; either a scalar or a rank-1 or rank-2 object initialized with a single value (such as 0).
+
+### Implementation note:
+
+A `Constant()` is a `ParameterTensor{}` with `learningRateMultiplier=0`.
+
 ### Examples
 
+Interpolation between two values with interpolation weight `alpha` in range 0..1 ("soft multiplexer"):
+
+    SoftMUX (x, y, alpha) = Constant (1-alpha) .* x + Constant (alpha) .* y
+
+Hamming loss (cf. [here](/Train-a-multilabel-classifier)):
+
+    HammingLoss (y, p) = ReduceSum (BS.Boolean.Xor (y, Greater (p, Constant(0.5))))
+    hl = HammingLoss (multiLabels, probabilities)
