@@ -1,19 +1,20 @@
 Reduce an input, e.g. compute sum or mean over elements.
 
-    ReduceSum (z, axis=None)
-    ReduceLogSum (z, axis=None)
-    ReduceMean (z, axis=None)
-    ReduceMin (z, axis=None)
-    ReduceMax (z, axis=None)
+    ReduceSum (x, axis=None)
+    ReduceLogSum (x, axis=None)
+    ReduceMean (x, axis=None)
+    ReduceMin (x, axis=None)
+    ReduceMax (x, axis=None)
 
 ### Parameters
 
-* `z`: data to reduce
-* `axis` (default: `None`): if specified, perform reduction along this axis only
+* `x`: data to reduce
+* `axis` (default: `None`): if specified, perform reduction along this axis only. This value is 1-based; i.e. 1 stands for the first static axis of `x`.
 
 ### Return value
 
-Reduced value
+Reduced value. For `axis=1` (default), this is a scalar. If an axis is specified, that axis
+is reduced to have dimension 1.
 
 ### Description
 
