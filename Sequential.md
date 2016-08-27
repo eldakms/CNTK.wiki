@@ -27,7 +27,7 @@ Consider this example:
 
 Here, the colon (`:`) is BrainScript's syntax of expressing arrays. For example,
 `(F:G:H)` is an array with three elements, `F`, `G`, and `H`.
-In Python, for example, this would be written as `[ F, G, h ]`.
+In Python, for example, this would be written as `[ F, G, H ]`.
 
 The `FGH` function defined above means the same as
 
