@@ -71,6 +71,18 @@ Random initialization is selected by the `init` parameter, as follows:
 | 'gaussian'      | normal        | sqrt (0.04 / fanIn)       |
 
 #### Fan-in and fan-out for random initialization
+Random initialization assumes that the parameters are part of some form of matrix-product like operation
+which has a well-defined fan-in and fan-out.
+By default, the first axis is considered fan-out, and the remaining axis/axes are fan-in, matching
+semantics of the regular matrix product.
+
+The optional parameter `initOutputRank` can be used to specify the number of leading axes that
+should be considered fan-out.
+For example, for a matrix product in [CNTK's extended tensor interpretation](./Times-and-TransposeTimes#extended-interpretation-of-matrix-product-for-tensors-of-rank--2) that maps a `[K]`-dimensional vector to a `[I x J]`-dimensional
+rank-2 object can be written as `Times (W, x, outputRank=2)`, where `A` has the shape `[I x J x K]`.
+Here, `initOutputRank=2` specifies that the fan-out is `I*J` and the fan-in `K`.
+
+
 
 #### Reading initial values from files
 The initial values can be read from a text file. To do this, pass a pathname for the optional
