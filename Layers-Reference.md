@@ -27,7 +27,7 @@ and invoke it like this:
 
 #### Example models
 
-This example is a slot tagger that embeds a word sequence, processes it with a recurrent LSTM,
+The following shows a slot tagger that embeds a word sequence, processes it with a recurrent LSTM,
 and then classifies each word:
 
     taggingModel = Sequential (
@@ -36,7 +36,7 @@ and then classifies each word:
         DenseLayer {labelDim}       # word-wise classification
     )
 
-And the following shows a simple convolutional network for image recognition:
+And the following is a simple convolutional network for image recognition:
 
     convNet = Sequential (
         ConvolutionalLayer {32, (5:5), pad=true, activation=ReLU} :
