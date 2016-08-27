@@ -64,7 +64,7 @@ work on speech recognition:
         DenseLayer{2048, activation=Sigmoid} : 
         DenseLayer{2048, activation=Sigmoid} : 
         DenseLayer{2048, activation=Sigmoid} : 
-        DenseLayer{9000, activation=Softmax}    # last is a Softmax 
+        DenseLayer{9000, activation=Softmax}    # note: last layer is a Softmax 
     )
     features = Input{40}
     p = myModel (features)
