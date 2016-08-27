@@ -38,7 +38,7 @@ Secondly, the `SGD` block in the config file should contain a sub-block named
 2. `distributedMBReading` : (optional) accepts Boolean value: `true` or `false`; default is `false`
 
     It is recommended to turn distributed minibatch reading on to minimize the
-    I/O cost in each worker. If you are using CNTK Text Format reader, and Image Reader that supports distributed minibatch reading, distributedMBReading should be set to true.
+    I/O cost in each worker. If you are using CNTK Text Format reader or Image Reader that supports distributed minibatch reading, distributedMBReading should be set to true.
 
 3.  `parallelizationStartEpoch`: (optional) accepts integer value; default is 1.
 
