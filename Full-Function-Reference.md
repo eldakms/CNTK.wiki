@@ -99,7 +99,7 @@ The primitive operations and layers are declared in the global namespace. Additi
    [`CrossEntropy`](./Loss-Functions-and-Metrics#crossentropy-crossentropywithsoftmax)` (targetDistribution, classPosteriors)`  
  - [`Logistic`](./Loss-Functions-and-Metrics#logistic-weightedlogistic)` (label, probability)`  
    [`WeightedLogistic`] (./Loss-Functions-and-Metrics#logistic-weightedlogistic)`(label, probability, instanceWeight)`  
- - [`ErrorPrediction`](./Loss-Functions-and-Metrics#errorprediction)` (labels, nonNormalizedLogClassPosteriors)`  
+ - [`ClassificationError`](./Loss-Functions-and-Metrics#classificationerror)` (labels, nonNormalizedLogClassPosteriors)`  
  - `MatrixL1Reg(matrix)`  
  - `MatrixL2Reg(matrix)`  
  - `SquareError (x, y)`  
@@ -168,6 +168,7 @@ The primitive operations and layers are declared in the global namespace. Additi
  - `Trace (node, say='', logFrequency=traceFrequency, logFirst=10, logGradientToo=false, onlyUpToRow=100000000, onlyUpToT=100000000, format=[])`
 
 #### Deprecated
+ - [`ErrorPrediction`](./Loss-Functions-and-Metrics#classificationerror)` (labels, nonNormalizedLogClassPosteriors)`  
  - `ColumnElementTimes (...) = ElementTimes (...)`  
  - `DiagTimes (...) = ElementTimes (...)`  
  - `LearnableParameter(...) = Parameter(...)`  
