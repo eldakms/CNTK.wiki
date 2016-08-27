@@ -45,7 +45,7 @@ They are applied elementwise.
 
 The dimensions of the inputs must be identical, with the exception of broadcasting.
 
-### Broadcasting semantics
+#### Broadcasting semantics
 
 Broadcasting, a concept that CNTK models after Python's [`numpy`](http://www.numpy.org/) library,
 means that a dimension in one of the inputs can be 1 where the other input's is not.
