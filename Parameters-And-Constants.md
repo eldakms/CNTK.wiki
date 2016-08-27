@@ -3,7 +3,7 @@
 Creates a scalar, vector, matrix, or tensor of learnable parameters.
 
     ParameterTensor {shape,
-                     init='uniform'/*|gaussian|...*/, initOutputRank=1, initValueScale=1.0, randomSeed=-1,
+                     init='uniform'/*|heNormal|...*/, initOutputRank=1, initValueScale=1.0, randomSeed=-1,
                      initValue=0.0, initFromFilePath='',
                      learningRateMultiplier=1.0}
 
