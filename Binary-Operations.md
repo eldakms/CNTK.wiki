@@ -24,6 +24,8 @@ Elementwise binary operators.
 
 The dimensions of `x` and `y` must match (subject to broadcasting rules, see below).
 
+### Broadcasting semantics
+
 For the three `Boolean` operations, both inputs are expected to be either 0 or 1, otherwise the behavior of
 the functions is unspecified, and will in fact change in future versions.
 
