@@ -122,7 +122,9 @@ A regular bias parameter that will be initialized as zero:
 
 An embedding matrix that should be read from a file and kept constant:
 
-    E = ParameterTensor {(embedDim:vocabSize), initFromFilePath='./EmbeddingMatrix.txt', learningRateMultiplier=0}
+    E = ParameterTensor {(embedDim:vocabSize),
+                         initFromFilePath='./EmbeddingMatrix.txt',
+                         learningRateMultiplier=0}  # prevents learning
 
 # Constant{}
 
