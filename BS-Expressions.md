@@ -134,7 +134,7 @@ Since `DenseLayer{}` returns a function object with learnable parameters,
 it uses `{ }` to denote this.
 
 #### Records and Record-Member Access
-Record expressions are assignments surrounded by angle brackets. For example:
+Record expressions are assignments surrounded by curly braces. For example:
 
     {
         x = 13
@@ -152,6 +152,9 @@ When records are nested (record expressions used inside other records), then rec
 Functions assigned inside a record will capture record members they reference. For example, `f()` will capture `y`, which in turn depends on `x` and the externally defined `factorParameter`. Capturing these means that `f()` can be passed as a lambda into outside scopes that do not contain `factorParameter` or have access to it.
 
 From outside, record members are accessed using the `.` operator. E.g. if we had assigned the above record expression to a variable `r`, then `r.x` would yield the value `13`. The `.` operator does not traverse enclosing scopes: `r.factorParameter` would fail with an error.
+
+(Note that until CNTK 1.6, instead of curly braces `{ ... }`, records used brackets `[ ... ]`.
+This is still allowed, but deprecated.)
 
 #### Arrays and Array Access
 BrainScript has a one-dimensional array type for immediate values (not to be confused with tensors). Arrays are indexed using `[index]`. Multi-dimensional arrays can be emulated as arrays of arrays.
