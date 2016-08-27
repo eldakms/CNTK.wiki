@@ -42,3 +42,12 @@ For example, to sum up all elements of a sequence `x`, you can say:
 
 ### Examples
 
+Normalize a value by subtracting the mean of its elements (e.g. as part of [layer normalization](./Layers-Reference#batchnormalizationlayer-layernormalizationlayer-stabilizerlayer)):
+
+    mean = ReduceMean (x)
+    xNorm = x - mean
+
+Or, the [cross-entropy with softmax](/Loss-Functions-and-Metrics#crossentropy-crossentropywithsoftmax) criterion can be
+manually be defined using `ReduceLogSum()`:
+
+    myCrossEntropyWithSoftmax (y/*label*/, z/*logit*/) = ReduceLogSum (z) - ReduceSum (y .* z)
