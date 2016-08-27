@@ -26,7 +26,7 @@ Let us assume with a very simple starting model
 
 Let us train this model and save under "model.1.dnn". Next we want to train a model with two hidden layers, where the first hidden layer is initialized from the values trained above. To do so, we create a separate training action that creates a new model, but reusing parts of the previous one, as follows:
 
-    BrainScriptNetworkBuilder = [
+    BrainScriptNetworkBuilder = {
         # STEP 1: load 1-hidden-layer model
         inModel = BS.Network.Load ("model.1.dnn")
         # get its h1 variable --and also recover its dimension
@@ -41,7 +41,7 @@ Let us train this model and save under "model.1.dnn". Next we want to train a mo
         h2 = Sigmoid (W2 * h1  + b2)
         z  = Wout * h2 + bout
         ce = CrossEntropyWithSoftmax (labels, z, tag=‘criterion’)
-    ]
+    }
 
 First, STEP 1 uses `Load()` to load the network into a BrainScript variable. The network behaves like a BrainScript record, where all top-level nodes (all nodes that do not contain a `.` or `[` in their node names) are accessible through record syntax. A new network can reference any node in a loaded network. In this example, the loaded network contains a node `h1` which is the output of the first hidden layer, and a node `z` which is the unnormalized log posterior probability of the output classes (input to the Softmax function). Both nodes can be accessed from BrainScript through dot syntax, e.g. `inModel.h1` and `inModel.z`.
 
@@ -55,7 +55,7 @@ Also note that the output layer is constructed anew. This way, its model paramet
 
 The following is an example of using a pre-trained model (from file `"./featext.dnn"`) as a feature extractor:
 
-    BrainScriptNetworkBuilder = [
+    BrainScriptNetworkBuilder = {
         # STEP 1: load existing model
         featExtNetwork = BS.Network.Load ("./featext.dnn")
 
@@ -76,14 +76,13 @@ The following is an example of using a pre-trained model (from file `"./featext.
         z = W_out * h + b_out
         ce = CrossEntropyWithSoftmax (labels, z)
         criterionNodes = (ce)
-    ]
+    }
 
 STEP 1 uses `Load()` to load the network into a BrainScript variable.
 
 STEP 2 uses `CloneFunction()` to clone the feature-extraction related section from the loaded network, which is the sub-graph that connects `featExtNetwork.input` to `featExtNetwork.feat`. Since we specified `parameters="constant"`, all parameters that `featExtNetwork.feat` depends on are also cloned and made read-only.
 
 In STEP 3 and 4, the new network is defined. This is done like any other BrainScript model, only that now we can use the `featExt()` function in doing so.
-
 
 #### Problems with node names with `.` `[` and `]`
 To reference a node in a network that contains `.` or `[` or `]`, replace those characters by `_`.
