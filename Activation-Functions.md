@@ -28,6 +28,7 @@ but instead pass the *input* of the Softmax to `CrossEntropyWithSoftmax()`
 
 The `Hardmax()` operation determines the element with the highest value
 and represents its location as a one-hot vector/tensor.
+This is used for performing classification.
 
 #### Expressing Other Non-Linearities in BrainScript
 
