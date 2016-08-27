@@ -7,6 +7,7 @@ Non-linear activation functions for neural networks.
     ReLU (x)
     Softmax (x)
     LogSoftmax (x)
+    Hardmax (x)
 
 ### Parameters
 
@@ -19,11 +20,14 @@ Result of applying the non-linearity. The output's tensor shape is the same as t
 ### Description
 
 These are the popular activation functions of neural networks.
-All of these except the Softmax() family is applied elementwise.
+All of these except the `Softmax()` family and `Hardmax()` are applied elementwise.
 
 Note that for efficiency, when using the cross-entropy training criterion,
 it is often desirable to not apply a Softmax operation at the end,
 but instead pass the *input* of the Softmax to `CrossEntropyWithSoftmax()`
+
+The `Hardmax()` operation determines the element with the highest value
+and represents its location as a one-hot vector/tensor.
 
 #### Expressing Other Non-Linearities in BrainScript
 
