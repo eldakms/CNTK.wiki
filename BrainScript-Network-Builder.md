@@ -1,35 +1,37 @@
 Custom networks are described in CNTK's custom network description language "BrainScript." To define a custom network, include a section named `BrainScriptNetworkBuilder` in your training configuration. Detailed description on the network description language can be found on the [Basic Concepts](./BS-Basic-concepts) page and the corresponding sub-pages.
 
-There are two forms of using the BrainScript network builder, one using parentheses `(...)`, and a short-hand form using brackets `[...]`. To describe your network in an external file, specify a block similar to this:
+There are two forms of using the BrainScript network builder, one using parentheses `(...)`, and a short-hand form using curly braces `{...}`. To describe your network in an external file, specify a block similar to this:
 
-    BrainScriptNetworkBuilder = (new ComputationNetwork [
+    BrainScriptNetworkBuilder = (new ComputationNetwork {
         include "yourNetwork.bs"
-    ])
+    })
 
 where `yourNetwork.bs` contains the network described using BrainScript. The file `yourNetwork.bs` is look for first in the same directory as the config file, and if not found, in the directory of the CNTK executable. Both absolute and relative pathnames are accepted here. E.g., `bs/yourNetwork.bs` means a file located in a directory `bs` next to your config file (or alternatively a directory `bs` inside the CNTK executable directory).
 
+Note: Until CNTK 1.6, CNTK used brackets `[...]` instead of curly braces. Brackets are still accepted but deprecated.
+
 Alternatively, you can define your network inline, directly inside the config file. This can simplify configuration if you don't plan to share the same brain script across multiple configurations. Use this form:
 
-    BrainScriptNetworkBuilder = [
+    BrainScriptNetworkBuilder = {
         # insert network description here
-    ]
+    }
 
 So what does the BrainScript code look like that goes into the brackets? To find out, jump right ahead to [BrainScript Basic Concepts](./BS-Basic-concepts).
 
 Or stay on this page and read on about some less frequently needed details for you.
 
-The `[...]` form above is really just a short-hand for this:
+The `{...}` form above is really just a short-hand for this:
 
-    BrainScriptNetworkBuilder = (new ComputationNetwork [
+    BrainScriptNetworkBuilder = (new ComputationNetwork {
         # insert network description here
-    ])
+    })
 
 Lastly, as an advanced use, the `(...)` form is not limited to use `new`. Rather, any BrainScript expression that evaluates to an object of `ComputationNetwork` is allowed inside the parentheses. For example:
 
-    BrainScriptNetworkBuilder = ([
+    BrainScriptNetworkBuilder = ({
         include "myNetworks.bs"
         network = CreateMyNetworkOfType42()
-    ].network)
+    }.network)
 
 This is an advanced use that also sometimes occurs in the context of model-editing.
 
