@@ -126,11 +126,11 @@ See also [this article](./Train-a-multilabel-classifier) on training multi-class
     ll = Logistic (multiLabels, p)
     trainingCriterion = (ll)
 
-# ErrorPrediction{}
+# ClassificationError{}
 
 Computes the error rate for prediction of categorical labels.
 
-    ErrorPrediction (y, z)
+    ClassificationError (y, z)
 
 ### Parameters
 
@@ -151,12 +151,15 @@ denoted by the label input `y`, by testing whether the highest-scoring position 
 When used as an evaluation criterion, the SGD process will aggregate all values over an epoch
 and report the average, i.e. the error rate.
 
-`ErrorPrediction()` cannot be used with sparse labels.
+`ClassificationError()` cannot be used with sparse labels.
+
+Note: In CNTK prior to version 1.7, this operation was called `ErrorPrediction()`.
+The name can still be used, but is deprecated.
 
 ### Example
 
     labels = Input {9000}
     ...
     z = W * h + b
-    errs = ErrorPrediction (labels, z)
+    errs = ClassificationError (labels, z)
     evaluationNodes = (errs)
