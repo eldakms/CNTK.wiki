@@ -104,17 +104,17 @@ The primitive operations and layers are declared in the global namespace. Additi
  - `SquareError (x, y)`  
 
 #### Reductions
- - `ReduceSum (z, axis=None)`  
-   `ReduceLogSum (z, axis=None)`  
-   `ReduceMean (z, axis=None)`  
-   `ReduceMin (z, axis=None)`  
-   `ReduceMax (z, axis=None)`  
+ - [`ReduceSum`](./Reduction-Operations)` (z, axis=None)`  
+   [`ReduceLogSum`]` (z, axis=None)`  
+   [`ReduceMean`]` (z, axis=None)`  
+   [`ReduceMin`]` (z, axis=None)`  
+   [`ReduceMax`]` (z, axis=None)`  
  - `Hardmax (z)`  
  - `CosDistance (x, y)`  
  - `SumElements (z)`  
 
 #### Training operations
- - [`BatchNormalization (input, scale, bias, runMean, runInvStdDev, spatial, normalizationTimeConstant = 0, blendTimeConstant = 0, epsilon = 0.00001, useCntkEngine = true, imageLayout='CHW')`](./BatchNormalization)  
+ - [`BatchNormalization`](./BatchNormalization)` (input, scale, bias, runMean, runInvStdDev, spatial, normalizationTimeConstant = 0, blendTimeConstant = 0, epsilon = 0.00001, useCntkEngine = true, imageLayout='CHW')`  
  - [`Dropout`](./Dropout) `(x)`  
  - `Stabilize (x, enabled=true)`  
    `StabilizeElements (x, inputDim=x.dim, enabled=true)`  
