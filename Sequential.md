@@ -22,7 +22,7 @@ and returns a *new* function that invokes these function in order,
 each time passing the output of one to the next.
 Consider this example:
 
-	FGH = Sequential (F:G:H)
+    FGH = Sequential (F:G:H)
     y = FGH (x)
 
 Here, the colon (`:`) is BrainScript's syntax of expressing arrays. For example,
@@ -39,6 +39,10 @@ and is especially convenient for expressing neural networks, which often have th
          +-------+   +-------+   +-------+
     x -->|   F   |-->|   G   |-->|   H   |--> y
          +-------+   +-------+   +-------+
+
+which is perfectly expressed by
+
+    Sequential (F:G:H)
 
 Lastly, please be aware that the following expression:
 
