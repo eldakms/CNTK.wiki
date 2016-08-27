@@ -120,7 +120,7 @@ Functions can be invoked recursively, for example:
 
 Note how the `if` operator is used to end the recursion.
 
-#### [Layers](./Layers-Reference)
+#### Layer Creation
 Functions can create entire layers or models that are function objects which behave like functions as well.
 By convention, a function that creates a layer with learnable parameters
 uses curly braces `{ }` instead of parentheses `( )`.
