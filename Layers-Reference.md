@@ -110,7 +110,7 @@ Factory function to create a fully-connected layer. `DenseLayer{}` takes with an
 
 * `outDim`: output dimension of this layer
 * `activation` (`DenseLayer{}` only): pass a function here to be used as the activation function, such as `activation=ReLU`
-* `init` ("uniform"|"gaussian"|"zero"): type of initialization for the weights
+* `init` ("uniform"|"gaussian"|"zero"): type of initialization for the weights. [See here](./Parameters-And-Constants#random-initialization) for a full list of initialization options.
 * `initValueScale`: the variance random initialization is multiplied with this
 * `bias`: if false, do not include a bias parameter
 
