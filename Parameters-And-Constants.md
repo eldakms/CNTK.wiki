@@ -50,7 +50,7 @@ will automatically infer the second dimension to be equal to the dimension of `x
 This is extremely handy for inputs of layers,
 as it frees the user's BrainScript code from the burden of
 passing around the input dimensions.
-Further, in some situations it is very difficult to know the precise input dimensions of a layer,
+Further, in some situations it is very cumbersome to determine the precise input dimensions of a layer,
 for example for the first fully connected layer on top of a pyramid of convolution/pooling combinations
 without padding, where each convolution and pooling operation may drop rows or columns of boundary
 pixels, and strides scale the dimensions.
