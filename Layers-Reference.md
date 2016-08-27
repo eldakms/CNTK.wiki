@@ -39,12 +39,14 @@ and then classifies each word:
 And the following is a simple convolutional network for image recognition:
 
     convNet = Sequential (
+        # 3 layers of convolution and dimension reduction by pooling
         ConvolutionalLayer {32, (5:5), pad=true, activation=ReLU} :
         MaxPoolingLayer {(3:3), stride=(2:2)} :
         ConvolutionalLayer {32, (5:5), pad=true, activation=ReLU} :
         MaxPoolingLayer {(3:3), stride=(2:2)} :
         ConvolutionalLayer {64, (5:5), pad=true, activation=ReLU} :
         MaxPoolingLayer {(3:3), stride=(2:2)} :
+        # 2 dense layers for classification
         DenseLayer {64, activation=ReLU} :
         LinearLayer {10}
     )
