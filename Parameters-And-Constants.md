@@ -55,7 +55,7 @@ without padding, where each convolution and pooling operation may drop rows or c
 pixels, and strides scale the dimensions.
 
 This feature is what allows CNTK's [predefined layers](./Layers-Reference) to be specified by their output dimension only
-(e.g. `DenseLayer{1024}`).
+(e.g. [`DenseLayer`](./Layers-Reference#denselayer-linearlayer)`{1024}`).
 
 #### Random initialization
 Random initialization is selected by the `init` parameter,
@@ -76,7 +76,7 @@ where the range/standard deviation is computed as a function of fan-in and fan-o
 (Where `zero` is a sometimes convenient alternative to specifying `initValue=0`.)
 
 Note that the default for `init` is `uniform` when using `ParameterTensor{}` directly.
-However, it is `heNormal` for layers that contain parameters inside, such as `DenseLayer{}` and `ConvolutionalLayer{}`.
+However, it is `heNormal` for layers that contain parameters inside, such as [`DenseLayer`](./Layers-Reference#denselayer-linearlayer) and [`ConvolutionalLayer{}`](./Layers-Reference#convolutionallayer).
 
 #### Fan-in and fan-out for random initialization
 Random initialization assumes that the parameters are part of some form of matrix-product like operation
