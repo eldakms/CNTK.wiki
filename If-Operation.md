@@ -1,6 +1,6 @@
 Elementwise selecting of one of two inputs given a condition.
 
-    If (condition, thenValue, elseValue)
+    BS.Boolean.If (condition, thenValue, elseValue)
 
 ### Parameters
 
@@ -27,7 +27,7 @@ is a scalar, or one of the inputs is a constant tensor without time dimension.
 ### Example
 The elementwise maximum of two inputs can be computed as a combination of [`Greater()`](./Binary-Operations) and `If()`:
 
-    MyElementwiseMax (a, b) = If (Greater (a, b), a, b)
+    MyElementwiseMax (a, b) = BS.Boolean.If (Greater (a, b), a, b)
 
 This also works with broadcasting. For example, the linear rectifier can be written with this using
 a scalar constant as the second input:
