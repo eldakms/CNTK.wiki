@@ -1,21 +1,20 @@
 The HTKMLFReader can be configured to read multiple label streams. The example below is taken from 
 [TIMIT_TrainMultiTask.cntk](https://github.com/Microsoft/CNTK/blob/master/Examples/Speech/Miscellaneous/TIMIT/config/TIMIT_TrainMultiTask.cntk)
-in the Examples directory
-```
-    reader=[
-        readerType=HTKMLFReader
-        ...
-        labels=[
-            mlfFile=$MlfDir$/TIMIT.train.align_cistate.mlf.cntk
-            labelMappingFile=$MlfDir$/TIMIT.statelist
-            labelDim=183
-            labelType=Category
-        ]
-        regions=[
-            mlfFile=$MlfDir$/TIMIT.train.align_dr.mlf.cntk
-            labelDim=8
-            labelType=Category
-        ]
-]
+in the Examples directory:
 
-```
+    reader = {
+        readerType = "HTKMLFReader"
+        ...
+        labels = {
+            mlfFile = "$MlfDir$/TIMIT.train.align_cistate.mlf.cntk"
+            labelMappingFile = "$MlfDir$/TIMIT.statelist"
+            labelDim = 183
+            labelType = "category"
+        }
+        regions = {
+            mlfFile = "$MlfDir$/TIMIT.train.align_dr.mlf.cntk"
+            labelDim = 8
+            labelType = "category"
+        }
+    }
+
