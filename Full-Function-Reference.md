@@ -33,6 +33,7 @@ The primitive operations and layers are declared in the global namespace. Additi
  - [`ReLU`](./Activation-Functions)`(x)`  
  - [`Softmax`](./Activation-Functions)`(x, axis=0)`  
  - [`LogSoftmax`](./Activation-Functions)`(x)`  
+ - [`Hardmax`](./Activation-Functions)`(x)`  
 
 #### Elementwise operations, unary
  - [`Abs`](./Unary-Operations)` (x)`  
@@ -109,7 +110,6 @@ The primitive operations and layers are declared in the global namespace. Additi
    [`ReduceMean`](./Reduction-Operations)` (z, axis=None)`  
    [`ReduceMin`](./Reduction-Operations)` (z, axis=None)`  
    [`ReduceMax`](./Reduction-Operations)` (z, axis=None)`  
- - `Hardmax (z)`  
  - `CosDistance (x, y)`  
  - `SumElements (z)`  
 
