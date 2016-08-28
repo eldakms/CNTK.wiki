@@ -23,7 +23,15 @@ The networks can be uni- or bidirectional, and be of the following kind (`recurr
 * `rnnTanh`: plain RNN with a `tanh` non-linearity
 * `rnnReLU`: plain RNN with a rectified linear non-linearity
 
-If you use the `lstm` operation, we recommend to use this primitive through [`RecurrentLSTMLayerStack{}`](./Layers-Reference#recurrentlstmlayer-recurrentlstmlayerstack).
+All weights are contained in a single matrix
+that should have `hiddenDims` rows and as many columns as needed to hold all parameters.
+Since this can be cumbersome to determine,
+you can have the dimension [inferred](./Parameters-And-Constants#automatic-dimension-inference) automatically.
+To make sure that random initialization uses the correct fan-in, specify `initOutputRank=-1`:
+
+    W = ParameterTensor {(Inferred:Inferred), initOutputRank=-1}
+
+If you use the `lstm` operation, we recommend to use this primitive through [`RecurrentLSTMLayerStack{}`](./Layers-Reference#recurrentlstmlayer-recurrentlstmlayerstack), which will take care of creating the weights.
 
 ### Example
 
