@@ -4,7 +4,8 @@
                        epsilon = 0.00001,
                        useCntkEngine = true, tag='')
 
-Note: CNTK's implementation of batch normalization relies on cuDNN and is only fully implemented for GPU. Only inference can be done on the CPU.
+Note: This operation offers a CNTK implementation and a CuDNN implementation.
+The CuDNN implementation requires a GPU.
 
 `BatchNormalization` implements the technique described in paper 
 [Batch Normalization: Accelerating Deep Network Training by Reducing Internal Covariate Shift (Sergey Ioffe, Christian Szegedy)](http://arxiv.org/abs/1502.03167).
