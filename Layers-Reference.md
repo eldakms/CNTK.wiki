@@ -514,8 +514,8 @@ Factory functions to create layers for batch normalization, layer normalization,
 
 * `spatialRank`: normalization parameters are pooled over the first `spatialRank` dimensions. Currently allowed
 values are 0 (no pooling) and 2 (pooling across all pixel positions of an image)
-* `normalizationTimeConstant` (default 5000): time constant in samples of first-order low-pass filter
-for computing the mean/variance statistics for use in inference
+* `normalizationTimeConstant` (default 5000): time constant in samples of the first-order low-pass filter
+that is used to compute mean/variance statistics for use in inference
 * `initialScale`: initial value of scale parameter
 * `epsilon`: small value that gets added to the variance estimate when computing the inverse
 * `useCntkEngine`: if true, use CNTK's native implementation. If false, use CuDNN's implementation (GPU only).
