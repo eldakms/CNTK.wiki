@@ -7,10 +7,13 @@
 ### Parameters
 
 * `input` is the input of the batch normalization node
-* `scale` is a [[Parameter]] that stores scale vector (`gamma` term in the equation above).
-* `bias` is a [[Parameter]] that stores bias vector (`beta` term). `scale` and `bias` must have the same dimensions which must be equal to the `input` dimensions in case of `spatial = false` or number of output convolution feature maps in case of `spatial = true`.
-* `runMean` is the running mean which is used during evaluation phase and might be used during training as well. It is represented as a [[Parameter]] with the same dimensions as `scale` and `bias`.
-* `runVariance` is the running variance. It is represented as a [[Parameter]] with the same dimensions as `scale` and `bias`.
+* `scale` is a [ParameterTensor{}](./Parameters-And-Constants#parametertensor) that holds the learned componentwise-scaling factors (`gamma` term in the equation below).
+* `bias` is a [ParameterTensor{}](./Parameters-And-Constants#parametertensor) that holds the learned bias (`beta` term). `scale` and `bias` must have the same dimensions which must be equal to the `input` dimensions in case of `spatial = false` or number of output convolution feature maps in case of `spatial = true`.
+* `runMean` is the running mean which is used during evaluation phase and might be used during training as well.
+You must pass a [ParameterTensor{}](./Parameters-And-Constants#parametertensor) with
+the same dimensions as `scale` and `bias`,
+initial value 0, and `learningRateMultiplier=0` set.
+* `runVariance` is the running variance. It is represented the same way as `runMean`.
 * `spatial` is a flag that specifies whether to compute mean/var for each feature in a minibatch independently or, in case of convolutional layers, per feature map.
 * `normalizationTimeConstant` (default 0): time constant for computing running average of mean and variance as a
 low-pass filtered version of the batch statistics. Note: The default is not typically what you want.
@@ -27,12 +30,12 @@ The batch-normalized `input`.
 [Batch Normalization: Accelerating Deep Network Training by Reducing Internal Covariate Shift (Sergey Ioffe, Christian Szegedy)](http://arxiv.org/abs/1502.03167).
 In short, it normalizes layer outputs for every minibatch for each output (feature) independently and applies affine transformation to preserve representation of the layer. That is, for layer `input`:
 ```
-m = mean(input)
-var = variance(input)
-input_norm = (input - mean)/sqrt(epsilon + var)
-output = gamma * input_norm + beta
+m = mean (input)
+var = variance (input)
+inputNorm = (input - mean)/sqrt (epsilon + var)
+output = gamma * inputNorm + beta
 ```
-where `gamma` and `beta` are trainable parameters (represented as [[Parameter]]).
+where `gamma` and `beta` are trainable parameters.
 
 `mean` and `variance` are estimated from training data. In the simplest case, they are the mean and variance
 of the current minibatch during training. In inference, a long-term estimate is used instead.
@@ -57,8 +60,8 @@ Note that during inference, CNTK will set both time constants automatically such
 only use the existing running mean is used, and that it is not updated. There is no explicit action needed by the user.
 
 #### CuDNN implementation
-By default, this primitive uses a CNTK implementation which works with both GPUs and CPUs.
+By default, this function uses a CNTK implementation which works with both GPUs and CPUs.
 You can choose to use the CuDNN implementation, which is more performant.
 Note, however, that the CuDNN implementation does not support all options,
-and cannot run without GPUs.
-
+and training requires a GPU (CNTK does, however, provide a CPU emulation for inference
+even if you select the CuDNN implementation).
