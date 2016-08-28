@@ -358,9 +358,9 @@ each of which consisting of 300 space-separated numbers.
 Since this file saves the embeddings as rows rather than columns, `transpose=true` will transpose
 the matrix on the fly.
 
-# RecurrentLSTMLayer{}
+# RecurrentLSTMLayer{}, RecurrentLSTMLayerStack{}
 
-Factory function to create an recurrent LSTM layer.
+Factory functions to create a single-layer or multi-layer recurrent LSTM.
 
     RecurrentLSTMLayer {outDim, cellShape = None,
                         goBackwards = false,
@@ -368,11 +368,20 @@ Factory function to create an recurrent LSTM layer.
                         init = 'heNormal', initValueScale = 1,
                         enableSelfStabilization = false,
                         allowOptimizedEngine = false}
+    RecurrentLSTMLayerStack {layerDims,
+                             cellShapes = None,
+                             goBackwards = false,
+                             usePeepholes = false,
+                             init = 'heNormal', initValueScale = 1,
+                             enableSelfStabilization = false,
+                             allowOptimizedEngine = false}
 
 ### Parameters
 
-* `outDim`: dimension of the network's output. To denote a tensor of rank>1, this can be a vector, e.g. `(40:2)`
-* `cellShape` (optional): the dimension of the LSTM's cell. Normally this is identical to `outDim`. If a different value is given, an additional linear projection will be inserted to convert from the cell dimension to the output.
+* `outDim` (`RecurrentLSTMLayer{}`): dimension of the network's output. To denote a tensor of rank>1, this can be a vector, e.g. `(40:2)`
+* `layerDims` (`RecurrentLSTMLayerStack{}`): array of dimensions of the network's inner layers and output
+* `cellShape` ( (`RecurrentLSTMLayer{}`, optional): the dimension of the LSTM's cell. Normally this is identical to `outDim`. If a different value is given, an additional linear projection will be inserted to convert from the cell dimension to the output.
+* `cellShapes` ( (`RecurrentLSTMLayerStack{}`, optional): array of values like `cellShape` for `RecurrentLSTMLayer()` to denote projection
 * `goBackwards` (optional): if true, the recurrence is run backwards
 * `usePeekholes` (optional): if true, then use peephole connections in the LSTM
 * `init` (`'heNormal'`|`'glorotUniform'`|...): type of initialization for the weights. [See here](./Parameters-And-Constants#random-initialization) for a full list of initialization options.
@@ -382,28 +391,32 @@ Factory function to create an recurrent LSTM layer.
 
 ### Return Value
 
-A function that implements the desired layer that applied a recurrent LSTM to its input sequence. See description.
+A function that implements the desired layer(s) that applies/apply a recurrent LSTM to its input sequence. See description.
 
 ### Description
 
-This implements a recurrent LSTM that is applied to a sequence of inputs.
+This implements the recurrent LSTM to be applied to a sequence of inputs,
+in two variants: a single layer and a multi-layer stack.
 This operation automatically handles variable-length input.
 The initial value of the hidden state and cell are 0.
 
 #### Using the CuDNN5 RNN engine
-This function will automatically use CuDNN5's optimized RNN engine if all stars are aligned, i.e.
+This function will automatically use CuDNN5's optimized RNN engine if possible, that is, if
 
 * the specified model is one that can be implemented by CuDNN5's function
   * no projection (no `cellShape` parameter)
   * no peep-hole connections
   * no self-stabilization
   * not going backwards
+  * for `RecurrentLSTMLayerStack{}`, all layer dimensions have the same value
 * `allowOptimizedEngine=true`
 
 Specifically, CNTK requires to enable `allowOptimizedEngine=true`.
 This is because the CuDNN5 RNN is implemented as a CNTK primitive operation that requires a GPU.
 However, many real systems use GPUs for training but CPU-only servers in deployment.
 The CuDNN5 RNN is not suitable here.
+(It is possible to use the CuDNN5 RNN for training, and replace it for deployment
+with an [editing operation](./Model-Editing) with an equivalent explicit LSTM implementation in BrainScript.)
 
 ### Example
 
@@ -415,6 +428,10 @@ passes the *last* hidden state of the LSTM to a softmax classifer, could have th
     h = RecurrentLSTMLayer{300} (e)  # left-to-right LSTM with hidden and cell dim 300
     t = BS.Sequences.Last (h)        # extract last hidden state
     z = DenseLayer {10000, activation=Softmax} (t)  # softmax classifier
+
+To change the above example to a 3-layer stack that uses the CuDNN5 RNN engine, change this line:
+
+    h = RecurrentLSTMLayer{(300:300:300), allowOptimizedEngine=true} (e)
 
 # DelayLayer{}
 
