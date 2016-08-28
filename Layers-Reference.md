@@ -248,7 +248,7 @@ E.g. filtering a `[640 x 480]` image with a stride of `(2:2)` will result in a `
 region with padding, and `[318 x 238]` without padding.
 
 #### Notes
-This layer is a wrapper around the [`Convolution()`](./Convolution) function.
+This layer is a wrapper around the [`Convolution()`](./Convolution) primitive.
 
 The filter kernel parameters' name as shown in the log's validation section will end in `.W`.
 The dimension will currently *not* be shown as `[ (filterShape) x (#input channels) x numOutputChannels ]`
@@ -427,7 +427,8 @@ The CuDNN5 RNN is not suitable here.
 with an [editing operation](./BS-Model-Editing) with an equivalent explicit LSTM implementation in BrainScript.)
 
 #### Notes
-These are wrappers around the [`OptimizedRNNStack()`](./OptimizedRNNStack) function.
+If `allowOptimizedEngine=true` then these two layer variants
+are wrappers around the [`OptimizedRNNStack()`](./OptimizedRNNStack) primitive.
 
 ### Example
 
@@ -486,7 +487,7 @@ from the right with a zero:
     0 1 0 0
 
 #### Notes
-This layer is a wrapper around the `PastValue()` and `FutureValue()` functions.
+This layer is a wrapper around the `PastValue()` and `FutureValue()` primitives.
 
 ### Example
 
@@ -535,7 +536,8 @@ A function that implements a layer that performs the normalization operation.
 
 
 #### Notes
-`BatchNormalizationLayer{}` is a wrapper around the [`BatchNormalization()`](./BatchNormalization) function.
+`BatchNormalizationLayer{}` is a wrapper around the [`BatchNormalization()`](./BatchNormalization) primitive.
+`LayerNormalizationLayer{}` is expressed directly in BrainScript.
 
 ### Example
 
