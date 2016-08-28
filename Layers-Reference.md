@@ -503,7 +503,7 @@ The following shows how to stack three neighbor words into a trigram vector:
 Factory functions to create layers for batch normalization, layer normalization, and self-stabilization.
 
     BatchNormalizationLayer {spatialRank = 0,
-                             normalizationTimeConstant = 0, blendTimeConstant = 0,
+                             normalizationTimeConstant = 0,
                              initialScale = 1, epsilon = 0.00001, useCntkEngine = true}
     LayerNormalizationLayer {initialScale = 1, initialBias = 0}
     StabilizerLayer{}
@@ -516,12 +516,9 @@ Factory functions to create layers for batch normalization, layer normalization,
 values are 0 (no pooling) and 2 (pooling across all pixel positions of an image)
 * `normalizationTimeConstant`: time constant of low-pass filter for computing the mean/variance statistics
 for use in inference
-* `blendTimeConstant`: allows to linearly interpolate the minibatch statistics with the running means/variances,
-like a MAP estimate. 0 means no interpolation. Infinity means use running mean/variances only, no contribution
-from current minibatch
 * `initialScale`: initial value of scale parameter
-* `epsilon`: small value that gets added to the variance estimate
-* `useCntkEngine`: if true, use CNTK's native implementation. If false, use cudnn's implementation.
+* `epsilon`: small value that gets added to the variance estimate when computing the inverse
+* `useCntkEngine`: if true, use CNTK's native implementation. If false, use CuDNN's implementation (GPU only).
 
 `LayerNormalizationLayer`:
 
@@ -534,6 +531,20 @@ A function that implements a layer that performs the normalization operation.
 
 ### Description
 
+`BatchNormalizationLayer{}` implements the technique described in paper 
+[Batch Normalization: Accelerating Deep Network Training by Reducing Internal Covariate Shift (Sergey Ioffe, Christian Szegedy)](http://arxiv.org/abs/1502.03167).
+It normalizes layer outputs for every minibatch for each output (feature) independently and applies affine transformation to preserve representation of the layer.
+
+`LayerNormalizationLayer{}` implements [Layer Normalization (Jimmy Lei Ba, Jamie Ryan Kiros, Geoffrey E. Hinton)](https://arxiv.org/abs/1607.06450).
+It normalizes each input sample by subtracting the mean across all elements of the sample,
+and then dividing by the standard deviation over all elements of the sample.
+
+`StabilizerLayer{}` implements a self-stabilizer per [Self-stabilized deep neural network (P. Ghahremani, J. Droppo)](http://ieeexplore.ieee.org/document/7472719/).
+This simple but effective technique multiplies its input with a learnable scalar (but unlike layer normalization,
+it does not first normalize the input, nor does it subtract a mean).
+Note that compared to the original paper, which proposes a linear scalar `beta` or an exponential one `Exp (beta)`,
+we found it beneficial to use a sharpened softplus operation per the second author's suggestion,
+which avoids both negative values and instability from the exponential.
 
 #### Notes
 `BatchNormalizationLayer{}` is a wrapper around the [`BatchNormalization()`](./BatchNormalization) primitive.
