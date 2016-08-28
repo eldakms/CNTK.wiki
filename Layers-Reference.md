@@ -98,8 +98,9 @@ If their dimensions differ,
 then this network is malformed, and dimension inference/validation will fail with an error message.
 
 #### Implementation note
-Many layers are wrappers around underlying CNTK functions. For example,
-[`ConvolutionalLayer{}`](#convolutionallayer) wraps the [`Convolution()`](./Convolution) function.
+Many layers are wrappers around underlying CNTK primitives, along with the respective
+required learnable parameters. For example,
+[`ConvolutionalLayer{}`](#convolutionallayer) wraps the [`Convolution()`](./Convolution) primitive.
 The benefits of using layers are:
 * layers contain learnable parameters of the correct dimension
 * layers are composable (cf. [`Sequential()`](./Sequential))
