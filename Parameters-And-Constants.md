@@ -44,7 +44,7 @@ To create a scalar, vector, matrix, or tensor with rank>2, pass the following as
 
 #### Automatic dimension inference
 When a `ParameterTensor` is used for weights as an immediate input of specific operations, it is allowed to specify
-some dimensions as 0. For example, the [matrix product](./Times-And-TransposeTimes) `ParameterTensor{42:0} * x)`
+some dimensions as `Inferred`. For example, the [matrix product](./Times-And-TransposeTimes) `ParameterTensor{42:Inferred} * x)`
 will automatically infer the second dimension to be equal to the dimension of `x`.
 
 This is extremely handy for inputs of layers,
