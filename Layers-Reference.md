@@ -415,7 +415,7 @@ Specifically, CNTK requires to enable `allowOptimizedEngine=true`.
 This is because the CuDNN5 RNN is implemented as a CNTK primitive operation that requires a GPU.
 However, many real systems use GPUs for training but CPU-only servers in deployment.
 The CuDNN5 RNN is not suitable here.
-(It is possible to use the CuDNN5 RNN for training, and replace it for deployment
+(It is theoretically possible to use the CuDNN5 RNN for training, and replace it for deployment
 with an [editing operation](./BS-Model-Editing) with an equivalent explicit LSTM implementation in BrainScript.)
 
 ### Example
@@ -425,13 +425,13 @@ passes the *last* hidden state of the LSTM to a softmax classifer, could have th
 
     w = Input{...}                   # word sequence (one-hot vectors)
     e = EmbeddingLayer {150} (w)     # embed as a 150-dimensional dense vector
-    h = RecurrentLSTMLayer{300} (e)  # left-to-right LSTM with hidden and cell dim 300
+    h = RecurrentLSTMLayer {300} (e) # left-to-right LSTM with hidden and cell dim 300
     t = BS.Sequences.Last (h)        # extract last hidden state
     z = DenseLayer {10000, activation=Softmax} (t)  # softmax classifier
 
 To change the above example to a 3-layer stack that uses the CuDNN5 RNN engine, change this line:
 
-    h = RecurrentLSTMLayer{(300:300:300), allowOptimizedEngine=true} (e)
+    h = RecurrentLSTMLayerStack {(300:300:300), allowOptimizedEngine=true} (e)
 
 # DelayLayer{}
 
