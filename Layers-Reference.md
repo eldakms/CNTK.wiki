@@ -548,7 +548,7 @@ which avoids both negative values and instability from the exponential.
 
 #### Notes
 `BatchNormalizationLayer{}` is a wrapper around the [`BatchNormalization()`](./BatchNormalization) primitive.
-`LayerNormalizationLayer{}` is expressed directly in BrainScript.
+`LayerNormalizationLayer{}` and `StabilizerLayer{}` are expressed directly in BrainScript.
 
 ### Example
 
