@@ -97,6 +97,13 @@ layer has its input dimension inferred to match that of both `query` and `doc`.
 If their dimensions differ,
 then this network is malformed, and dimension inference/validation will fail with an error message.
 
+#### Implementation note
+Many layers are wrappers around underlying CNTK functions. For example,
+[`ConvolutionalLayer{}`](#convolutionallayer) wraps the [`Convolution()`](./Convolution) function.
+The benefits of using layers are:
+* layers contain learnable parameters of the correct dimension
+* layers are composable (cf. [`Sequential()`](./Sequential))
+
 # DenseLayer{}, LinearLayer{}
 
 Factory function to create a fully-connected layer. `DenseLayer{}` takes with an optional non-linearity.
