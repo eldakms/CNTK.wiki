@@ -418,6 +418,9 @@ The CuDNN5 RNN is not suitable here.
 (It is theoretically possible to use the CuDNN5 RNN for training, and replace it for deployment
 with an [editing operation](./BS-Model-Editing) with an equivalent explicit LSTM implementation in BrainScript.)
 
+#### Notes
+These are wrappers around the [`OptimizedRNNStack()`](./OptimizedRNNStack) function.
+
 ### Example
 
 A simple text classifier, which runs a word sequence through a recurrence and then
@@ -474,6 +477,9 @@ from the right with a zero:
     1 0 1 0
     0 1 0 0
 
+#### Notes
+This layer is a wrapper around the `PastValue()` and `FutureValue()` functions.
+
 ### Example
 
 The following shows how to stack three neighbor words into a trigram vector:
@@ -518,6 +524,10 @@ from current minibatch
 A function that implements a layer that performs the normalization operation.
 
 ### Description
+
+
+#### Notes
+`BatchNormalizationLayer{}` is a wrapper around the [`BatchNormalization()`](./BatchNormalization) function.
 
 ### Example
 
