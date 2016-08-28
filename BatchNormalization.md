@@ -1,8 +1,7 @@
 
     BatchNormalization(input, scale, bias, runMean, runVariance, spatial,
-                       normalizationTimeConstant = 0, blendTimeConstant = 0,
-                       epsilon = 0.00001,
-                       useCntkEngine = true, tag='')
+                       normalizationTimeConstant = 0,
+                       blendTimeConstant = 0, epsilon = 0.00001, useCntkEngine = true)
 
 ### Parameters
 
