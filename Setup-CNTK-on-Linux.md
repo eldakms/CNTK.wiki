@@ -281,14 +281,13 @@ sudo cp -r cub-1.4.1 /usr/local
 
 #### cuDNN
 
-If you would like to use CNTK together with the [NVIDIA CUDA Deep Neural Network library (cuDNN)](https://developer.nvidia.com/cuDNN), you'll need to get and install the cuDNN library during this step.
+Install [NVIDIA CUDA Deep Neural Network library (cuDNN)](https://developer.nvidia.com/cuDNN).
 
 **IMPORTANT!** Install cuDNN using the exact version and target path as specified below. This is necessary because it is expected by the CNTK build configuration program.
 
 * Use the following commands:
 ```
 wget http://developer.download.nvidia.com/compute/redist/cudnn/v5.1/cudnn-7.5-linux-x64-v5.1.tgz
-
 tar -xzvf ./cudnn-7.5-linux-x64-v5.1.tgz
 sudo mkdir /usr/local/cudnn-5.1
 sudo cp -r cuda /usr/local/cudnn-5.1

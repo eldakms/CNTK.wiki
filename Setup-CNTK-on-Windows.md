@@ -179,7 +179,7 @@ Install [NVIDIA CUDA Deep Neural Network library (cuDNN)](https://developer.nvid
 
 **IMPORTANT!** Install cuDNN using the exact version specified below. This is necessary because it is expected by the CNTK build configuration program.
 
-* Download the Windows version of cuDNN v5.1 for [Windows 10](http://developer.download.nvidia.com/compute/redist/cudnn/v5.1/cudnn-7.5-windows10-x64-v5.1.zip) or [Windows 7](http://developer.download.nvidia.com/compute/redist/cudnn/v5.1/cudnn-7.5-windows7-x64-v5.1.zip).
+* Download the Windows version of cuDNN v5.1 for [Windows 10](http://developer.download.nvidia.com/compute/redist/cudnn/v5.1/cudnn-7.5-windows10-x64-v5.1.zip) or [Windows 7 / Windows 8.1](http://developer.download.nvidia.com/compute/redist/cudnn/v5.1/cudnn-7.5-windows7-x64-v5.1.zip).
 
 * Extract the archive to a folder on your local disk, e.g. to `c:\NVIDIA\cudnn-5.1` and set the environment variable `CUDNN_PATH` pointing to that location, e.g.:
 ```
