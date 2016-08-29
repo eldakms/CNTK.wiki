@@ -7,7 +7,7 @@ Implements the optimized CuDNN5 RNN stack of one or more recurrent network layer
 
 ### Parameters
 
-* `weights`: one weight matrix containing all model parameters as a single matrix. Use [dimension inference](./Parameters-And-Constants#automatic-dimension-inference).
+* `weights`: one weight matrix containing all model parameters as a single matrix. Use [dimension inference](./Parameters-And-Constants#automatic-dimension-inference), cf. description below.
 * `input`: data to apply the stack of one or more recurrent networks to. Must be a sequence, and must not be sparse.
 * `hiddenDims`: dimension of the hidden state in each layer and, if bidirectional, of each of the two directions
 * `numLayers` (default: 1): number of layers
