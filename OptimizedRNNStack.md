@@ -16,7 +16,14 @@ Implements the optimized CuDNN5 RNN stack of one or more recurrent network layer
 
 ### Description
 
-This function gives access to the CuDNN5 RNN, which implements a stack of one or more layers of recurrent networks.
+This function gives access to the CuDNN5 RNN, a highly efficient implementation
+of a stack of one or more layers of recurrent networks.
+We have observed speed-ups on the order of 5, compared to an explicit
+implementation as a computation network in BrainScript.
+Although it is not as flexible as a BrainScript implementation,
+the speed-up of training time may be worth the compromise
+(note, however, that such models can only be deployed on machines with a GPU).
+
 The networks can be uni- or bidirectional, and be of the following kind (`recurrentOp` parameter):
 * `lstm`: Long Short Term Memory (Hochreiter and Schmidhuber)
 * `gru`: Gated Recurrent Unit
@@ -32,6 +39,13 @@ To make sure that random initialization uses the correct fan-in, specify `initOu
     W = ParameterTensor {(Inferred:Inferred), initOutputRank=-1}
 
 If you use the `lstm` operation, we recommend to use this primitive through [`RecurrentLSTMLayerStack{}`](./Layers-Reference#recurrentlstmlayer-recurrentlstmlayerstack), which will take care of creating the weights.
+
+#### Training on GPU, deploy on CPU
+Currently, it is not possible to deploy an RNN trained as an `OptimizedRNNStack()`
+on systems without GPUs.
+We believe it is possible to perform a post-training model-editing action
+that replaces the `OptimizedRNNStack()` nodes by CPU-compatible native BrainScript expressions
+that precisely emulate the CuDNN5 RNN implementation.
 
 ### Example
 
