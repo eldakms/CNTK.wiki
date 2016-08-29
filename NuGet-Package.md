@@ -16,4 +16,4 @@ For instructions on how to install a NuGet package, please refer to the NuGet do
 Currently the CNTK Eval NuGet package supports CPU-Only computations (no GPU) and uses the MKL library.
 
 ##Linux
-There is a Linux equivalent set of libraries (albeit not available through NuGet) that enables CNTK model evaluations in Linux using C++. Refer to the (TODO) [Linux Eval Page] for details on this library.
+There is a Linux equivalent set of libraries (albeit not available through NuGet) that enables CNTK model evaluations in Linux using C++. Refer to the [Linux Eval Page](https://github.com/Microsoft/CNTK/wiki/CNTK-Evaluation-Overview#evaluating-a-model-programmatically-in-linux) for details on this library.
