@@ -391,7 +391,7 @@ Factory functions to create a single-layer or multi-layer recurrent LSTM.
 * `cellShape` ( (`RecurrentLSTMLayer{}`, optional): the dimension of the LSTM's cell. Normally this is identical to `outDim`. If a different value is given, an additional linear projection will be inserted to convert from the cell dimension to the output.
 * `cellShapes` ( (`RecurrentLSTMLayerStack{}`, optional): array of values like `cellShape` for `RecurrentLSTMLayer()` to denote projection
 * `goBackwards` (optional): if true, the recurrence is run backwards
-* `usePeekholes` (optional): if true, then use peephole connections in the LSTM
+* `usePeepholes` (optional): if true, then use peephole connections in the LSTM
 * `init` (`'heNormal'`|`'glorotUniform'`|...): type of initialization for the weights. [See here](./Parameters-And-Constants#random-initialization) for a full list of initialization options.
 * `initValueScale`: the variance random initialization is multiplied with this
 * `enableSelfStabilization` (optional): if true, insert a "stabilizer" operation similar to [`StabilizerLayer{}`](./#batchnormalizationlayer-layernormalizationlayer-stabilizerlayer)
