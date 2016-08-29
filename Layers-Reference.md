@@ -378,7 +378,6 @@ Factory functions to create a single-layer or multi-layer recurrent LSTM.
                         allowOptimizedEngine = false}
     RecurrentLSTMLayerStack {layerDims,
                              cellShapes = None,
-                             goBackwards = false,
                              usePeepholes = false,
                              init = 'heNormal', initValueScale = 1,
                              enableSelfStabilization = false,
@@ -399,7 +398,8 @@ Factory functions to create a single-layer or multi-layer recurrent LSTM.
 
 ### Return Value
 
-A function that implements the desired layer(s) that applies/apply a recurrent LSTM to its input sequence. See description.
+A function that implements the desired layer(s) that applies/apply a recurrent LSTM to its input sequence.
+This layer (-stack) maps an input sequence to a sequence of hidden states of the same length.
 
 ### Description
 
@@ -407,6 +407,19 @@ This implements the recurrent LSTM to be applied to a sequence of inputs,
 in two variants: a single layer and a multi-layer stack.
 This operation automatically handles variable-length input.
 The initial value of the hidden state and cell are 0.
+
+Applying this layer to an input sequence
+will return the sequence of the hidden states of the (top-of-stack) recurrent LSTM
+(the LSTM's memory cell's value is not returned).
+The returned sequence has the same length as the input.
+If only the last state is desired, as in sequence-classification or some sequence-to-sequence scenarios,
+use `BS.Sequences.Last()` to extract the last item's hidden state only.
+(In a backward recurrence, you would use `BS.Sequences.First()`.)
+
+To create a bidirectional model with `RecurrentLSTMLayer()`, use two layers, one with `goBackwards=true`,
+and `Splice()` the two outputs together.
+`RecurrentLSTMLayerStack()` currently does not support bidirectional models,
+you must manually construct it using multiple `RecurrentLSTMLayer()/Splice()` combos.
 
 #### Using the CuDNN5 RNN engine
 This function will automatically use CuDNN5's optimized RNN engine if possible, that is, if
@@ -444,6 +457,12 @@ passes the *last* hidden state of the LSTM to a softmax classifer, could have th
 To change the above example to a 3-layer stack that uses the CuDNN5 RNN engine, change this line:
 
     h = RecurrentLSTMLayerStack {(300:300:300), allowOptimizedEngine=true} (e)
+
+To create a bidirectional one-layer LSTM (e.g. using half the hidden dimension compared to above), use this:
+
+    hFwd = RecurrentLSTMLayer {150} (e)
+    hBwd = RecurrentLSTMLayer {150, goBackwards=true} (e)
+    h = Splice (hFwd:hBwd)
 
 # DelayLayer{}
 
