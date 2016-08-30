@@ -77,6 +77,49 @@ Internally, this will be converted into `momentumAsTimeConstant = -minibatchSize
     * `minibatchSizeTuningFrequency`: The number of epochs to skip, on a periodic basis, before dynamically adjusting the minibatch size. Default value is `1`.
     * `minibatchSizeTuningMax`: The maximum size allowed for an adaptively adjusted minibatch size. Default value is `1048576`.
 
+#### Converting Learning-rate and Momentum Parameters From Other Toolkits
+
+CNTK's model-update formulae differ somewhat from some other toolkits and from literature, in that in CNTK, the parameters are specified in a way that is *agnostic of the minibatch size*. This is important in the context of data-parallel training, where CNTK itself may modify the minibatch size. Specifying learning rate and momentum in an agnostic way avoids complexities of adjusting these values upon changes of minibatch size.
+
+These are CNTK's model-update formulae:
+
+    G(t) = (1-mu) sum { g(t-minibatchSize+1) ... g(t) } + mu * G(t-minibatchSize)
+    mu   = exp (-minibatchSize/momentumAsTimeConstant)
+    M(t) = M(t-minibatchSize) + learningRatePerSample G(t)
+
+with
+
+* `G(t)`: momentum-smoothed gradient after `t` samples
+* `g(t')`: raw gradient of sample at time `t'`
+* `M(t)`: model used after seeing `t` samples.
+* `t` incrementing in multiples of `minibatchSize`
+
+You notice:
+
+* The momentum filter `G(t)` is unit-gain. Every sample's gradient is distributed over time such that their sum is 1.
+* The learning rate is specified per sample, rather than w.r.t. an average over samples.
+
+The specification used in other toolkits and neural-network literature is often this:
+
+    G'(t) = average { g(t-minibatchSize+1) ... g(t) } + mu * G'(t-minibatchSize)
+    M(t) = M(t-minibatchSize) + eta G'(t)
+
+with
+
+* `G'`: gradient defined in the alternative way as a per-minibatch *average* and without `(1-mu)`
+* `mu`: momentum parameter, e.g. 0.9, of a *non-unit-gain* IIR filter, applied *per minibatch*
+* `eta`: learning rate with minibatch-*average* gradient
+
+Parameters specified in this way can be mapped to CNTK parameters using these formulas:
+
+    learningRatePerSample = eta / minibatchSize / (1-mu)
+    momentumAsTimeConstant = -minibatchSize / ln (mu)
+
+You will get close to this by using `learningRatePerMB` and `momentumPerMB`, which are mapped as follows (notice the absence of `/ (1-mu)` for `learningRatePerSample`:
+
+    learningRatePerSample = learningRatePerMB / minibatchSize
+    momentumAsTimeConstant = -minibatchSize / ln (momentumPerMB)
+
 ## Gradient control
 
 * `gradientClippingWithTruncation`: whether to use the truncation based gradient clipping to control gradient explosion. Valid values are `true` (default) and `false`. If it is false the norm based clipping will be used instead which is more expensive.
