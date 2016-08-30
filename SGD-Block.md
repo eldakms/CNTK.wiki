@@ -237,7 +237,7 @@ As usual, parameters that are not explicitly specified are left to the default v
 
 CNTK's model-update formulae differ somewhat from some other toolkits and from literature, in that in CNTK, the parameters are specified in a way that is *agnostic of the minibatch size*. This is important in the context of data-parallel training, where CNTK itself may modify the minibatch size. Specifying learning rate and momentum in an agnostic way avoids complexities of adjusting these values upon changes of minibatch size.
 
-These are CNTK's model-update formulae:
+These are CNTK's model-update formulae for SGD with momentum:
 
     G(t) = (1-mu) sum { g(t-minibatchSize+1) ... g(t) } + mu * G(t-minibatchSize)
     mu   = exp (-minibatchSize/momentumAsTimeConstant)
@@ -248,7 +248,10 @@ with
 * `G(t)`: momentum-smoothed gradient after `t` samples
 * `g(t')`: raw gradient of sample at time `t'`
 * `M(t)`: model used after seeing `t` samples.
-* `t` incrementing in multiples of `minibatchSize`
+* `t` incrementing in steps of `minibatchSize`
+
+(Note: When using variable-length sequences, `minibathSize` will slightly fluctuate since sequence lengths
+in a minibatch generally do not sum up precisely to the requested `minibathSize`.)
 
 You notice:
 
