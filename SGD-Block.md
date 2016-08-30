@@ -203,9 +203,12 @@ Internally, this will be converted into `momentumAsTimeConstant = -minibatchSize
 
 * `clippingThresholdPerSample`: the clipping threshold for each sample. Default value is `1#INF` which means infinity (i.e., clipping is turned off).
 
-* `L2RegWeight`: the L2 regularization weight. Default is `0`.
+* `L2RegWeight` (default 0): the L2 regularization weight per sample.
+The Frobenius norm of the learnable parameter is added to the objective with this weight.
+This is specified *per sample*, meaning that the Frobenius norm
+is multiplied by the number of samples in the minibatch.
 
-* `L1RegWeight`: the L1 regularization weight. Default is `0`.
+* `L1RegWeight` (default 0): the L1 regularization weight per sample.
 
 * `gradUpdateType`: gradient update type. Valid values are `None` (default, no special treatment to the gradient), `AdaGrad`, and `RmsProp`. 
   * When `gradUpdateType` equals to `AdaGrad` or `RmsProp`, you can control the behavior of the gradient update using following parameters:
@@ -281,9 +284,29 @@ You will get close to this by using `learningRatePerMB` and `momentumPerMB`, whi
 
 ### Example
 
+Configuration used by the [ImageHandsOn tutorial](./Hands-On-Labs-Image-Recognition) with data parallelism
+and automatic minibatch scaling:
+
     SGD = {
-        maxEpochs = 30
-        epochSize = 60000
-        minibatchSize = 256
-        learningRatesPerSample = 0.003
+        epochSize = 50000
+    
+        maxEpochs = 160 ; minibatchSize = 128
+        learningRatesPerSample = 0.0078125*80:0.00078125*40:0.000078125
+        momentumAsTimeConstant = 1200
+        L2RegWeight = 0.0001
+    
+        firstMBsToShowResult = 10 ; numMBsToShowResult = 500
+
+        parallelTrain = {
+            parallelizationMethod = "dataParallelSGD"
+            parallelizationStartEpoch = 1
+            distributedMBReading = true
+            dataParallelSGD = { gradientBits = 2 }
+        }
+        autoAdjust = {
+            autoAdjustMinibatch = true        # enable automatic growing of minibatch size
+            minibatchSizeTuningFrequency = 10 # try to enlarge after this many epochs
+            numMiniBatch4LRSearch = 200
+            minibatchSizeTuningMax = 15000    # out of memory above this
+        }
     }
