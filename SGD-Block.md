@@ -1,4 +1,4 @@
-Controls the behavior of the SGD (Stochastic Gradient Descent) algorithm in CNTK.
+The SGD configuration block controls the behavior of the SGD (Stochastic Gradient Descent) algorithm in CNTK.
 
     SGD = {
         # Training process control
