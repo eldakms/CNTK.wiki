@@ -79,18 +79,18 @@ Controls the behavior of the SGD (Stochastic Gradient Descent) algorithm in CNTK
         # Gradient control
         gradientClippingWithTruncation = true
         clippingThresholdPerSample = (infinity)
-        L2RegWeight = ...
-        L1RegWeight = ...
-        gaussianNoiseInjectStd = ...
-        gradUpdateType = ...  # "" | "adagrad" | "rmsProp" | "fsAdaGrad"
+        L2RegWeight = 0
+        L1RegWeight = 0
+        gaussianNoiseInjectStd = 0
+        gradUpdateType = ""  # "" | "adagrad" | "rmsProp" | "fsAdaGrad"
         # for gradUpdateType = "adaGrad" or "rmsProp":
-        normWithAveMultiplier = ...
+        normWithAveMultiplier = true
         # for gradUpdateType = "rmsProp":
-        rms_wgt_inc = ...
-        rms_wgt_dec = ...
-        rms_wgt_max = ...
-        rms_wgt_min = ...
-        rms_gamma = ...
+        rms_wgt_inc = 1.2
+        rms_wgt_dec = 0.75
+        rms_wgt_max = 10.0
+        rms_wgt_min = 0.1
+        rms_gamma = 0.99
 
         # Information display
         traceLevel = 0
@@ -99,7 +99,8 @@ Controls the behavior of the SGD (Stochastic Gradient Descent) algorithm in CNTK
         numMBsToCUDAProfile = 0
 
         # Gradient Check
-        gradientCheck = ...
+        gradientCheck = false
+        sigFigs = 6
     }
 
 ### Parameters
