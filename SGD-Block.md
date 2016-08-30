@@ -234,7 +234,23 @@ is multiplied by the number of samples in the minibatch.
 
 The behavior of the SGD algorithm (Stochastic Gradient Descent Learner) is controlled by the SGD block of the options. When an option is omitted the default value is assumed.
 
-As usual, parameters that are not explicitly specified are left to the default values.
+Parameters that are not explicitly specified are left to the default values.
+
+#### What is the minibatch size in CNTK?
+CNTK has a very specific definition of `minibatchSize` parameter: It denotes the number of samples between model updates.
+Importantly, for sequential data, CNTK's notion of minibatch size does *not* refer to the
+number of sequences, but the aggregate number of items across the sequences that constitute the minibatch.
+
+When multiple inputs are used, the one with the smallest number of samples controls.
+
+There are two cases where minibatch size is not precisely the number of samples:
+* sequential data: Variable-length sequences do not generally sum up to exactly the requested
+minibatch size. In this case, as many sequences as possible are packed into a minibatch without exceeding the requested
+minibatch size (with one exception: If the next one sequence in the randomized corpus exceeds the
+length of the minibatch size, the minibatch size will consist of this sequence).
+* data parallelism: Here, the minibatch size is approximate, e.g. if the minibatch size is not an integer multiple of the number of workers.
+
+The same definition as `minibatchSize` is also applied to `epochSize`.
 
 #### Converting Learning-rate and Momentum Parameters From Other Toolkits
 
