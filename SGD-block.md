@@ -21,7 +21,7 @@ Controls the behavior of the SGD (Stochastic Gradient Descent) algorithm in CNTK
         momentumAsTimeConstant = ...
         momentumPerMB = ...
 
-        AutoAdjust = {
+        autoAdjust = {
             # learning-rate adjustment:
             autoAdjustLR = ...  # "none" | "searchBeforeEpoch" | "adjustAfterEpoch"
             # for "adjustAfterEpoch":
@@ -45,8 +45,8 @@ Controls the behavior of the SGD (Stochastic Gradient Descent) algorithm in CNTK
             minibatchSizeTuningMax = ...
         }
 
-        ParallelTrain = {
-            parallelizationMethod =  ...     # "DataParallelSGD" | "BlockMomentumSGD"
+        parallelTrain = {
+            parallelizationMethod =  ...  # "DataParallelSGD" | "BlockMomentumSGD" | "ModelAveragingSGD"
             parallelizationStartEpoch = ...
             distributedMBReading = true
             dataParallelSGD =
