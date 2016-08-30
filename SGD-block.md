@@ -22,7 +22,12 @@ As usual, parameters that are not explicitly specified are left to the default v
   - learning-rate control
   - minibatch-scaling
 
-  Often it is set equal to the dataset size, but can also be different. An intermediate model and other check point information is saved for each epoch. When set to 0 the whole dataset size is used.
+  For smaller data-set sizes, `epochSize` is often set equal to the dataset size.
+  You can specify `0` to denote that.
+  For large data sets, you may want to guide your choice for `epochSize` by checkpointing.
+  For example, if you want to lose at most 30 minutes of computation in case of a power outage or network glitch,
+  you would want a checkpoint to be created about every 30 minutes (from which the training can be resumed).
+  Choose `epochSize` to be the number of samples that takes about 30 minutes to compute.
 
 * `keepCheckPointFiles`: whether you want to keep the check point file after a new epoch starts. Valid values are `true` and `false` (default).
 
