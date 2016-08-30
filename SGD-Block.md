@@ -3,7 +3,7 @@ If you are familiar with other toolkits, be sure to check out
 * [How is the minibatch size defined in CNTK?](#what-is-the-minibatch-size-in-cntk)  
 * [How to convert learning rate and momentum parameters from other toolkits?](#converting-learning-rate-and-momentum-parameters-from-other-toolkits)
 
-The SGD block has the following structure and default values:
+The SGD configuration block has the following structure and default values:
 
     SGD = {
         # Training process control
