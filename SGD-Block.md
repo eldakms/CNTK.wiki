@@ -242,7 +242,7 @@ The behavior of the SGD algorithm (Stochastic Gradient Descent Learner) is contr
 Parameters that are not explicitly specified are left to the default values.
 
 #### What is the minibatch size in CNTK?
-CNTK has a very specific definition of `minibatchSize` parameter: It denotes the number of samples between model updates.
+CNTK has a very specific definition of `minibatchSize` parameter: It denotes **the number of samples between model updates**.
 A *sample* here is defined as one vector or tensor flowing through the system.
 For example, in an image recognition task, one image is one sample.
 
