@@ -123,7 +123,8 @@ If several inputs are given, tensors are added to the current minibatch until on
 
 #### Learning rate and momentum control
 
-See here for xxx
+Note CNTK's way of specifying learning rates and momentum differs from other toolkits.
+[See here](#converting-learning-rate-and-momentum-parameters-from-other-toolkits) for a detailed description.
 
 * `learningRatesPerSample`: the learning rates per epoch with which each sample's gradient updates the model. You can use different values for different epochs, e.g., 0.025*10:0.00625 means use the learning rate 0.025 for the first 10 epochs and then 0.00625 for the rest. 
 This is the preferred way of specifying in CNTK, since it specifies the learning rates agnostic to the
