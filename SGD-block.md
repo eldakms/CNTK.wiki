@@ -6,10 +6,12 @@ Controls the behavior of the SGD (Stochastic Gradient Descent) algorithm in CNTK
         evalCriterionNodeName = ...
 
         maxEpochs = ...
-        epochSize = ...
-        minibatchSize = ...
+        epochSize = 0
+        minibatchSize = 256
 
-        dropoutRate = ...
+        truncated = false
+
+        dropoutRate = 0
         maxTempMemSizeInSamplesForCNN = ...
         keepCheckPointFiles = ...
 
@@ -21,43 +23,62 @@ Controls the behavior of the SGD (Stochastic Gradient Descent) algorithm in CNTK
         momentumAsTimeConstant = ...
         momentumPerMB = ...
 
-        autoAdjust = {
-            # learning-rate adjustment:
-            autoAdjustLR = ...  # "none" | "searchBeforeEpoch" | "adjustAfterEpoch"
-            # for "adjustAfterEpoch":
-            reduceLearnRateIfImproveLessThan = ...
-            learnRateDecreaseFactor = ...
-            increaseLearnRateIfImproveMoreThan = ...
-            learnRateIncreaseFactor = ...
-            loadBestModel = ...
-            learnRateAdjustInterval = ...
-            useEvalCriterionControlLR = ...
-            # for "searchBeforeEpoch":
-            numMiniBatch4LRSearch = ...
-            numPrevLearnRate = ...
-            numBestSearchEpoch = ...
+        useNAG = false
 
-            # adaptive minibatch sizing:
-            autoAdjustMinibatch = true
-            numMiniBatch4LRSearch = ...
-            autoAdjustMinibatch = ...
-            minibatchSizeTuningFrequency = ...
-            minibatchSizeTuningMax = ...
+        autoAdjust = {
+            autoAdjustLR = "none"  # | "searchBeforeEpoch" | "adjustAfterEpoch"
+            autoAdjustMinibatch = false
+
+            # for autoAdjustLR = "adjustAfterEpoch":
+            reduceLearnRateIfImproveLessThan = 0
+            learnRateDecreaseFactor = 0.618
+            increaseLearnRateIfImproveMoreThan = (infinity)
+            learnRateIncreaseFactor = 1.382
+            loadBestModel = true
+            learnRateAdjustInterval = 1
+            useCVSetControlLRIfCVExists = true
+            useEvalCriterionControlLR = false
+
+            # for autoAdjustLR = "searchBeforeEpoch":
+            numMiniBatch4LRSearch = 500
+            numPrevLearnRates = 5
+            numBestSearchEpoch = 1
+
+            # for autoAdjustMinibatch = true:
+            numMiniBatch4LRSearch = 500
+            minibatchSizeTuningFrequency = 1
+            minibatchSizeTuningMax = 1048576
+            minibatchSearchCriterionErrorMargin = 1
         }
 
         parallelTrain = {
-            parallelizationMethod =  ...  # "DataParallelSGD" | "BlockMomentumSGD" | "ModelAveragingSGD"
-            parallelizationStartEpoch = ...
-            distributedMBReading = true
+            parallelizationMethod =  "none"  # | "dataParallelSGD" | "blockMomentumSGD" | "modelAveragingSGD"
+            parallelizationStartEpoch = 1
+            distributedMBReading = false
+            syncPerfStats = 0
+            # for parallelizationMethod = "dataParallelSGD"
             dataParallelSGD =
             {
-                gradientBits = ...  # 1 or 2
+                gradientBits = (8*sizeof(precision))  # | 1 | 2
+                useBufferedAsyncGradientAggregation= false
+            }
+            # for parallelizationMethod = "blockMomentumSGD"
+            blockMomentumSGD = {
+                blockSize = (120000 * #workers)
+                blockMomentumAsTimeConstant = (-blockSize / log(1 - 1/#workers))
+                resetSGDMomentum = true;
+                useNesterovBlockMomentum = true;
+                blockLearningRate = 1.0
+            }
+            # for parallelizationMethod = "modelAveragingSGD"
+            modelAveragingSGD = {
+                blockSize = (40000 * #workers)
             }
         }
     
         # Gradient control
-        gradientClippingWithTruncation = ...
-        clippingThresholdPerSample = ...
+        gradientClippingWithTruncation = true
+        clippingThresholdPerSample = (infinity)
         L2RegWeight = ...
         L1RegWeight = ...
         gaussianNoiseInjectStd = ...
@@ -72,9 +93,10 @@ Controls the behavior of the SGD (Stochastic Gradient Descent) algorithm in CNTK
         rms_gamma = ...
 
         # Information display
-        traceLevel = ...
-        firstMBsToShowResult = ...
-        numMBsToShowResult = ...
+        traceLevel = 0
+        firstMBsToShowResult = 10
+        numMBsToShowResult = 10
+        numMBsToCUDAProfile = 0
 
         # Gradient Check
         gradientCheck = ...
