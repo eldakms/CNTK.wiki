@@ -90,6 +90,42 @@ Internally, this will be converted into `momentumAsTimeConstant = -minibatchSize
     * `minibatchSizeTuningFrequency`: The number of epochs to skip, on a periodic basis, before dynamically adjusting the minibatch size. Default value is `1`.
     * `minibatchSizeTuningMax`: The maximum size allowed for an adaptively adjusted minibatch size. Default value is `1048576`.
 
+#### Gradient control
+
+* `gradientClippingWithTruncation`: whether to use the truncation based gradient clipping to control gradient explosion. Valid values are `true` (default) and `false`. If it is false the norm based clipping will be used instead which is more expensive.
+
+* `clippingThresholdPerSample`: the clipping threshold for each sample. Default value is `1#INF` which means infinity (i.e., clipping is turned off).
+
+* `L2RegWeight`: the L2 regularization weight. Default is `0`.
+
+* `L1RegWeight`: the L1 regularization weight. Default is `0`.
+
+* `gradUpdateType`: gradient update type. Valid values are `None` (default, no special treatment to the gradient), `AdaGrad`, and `RmsProp`. 
+  * When `gradUpdateType` equals to `AdaGrad` or `RmsProp`, you can control the behavior of the gradient update using following parameters:
+    * `normWithAveMultiplier`: normalize the gradient with the average multipliers applied to the gradients by the AdaGrad/RmsProp algorithm. Default is `true` (default). 
+  * When `gradUpdateType` equals to `RmsProp`, you can control the behavior of the gradient update using following parameters:
+    * `rms_wgt_inc`: multiplicative increment of the learning rate scale. Default is `1.2`.
+    * `rms_wgt_dec`: multiplicative decrement of the learning rate scale. Default is `0.75`.
+    * `rms_wgt_max`: maximum learning rate scale allowed. A value closer to 1 makes the learning rate adjustment more stable but slower. Default is `10`.
+    * `rms_wgt_min`: minimum learning rate scale allowed. A value closer to 1 makes the learning rate adjustment more stable but slower. Default is `0.1`.
+    * `rms_gamma`: smoothing factor used to estimate the moving average of the variance. The smaller the value, the quicker it forgets the past information. Default is `0.99`.
+
+* `gaussianNoiseInjectStd`: the standard deviation of the Gaussian noise added when using the `AdaGrad` approach. Default is `0`.
+
+#### Information display
+* `traceLevel`: trace level to decide what information to print out in the stderr. Valid values are `0` (default) and `1`.
+
+* `numMBsToShowResult`: display training statistics after how many minibatches. Default is `10`.
+
+#### Gradient Check
+* `gradientCheck`: determines whether to use the gradient checker. The default value is `false`. When using the gradient checker you need to use a minibatch size that is larger than the sequence length for RNNs due to the truncated backpropagation through time (BPTT) algorithm used to train RNNs, and a smaller learning rate to prevent numerical issues caused by divergence. In addition, precision should be set to double.
+
+### Description
+
+The behavior of the SGD algorithm (Stochastic Gradient Descent Learner) is controlled by the SGD block of the options. When an option is omitted the default value is assumed.
+
+As usual, parameters that are not explicitly specified are left to the default values.
+
 #### Converting Learning-rate and Momentum Parameters From Other Toolkits
 
 CNTK's model-update formulae differ somewhat from some other toolkits and from literature, in that in CNTK, the parameters are specified in a way that is *agnostic of the minibatch size*. This is important in the context of data-parallel training, where CNTK itself may modify the minibatch size. Specifying learning rate and momentum in an agnostic way avoids complexities of adjusting these values upon changes of minibatch size.
@@ -132,43 +168,6 @@ You will get close to this by using `learningRatePerMB` and `momentumPerMB`, whi
 
     learningRatePerSample = learningRatePerMB / minibatchSize
     momentumAsTimeConstant = -minibatchSize / ln (momentumPerMB)
-
-#### Gradient control
-
-* `gradientClippingWithTruncation`: whether to use the truncation based gradient clipping to control gradient explosion. Valid values are `true` (default) and `false`. If it is false the norm based clipping will be used instead which is more expensive.
-
-* `clippingThresholdPerSample`: the clipping threshold for each sample. Default value is `1#INF` which means infinity (i.e., clipping is turned off).
-
-* `L2RegWeight`: the L2 regularization weight. Default is `0`.
-
-* `L1RegWeight`: the L1 regularization weight. Default is `0`.
-
-* `gradUpdateType`: gradient update type. Valid values are `None` (default, no special treatment to the gradient), `AdaGrad`, and `RmsProp`. 
-  * When `gradUpdateType` equals to `AdaGrad` or `RmsProp`, you can control the behavior of the gradient update using following parameters:
-    * `normWithAveMultiplier`: normalize the gradient with the average multipliers applied to the gradients by the AdaGrad/RmsProp algorithm. Default is `true` (default). 
-  * When `gradUpdateType` equals to `RmsProp`, you can control the behavior of the gradient update using following parameters:
-    * `rms_wgt_inc`: multiplicative increment of the learning rate scale. Default is `1.2`.
-    * `rms_wgt_dec`: multiplicative decrement of the learning rate scale. Default is `0.75`.
-    * `rms_wgt_max`: maximum learning rate scale allowed. A value closer to 1 makes the learning rate adjustment more stable but slower. Default is `10`.
-    * `rms_wgt_min`: minimum learning rate scale allowed. A value closer to 1 makes the learning rate adjustment more stable but slower. Default is `0.1`.
-    * `rms_gamma`: smoothing factor used to estimate the moving average of the variance. The smaller the value, the quicker it forgets the past information. Default is `0.99`.
-
-* `gaussianNoiseInjectStd`: the standard deviation of the Gaussian noise added when using the `AdaGrad` approach. Default is `0`.
-
-#### Information display
-* `traceLevel`: trace level to decide what information to print out in the stderr. Valid values are `0` (default) and `1`.
-
-* `numMBsToShowResult`: display training statistics after how many minibatches. Default is `10`.
-
-#### Gradient Check
-* `gradientCheck`: determines whether to use the gradient checker. The default value is `false`. When using the gradient checker you need to use a minibatch size that is larger than the sequence length for RNNs due to the truncated backpropagation through time (BPTT) algorithm used to train RNNs, and a smaller learning rate to prevent numerical issues caused by divergence. In addition, precision should be set to double.
-
-### Description
-
-The behavior of the SGD algorithm (Stochastic Gradient Descent Learner) is controlled by the SGD block of the options. When an option is omitted the default value is assumed.
-
-As usual, parameters that are not explicitly specified are left to the default values.
-
 
 ### Example
 
