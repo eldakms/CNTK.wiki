@@ -113,9 +113,9 @@ For example, if specified as 0, the parameter will not be updated, it is constan
 
 ### Examples
 
-A regular parameter matrix that will be initialized as `heNormal`:
+A regular parameter matrix that will be initialized as `heUniform` (default would be `heNormal`):
 
-    W = ParameterTensor {(outDim:inDim), init=`heNormal`}
+    W = ParameterTensor {(outDim:inDim), init=`heUniform`}
 
 A regular bias parameter that will be initialized as zero:
 
@@ -126,6 +126,10 @@ An embedding matrix that should be read from a file and kept constant:
     E = ParameterTensor {(embedDim:vocabSize),
                          initFromFilePath='./EmbeddingMatrix.txt',
                          learningRateMultiplier=0}  # prevents learning
+
+A bias parameter of the full size of an `[width x height]`-size image with `numChannels` color planes:
+
+    bFull = ParameterTensor {(width:height:numChannels)}
 
 # Constant{}
 
