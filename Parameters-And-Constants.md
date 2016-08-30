@@ -39,8 +39,9 @@ To create a scalar, vector, matrix, or tensor with rank>2, pass the following as
 * `(1)` for a scalar;
 * `(M)` for a column vector with `M` elements;
 * `(1:N)` for a row vector with `N` elements. Row vectors are one-row matrices;
-* `(M:N)` for a matrix with `N` rows and `I` columns; and
-* `(I:J:K...)` for a tensor of arbitrary rank>2 (note: the maximum allowed rank is 12).
+* `(M:N)` for a matrix with `N` rows and `I` columns;
+* `(I:J:K...)` for a tensor of arbitrary rank>2 (note: the maximum allowed rank is 12); and
+* `(W:H:C)` for a tensor that matches the dimensions of an `[W x H]` image with `C` channels.
 
 #### Automatic dimension inference
 When a `ParameterTensor` is used for weights as an immediate input of specific operations, it is allowed to specify
