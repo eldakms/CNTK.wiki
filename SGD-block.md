@@ -1,15 +1,8 @@
-The behavior of the SGD algorithm (Stochastic Gradient Descent Learner) is controlled by the SGD block of the options. When an option is omitted the default value is assumed. We provide a concise example first and list all parameters and options below.
+Controls the behavior of the SGD (Stochastic Gradient Descent) algorithm in CNTK.
 
-    SGD = {
-        maxEpochs = 30
-        epochSize = 60000
-        minibatchSize = 256
-        learningRatesPerSample = 0.003
-    }
+### Parameters
 
-As usual, parameters that are not explicitly specified are left to the default values. The SGD block has the following parameters:
-
-## Training process control
+#### Training process control
 
 * `trainCriterionNodeName`: the name of the training criterion node. If not provided the default training criterion node in the network will be used.
 
@@ -48,7 +41,7 @@ If several inputs are given, tensors are added to the current minibatch until on
 
 * `maxTempMemSizeInSamplesForCNN`: maximum temporary memory used (in number of samples) when packaging and unpackaging input features. Default is 0, which means using any value as needed. Useful to control the memory foot print esp. when run under GPU.
 
-## Learning rate and momentum control
+#### Learning rate and momentum control
 
 * `learningRatesPerSample`: the learning rates per epoch with which each sample's gradient updates the model. You can use different values for different epochs, e.g., 0.025*10:0.00625 means use the learning rate 0.025 for the first 10 epochs and then 0.00625 for the rest. 
 This is the preferred way of specifying in CNTK, since it specifies the learning rates agnostic to the
@@ -140,7 +133,7 @@ You will get close to this by using `learningRatePerMB` and `momentumPerMB`, whi
     learningRatePerSample = learningRatePerMB / minibatchSize
     momentumAsTimeConstant = -minibatchSize / ln (momentumPerMB)
 
-## Gradient control
+#### Gradient control
 
 * `gradientClippingWithTruncation`: whether to use the truncation based gradient clipping to control gradient explosion. Valid values are `true` (default) and `false`. If it is false the norm based clipping will be used instead which is more expensive.
 
@@ -162,17 +155,26 @@ You will get close to this by using `learningRatePerMB` and `momentumPerMB`, whi
 
 * `gaussianNoiseInjectStd`: the standard deviation of the Gaussian noise added when using the `AdaGrad` approach. Default is `0`.
 
-## Adaptation
-Only KL divergence regularization is directly supported. Other adaptation techniques can be easily implemented by adding computation nodes to the network using the model editing language (MEL). 
-* `adaptationRegType`: adaptation regularization type. Valid values are `None` (default) and `KL` (for KL divergence based regularization).
-
-* `adaptationRegWeight`: adaptation regularization weight. Default value is `0`.
-
-## Information display
+#### Information display
 * `traceLevel`: trace level to decide what information to print out in the stderr. Valid values are `0` (default) and `1`.
 
 * `numMBsToShowResult`: display training statistics after how many minibatches. Default is `10`.
 
-## Gradient Check
+#### Gradient Check
 * `gradientCheck`: determines whether to use the gradient checker. The default value is `false`. When using the gradient checker you need to use a minibatch size that is larger than the sequence length for RNNs due to the truncated backpropagation through time (BPTT) algorithm used to train RNNs, and a smaller learning rate to prevent numerical issues caused by divergence. In addition, precision should be set to double.
 
+### Description
+
+The behavior of the SGD algorithm (Stochastic Gradient Descent Learner) is controlled by the SGD block of the options. When an option is omitted the default value is assumed.
+
+As usual, parameters that are not explicitly specified are left to the default values.
+
+
+### Example
+
+    SGD = {
+        maxEpochs = 30
+        epochSize = 60000
+        minibatchSize = 256
+        learningRatesPerSample = 0.003
+    }
