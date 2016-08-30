@@ -249,7 +249,7 @@ For example, in an image recognition task, one image is one sample.
 Importantly, for sequential data, a sample is an individual item of a sequence.
 Hence, CNTK's `minibatchSize` does *not* refer to the
 number of *sequences* in the minibatch,
-but the aggregate number of items across the sequences that constitute the minibatch.
+but the *aggregate number of sequence items/tokens* across the sequences that constitute the minibatch.
 CNTK has native support for variable-length sequences, i.e. it can accomodate
 sequences of highly varying lengths within the same minibatch, without need for workarounds like bucketing.
 Together with CNTK's notion of specifying the learning rate per sample (instead of a minibatch average),
