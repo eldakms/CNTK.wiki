@@ -16,11 +16,11 @@ As usual, parameters that are not explicitly specified are left to the default v
 * `evalCriterionNodeName`: the name of the evaluation criterion node. If not provided the default evaluation criterion node in the network will be used.
 
 * `epochSize`: the number of samples (tensors along a dynamic axis) in each epoch.
-  The epoch size in CNTK is the number of samples after which specific actions are taken, including
-  * saving a checkpoint model (training can be restarted from here)
-  * cross-validation
-  * learning-rate control
-  * minibatch-scaling
+  The epoch size in CNTK is the number of samples after which specific additional actions are taken, including
+  - saving a checkpoint model (training can be restarted from here)
+  - cross-validation
+  - learning-rate control
+  - minibatch-scaling
   Often it is set equal to the dataset size, but can also be different. An intermediate model and other check point information is saved for each epoch. When set to 0 the whole dataset size is used.
 
 * `keepCheckPointFiles`: whether you want to keep the check point file after a new epoch starts. Valid values are `true` and `false` (default).
