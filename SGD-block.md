@@ -1,11 +1,11 @@
 The behavior of the SGD algorithm (Stochastic Gradient Descent Learner) is controlled by the SGD block of the options. When an option is omitted the default value is assumed. We provide a concise example first and list all parameters and options below.
 
-    SGD = [
+    SGD = {
+        maxEpochs = 30
         epochSize = 60000
         minibatchSize = 256
         learningRatesPerSample = 0.003
-        maxEpochs = 30
-    ]
+    }
 
 As usual, parameters that are not explicitly specified are left to the default values. The SGD block has the following parameters:
 
