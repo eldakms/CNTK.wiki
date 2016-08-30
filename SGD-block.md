@@ -2,8 +2,8 @@ The behavior of the SGD algorithm (Stochastic Gradient Descent Learner) is contr
 
     SGD = [
         epochSize = 60000
-        minibatchSize = 32
-        learningRatesPerMB = 0.1
+        minibatchSize = 256
+        learningRatesPerSample = 0.003
         maxEpochs = 30
     ]
 
@@ -15,14 +15,19 @@ As usual, parameters that are not explicitly specified are left to the default v
 
 * `evalCriterionNodeName`: the name of the evaluation criterion node. If not provided the default evaluation criterion node in the network will be used.
 
-* `epochSize`: epoch size, i.e., the number of samples (tensors along a dynamic axis) in each epoch. Often it is the dataset size, but can also be different. An intermediate model and other check point information is saved for each epoch. When set to 0 the whole
-dataset size is used.
+* `epochSize`: the number of samples (tensors along a dynamic axis) in each epoch. Often it is the dataset size, but can also be different. An intermediate model and other check point information is saved for each epoch.
+When set to 0 the whole dataset size is used.
 
 * `keepCheckPointFiles`: whether you want to keep the check point file after a new epoch starts. Valid values are `true` and `false` (default).
 
 * `maxEpochs`: maximum number of epochs to run.
 
-* `minibatchSize`: minibatch size for each epoch, given in *samples* (tensors along a dynamic axis). Default value is `256`. Can use syntax such as 128*2:1024 which means using minibatch size 128 for 2 epochs and then 1024 for the rest. If several inputs are given, tensors are added to the current minibatch until one of the inputs exceeds the minibatchSize.
+* `minibatchSize`: the minibatch size for each epoch, given in *samples* (tensors along a dynamic axis). The default value is `256`. You can use different values for different epochs, e.g., `128*2:1024` means using minibatch size of 128 for the first two epochs and then 1024 for the rest.
+Note that 'Minibatch size' in CNTK means the number of samples processed between model updates. This definition also holds when parallelizing across workers (e.g. for `K` workers, the number of samples each worker would process is `minibatchSize/K`).
+In case of variable-length inputs, `minibatchSize` refers to the number of items in these sequences,
+*not* the number of sequences.
+SGD will try to fit up to as many sequences as possible into the minibatch that does not exceed `minibatchSize` total samples.
+If several inputs are given, tensors are added to the current minibatch until one of the inputs exceeds the minibatchSize.
 
 * `dropoutRate`: dropout rate during the training procedure. Default is `0.0`. Can use syntax such as 0.5*10:0.2 which means using dropout rate 0.5 for 10 epochs and then 0.2 for the rest.
 
@@ -30,15 +35,24 @@ dataset size is used.
 
 ## Learning rate and momentum control
 
-* `learningRatesPerMB`: learning rates per minibatch. Useful when you want to use the same learning rate while the minibatch size is changed. Can use syntax such as 0.8*10:0.2 which means using the learning rate 0.8 for 10 epochs and then 0.2 for the rest. `learningRatesPerMB` may be missing, for example, when `learningRatesPerSample` is provided or the automatic learning rate determination algorithm is used.
+* `learningRatesPerSample`: the learning rates per epoch with which each sample's gradient updates the model. You can use different values for different epochs, e.g., 0.025*10:0.00625 means use the learning rate 0.025 for the first 10 epochs and then 0.00625 for the rest. 
+This is the preferred way of specifying in CNTK, since it specifies the learning rates agnostic to the
+minibatch size, which is important when automatic minibatch-sizing is used.
 
-* `learningRatesPerSample`: learning rates per sample. Useful when you want to keep the learning rates per sample constant, i.e., automatically increases effective learning rate for the minibatch when the minibatch size is increased. Can use syntax such as 0.008*10:0.002 which means using the learning rate 0.008 for 10 epochs and then 0.002 for the rest. `learningRatesPerSample` may be missing, for example, when `learningRatesPerMB` is provided or the automatic learning rate determination algorithm is used.
+* `learningRatesPerMB`: alternative way of specifying learning rates to be applied to the *average* over samples in the minibatch.
+This is the most common way of specifying learning rates in other toolkits, but is problematic
+in CNTK's where data-parallel training, which modifies the minibatch size.
+Internally, this will be converted into `learningRatesPerSample` by dividing the values by the specified 'minibatchSize'.
+Mutually exclusive with `learningRatesPerSample`.
 
 * `minLearningRatePerSample`: minimum learning rate per sample. When the learning rate per sample is smaller than this value the training process will terminate. This is often used to control early stopping when automatic learning rate adjustment is enabled. Default is 1e-9.
 
-* `momentumPerMB`: momentum per minibatch. Default is 0.9. Can use syntax such as 0.1*2:0.9 which means using momentum 0.1 for 2 epochs and then 0.9 for the rest.
+* `momentumAsTimeConstant`: similarly to `learningratesPerSample`, CNTK specifies momentum in a minibatch-size agnostic way as the [time constant](https://en.wikipedia.org/wiki/Time_constant) (in samples) of a unit-gain 1st-order IIR filter. The value specifies the number of samples after which a gradient has an effect of 1/e=37%.
+Can use syntax such as 20000*10:2500 which means using the momentum time constant 20000 for 10 epochs and then 2500 for the rest.
 
-* `momentumPerSample`: momentum per sample. Useful when you want to keep the momentum per sample constant, i.e., automatically scales effective momentum for the minibatch when the minibatch size is changed. Can use syntax such as 0.9996*10:0.998 which means using the per sample momentum 0.9996 for 10 epochs and then 0.998 for the rest. `momentumPerSample` may be missing, for example, when `momentumPerMB` is provided.
+* `momentumPerMB`: this alternative way of specifying momentum
+mimics the behavior of common toolkits. E.g. specifying 0.9 means that the previous gradient will be retained with a weight of 0.9. Note, however, that, unlike some other toolkits, CNTK still uses a unit-gain filter, i.e. the new gradient will be multiplied with `(1-momentumPerMB)`. 
+Internally, this will be converted into `momentumAsTimeConstant = -minibatchSize / ln (momentumPerMB)`.
 
 * `autoAdjust`: contains the information related to the automatic learning rate control. Default value is empty (“”) which means no automatic learning rate control. Inside the block, there can be following values:
   * `autoAdjustLR`: the automatic learning rate adjustment algorithm to use. Valid values are `None` (default, don’t auto adjust learning rate), `AdjustAfterEpoch` (check the training criterion after each epoch using the development set of the training set and decide whether to adjust the learning rate), and `SearchBeforeEpoch` (search the learning rate based on a small portion of the training set before each epoch starts).
