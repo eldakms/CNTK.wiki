@@ -39,7 +39,7 @@ If several inputs are given, tensors are added to the current minibatch until on
 This is the preferred way of specifying in CNTK, since it specifies the learning rates agnostic to the
 minibatch size, which is important when automatic minibatch-sizing is used.
 Other toolkits often specify learning rates in a minibatch-averaging fashion.
-To convert from that notation, use `learningRatePerSample = learningRatePerMB / minibatchSize`
+To convert from that notation, use learning rate per sample = learning rate per MB / `minibatchSize`
 ([see here](#converting-learning-rate-and-momentum-parameters-from-other-toolkits) for more details).
 
 * `learningRatesPerMB`: alternative way of specifying learning rates to be applied to the *average* over samples in the minibatch.
@@ -51,7 +51,9 @@ Mutually exclusive with `learningRatesPerSample`.
 * `minLearningRatePerSample`: minimum learning rate per sample. When the learning rate per sample is smaller than this value the training process will terminate. This is often used to control early stopping when automatic learning rate adjustment is enabled. Default is 1e-9.
 
 * `momentumAsTimeConstant`: similarly to `learningratesPerSample`, CNTK specifies momentum in a minibatch-size agnostic way as the [time constant](https://en.wikipedia.org/wiki/Time_constant) (in samples) of a unit-gain 1st-order IIR filter. The value specifies the number of samples after which a gradient has an effect of 1/e=37%.
-Can use syntax such as 20000*10:2500 which means using the momentum time constant 20000 for 10 epochs and then 2500 for the rest.
+Other toolkits often specify momentum as a per-minibatch weight (e.g. 0.9).
+To convert from that, use `momentumAsTimeConstant = -minibatchSize / ln (momentumPerMB)`.
+You can use syntax such as 20000*10:2500 which means using the momentum time constant 20000 for 10 epochs and then 2500 for the rest.
 
 * `momentumPerMB`: this alternative way of specifying momentum
 mimics the behavior of common toolkits. E.g. specifying 0.9 means that the previous gradient will be retained with a weight of 0.9. Note, however, that, unlike some other toolkits, CNTK still uses a unit-gain filter, i.e. the new gradient will be multiplied with `(1-momentumPerMB)`. 
