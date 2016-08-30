@@ -21,6 +21,7 @@ As usual, parameters that are not explicitly specified are left to the default v
   - cross-validation
   - learning-rate control
   - minibatch-scaling
+
   Often it is set equal to the dataset size, but can also be different. An intermediate model and other check point information is saved for each epoch. When set to 0 the whole dataset size is used.
 
 * `keepCheckPointFiles`: whether you want to keep the check point file after a new epoch starts. Valid values are `true` and `false` (default).
