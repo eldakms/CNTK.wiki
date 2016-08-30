@@ -29,6 +29,10 @@ As usual, parameters that are not explicitly specified are left to the default v
   you would want a checkpoint to be created about every 30 minutes (from which the training can be resumed).
   Choose `epochSize` to be the number of samples that takes about 30 minutes to compute.
 
+  Note: Like for `minibatchSize,
+  if your input data consists of sequences, such as sentences of text, `epochSize` is measured
+  in individual items, *not* by the number sequences.
+
 * `keepCheckPointFiles`: whether you want to keep the check point file after a new epoch starts. Valid values are `true` and `false` (default).
 
 * `maxEpochs`: maximum number of epochs to run.
