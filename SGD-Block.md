@@ -1,7 +1,9 @@
 The SGD configuration block controls the behavior of the SGD (Stochastic Gradient Descent) algorithm in CNTK.
 If you are familiar with other toolkits, be sure to check out
-* [How is the minibatch size defined in CNTK?](#what-is-the-minibatch-size-in-cntk)
+* [How is the minibatch size defined in CNTK?](#what-is-the-minibatch-size-in-cntk)  
 * [How to convert learning rate and momentum parameters from other toolkits?](#converting-learning-rate-and-momentum-parameters-from-other-toolkits)
+
+The SGD block has the following structure and default values:
 
     SGD = {
         # Training process control
