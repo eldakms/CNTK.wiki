@@ -38,6 +38,9 @@ If several inputs are given, tensors are added to the current minibatch until on
 * `learningRatesPerSample`: the learning rates per epoch with which each sample's gradient updates the model. You can use different values for different epochs, e.g., 0.025*10:0.00625 means use the learning rate 0.025 for the first 10 epochs and then 0.00625 for the rest. 
 This is the preferred way of specifying in CNTK, since it specifies the learning rates agnostic to the
 minibatch size, which is important when automatic minibatch-sizing is used.
+Other toolkits often specify learning rates in a minibatch-averaging fashion.
+To convert from that notation, use `learningRatePerSample = learningRatePerMB / minibatchSize`
+([see here](#converting-learning-rate-and-momentum-parameters-from-other-toolkits) for more details).
 
 * `learningRatesPerMB`: alternative way of specifying learning rates to be applied to the *average* over samples in the minibatch.
 This is the most common way of specifying learning rates in other toolkits, but is problematic
