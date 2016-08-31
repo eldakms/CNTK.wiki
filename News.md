@@ -19,7 +19,7 @@ Get the Release from the [CNTK Releases page](https://github.com/Microsoft/CNTK/
 
 ## July 2016
 *2016-07-15.* V 1.6 Binary release  
-Highlights of this release
+Highlights of this Release:
 * Deconvolution and Unpooling operations
 * MKL Support (improved CPU performance)
 * CNTK Model Evaluation runtime library for Windows and Linux
