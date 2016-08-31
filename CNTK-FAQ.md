@@ -45,7 +45,7 @@ Using CNTK is easy and straightforward.  Here are some ways to get started.
 * [How to contribute to CNTK](./Contributing-to-CNTK)
 
 #### Do eval libs get produced for GPU?
-Unlike training, eval is currently CPU only.
+Unlike training, eval (as distributed through the Nuget package) is currently CPU only (e.g. on Windows it is built using the Release_CpuOnly target). If you need full GPU support, use the evaluation libraries built with the release target (e.g. Release on Windows) from the main distribution.
 
 #### Why does CNTK randomize the mini-batches after each epoch?
 Doing so prevents the same samples from always appearing in a mini-batch together. This leads to improvements in the validation accuracy.
