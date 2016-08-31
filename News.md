@@ -8,6 +8,7 @@ Highlights of this Release:
 * New in Unit Tests (Linux support, Randomization engines)
 * Python API Preview (since V.1.5)
 * Multiple bug fixes
+
 See more in the [Release Notes](https://github.com/Microsoft/CNTK/wiki/CNTK_1_7_Release_Notes)  
 Get the Release from the [CNTK Releases page](https://github.com/Microsoft/CNTK/releases)
 
