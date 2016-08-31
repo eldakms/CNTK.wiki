@@ -168,8 +168,7 @@ Creates a convolution layer with optional non-linearity.
                         activation = Identity,
                         init = 'heNormal', initValueScale = 1,
                         stride = 1, pad = false, lowerPad = 0, upperPad = 0,
-                        bias = true,
-                        maxTempMemSizeInSamples = 0}
+                        bias = true}
 
 ### Parameters
 
