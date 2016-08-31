@@ -33,7 +33,7 @@ Read things
 * [Use the built-in readers to train a network model using multiple input files](Use-built-in-readers-with-multiple-inputs)?
 
 Deal with errors
-* [[Deal with the error "No node named 'x'; skipping"]](Deal-with-the-'No-Output-nodes-found'-error)?
+* [Deal with the error "No node named 'x'; skipping"](Deal-with-the-'No-Output-nodes-found'-error)?
 * [Avoid the "AddSequence: Sequences must be a least one frame long." exception in sequence to sequence](Avoid-AddSequence-Exception)?
 * [[Deal with the "No Output nodes found" error]]?
 * [[Deal with the error "Reached the maximum number of allowed errors"]]?
