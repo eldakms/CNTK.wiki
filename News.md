@@ -19,7 +19,16 @@ Get the Release from the [CNTK Releases page](https://github.com/Microsoft/CNTK/
 
 ## July 2016
 *2016-07-15.* V 1.6 Binary release  
-CNTK v.1.6 binaries are on the [CNTK Releases page](https://github.com/Microsoft/CNTK/releases)
+Highlights of this release
+* Deconvolution and Unpooling operations
+* MKL Support (improved CPU performance)
+* CNTK Model Evaluation runtime library for Windows and Linux
+* OpenCV 3.1 (more efficient image preprocessing)
+* Simple Python support
+* Various bug fixes & optimizations
+
+See more in the [Release Notes](https://github.com/Microsoft/CNTK/wiki/CNTK_1_6_Release_Notes)  
+Get the Release from the [CNTK Releases page](https://github.com/Microsoft/CNTK/releases)
 
 *2016-07-12.* We have further expanded Licensing options for CNTK 1bit-SGD and related components. See the details at the [Wiki page](https://github.com/microsoft/cntk/wiki/CNTK-1bit-SGD-License). These new options are an extension of the new CNTK 1bit-SGD License that we have announced on Jun 23, 2016.
 
