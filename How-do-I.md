@@ -2,6 +2,8 @@ On this page, we are collecting specific questions on how to implement or realiz
 
 How do I...
 
+* [[Get nice syntax highlighting for BrainScript config files]]?
+
 Express things
 * [[Express a softmax with a temperature parameter]]?
 * [[Express a gating mechanism]]?
