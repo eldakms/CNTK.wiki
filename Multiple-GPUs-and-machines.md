@@ -287,7 +287,7 @@ to start a parallel MPI job (this specific example is for the Microsoft HPC Pack
 - Parallel training on the same machine: 
     
     ```
-    mpiexec  -np %num_worker%  %cntk%  configFile=%config%
+    mpiexec  --npernode %num_worker%  %cntk%  configFile=%config%
     ```
 
 - Parallel training across multiple computing nodes: 
