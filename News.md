@@ -1,11 +1,11 @@
 ## August 2016
 *2016-08-31.* V 1.7 Binary release  
 Highlights of this Release:
-* Improvements in BrainScript (New library of predefined common layer types, Support of cuDNN5 RNN and Common random-initialization types, improved handling of GRUs)
-* Support of NVIDIA cuDNN 5.1
-* Improvements in Readers and Deserializers
-* Additions to Evaluator Library (Eval Client Sample, Strong Name for EvalWrapper)
-* New in Unit Tests (Linux support, Randomization engines)
+* Improvements in BrainScript (new library of predefined common layer types; common random-initialization types; GRUs)
+* Support of NVIDIA cuDNN 5.1 and cuDNN RNN
+* Improvements in readers and deserializers
+* Additions to Evaluator library (Eval Client Sample, strong name for EvalWrapper)
+* New unit tests incl. Linux support
 * Python API Preview (since V.1.5)
 * Multiple bug fixes
 
