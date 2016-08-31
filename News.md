@@ -1,5 +1,20 @@
 ## August 2016
-*2016-08-10.* CNTK now supports **Gated Recurrent Units (GRU)**. Read more in the [corresponding article](https://github.com/Microsoft/CNTK/wiki/GRUs-on-CNTK-with-BrainScript).
+*2016-08-31.* V 1.7 Binary release  
+Highlights of this Release:
+* Improvements in BrainScript (New library of predefined common layer types, Support of cuDNN5 RNN and Common random-initialization types, improved handling of GRUs)
+* Support of NVIDIA cuDNN 5.1
+* Improvements in Readers and Deserializers
+* Additions to Evaluator Library (Eval Client Sample, Strong Name for EvalWrapper)
+* New in Unit Tests (Linux support, Randomization engines)
+* Python API Preview (since V.1.5)
+* Multiple bug fixes
+See more in the [Release Notes](https://github.com/Microsoft/CNTK/wiki/CNTK_1_7_Release_Notes)  
+Get the Release from the [CNTK Releases page](https://github.com/Microsoft/CNTK/releases)
+
+*2016-08-29.* Two new Tutorials are available:  
+[Image recognition](https://github.com/Microsoft/CNTK/wiki/Hands-On-Labs-Image-Recognition) (CIFAR-10) and [Language understanding](https://github.com/Microsoft/CNTK/wiki/Hands-On-Labs-Image-Recognition) (ATIS).
+
+*2016-08-10.* We have significantly simplified handling of **Gated Recurrent Units (GRU)**. Read more in the [corresponding article](https://github.com/Microsoft/CNTK/wiki/GRUs-on-CNTK-with-BrainScript).
 
 ## July 2016
 *2016-07-15.* V 1.6 Binary release  
