@@ -20,7 +20,6 @@ Almost all installation procedures described below involve some manual environme
 ```
 mkdir c:\src
 mkdir c:\local
-mkdir c:\AMD
 mkdir c:\NVIDIA\cudnn-5.1
 mkdir c:\zip
 mkdir c:\local\CNTKCustomMKL
