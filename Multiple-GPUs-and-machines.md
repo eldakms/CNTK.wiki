@@ -290,16 +290,17 @@ to start a parallel MPI job (this specific example is for the Microsoft HPC Pack
     mpiexec --npernode $num_worker  $cntk  configFile=$config
     ```
 
-- Parallel training across multiple computing nodes with Linux: 
-
+- Parallel training across multiple computing nodes with Linux:
+    Step 1: Create a host file $hostfile using your favorite editor.
     ```
-    export node1_workers=$name_of_node1,$name_of_node1 # repeat $name_of_node1 to the
-                                                       # desired worker count
-    export node2_workers=$name_of_node2,$name_of_node2 # repeat $name_of_node2 to the
-                                                       # desired worker count
-    ...
+    # Comments are allowed after pound sign
+    $name_of_node1 slots=$num_workers_on_node1
+    $name_of_node2 slots=$num_workers_on_node2
+    ```
 
-    mpiexec --host $node1_workers,$node2_workers  ...  $cntk  configFile=$config
+    Step 2: Execute your workload
+    ```
+    mpiexec -hostfile $hostfile  ...  $cntk  configFile=$config
     ```
 - Parallel training across multiple computing nodes with Windows:
  
