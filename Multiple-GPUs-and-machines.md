@@ -295,7 +295,7 @@ to start a parallel MPI job (this specific example is for the Microsoft HPC Pack
     ```
     export node1_workers=$name_of_node1,$name_of_node1 # repeat $name_of_node1 to the
                                                        # desired worker count
-    export node2_workers=$name_of_node2,$name_of_node2 # repeat $name_of_node2 to the desired
+    export node2_workers=$name_of_node2,$name_of_node2 # repeat $name_of_node2 to the
                                                        # desired worker count
     ...
 
