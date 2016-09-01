@@ -282,7 +282,7 @@ The following is an example of `ModelAveragingSGD` configuration section:
 
 Parallelization in CNTK is implemented with MPI. Given any of the parallel-training configurations above,
 the following command can be used
-to start a parallel MPI job (this specific example is for the Microsoft HPC Pack 2012):
+to start a parallel MPI job:
 
 - Parallel training on the same machine: 
     
