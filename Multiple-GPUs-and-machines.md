@@ -287,21 +287,22 @@ to start a parallel MPI job (this specific example is for the Microsoft HPC Pack
 - Parallel training on the same machine: 
     
     ```
-    mpiexec --npernode %num_worker%  %cntk%  configFile=%config%
+    mpiexec --npernode $num_worker  $cntk  configFile=$config
     ```
 
 - Parallel training across multiple computing nodes: 
     
     ```
-    node1_workers=%name_of_node1%,%name_of_node1% # repeat %name_of_node1% to the desired
-                                                  # worker count
-    node2_workers=%name_of_node2%,%name_of_node2% # repeat %name_of_node2% to the desired
-                                                  # worker count
+    export node1_workers=$name_of_node1,$name_of_node1 # repeat $name_of_node1 to the
+                                                       # desired worker count
+    export node2_workers=$name_of_node2,$name_of_node2 # repeat $name_of_node2 to the desired
+                                                       # desired worker count
+    ...
 
-    mpiexec --host %node1_workers%,%node2_workers%  ...  %cntk%  configFile=%config%
+    mpiexec --host $node1_workers,$node2_workers  ...  $cntk  configFile=$config
     ```
 
-where `%cntk%` should refer to the path of the CNTK executable (`%x%` is the Windows shell's way of substituting environment variables, the equivalent of `$x` in the common Linux shells).
+where `$cntk` should refer to the path of the CNTK executable (`$x` is the Linux shell's way of substituting environment variables, the equivalent of `%x%` in the Windows shell).
 
 When using Microsoft HPC, you may need to start SMPD on all the computing nodes. More details can be found from
 [here](https://technet.microsoft.com/en-us/library/cc947675.aspx).
