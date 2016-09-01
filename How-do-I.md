@@ -39,5 +39,6 @@ Deal with errors
 * [[Deal with the "No Output nodes found" error]]?
 * [[Deal with the error "Reached the maximum number of allowed errors"]]?
 * [Deal with "InputValue operation had its row dimension x changed by the reader to y"](Compatible-dimensions-in-reader-and-config)?
+* [[Avoid the error CURAND failure 201]]?
 
 
