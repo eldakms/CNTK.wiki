@@ -317,9 +317,6 @@ to start a parallel MPI job:
 
 where `$cntk` should refer to the path of the CNTK executable (`$x` is the Linux shell's way of substituting environment variables, the equivalent of `%x%` in the Windows shell).
 
-When using Microsoft HPC, you may need to start SMPD on all the computing nodes. More details can be found from
-[here](https://technet.microsoft.com/en-us/library/cc947675.aspx).
-For Linux-based MPI installations, consult the documentation of your MPI version.
 
 #  References 
 
