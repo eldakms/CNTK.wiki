@@ -301,10 +301,12 @@ to start a parallel MPI job (this specific example is for the Microsoft HPC Pack
 
     mpiexec --host $node1_workers,$node2_workers  ...  $cntk  configFile=$config
     ```
-- Parallel training across multiple computing nodes with Windows: 
+- Parallel training across multiple computing nodes with Windows:
+ 
     ```
     mpiexec --hosts %num_nodes% %name_of_node1% %num_workers_on_node1%  ...  %cntk%  configuration=%config
     ```
+
 where `$cntk` should refer to the path of the CNTK executable (`$x` is the Linux shell's way of substituting environment variables, the equivalent of `%x%` in the Windows shell).
 
 When using Microsoft HPC, you may need to start SMPD on all the computing nodes. More details can be found from
