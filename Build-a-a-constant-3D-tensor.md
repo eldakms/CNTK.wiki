@@ -1,11 +1,13 @@
 I want to build a constant 3D tensor in CNTK. I learned how to produce 1D and 2D constant arrays, I can stack them and repeat them. Now I need to stack the 2D Tensors to make a 3D tensor?
 
 Say you have three tensors, e.g.
- 
+
+``` 
 A = ParameterTensor {100:200}
 B = ParameterTensor {100:200}
 C = ParameterTensor {100:200}
- 
+``` 
+
 You can now say
  
 ```
