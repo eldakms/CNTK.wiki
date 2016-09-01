@@ -290,7 +290,7 @@ to start a parallel MPI job (this specific example is for the Microsoft HPC Pack
     mpiexec --npernode $num_worker  $cntk  configFile=$config
     ```
 
-    - Parallel training across multiple computing nodes with Linux: 
+- Parallel training across multiple computing nodes with Linux: 
 
     ```
     export node1_workers=$name_of_node1,$name_of_node1 # repeat $name_of_node1 to the
@@ -304,7 +304,7 @@ to start a parallel MPI job (this specific example is for the Microsoft HPC Pack
 - Parallel training across multiple computing nodes with Windows:
  
     ```
-    mpiexec --hosts %num_nodes% %name_of_node1% %num_workers_on_node1%  ...  %cntk%  configuration=%config
+    mpiexec --hosts %num_nodes% %name_of_node1% %num_workers_on_node1%  ...  %cntk%  configFile=%config%
     ```
 
 where `$cntk` should refer to the path of the CNTK executable (`$x` is the Linux shell's way of substituting environment variables, the equivalent of `%x%` in the Windows shell).
