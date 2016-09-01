@@ -284,10 +284,16 @@ Parallelization in CNTK is implemented with MPI. Given any of the parallel-train
 the following command can be used
 to start a parallel MPI job:
 
-- Parallel training on the same machine: 
+- Parallel training on the same machine with Linux: 
     
     ```
-    mpiexec --npernode $num_worker  $cntk  configFile=$config
+    mpiexec --npernode $num_workers  $cntk  configFile=$config
+    ```
+
+- Parallel training on the same machine with Windows: 
+    
+    ```
+    mpiexec -n %num_workers%  %cntk%  configFile=%config%
     ```
 
 - Parallel training across multiple computing nodes with Linux:
@@ -295,8 +301,8 @@ to start a parallel MPI job:
     Step 1: Create a host file $hostfile using your favorite editor
     ```
     # Comments are allowed after pound sign
-    $name_of_node1 slots=$num_workers_on_node1
-    $name_of_node2 slots=$num_workers_on_node2
+    name_of_node1 slots=4 # we want 4 workers on node1
+    name_of_node2 slots=2 # we want 2 workers on node2
     ```
 
     Step 2: Execute your workload
