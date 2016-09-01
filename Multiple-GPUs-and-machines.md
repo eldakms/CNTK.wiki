@@ -291,6 +291,7 @@ to start a parallel MPI job (this specific example is for the Microsoft HPC Pack
     ```
 
 - Parallel training across multiple computing nodes with Linux:
+
     Step 1: Create a host file $hostfile using your favorite editor.
     ```
     # Comments are allowed after pound sign
