@@ -34,7 +34,9 @@ will infer the dimension marked as Inferred from the input.
 
 ### Support of NVIDIA cuDNN 5.1
 
-CNTK now relies on version **5.1** of NVIDIA cuDNN Library. This in turns allows utilizing **NVIDIA GPU Cards based on *Pascal* architecture** like *GeForce GTX 1080*.
+CNTK now relies on version **5.1** of NVIDIA cuDNN Library.
+
+This in turns allows utilizing **NVIDIA GPU Cards based on *Pascal* architecture** like *GeForce GTX 1080*. However note, that NVIDIA Pascal architecture [**requires** CUDA 8.0](https://developer.nvidia.com/cuda-toolkit) while CNTK 1.7 is built with CUDA 7.5. Today [CUDA 8.0 is available as a Release Candidate version](https://developer.nvidia.com/cuda-toolkit), and if you would like to use CNTK with NVIDIA Pascal architecture cards you need to *download and install the current Release Candidate of CUDA 8.0 and build CNTK from Sources for [Windows](https://github.com/Microsoft/CNTK/wiki/Setup-CNTK-on-Windows) or [Linux](https://github.com/Microsoft/CNTK/wiki/Setup-CNTK-on-Linux) using CUDA 8.0 RC instead of CUDA 7.5*. CNTK will fully support CUDA 8.0 when it is released to production.
 
 ### Readers/Deserializers
 
