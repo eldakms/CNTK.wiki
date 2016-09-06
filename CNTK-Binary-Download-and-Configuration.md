@@ -58,7 +58,7 @@ If you want to use the CNTK evaluation library in your project, please follow th
 ### Linux
 
 ##### Download
-For Docker use, read the [corresponding section](./CNTK-Docker-Containers). If not Docker, then continue reading.
+For Docker use, read the [corresponding section](./CNTK-Docker-Containers). If you don't intend to utilize Docker, please continue reading.
 
 Download the required binary package from [CNTK Releases page](../releases) and extract it to your machine.
 
