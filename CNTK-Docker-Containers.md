@@ -14,6 +14,10 @@ the IP addresses of your DNS servers using, for example, the command
 ```
 nm-tool
 ```
+or the command
+```
+nmcli dev show
+```
 Then edit `/etc/default/docker` so that the line
 ```
 #DOCKER_OPTS="--dns 8.8.8.8 --dns 8.8.4.4"
