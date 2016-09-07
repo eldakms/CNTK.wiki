@@ -20,6 +20,7 @@ Let's have a look at the following fragment of configuration for the *HTKMLFRead
 (full config [here](https://github.com/Microsoft/CNTK/blob/master/Tests/EndToEndTests/Speech/LSTM/cntk.cntk)):
 ```
 ...
+# Old reader config. For illustration only.
 reader = [
     readerType = "HTKMLFReader"
     readMethod = "blockRandomize"
