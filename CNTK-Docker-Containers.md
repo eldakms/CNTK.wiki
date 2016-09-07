@@ -25,7 +25,7 @@ Then edit `/etc/default/docker` so that the line
 is uncommented and contains the IP addresses of your DNS servers.
 Note that some companies block public DNS servers such as 8.8.8.8
 and 8.8.4.4. You can try using them but if the problem persists
-you should try to use the DNS server IP addresses reported by `nm-tool`.
+you should try to use the DNS server IP addresses reported by `nm-tool/nmcli`.
 (Another possibility is to modify `/lib/systemd/system/docker.service`
 and pass the `--dns` options directly to the docker daemon there)
 
