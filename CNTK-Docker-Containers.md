@@ -9,8 +9,8 @@ To build a docker image with CNTK and all its dependencies, simply clone the CNT
 docker build -t cntk CNTK-GPU-Image
 ```
 If you receive errors that say `Could not resolve 'archive.ubuntu.com'`
-you will need to modify the file `/etc/default/docker`. First find
-the IP addresses of your DNS servers using, for example, the command
+you will need to provide docker with the IP addresses of your DNS servers. 
+First find the IP addresses of your DNS servers using, for example, the command
 ```
 nm-tool
 ```
@@ -18,7 +18,14 @@ or the command
 ```
 nmcli dev show
 ```
-Then edit `/etc/default/docker` so that the line
+Let's say that the IPs of your DNS servers are `a.b.c.d` and `x.y.z.w`.
+Then 
+* on Ubuntu 15.10 and later (or other Linux that uses systemd)
+  modify `/lib/systemd/system/docker.service` so that the docker 
+  daemon is started with the additional options 
+  `--dns a.b.c.d --dns x.y.z.w`
+* on Ubuntu 15.04 and earlier (or other Linux that does not use systemd)
+  edit `/etc/default/docker` so that the line
 ```
 #DOCKER_OPTS="--dns 8.8.8.8 --dns 8.8.4.4"
 ```
@@ -26,8 +33,6 @@ is uncommented and contains the IP addresses of your DNS servers.
 Note that some companies block public DNS servers such as 8.8.8.8
 and 8.8.4.4. You can try using them but if the problem persists
 you should try to use the DNS server IP addresses reported by `nm-tool/nmcli`.
-(Another possibility is to modify `/lib/systemd/system/docker.service`
-and pass the `--dns` options directly to the docker daemon there)
 
 Restart the docker daemon via 
 ```
