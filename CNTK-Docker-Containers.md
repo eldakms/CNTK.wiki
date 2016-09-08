@@ -60,5 +60,7 @@ If it works, you are done. If it doesn't, it means that there is a mismatch betw
 ```
 nvidia-docker run --rm cntk nvidia-smi
 ```
-This should work and enables CNTK to use the GPU from inside a docker container.
- 
+This should work and enables CNTK to use the GPU from inside a docker container. To get an interactive shell to a container that will *not* be automatically deleted after you exit do
+```
+nvidia-docker run --name cntk_container1 -ti cntk bash
+```
