@@ -30,6 +30,7 @@ Then
   #DOCKER_OPTS="--dns 8.8.8.8 --dns 8.8.4.4"
   ```
   is uncommented and contains the IP addresses of your DNS servers.
+
 Note: some companies block public DNS servers such as 8.8.8.8
 and 8.8.4.4. You can try using them but if the problem persists
 you should try to use the DNS server IP addresses reported by `nm-tool/nmcli`.
