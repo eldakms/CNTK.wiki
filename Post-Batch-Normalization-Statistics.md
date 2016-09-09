@@ -14,5 +14,11 @@ PBN has two characters to make sure its performance:
 
 ## Flow
 
-PBN is called after all other parameters are frozen, normally after the training.
+PBN executes with following steps:
+* `1. Load trained model`
+* `2. Find all the batch normalization layers`
+* `3. Resort them as eval order`
+* `4. From the first layer to last layer do`
+** `Reset mean and variance to 0`
+
 
