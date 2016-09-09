@@ -19,5 +19,6 @@ PBN executes with following steps:
 * `2. Find all the batch normalization layers`
 * `3. Resort them as eval order`
 * `4. From the first layer to last layer do`
-
+    set the mean and variance of current batch normalization to 0
+    
 
