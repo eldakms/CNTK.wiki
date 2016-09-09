@@ -1,3 +1,4 @@
 # Post Batch Normalization Statistics
 
-[Batch Normalization](https://arxiv.org/pdf/1502.03167v3.pdf)
+Post batch normalization statistics (PBN) implements how to evaluate the population mean and variance of Batch Normalization [Original Paper](https://arxiv.org/pdf/1502.03167v3.pdf) which could be used in inference.
+
