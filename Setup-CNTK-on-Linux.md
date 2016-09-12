@@ -346,7 +346,7 @@ Note that in the instructions above we suggest using "plain" ```make``` rather t
 
 If you want to build the **CNTK Image Reader**, that supports **ZIP File format**, you need to install [zlib](http://zlib.net/) and [libzip](http://nih.at/libzip/) libraries.
 
-Please note, that you also need to install **OpenCV** to build CNTK Image Reader. See previous section.
+Please note, that you also need to install **OpenCV** and **Boost Library** to build CNTK Image Reader. See previous section.
 
 #### Getting zlib
 zlib today is a part of many popular Linux distributions so with the high probability you have it preinstalled. However note, that libzip requires **zlib  version 1.1.2 or later** and this usually is NOT preinstalled.
