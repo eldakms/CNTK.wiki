@@ -97,7 +97,7 @@ export LD_LIBRARY_PATH=/usr/local/mpi/lib:$LD_LIBRARY_PATH
 ### GPU Specific Packages
 This section outlines the packages you need to setup in order for CNTK to leverage GPUs.
 
-If you do NOT intend to use any GPUs with CNTK and will rely on the CPU only, you may skip directly to the [next general section](./Setup-CNTK-on-Linux#optional-opencv). Otherwise proceed further.
+If you do NOT intend to use any GPUs with CNTK and will rely on the CPU only, you may skip directly to the [next general section](./Setup-CNTK-on-Linux#optional-boost-library). Otherwise proceed further.
 
 #### Checking your GPU compatibility and getting the latest driver
 You need a [CUDA](https://developer.nvidia.com/cuda-zone)-compatible graphic card available to use CNTK GPU capabilities. You can check whether your card is CUDA-compatible [here](https://developer.nvidia.com/cuda-gpus) and [here (for older cards)](https://developer.nvidia.com/cuda-legacy-gpus).
