@@ -57,10 +57,10 @@ To convert your descriptions, you must switch the network builder, adapt w.r.t. 
         networkDescription = "yourNetwork.ndl"
     ]
     # ...to:
-    BrainScriptNetworkBuilder = (new ComputationNetwork [
+    BrainScriptNetworkBuilder = (new ComputationNetwork {
         include "shared.bs"        # (if any)
         include "yourNetwork.bs"
-    ])
+    })
 
 (The change of filename extension is not strictly necessary but recommended.)
 
@@ -80,14 +80,14 @@ If your network description is in the `.cntk` config file itself:
         ]
     ]
     # ...to:
-    BrainScriptNetworkBuilder = [
+    BrainScriptNetworkBuilder = {
         # macros are just defined inline
         SigmoidNetwork (x, W, b) = Sigmoid (Plus (Times (W, x), b))  # or: Sigmoid (W * x + b)
         # network description
         feat = Input (13)
         ...
         ce = CrossEntropyWithSoftmax (labels, z, tag="criterion")
-    ]
+    }
 
 **Step 2. Remove `load` and `run` blocks**. With `BrainScriptNetworkBuilder`, macro/function definitions and main code are combined. The `load` and `run` blocks must simply be removed. For example, this:
 
@@ -124,9 +124,9 @@ You may have used the `run` variable to select one of multiple configurations wi
 This pattern was mostly necessary because NDL did not have conditional expressions. In BrainScript, this would now be written with an `if` expression:
 
     BrainScriptNetworkBuilder = (new ComputationNetwork
-        if      $whichModel$ == "model1" then [ ... (MODEL 1 DEFINITION) ]
-        else if $whichModel$ == "model2" then [ ... (MODEL 2 DEFINITION) ]
-        else Fail("Invalid model selector value '$whichModel$'")
+        if      "$whichModel$" == "model1" then { ... (MODEL 1 DEFINITION) }
+        else if "$whichModel$" == "model2" then { ... (MODEL 2 DEFINITION) }
+        else Fail ("Invalid model selector value '$whichModel$'")
     )
 
 However, often, the selected models are very similar, so a better way would be to merge their descriptions and instead use conditionals inside only for where they differ. Here is an example where a parameter is used to choose between a unidirectional and a bidirectional LSTM:
@@ -144,45 +144,45 @@ BrainScript is largely upwards compatible with NDL. These are the main differenc
 
         # NDL:  
         f(x) = [  
-            x2 = x*x  
-            y = x2 + 1  
+            x2 = Times (x, x)  
+            y = Plus (x2, Constant (1))  
         ]  # <-- return value defaults to last entry, i.e. y  
         # BrainScript:
-        f(x) = [
+        f(x) = {
             x2 = x*x  
             y = x2 + 1  
-        ].y  # <-- return value y must be explicitly dereferenced
+        }.y  # <-- return value y must be explicitly dereferenced
 
     Without this change, the function return value would be the entire record, and the typical error you will get is that a `ComputationNode` was expected where a `ComputationNetwork` was found.
 
-* BrainScript does not allow functions with variable numbers of parameters. This matters primarily for the `Parameter()` function: A vector parameter can no longer be written as `Parameter(N)`, it now has to be explicitly written as a 1-column matrix `Parameter(N, 1)`. Without this change, you will get an error about mismatching number of positional parameters. This notation also works with NDL, so you can make this change first and test it with *NDL* before converting. This is also a good opportunity to rename any uses of the legacy name `LearnableParameter()` to `Parameter()`.
+* BrainScript does not allow functions with variable numbers of parameters. This matters primarily for the `Parameter()` function: A vector parameter can no longer be written as `Parameter(N)`, it now has to be explicitly written as a tensor `ParameterTensor{N}` or a 1-column matrix `Parameter(N, 1)`. Without this change, you will get an error about mismatching number of positional parameters. This notation also works with NDL, so you can make this change first and test it with *NDL* before converting. This is also a good opportunity to rename any uses of the legacy name `LearnableParameter()` to `ParameterTensor{}`.
 
   It also matters for the `RowStack()` function, which in BrainScript takes a single parameter that is an array of inputs. The inputs must be separated by a colon (`:`) instead of a comma, e.g. `RowStack (a:b:c)` instead of `RowStack (a, b, c)`.
 
-* Some defaults have been updated, primarily the optional `imageLayout` parameter of `Convolution()`, the pooling operations, and `ImageInput()`. For NDL, these defaulted to `legacy`, whereas now the default is `cudnn` which is required to be compatible with the cuDNN convolution primitives. (All code samples explicitly specify this parameter as `cudnn` already.)
+* Some defaults have been updated, primarily the optional `imageLayout` parameter of `Convolution()`, the pooling operations, and `ImageInput()`. For NDL, these defaulted to `legacy`, whereas now the default is `cudnn` which is required to be compatible with the cuDNN convolution primitives. (All NDL code samples explicitly specify this parameter as `cudnn` already.)
 
 *   BrainScript's parser is more restrictive:
 
-    - Identifiers are now case-sensitive. Built-in functions use PascalCase (e.g. `RectifiedLinear`), and built-in variables and parameter names use camelCase (e.g. `modelPath`, `criterionNodes`), as do option strings (`init="fixedValue"`, `tag="criterion"`).
+    - Identifiers are now case-sensitive. Built-in functions use PascalCase (e.g. `RectifiedLinear()`), and built-in variables and parameter names use camelCase (e.g. `modelPath`, `criterionNodes`), as do option strings (`init="fixedValue"`, `tag="criterion"`).
       Note that for names of optional parameters, incorrect spellings are not always caught as an error. Instead, some incorrectly spelled optional parameters are just ignored. An example are the 'special nodes' definitions. Their correct spelling for those is now:
 
-            featureNodes = ...
-            labelNodes = ...
-            criterionNodes = ...
+            featureNodes    = ...
+            labelNodes      = ...
+            criterionNodes  = ...
             evaluationNodes = ...
-            outputNodes = ...
+            outputNodes     = ...
 
     - Abbreviated alternative names are no longer allowed, such as `Const()` should be `Constant()`, `tag="eval"` should be `tag="evaluation"`, and `evalNodes` is now `evaluationNodes`.
     - Some mis-spelled names were corrected: `criteria` is now `criterion` (likewise `criterionNodes`), `defaultHiddenActivity` is now `defaultHiddenActivation`.
     - The `=` sign is no longer optional for function definitions.
-    - It is no longer allowed to use curly braces for blocks (`{ ... }`), only brackets (`[ ... ]`) are allowed. 
-    - Option labels must be quoted as strings, e.g. `init="uniform"` rather than `init=uniform` (without the quotes, BrainScript would fail with an error message saying that the symbol `uniform` is unknown).
+    - While it is allowed to use brackets for blocks (`[ ... ]`), it is deprecated. Use curly braces (`{ ... }`).
+    - Option labels must be quoted as strings, e.g. `init="uniform"` rather than `init=uniform`. Without the quotes, BrainScript will fail with an error message saying that the symbol `uniform` is unknown.
 
     This more restricted syntax is still accepted by `NDLNetworkBuilder`, so we recommend to first make these syntactical changes and test them with *NDL*, before actually changing to BrainScript.
 
-**Step 4. Remove `NDLNetworkBuilder` from "write" and "test" sections**. Please review your "write" and "test" sections for `NDLNetworkBuilder` sections, and remove them. Some of our stock examples have extraneous `NDLNetworkBuilder` sections that should not be there. If your configuration is based on one of these examples, you may have such sections as well. They used to be ignored. But with the BrainScript update, defining a new network in these sections now has a meaning (model editing), so they are no longer ignored and therefore should be removed.
+**Step 4. Remove `NDLNetworkBuilder` from "write" and "test" sections**. Please review your "write" and "test" sections for `NDLNetworkBuilder` sections, and remove them. Some of our stock NDL examples have extraneous `NDLNetworkBuilder` sections. They are not used and should not be there. If your configuration is based on one of these examples, you may have such sections as well. They used to be ignored, but with the BrainScript update, defining a new network in these sections now has a meaning (model editing), so they are no longer ignored and therefore should be removed.
 
-#### Deprecated  `NDLNetworkBuilder` reference
+#### `NDLNetworkBuilder` reference (deprecated)
 
 The syntax of the deprecated `NDLNetworkBuilder` is:
 
