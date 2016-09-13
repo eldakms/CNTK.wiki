@@ -8,7 +8,7 @@ There are two forms of using the BrainScript network builder, one using parenthe
 
 where `yourNetwork.bs` contains the network described using BrainScript. The file `yourNetwork.bs` is look for first in the same directory as the config file, and if not found, in the directory of the CNTK executable. Both absolute and relative pathnames are accepted here. E.g., `bs/yourNetwork.bs` means a file located in a directory `bs` next to your config file (or alternatively a directory `bs` inside the CNTK executable directory).
 
-Note: Until CNTK 1.6, CNTK used brackets `[...]` instead of curly braces `{...}`. Brackets are still accepted but deprecated.
+Note: Until CNTK 1.6, BrainScript used brackets `[...]` instead of curly braces `{...}`. Brackets are still accepted but deprecated.
 
 Alternatively, you can define your network inline, directly inside the config file. This can simplify configuration if you don't plan to share the same brain script across multiple configurations. Use this form:
 
