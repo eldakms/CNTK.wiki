@@ -9,8 +9,8 @@ Express things
 * [[Express a gating mechanism]]?
 * [[Express a softmax over a dynamic axis]]?
 * [Zoneout](Implement-Zoneout) (http://arxiv.org/abs/1606.01305)?
-* [[Build a a constant 3D tensor]]?
-* [[Combine or concatenate vectors in BrainScript]]?
+* [[Build a constant 3D tensor]]?
+* [Combine or concatenate vectors in BrainScript](Build-a-constant-3D-tensor)?
 
 Train models
 * [Perform layer-wise training](Layer-wise-training)?
