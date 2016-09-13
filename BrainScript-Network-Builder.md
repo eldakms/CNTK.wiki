@@ -84,7 +84,7 @@ If your network description is in the `.cntk` config file itself:
         # macros are just defined inline
         SigmoidNetwork (x, W, b) = Sigmoid (Plus (Times (W, x), b))  # or: Sigmoid (W * x + b)
         # network description
-        feat = Input (13)
+        feat = Input {13}
         ...
         ce = CrossEntropyWithSoftmax (labels, z, tag="criterion")
     }
@@ -177,6 +177,7 @@ BrainScript is largely upwards compatible with NDL. These are the main differenc
     - The `=` sign is no longer optional for function definitions.
     - While it is allowed to use brackets for blocks (`[ ... ]`), it is deprecated. Use curly braces (`{ ... }`).
     - Option labels must be quoted as strings, e.g. `init="uniform"` rather than `init=uniform`. Without the quotes, BrainScript will fail with an error message saying that the symbol `uniform` is unknown.
+    - The BrainScript primitives that create parameters (`Input{}` and `ParameterTensor{}`) should use curly braces for their arguments (e.g. `f = Input{42}`). This is a convention that is not enforced but recommended going forward.
 
     This more restricted syntax is still accepted by `NDLNetworkBuilder`, so we recommend to first make these syntactical changes and test them with *NDL*, before actually changing to BrainScript.
 
