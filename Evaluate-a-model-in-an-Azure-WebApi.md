@@ -54,7 +54,7 @@ need a model to evaluate.
 
 Add the CNTK Eval functionality to the project. This is available as a Nuget package. In VS select `Tools -> Manage Nuget Packages`, pick `Nuget.org` as the online source, search for `CNTK` and install the latest package version.
 
-include picture
+![Nuget](./pictures/EvaluateWebApi/pic1.jpg)
 
 Now we need a model to evaluate. Download the [ResNet_18.model](https://www.cntk.ai/resnet/ResNet_18.model) and save it in the directory `CNTK\Models` in the solution. The model file needs also to be included in the solution (`Project -> Add existing Item`)
 
