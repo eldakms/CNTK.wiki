@@ -23,6 +23,7 @@ Evaluate models
 * [Set the dropout rate to 0 during evaluation/testing](Dropout-during-evaluation)?
 * [[Evaluate my newly trained model but output the activations at an intermediate layer]]?
 * [[Associate an id with a prediction]]?
+* [[Evaluate a model in an Azure WebApi]]
 
 Adapt models
 * [Use a trained model as a feature extractor](How-do-I-use-a-trained-model-as-a-feature-extractor)?
