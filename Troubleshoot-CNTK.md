@@ -25,16 +25,6 @@ Please, check carefully what you have in your `PATH`. Especially, if it is a *sh
 
 #### On Widows I installed a new version of NVIDIA driver and now CNTK build fails with the errors like ``` ..\Common\BestGpu.cpp(24): fatal error C1083: Cannot open include file: 'nvml.h': No such file or directory```
 You have selected *Perform a clean installation* option in NVIDIA Driver Installer. That results in the removal of *GPU Deployment Kit (GDK)*. To repair the system, perform the following steps:
-First please make sure that all CNTK dependency dlls are deployed to the Azure web app.
-Then you have to set your Azure web app to use 64-bit VM. In order to allow the Azure web app to load CNTK unmanaged dlls, you should change the PATH variable by adding the following code in the `Application_Start()` method in `global.asax`:   
-             `string pathValue = Environment.GetEnvironmentVariable("PATH");`
-             `string domainBaseDir = AppDomain.CurrentDomain.BaseDirectory;`
-             `string cntkPath = domainBaseDir + @"bin\";`
-             `pathValue += ";" + cntkPath;`
-             `Environment.SetEnvironmentVariable("PATH", pathValue);`
-  
-Please see the "[Evaluate a model in an Azure WebApi](https://github.com/Microsoft/CNTK/wiki/Evaluate-a-model-in-an-Azure-WebApi)" page for detailed steps.  
-
 * Launch CUDA Installer
 * Select *Custom (Advanced)* Installation
 * Unselect all installation options, except *GPU Deployment Kit*
