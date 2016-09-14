@@ -20,10 +20,11 @@ There is a bug in ACML with regards to some Intel chips.
 We removed ACML from the CNTK build and will not support it any further. If you are still using an older version of CNTK which is using ACML, we strongly recommend switching to a CNTK version linked against MKL.
 If you want to continue using ACML, add `ACML_FMA=0` to the system's environment variables to remove this issue. (cf. Issues #465, #506, #519). If the issue still remains you can also try different learning rates (try 0.1, 0.01, 0.001, ... for example), in some cases smaller learning rates are the key.
 
-#### I get errors when using Eval C# library in Azure web apps
+#### I have just downloaded and installed CNTK **binary package** and want to run a job, but get weird errors, like missing CUDA 7.0 libraries (and I have downloaded **CPU-only** version!)
+Please, check carefully what you have in your `PATH`. Especially, if it is a *shared* development machine. With high probability such errors are caused by a "forgotten" CNTK.exe file from a previous release or built from not very recent sources, that is reachable in the `PATH`.
 
-The error messages could be something like "Could not load file or assembly 'some CNTK dlls', or an exception System.Runtime.InteropServices.SEHException, or "InternalServiceFault: External component has thrown an exception.". 
-
+#### On Widows I installed a new version of NVIDIA driver and now CNTK build fails with the errors like ``` ..\Common\BestGpu.cpp(24): fatal error C1083: Cannot open include file: 'nvml.h': No such file or directory```
+You have selected *Perform a clean installation* option in NVIDIA Driver Installer. That results in the removal of *GPU Deployment Kit (GDK)*. To repair the system, perform the following steps:
 First please make sure that all CNTK dependency dlls are deployed to the Azure web app.
 Then you have to set your Azure web app to use 64-bit VM. In order to allow the Azure web app to load CNTK unmanaged dlls, you should change the PATH variable by adding the following code in the `Application_Start()` method in `global.asax`:   
              `string pathValue = Environment.GetEnvironmentVariable("PATH");`
@@ -33,12 +34,6 @@ Then you have to set your Azure web app to use 64-bit VM. In order to allow the 
              `Environment.SetEnvironmentVariable("PATH", pathValue);`
   
 Please see the "[Evaluate a model in an Azure WebApi](https://github.com/Microsoft/CNTK/wiki/Evaluate-a-model-in-an-Azure-WebApi)" page for detailed steps.  
-
-#### I have just downloaded and installed CNTK **binary package** and want to run a job, but get weird errors, like missing CUDA 7.0 libraries (and I have downloaded **CPU-only** version!)
-Please, check carefully what you have in your `PATH`. Especially, if it is a *shared* development machine. With high probability such errors are caused by a "forgotten" CNTK.exe file from a previous release or built from not very recent sources, that is reachable in the `PATH`.
-
-#### On Widows I installed a new version of NVIDIA driver and now CNTK build fails with the errors like ``` ..\Common\BestGpu.cpp(24): fatal error C1083: Cannot open include file: 'nvml.h': No such file or directory```
-You have selected *Perform a clean installation* option in NVIDIA Driver Installer. That results in the removal of *GPU Deployment Kit (GDK)*. To repair the system, perform the following steps:
 
 * Launch CUDA Installer
 * Select *Custom (Advanced)* Installation
@@ -59,7 +54,17 @@ One possible reason here is the excessive memory pressure caused by loading the 
 
 #### I get errors when using Eval C# library EvalWrapper.dll in Azure web app like the following: "Could not load file or assembly 'some CNTK dlls', or an exception System.Runtime.InteropServices.SEHException, or "InternalServiceFault: External component has thrown an exception.". 
 
-You might be able to run the web app successfully in a local instance of IIS (or IIS Express), but failed to run it in Azure. First please make sure that all CNTK dependent dlls are deployed to the Azure web app.
-Then you have to set your Azure web app to use 64-bit VM, and change the PATH variable to allow the Azure web app to load CNTK unmanaged dlls. Please see the [[How do I run Eval in Azure]] section for detailed steps.  
+First please make sure that all CNTK dependency dlls are deployed to the Azure web app.
+Then you have to set your Azure web app to use 64-bit VM. In order to allow the Azure web app to load CNTK unmanaged dlls, you should change the PATH variable by adding the following code in the `Application_Start()` method in `global.asax`:
+```   
+             string pathValue = Environment.GetEnvironmentVariable("PATH");
+             string domainBaseDir = AppDomain.CurrentDomain.BaseDirectory;
+             string cntkPath = domainBaseDir + @"bin\";
+             pathValue += ";" + cntkPath;
+             Environment.SetEnvironmentVariable("PATH", pathValue);
+```
+ 
+Please see the "[Evaluate a model in an Azure WebApi](https://github.com/Microsoft/CNTK/wiki/Evaluate-a-model-in-an-Azure-WebApi)" page for detailed steps.  
+ 
 
 
