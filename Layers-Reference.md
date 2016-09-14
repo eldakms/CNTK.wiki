@@ -109,8 +109,8 @@ The benefits of using layers are:
 
 Factory function to create a fully-connected layer. `DenseLayer{}` takes with an optional non-linearity.
 
-    DenseLayer {outDim, activation=Identity, init='heNormal', initValueScale=1, bias=true}
-    LinearLayer {outDim, init='heNormal', initValueScale=1, bias=true}
+    DenseLayer {outDim, activation=Identity, init='glorotUniform', initValueScale=1, bias=true}
+    LinearLayer {outDim, init='glorotUniform', initValueScale=1, bias=true}
 
 ### Parameters
 
@@ -166,7 +166,7 @@ Creates a convolution layer with optional non-linearity.
 
     ConvolutionalLayer {numOutputChannels, filterShape,
                         activation = Identity,
-                        init = 'heNormal', initValueScale = 1,
+                        init = 'glorotUniform', initValueScale = 1,
                         stride = 1, pad = false, lowerPad = 0, upperPad = 0,
                         bias = true}
 
@@ -301,7 +301,7 @@ see [`ConvolutionalLayer{}`](#convolutionallayer) for more detail.
 # EmbeddingLayer{}
 
     EmbeddingLayer {outDim,
-                    init='heNormal', initValueScale=1,
+                    init='glorotUniform', initValueScale=1,
                     embeddingPath = '', transpose = false}
 
 ### Parameters
@@ -372,13 +372,13 @@ Factory functions to create a single-layer or multi-layer recurrent LSTM.
     RecurrentLSTMLayer {outDim, cellShape = None,
                         goBackwards = false,
                         usePeepholes = false,
-                        init = 'heNormal', initValueScale = 1,
+                        init = 'glorotUniform', initValueScale = 1,
                         enableSelfStabilization = false,
                         allowOptimizedEngine = false}
     RecurrentLSTMLayerStack {layerDims,
                              cellShapes = None,
                              usePeepholes = false,
-                             init = 'heNormal', initValueScale = 1,
+                             init = 'glorotUniform', initValueScale = 1,
                              enableSelfStabilization = false,
                              allowOptimizedEngine = false}
 
