@@ -47,6 +47,7 @@
 * [Evaluating Hidden Layers](./CNTK-Evaluate-Hidden-Layers)
 * [C# Image Transforms for Evaluation](./CNTK-Evaluate-Image-Transforms)
 * [C# Multi-model Evaluation](./CNTK-Evaluate-Multiple-Models)
+* [Evaluate in Azure](./Evaluate-a-model-in-an-Azure-WebApi)
 
 **Advanced topics**
 * [[Command Line Parsing Rules]]
