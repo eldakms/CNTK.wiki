@@ -75,10 +75,10 @@ where the range/standard deviation is computed as a function of fan-in and fan-o
 | 'gaussian'      | normal        | sqrt (0.04 / fanIn)       |
 | 'zero'          | n/a           | 0                         |
 
-(Where `zero` is a sometimes convenient alternative to specifying `initValue=0`.)
+(Where `zero` is a sometimes convenient alternative to specifying `initValue=0`.) For uniform distribution, the parameters will be initialized uniformly in [-range, range]; for normal distribution, the mean is always zero. 
 
 Note that the default for `init` is `uniform` when using `ParameterTensor{}` directly.
-However, default is `heNormal` for [layers](./Layers-Reference) that contain parameters inside, such as [`DenseLayer{}`](./Layers-Reference#denselayer-linearlayer) and [`ConvolutionalLayer{}`](./Layers-Reference#convolutionallayer).
+However, default is `glorotUniform` for [layers](./Layers-Reference) that contain parameters inside, such as [`DenseLayer{}`](./Layers-Reference#denselayer-linearlayer) and [`ConvolutionalLayer{}`](./Layers-Reference#convolutionallayer).
 
 #### Fan-in and fan-out for random initialization
 Random initialization assumes that the parameters are part of some form of matrix-product like operation
