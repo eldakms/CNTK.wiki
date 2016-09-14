@@ -29,5 +29,5 @@ The table below contains acceptable tag names and their correspondence to the re
 |label      |label input
 |criterion  |criterion node, top level node
 |eval       |evaluation node
-|Output     |output node
+|output     |output node
 
