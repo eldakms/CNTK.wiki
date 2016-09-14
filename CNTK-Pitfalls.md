@@ -53,6 +53,6 @@ One possible reason here is the excessive memory pressure caused by loading the 
 #### I get errors when using Eval C# library EvalWrapper.dll in Azure web app like the following: "Could not load file or assembly 'some CNTK dlls', or an exception System.Runtime.InteropServices.SEHException, or "InternalServiceFault: External component has thrown an exception.". 
 
 You might be able to run the web app successfully in a local instance of IIS (or IIS Express), but failed to run it in Azure. First please make sure that all CNTK dependent dlls are deployed to the Azure web app.
-Then you have to set your Azure web app to use 64-bit VM, and change the PATH variable to allow the Azure web app to load CNTK unmanaged dlls. Please see the "How do I run Eval in Azure" section for detailed steps.  
+Then you have to set your Azure web app to use 64-bit VM, and change the PATH variable to allow the Azure web app to load CNTK unmanaged dlls. Please see the [[How do I run Eval in Azure]] section for detailed steps.  
 
 
