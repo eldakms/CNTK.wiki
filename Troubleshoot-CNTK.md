@@ -25,7 +25,14 @@ If you want to continue using ACML, add `ACML_FMA=0` to the system's environment
 The error messages could be something like "Could not load file or assembly 'some CNTK dlls', or an exception System.Runtime.InteropServices.SEHException, or "InternalServiceFault: External component has thrown an exception.". 
 
 First please make sure that all CNTK dependency dlls are deployed to the Azure web app.
-Then you have to set your Azure web app to use 64-bit VM, and change the PATH variable to allow the Azure web app to load CNTK unmanaged dlls. Please see the "[Evaluate a model in an Azure WebApi](https://github.com/Microsoft/CNTK/wiki/Evaluate-a-model-in-an-Azure-WebApi)" page for detailed steps.  
+Then you have to set your Azure web app to use 64-bit VM. In order to allow the Azure web app to load CNTK unmanaged dlls, you should change the PATH variable by adding the following code in the `Application_Start()` method in `global.asax`:   
+             string pathValue = Environment.GetEnvironmentVariable("PATH");
+             string domainBaseDir = AppDomain.CurrentDomain.BaseDirectory;
+             string cntkPath = domainBaseDir + @"bin\";
+             pathValue += ";" + cntkPath;
+             Environment.SetEnvironmentVariable("PATH", pathValue);
+  
+Please see the "[Evaluate a model in an Azure WebApi](https://github.com/Microsoft/CNTK/wiki/Evaluate-a-model-in-an-Azure-WebApi)" page for detailed steps.  
 
 #### I have just downloaded and installed CNTK **binary package** and want to run a job, but get weird errors, like missing CUDA 7.0 libraries (and I have downloaded **CPU-only** version!)
 Please, check carefully what you have in your `PATH`. Especially, if it is a *shared* development machine. With high probability such errors are caused by a "forgotten" CNTK.exe file from a previous release or built from not very recent sources, that is reachable in the `PATH`.
