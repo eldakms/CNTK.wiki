@@ -27,7 +27,7 @@ Initially we will develop the WebApi locally and then upload this to our Azure i
 
 ## Let’s get started
 
-We already created a project blueprint called **CNTKAzureTutorial01**. This project is part of the CNTK GitHub repository and can be found in the folder `Examples\Evaluation\CNTKAzureTutorial01`. 
+We already created a project blueprint called **[CNTKAzureTutorial01](https://github.com/Microsoft/CNTK/tree/master/Examples/Evaluation/CNTKAzureTutorial01)**. This project is part of the CNTK GitHub repository and can be found in the folder `Examples\Evaluation\CNTKAzureTutorial01`. 
 
 We recommend you start from this solution, since we already added all the code we need. For completeness here is the list of operations to create the tutorial project:
 
