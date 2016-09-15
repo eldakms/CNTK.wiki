@@ -47,14 +47,21 @@ One possible reason here is the excessive memory pressure caused by loading the 
 First please make sure that all CNTK dependency dlls are deployed to the Azure web app.
 Then you have to set your Azure web app to use 64-bit VM. In order to allow the Azure web app to load CNTK unmanaged dlls, you should change the PATH variable by adding the following code in the `Application_Start()` method in `global.asax`:
 ```   
-             string pathValue = Environment.GetEnvironmentVariable("PATH");
-             string domainBaseDir = AppDomain.CurrentDomain.BaseDirectory;
-             string cntkPath = domainBaseDir + @"bin\";
-             pathValue += ";" + cntkPath;
-             Environment.SetEnvironmentVariable("PATH", pathValue);
+    string pathValue = Environment.GetEnvironmentVariable("PATH");
+    string domainBaseDir = AppDomain.CurrentDomain.BaseDirectory;
+    string cntkPath = domainBaseDir + @"bin\";
+    pathValue += ";" + cntkPath;
+    Environment.SetEnvironmentVariable("PATH", pathValue);
 ```
  
 Please see the "[Evaluate a model in an Azure WebApi](https://github.com/Microsoft/CNTK/wiki/Evaluate-a-model-in-an-Azure-WebApi)" page for detailed steps.  
- 
 
+#### I can build my application using EvalDll.lib/dll, but got the exception like below when running
+
+	An unhandled exception of type 'Microsoft.MSR.CNTK.Extensibility.Managed.CNTKRuntimeException' occurred in EvalWrapper.dll
+	Additional information: configparameters: required parameter missing: unknown:modelPath
+Possible reasons are:  
+	* Different build configuration (release or debug) between your application and the EvalDll.lib/dll. If you build your application in release, please link against the release version of EvalDll.dll. Same for the debug configuration. This error  happens usually for C++ application.  
+	* Different GCC compiler versions on Linux: The EvalDll library on Linux is built with GCC 4.8. If you use a different GCC version for your application, you might see the above error
+	* The modelPath is incorrect.  Currently, the modelPath has to be specified as a full path. In the CSEvalClient example, the relative path is combined with the current working directory to build the full path. And the CreateNetwork() must be passed a string containing the "modelPath=" attribute specifying the model's file path. Currently, mapped drive is not supported for modelpath.
 
