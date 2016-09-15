@@ -20,7 +20,7 @@ reader = {
 ```
 And the network definition,
 ```
-    BrainScriptNetworkBuilder = {
+BrainScriptNetworkBuilder = {
     # Constants scalars
     isConvolutional     = true
     numWords            = (if isConvolutional then 10 else 1)
