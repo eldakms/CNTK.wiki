@@ -13,7 +13,7 @@ reader = {
         input = {
             Q       = { dim = 500000; format = "sparse" }
             D       = { dim = 500000; format = "sparse" }
-            L       = { dim = 1; format = "dense" }
+            L       = { dim = 1;      format = "dense" }
         }
     })
 }
