@@ -61,7 +61,7 @@ Please see the "[Evaluate a model in an Azure WebApi](https://github.com/Microso
 	An unhandled exception of type 'Microsoft.MSR.CNTK.Extensibility.Managed.CNTKRuntimeException' occurred in EvalWrapper.dll
 	Additional information: configparameters: required parameter missing: unknown:modelPath
 Possible reasons are:  
-	* Different build configuration (release or debug) between your application and the EvalDll.lib/dll. If you build your application in release, please link against the release version of EvalDll.dll. Same for the debug configuration. This error  happens usually for C++ application.  
-	* Different GCC compiler versions on Linux: The EvalDll library on Linux is built with GCC 4.8. If you use a different GCC version for your application, you might see the above error
-	* The modelPath is incorrect.  Currently, the modelPath has to be specified as a full path. In the CSEvalClient example, the relative path is combined with the current working directory to build the full path. And the CreateNetwork() must be passed a string containing the "modelPath=" attribute specifying the model's file path. Currently, mapped drive is not supported for modelpath.
+* Different build configuration (release or debug) between your application and the EvalDll.lib/dll. If you build your application in release, please link against the release version of EvalDll.dll. Same for the debug configuration. This error  happens usually for C++ application.  
+* Different GCC compiler versions on Linux: The EvalDll library on Linux is built with GCC 4.8. If you use a different GCC version for your application, you might see the above error
+* The modelPath is incorrect.  Currently, the modelPath has to be specified as a full path. In the CSEvalClient example, the relative path is combined with the current working directory to build the full path. And the CreateNetwork() must be passed a string containing the "modelPath=" attribute specifying the model's file path. Currently, mapped drive is not supported for modelpath.
 
