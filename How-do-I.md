@@ -18,6 +18,7 @@ Train models
 * [[Train a regression model on images]]?
 * [[Train a multilabel classifier]]?
 * [[Get started in sequence to sequence modelling]]?
+* [[Train a DSSM (or a convolutional-DSSM) model]]?
 
 Evaluate models
 * [Set the dropout rate to 0 during evaluation/testing](Dropout-during-evaluation)?
