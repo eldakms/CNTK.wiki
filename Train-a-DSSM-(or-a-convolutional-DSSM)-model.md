@@ -4,16 +4,18 @@ This example demonstrates how to train a DSSM / C-DSSM model using CNTKTextForma
 Here’s the reader configuration,
 ```
 reader = {
-    verbosity       = 0
-    randomize       = true
+    verbosity   = 0
+    randomize   = true
+
     deserializers = ({
-        type        = "CNTKTextFormatDeserializer"
-        module      = "CNTKTextFormatReader"
-        file        = "data.txt"
+        type    = "CNTKTextFormatDeserializer"
+        module  = "CNTKTextFormatReader"
+        file    = "data.txt"
+
         input = {
-            Q       = { dim = 500000; format = "sparse" }
-            D       = { dim = 500000; format = "sparse" }
-            L       = { dim = 1;      format = "dense" }
+            Q   = { dim = 500000; format = "sparse" }
+            D   = { dim = 500000; format = "sparse" }
+            L   = { dim = 1;      format = "dense" }
         }
     })
 }
@@ -31,56 +33,56 @@ BrainScriptNetworkBuilder = {
     numNeg              = 50
 
     # Constant tensors
-    CONST_GAMMA         = Constant(10)
-    CONST_SHIFT         = Constant(1)
-    CONST_NEG           = Constant(numNeg)
-    CONST_PAD_NEG       = Constant(0, rows=numNeg, cols=1)
-    CONST_PAD_POS       = Constant(1, rows=1, cols=1)
-    CONST_PAD           = Splice(CONST_PAD_POS : CONST_PAD_NEG, axis=1)
+    CONST_GAMMA     = Constant(10)
+    CONST_SHIFT     = Constant(1)
+    CONST_NEG       = Constant(numNeg)
+    CONST_PAD_NEG   = Constant(0, rows=numNeg, cols=1)
+    CONST_PAD_POS   = Constant(1, rows=1, cols=1)
+    CONST_PAD       = Splice(CONST_PAD_POS : CONST_PAD_NEG, axis=1)
 
     # Inputs
-    Q                   = Input(500000)
-    D                   = Input(500000)
-    L                   = Input(1)
+    Q   = Input(500000)
+    D   = Input(500000)
+    L   = Input(1)
 
-    qr                  = if isConvolutional
-                            then TransposeDimensions(ReshapeDimension(Q, 1, numTrigramsPerWord:1:numWords), 1, 3)
-                            else Slice(0, numTrigramsPerWord, Q, axis=1)
-    dr                  = if isConvolutional
-                            then TransposeDimensions(ReshapeDimension(D, 1, numTrigramsPerWord:1:numWords), 1, 3)
-                            else Slice(0, numTrigramsPerWord, D, axis=1)
+    qr      = if isConvolutional
+                then TransposeDimensions(ReshapeDimension(Q, 1, numTrigramsPerWord:1:numWords), 1, 3)
+                else Slice(0, numTrigramsPerWord, Q, axis=1)
+    dr      = if isConvolutional
+                then TransposeDimensions(ReshapeDimension(D, 1, numTrigramsPerWord:1:numWords), 1, 3)
+                else Slice(0, numTrigramsPerWord, D, axis=1)
 
-    qdssm               = Sequential (
-                            DenseLayer {numHiddenNodes, activation=Tanh} :
-                            DenseLayer {numHiddenNodes, activation=Tanh} :
-                            DenseLayer {numHiddenNodes, activation=Tanh})
-    qcdssm              = Sequential (
-                            ConvolutionalLayer {numHiddenNodes, (wordWindowSize:1), pad=false, activation=Tanh} :
-                            MaxPoolingLayer {(numWindows:1), stride=(1:1)} :
-                            DenseLayer {numHiddenNodes, activation=Tanh} :
-                            DenseLayer {numHiddenNodes, activation=Tanh})
-    ddssm               = Sequential (
-                            DenseLayer {numHiddenNodes, activation=Tanh} :
-                            DenseLayer {numHiddenNodes, activation=Tanh} :
-                            DenseLayer {numHiddenNodes, activation=Tanh})
-    dcdssm              = Sequential (
-                            ConvolutionalLayer {numHiddenNodes, (wordWindowSize:1), pad=false, activation=Tanh} :
-                            MaxPoolingLayer {(numWindows:1), stride=(1:1)} :
-                            DenseLayer {numHiddenNodes, activation=Tanh} :
-                            DenseLayer {numHiddenNodes, activation=Tanh})
-    qembed              = if isConvolutional
-                            then qcdssm
-                            else qdssm
-    dembed              = if isConvolutional
-                            then dcdssm
-                            else ddssm
+    qdssm   = Sequential (
+                DenseLayer {numHiddenNodes, activation=Tanh} :
+                DenseLayer {numHiddenNodes, activation=Tanh} :
+                DenseLayer {numHiddenNodes, activation=Tanh})
+    qcdssm  = Sequential (
+                ConvolutionalLayer {numHiddenNodes, (wordWindowSize:1), pad=false, activation=Tanh} :
+                MaxPoolingLayer {(numWindows:1), stride=(1:1)} :
+                DenseLayer {numHiddenNodes, activation=Tanh} :
+                DenseLayer {numHiddenNodes, activation=Tanh})
+    ddssm   = Sequential (
+                DenseLayer {numHiddenNodes, activation=Tanh} :
+                DenseLayer {numHiddenNodes, activation=Tanh} :
+                DenseLayer {numHiddenNodes, activation=Tanh})
+    dcdssm  = Sequential (
+                ConvolutionalLayer {numHiddenNodes, (wordWindowSize:1), pad=false, activation=Tanh} :
+                MaxPoolingLayer {(numWindows:1), stride=(1:1)} :
+                DenseLayer {numHiddenNodes, activation=Tanh} :
+                DenseLayer {numHiddenNodes, activation=Tanh})
+    qembed  = if isConvolutional
+                then qcdssm
+                else qdssm
+    dembed  = if isConvolutional
+                then dcdssm
+                else ddssm
 
-    qf                  = qembed(qr)
-    df                  = dembed(dr)
-    lf                  = Times(CONST_PAD, L)
-    c                   = CosDistanceWithNegativeSamples(qf, df, CONST_SHIFT, CONST_NEG)
-    s                   = RowSlice(0, 1, c, tag="output")
-    ce                  = CrossEntropyWithSoftmax(lf, Scale(CONST_GAMMA, c), tag="criterion")
+    qf  = qembed(qr)
+    df  = dembed(dr)
+    lf  = Times(CONST_PAD, L)
+    c   = CosDistanceWithNegativeSamples(qf, df, CONST_SHIFT, CONST_NEG)
+    s   = Slice(0, 1, c, axis=1, tag="output")
+    ce  = CrossEntropyWithSoftmax(lf, Scale(CONST_GAMMA, c), tag="criterion")
 }
 ```
 
