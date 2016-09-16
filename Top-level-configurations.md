@@ -47,3 +47,6 @@ The `traceLevel` parameter is uniformly used by the code in CNTK to specify how 
     traceLevel = 0 # larger values mean more output
 
 The default value is `0` and specifies minimal output. The higher the number the more output can be expected. Currently `0` (limited output), `1` (medium output) and `2` (verbose output) are the only values supported.
+
+## `traceGPUMemoryAllocations`
+Trace GPU memory allocation. The default value is `0` and specifies no output. Setting it to `1` enables tracing.
