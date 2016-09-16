@@ -1,6 +1,4 @@
-Note that this tutorial requires the latest master version, or the upcoming CNTK 1.7 which will be released soon.
-An intermediate binary download can be found in the [instructions for the KDD CNTK Hands-On Tutorial](https://github.com/Microsoft/CNTK/wiki/KDD-2016-Tutorial) that
-this tutorial was originally designed for.
+Note that this tutorial requires the latest master version, or the upcoming CNTK 1.7.1 which will be released soon.
 
 # Hands-On Lab: Language Understanding with Recurrent Networks
 
