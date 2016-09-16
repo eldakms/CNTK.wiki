@@ -162,9 +162,9 @@ TrainTagger = {
         hiddenDim = 300
 
         model = Sequential (
-            EmbeddingLayer {embDim} :                                # embedding
-            RecurrentLSTMLayer {hiddenDim, goBackwards=false} :      # LSTM
-            DenseLayer {labelDim, init='uniform', initValueScale=7}  # output layer
+            EmbeddingLayer {embDim} :                            # embedding
+            RecurrentLSTMLayer {hiddenDim, goBackwards=false} :  # LSTM
+            DenseLayer {labelDim}                                # output layer
         )
 
         # features
@@ -274,19 +274,19 @@ After a somewhat chatty initial log output, you will soon see this:
 
 followed by output like this:
 
-    Finished Epoch[ 1 of 8]: [Training] ce = 0.57958386 * 36007; errs = 11.395% * 36007
-    Finished Epoch[ 2 of 8]: [Training] ce = 0.18913803 * 36001; errs = 4.197% * 36001
-    Finished Epoch[ 3 of 8]: [Training] ce = 0.10371572 * 36005; errs = 2.264% * 36005
-    Finished Epoch[ 4 of 8]: [Training] ce = 0.08458400 * 35997; errs = 1.895% * 35997
-    Finished Epoch[ 5 of 8]: [Training] ce = 0.05965896 * 36000; errs = 1.442% * 36000
-    Finished Epoch[ 6 of 8]: [Training] ce = 0.05522761 * 35999; errs = 1.333% * 35999
-    Finished Epoch[ 7 of 8]: [Training] ce = 0.05093294 * 35997; errs = 1.267% * 35997
-    Finished Epoch[ 8 of 8]: [Training] ce = 0.03992263 * 36018; errs = 1.013% * 36018
+    Finished Epoch[ 1 of 8]: [Training] ce = 0.77274927 * 36007; errs = 15.344% * 36007
+    Finished Epoch[ 2 of 8]: [Training] ce = 0.27009664 * 36001; errs = 5.883% * 36001
+    Finished Epoch[ 3 of 8]: [Training] ce = 0.16390425 * 36005; errs = 3.688% * 36005
+    Finished Epoch[ 4 of 8]: [Training] ce = 0.13121604 * 35997; errs = 2.761% * 35997
+    Finished Epoch[ 5 of 8]: [Training] ce = 0.09308497 * 36000; errs = 2.028% * 36000
+    Finished Epoch[ 6 of 8]: [Training] ce = 0.08537533 * 35999; errs = 1.917% * 35999
+    Finished Epoch[ 7 of 8]: [Training] ce = 0.07477648 * 35997; errs = 1.686% * 35997
+    Finished Epoch[ 8 of 8]: [Training] ce = 0.06114417 * 36018; errs = 1.380% * 36018
 
 This shows how learning proceeds over epochs (passes through the data).
 For example, after two epochs, the cross-entropy criterion, which we had named `ce` in
-the configuration file, has reached 0.189 as measured on the 36001 samples of this epoch,
-and that the error rate is 4.197% on those same 36016 training samples.
+the configuration file, has reached 0.27 as measured on the 36001 samples of this epoch,
+and that the error rate is 5.883% on those same 36016 training samples.
 
 The 36001 comes from the fact that our configuration defined the epoch size as 36000.
 The epoch size is the number of samples--counted as *word tokens*, not sentences--to
@@ -297,9 +297,9 @@ multiples of precisely 36000 words, you will see some small variation.
 Once the training has completed (a little less than 2 minutes on a Titan-X or a Surface Book),
 CNTK will proceed with the `EvalTagger` action
 
-    Final Results: Minibatch[1-1]: errs = 2.476% * 10984; ce = 0.12464432 * 10984; perplexity = 1.13274549
+    Final Results: Minibatch[1-1]: errs = 2.922% * 10984; ce = 0.14306181 * 10984; perplexity = 1.15380111
 
-I.e., on our testing set, slot labels have been predicted with an error rate of 2.5%.
+I.e., on our testing set, slot labels have been predicted with an error rate of 2.9%.
 Not at all bad, for such a simple system!
 
 On a CPU-only machine, it can be 4 or more times slower.
@@ -308,20 +308,20 @@ you can enable tracing to see partial results, which should appear reasonably qu
 
     cntk  configFile=SLUHandsOn.cntk  traceLevel=1
 
-    Epoch[ 1 of 8]-Minibatch[   1-   1, 0.19%]: ce = 4.87679553 * 67; errs = 100.000% * 67
-    Epoch[ 1 of 8]-Minibatch[   2-   2, 0.39%]: ce = 4.78424363 * 63; errs = 52.381% * 63
-    Epoch[ 1 of 8]-Minibatch[   3-   3, 0.58%]: ce = 4.61027976 * 68; errs = 29.412% * 68
+    Epoch[ 1 of 8]-Minibatch[   1-   1, 0.19%]: ce = 4.86535690 * 67; errs = 100.000% * 67 
+    Epoch[ 1 of 8]-Minibatch[   2-   2, 0.39%]: ce = 4.83886670 * 63; errs = 57.143% * 63
+    Epoch[ 1 of 8]-Minibatch[   3-   3, 0.58%]: ce = 4.78657442 * 68; errs = 36.765% * 68
     ...
 
 If you do not want to wait until this finishes, you can run an intermediate model, e.g.
 
     cntk  configFile=SLUHandsOn.cntk  command=TestTagger  modelPath=Models/slu.cmf.4
-    Final Results: Minibatch[1-1]: errs = 3.086% * 10984; ce = 0.15014542 * 10984; perplexity = 1.16200321
+    Final Results: Minibatch[1-1]: errs = 3.851% * 10984; ce = 0.18932937 * 10984; perplexity = 1.20843890
 
 or test our pre-trained model as well, which you can find in the working folder:
 
     cntk  configFile=SLUHandsOn.cntk  command=TestTagger  modelPath=slu.forward.nobn.cmf
-    Final Results: Minibatch[1-1]: errs = 2.476% * 10984; ce = 0.12464432 * 10984; perplexity = 1.13274549
+    Final Results: Minibatch[1-1]: errs = 2.922% * 10984; ce = 0.14306181 * 10984; perplexity = 1.15380111
 
 ## Modifying the Model
 
