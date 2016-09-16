@@ -21,7 +21,7 @@ where:
 
 All dimensions arrays are colon-separated. Note: If you use the deprecated `NDLNetworkBuilder`, these must be comma-separated and enclosed in `{ }` instead.
 
-Since the pooling window can have arbitrary dimensions, this allows to build various pooling configurations, for example, a "Maxout" layer (see [Goodfellow et al](http://arxiv.org/abs/1312.6082) for details):
+Since the pooling window can have arbitrary dimensions, this allows to build various pooling configurations, for example, a "Maxout" layer (see [Goodfellow et al](http://arxiv.org/abs/1302.4389) for details):
 
     MaxOutPool (inp, kW, kH, kC, hStride, vStride) =
         Pooling (inp, "max", (kW:kH:kC), stride=(hStride:vStride:kC), true:true:false))
