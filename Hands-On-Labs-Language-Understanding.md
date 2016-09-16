@@ -386,27 +386,26 @@ So your task will be to insert batch-normalization layers before and after the r
 If you have completed the [hands-on labs on image processing](./Hands-On-Labs-Image-Recognition),
 you may remember that the [batch-normalization layer](./Layers-Reference#batchnormalizationlayer-layernormalizationlayer-stabilizerlayer) has this form:
 
-    BatchNormalizationLayer {normalizationTimeConstant=2048}
+    BatchNormalizationLayer{}
 
-(this time-constant parameter is important for test accuracy).
 So please go ahead and modify the configuration and see what happens.
 
 If everything went right, you will notice not only improved convergence speed (`ce` and `errs`)
 compared to the previous configuration,
-but also a better error rate of 2.3% (compared to 2.45%):
+but also a better error rate of 2.0% (compared to 2.9%):
 
-    Training 723279 parameters in 22 out of 22 parameter tensors and 61 nodes with gradient:
+    Training 722379 parameters in 10 parameter tensors.
 
-    Finished Epoch[ 1 of 8]: [Training] ce = 0.56417098 * 36004; errs = 8.127% * 36004
-    Finished Epoch[ 2 of 8]: [Training] ce = 0.11645778 * 36016; errs = 2.355% * 36016
-    Finished Epoch[ 3 of 8]: [Training] ce = 0.04839678 * 35987; errs = 1.253% * 35987
-    Finished Epoch[ 4 of 8]: [Training] ce = 0.04240346 * 36001; errs = 1.136% * 36001
-    Finished Epoch[ 5 of 8]: [Training] ce = 0.02809479 * 36003; errs = 0.789% * 36003
-    Finished Epoch[ 6 of 8]: [Training] ce = 0.02552651 * 35993; errs = 0.731% * 35993
-    Finished Epoch[ 7 of 8]: [Training] ce = 0.02146831 * 36003; errs = 0.644% * 36003
-    Finished Epoch[ 8 of 8]: [Training] ce = 0.01916251 * 36000; errs = 0.603% * 36000
+    Finished Epoch[ 1 of 8]: [Training] ce = 0.29396894 * 36007; errs = 5.621% * 36007 
+    Finished Epoch[ 2 of 8]: [Training] ce = 0.10104186 * 36001; errs = 2.280% * 36001
+    Finished Epoch[ 3 of 8]: [Training] ce = 0.05012737 * 36005; errs = 1.258% * 36005
+    Finished Epoch[ 4 of 8]: [Training] ce = 0.04116407 * 35997; errs = 1.108% * 35997
+    Finished Epoch[ 5 of 8]: [Training] ce = 0.02602344 * 36000; errs = 0.756% * 36000
+    Finished Epoch[ 6 of 8]: [Training] ce = 0.02234042 * 35999; errs = 0.622% * 35999
+    Finished Epoch[ 7 of 8]: [Training] ce = 0.01931362 * 35997; errs = 0.667% * 35997
+    Finished Epoch[ 8 of 8]: [Training] ce = 0.01714253 * 36018; errs = 0.522% * 36018
 
-    Final Results: Minibatch[1-1]: errs = 2.312% * 10984; ce = 0.14661228 * 10984; perplexity = 1.15790493
+    Final Results: Minibatch[1-1]: errs = 2.039% * 10984; ce = 0.12888706 * 10984; perplexity = 1.13756164
 
 (If you don't want to wait for the training to complete, you can find
 the resulting model under the name `slu.forward.cmf`.)
@@ -432,21 +431,21 @@ Hence, you will need to write a BrainScript function that does the following:
 and then insert this function into the `Sequence()` between the embedding and the recurrent layer.
 If all goes well, you will see the following output:
 
-    Training 903579 parameters in 22 out of 22 parameter tensors and 63 nodes with gradient:
+    Training 902679 parameters in 10 parameter tensors.
 
-    Finished Epoch[ 1 of 8]: [Training] ce = 0.58844200 * 36004; errs = 8.257% * 36004
-    Finished Epoch[ 2 of 8]: [Training] ce = 0.11094701 * 36016; errs = 2.163% * 36016
-    Finished Epoch[ 3 of 8]: [Training] ce = 0.03526089 * 35987; errs = 0.850% * 35987
-    Finished Epoch[ 4 of 8]: [Training] ce = 0.02810524 * 36001; errs = 0.719% * 36001
-    Finished Epoch[ 5 of 8]: [Training] ce = 0.01161039 * 36003; errs = 0.308% * 36003
-    Finished Epoch[ 6 of 8]: [Training] ce = 0.01463249 * 35993; errs = 0.378% * 35993
-    Finished Epoch[ 7 of 8]: [Training] ce = 0.00775201 * 36003; errs = 0.206% * 36003
-    Finished Epoch[ 8 of 8]: [Training] ce = 0.00718865 * 36000; errs = 0.200% * 36000
+    Finished Epoch[ 1 of 8]: [Training] ce = 0.30500536 * 36007; errs = 5.904% * 36007
+    Finished Epoch[ 2 of 8]: [Training] ce = 0.09723847 * 36001; errs = 2.167% * 36001
+    Finished Epoch[ 3 of 8]: [Training] ce = 0.04082365 * 36005; errs = 1.047% * 36005
+    Finished Epoch[ 4 of 8]: [Training] ce = 0.03219930 * 35997; errs = 0.867% * 35997
+    Finished Epoch[ 5 of 8]: [Training] ce = 0.01524993 * 36000; errs = 0.414% * 36000
+    Finished Epoch[ 6 of 8]: [Training] ce = 0.01367533 * 35999; errs = 0.383% * 35999
+    Finished Epoch[ 7 of 8]: [Training] ce = 0.00937027 * 35997; errs = 0.278% * 35997
+    Finished Epoch[ 8 of 8]: [Training] ce = 0.00584430 * 36018; errs = 0.147% * 36018
 
-    Final Results: Minibatch[1-1]: errs = 2.012% * 10984; ce = 0.14207576 * 10984; perplexity = 1.15266397
+    Final Results: Minibatch[1-1]: errs = 1.839% * 10984; ce = 0.12023170 * 10984; perplexity = 1.12775812
 
 This worked! Knowing what the next word is allows the slot tagger to reduce its
-error rate from 2.3% to 2%.
+error rate from 2.0% to 1.84%.
 
 (If you don't want to wait for the training to complete, you can find
 the resulting model under the name `slu.forward.lookahead.cmf`.)
@@ -515,22 +514,23 @@ limited.
 
 Running this model successfully will produce the following output:
 
-    Training 543279 parameters in 37 out of 37 parameter tensors and 110 nodes with gradient:
+    Training 542379 parameters in 13 parameter tensors.
 
-    Finished Epoch[ 1 of 8]: [Training] ce = 0.48500498 * 36004; errs = 6.974% * 36004
-    Finished Epoch[ 2 of 8]: [Training] ce = 0.09061031 * 36016; errs = 1.835% * 36016
-    Finished Epoch[ 3 of 8]: [Training] ce = 0.02989822 * 35987; errs = 0.709% * 35987
-    Finished Epoch[ 4 of 8]: [Training] ce = 0.02527217 * 36001; errs = 0.636% * 36001
-    Finished Epoch[ 5 of 8]: [Training] ce = 0.01231129 * 36003; errs = 0.328% * 36003
-    Finished Epoch[ 6 of 8]: [Training] ce = 0.01385517 * 35993; errs = 0.361% * 35993
-    Finished Epoch[ 7 of 8]: [Training] ce = 0.00828492 * 36003; errs = 0.225% * 36003
-    Finished Epoch[ 8 of 8]: [Training] ce = 0.00726401 * 36000; errs = 0.228% * 36000
+    Finished Epoch[ 1 of 8]: [Training] ce = 0.27651655 * 36007; errs = 5.288% * 36007
+    Finished Epoch[ 2 of 8]: [Training] ce = 0.08179804 * 36001; errs = 1.869% * 36001
+    Finished Epoch[ 3 of 8]: [Training] ce = 0.03528780 * 36005; errs = 0.828% * 36005
+    Finished Epoch[ 4 of 8]: [Training] ce = 0.02602517 * 35997; errs = 0.675% * 35997
+    Finished Epoch[ 5 of 8]: [Training] ce = 0.01310307 * 36000; errs = 0.386% * 36000
+    Finished Epoch[ 6 of 8]: [Training] ce = 0.01310714 * 35999; errs = 0.358% * 35999
+    Finished Epoch[ 7 of 8]: [Training] ce = 0.00900459 * 35997; errs = 0.300% * 35997
+    Finished Epoch[ 8 of 8]: [Training] ce = 0.00589050 * 36018; errs = 0.161% * 36018
 
-    Final Results: Minibatch[1-1]: errs = 2.003% * 10984; ce = 0.13619264 * 10984; perplexity = 1.14590262
+    Final Results: Minibatch[1-1]: errs = 1.830% * 10984; ce = 0.11924878 * 10984; perplexity = 1.12665017
 
-Works like a charm! This model achieves 2%, very close to the lookahead model above.
+Works like a charm! This model achieves 1.83%, a tiny bit better than the lookahead model above.
 The bidirectional model has 40% less parameters than the lookahead one. However, if you go back and look closely
-at the complete log output (not shown on this web page), you may find that the lookahead one trained nearly twice as fast.
+at the complete log output (not shown on this web page), you may find that the lookahead one trained
+about 30% faster.
 This is because the lookahead model has both less horizontal dependencies (one instead of two
 recurrences) and larger matrix products, and can thus achieve higher parallelism.
 
@@ -594,40 +594,44 @@ the other Input (`intentLabels`) will continue to use the default axis.
 
 Now we should be good to run, and see the following output:
 
-    Training 512276 parameters in 37 out of 37 parameter tensors and 124 nodes with gradient:
+    Training 511376 parameters in 13 parameter tensors.
 
-    Finished Epoch[ 1 of 8]: [Training] ce = 1.47321729 * 2691; errs = 25.975% * 2691
-    Finished Epoch[ 2 of 8]: [Training] ce = 0.34994606 * 2696; errs = 7.493% * 2696
-    Finished Epoch[ 3 of 8]: [Training] ce = 0.13983371 * 2693; errs = 3.565% * 2693
-    Finished Epoch[ 4 of 8]: [Training] ce = 0.10636308 * 2684; errs = 3.092% * 2684
-    Finished Epoch[ 5 of 8]: [Training] ce = 0.05039240 * 2707; errs = 1.256% * 2707
-    Finished Epoch[ 6 of 8]: [Training] ce = 0.06625748 * 2673; errs = 1.646% * 2673
-    Finished Epoch[ 7 of 8]: [Training] ce = 0.04486223 * 2709; errs = 1.255% * 2709
-    Finished Epoch[ 8 of 8]: [Training] ce = 0.03789191 * 2669; errs = 1.049% * 2669
+    Finished Epoch[ 1 of 8]: [Training] ce = 1.17365003 * 2702; errs = 21.318% * 2702
+    Finished Epoch[ 2 of 8]: [Training] ce = 0.40112341 * 2677; errs = 9.189% * 2677
+    Finished Epoch[ 3 of 8]: [Training] ce = 0.17041608 * 2688; errs = 4.167% * 2688
+    Finished Epoch[ 4 of 8]: [Training] ce = 0.09521124 * 2702; errs = 2.739% * 2702
+    Finished Epoch[ 5 of 8]: [Training] ce = 0.08287138 * 2697; errs = 2.262% * 2697
+    Finished Epoch[ 6 of 8]: [Training] ce = 0.07138554 * 2707; errs = 2.032% * 2707
+    Finished Epoch[ 7 of 8]: [Training] ce = 0.06220047 * 2677; errs = 1.419% * 2677
+    Finished Epoch[ 8 of 8]: [Training] ce = 0.05072431 * 2686; errs = 1.340% * 2686
 
-    Final Results: Minibatch[1-1]: errs = 5.711% * 893; ce = 0.41151782 * 893; perplexity = 1.50910660
+    Final Results: Minibatch[1-1]: errs = 4.143% * 893; ce = 0.27832144 * 893; perplexity = 1.32091072
 
-Without much effort, we have achieved an error rate of 5.7%. Very nice for a first shot
+Without much effort, we have achieved an error rate of 4.1%. Very nice for a first shot
 (although not quite state of the art on this task, which is at 3%).
 
 You may notice one thing though: The number of samples per epoch is now around 2700.
 This is because this is the number of label samples, of which we now only have one
 per sentence. We have a greatly reduced number of supervision signals in this task.
 This should encourage us to try to increase the minibatch size.
-Let's try 800 instead of 70:
+Let's try 256 instead of 70:
 
-	Finished Epoch[ 1 of 8]: [Training] ce = 1.85693015 * 2691; errs = 27.611% * 2691
-	Finished Epoch[ 2 of 8]: [Training] ce = 0.38242514 * 2696; errs = 6.046% * 2696
-	Finished Epoch[ 3 of 8]: [Training] ce = 0.05882830 * 2693; errs = 1.671% * 2693
-	Finished Epoch[ 4 of 8]: [Training] ce = 0.06075880 * 2684; errs = 1.379% * 2684
-	Finished Epoch[ 5 of 8]: [Training] ce = 0.02740610 * 2707; errs = 0.665% * 2707
-	Finished Epoch[ 6 of 8]: [Training] ce = 0.02347177 * 2673; errs = 0.599% * 2673
-	Finished Epoch[ 7 of 8]: [Training] ce = 0.02090993 * 2709; errs = 0.591% * 2709
-	Finished Epoch[ 8 of 8]: [Training] ce = 0.00895618 * 2669; errs = 0.187% * 2669
+    Finished Epoch[ 1 of 8]: [Training] ce = 1.11500325 * 2702; errs = 19.282% * 2702
+    Finished Epoch[ 2 of 8]: [Training] ce = 0.29961089 * 2677; errs = 6.052% * 2677
+    Finished Epoch[ 3 of 8]: [Training] ce = 0.09018802 * 2688; errs = 2.418% * 2688
+    Finished Epoch[ 4 of 8]: [Training] ce = 0.04838102 * 2702; errs = 1.258% * 2702
+    Finished Epoch[ 5 of 8]: [Training] ce = 0.02996789 * 2697; errs = 0.704% * 2697
+    Finished Epoch[ 6 of 8]: [Training] ce = 0.02142932 * 2707; errs = 0.517% * 2707
+    Finished Epoch[ 7 of 8]: [Training] ce = 0.01220149 * 2677; errs = 0.299% * 2677
+    Finished Epoch[ 8 of 8]: [Training] ce = 0.01312233 * 2686; errs = 0.186% * 2686
 
-This system learns much better! The resulting error rate is higher, though:
+This system learns much better! (Note, though, that this difference is
+likely an artifact caused by our Adam-like `fsAdagrad` gradient-normalization scheme,
+and typically will disappear soon when using larger data sets.)
 
-	Final Results: Minibatch[1-1]: errs = 6.047% * 893; ce = 0.41000530 * 893; perplexity = 1.50682577
+The resulting error rate is higher, though:
+
+    Final Results: Minibatch[1-1]: errs = 4.479% * 893; ce = 0.31638223 * 893; perplexity = 1.37215463
 
 but this difference actually corresponds to 3 errors, which is not significant.
 
@@ -648,19 +652,19 @@ Please add the following lines to the `SGD` block:
         ...
         parallelTrain = {
             parallelizationMethod = "DataParallelSGD"
-            parallelizationStartEpoch = 2
+            parallelizationStartEpoch = 1
             distributedMBReading = true
-            dataParallelSGD = { gradientBits = 1 }
+            dataParallelSGD = { gradientBits = 2 }
         }
     }
 
 and then execute this command:
 
-    mpiexec -np 4 cntk  configFile=SLUHandsOn.cntk  stderr=Models/log  parallelTrain=true  command=TrainTagger
+    mpiexec -np 4 cntk  configFile=SLUHandsOn_Solution4.cntk  stderr=Models/log  parallelTrain=true  command=TrainTagger
 
-This will run the training on 4 GPUs using the 1-bit SGD algorithm.
+This will run the training on 4 GPUs using the 1-bit SGD algorithm (2-bit SGD in this case, actually).
 Its approximation did not hurt accuracy: 
-The error rate is back to 5.711% (please run the `TestTagger` action separately on a single GPU).
+The error rate is 4.367%, two errors more (please run the `TestTagger` action separately on a single GPU).
 
 # Conclusion
 
@@ -687,28 +691,28 @@ Below are the solutions to the tasks above. Hey, no cheating!
 The modified model function has this form:
 
         model = Sequential (
-            EmbeddingLayer {embDim} :
-            BatchNormalizationLayer {normalizationTimeConstant=2048} :  ##### added
-            RecurrentLSTMLayer {hiddenDim, goBackwards=false} :
-            BatchNormalizationLayer {normalizationTimeConstant=2048} :  ##### added
-            DenseLayer {labelDim, initValueScale=7}
+            EmbeddingLayer {embDim} :                            # embedding
+            BatchNormalizationLayer {} :           ##### added
+            RecurrentLSTMLayer {hiddenDim, goBackwards=false} :  # LSTM
+            BatchNormalizationLayer {} :           ##### added
+            DenseLayer {labelDim}                                # output layer
         )
 
 ### Solution 2: Add a Lookahead
 
 Your lookahead-function could be defined like this:
 
-        LookaheadLayer (x) = Splice (x : FutureValue (0, x, defaultHiddenActivation=0))
+        OneWordLookahead (x) = Splice (x : DelayLayer {T=-1} (x))
 
 and it would be inserted into the model like this:
 
         model = Sequential (
             EmbeddingLayer {embDim} :
-            LookaheadLayer :                   ##### added
-            BatchNormalizationLayer {normalizationTimeConstant=2048} :
+            OneWordLookahead :                   ##### added
+            BatchNormalizationLayer {} :
             RecurrentLSTMLayer {hiddenDim, goBackwards=false} :
-            BatchNormalizationLayer {normalizationTimeConstant=2048} :
-            DenseLayer {labelDim, initValueScale=7}
+            BatchNormalizationLayer {} :
+            DenseLayer {labelDim}
         )
 
 ### Solution 3: Bidirectional Recurrent Model
@@ -727,11 +731,11 @@ and then used like this:
 
         model = Sequential (
             EmbeddingLayer {embDim} :
-            ###LookaheadLayer :                   ##### removed
-            BatchNormalizationLayer {normalizationTimeConstant=2048} :
+            ###OneWordLookahead :                   ##### removed
+            BatchNormalizationLayer {} :
             BiRecurrentLSTMLayer {hiddenDim} :
-            BatchNormalizationLayer {normalizationTimeConstant=2048} :
-            DenseLayer {labelDim, initValueScale=7}
+            BatchNormalizationLayer {} :
+            DenseLayer {labelDim}
         )
 
 ### Solution 4: Intent Classification
@@ -746,7 +750,7 @@ Change the label input from slot to intent:
 
         intentDim = $numIntents$    ###### name change
         ...
-            DenseLayer {intentDim, initValueScale=7}     ##### different dimension
+            DenseLayer {intentDim}                      ##### different dimension
         ...
         intentLabels = Input {intentDim}
         ...
