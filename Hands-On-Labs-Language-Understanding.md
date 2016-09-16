@@ -655,7 +655,7 @@ Please add the following lines to the `SGD` block:
 
 and then execute this command:
 
-    mpiexec -np 4 cntk  configFile=ImageHandsOn.cntk  stderr=Models/log  parallelTrain=true  command=TrainTagger
+    mpiexec -np 4 cntk  configFile=SLUHandsOn.cntk  stderr=Models/log  parallelTrain=true  command=TrainTagger
 
 This will run the training on 4 GPUs using the 1-bit SGD algorithm.
 Its approximation did not hurt accuracy: 
