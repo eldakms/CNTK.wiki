@@ -155,15 +155,16 @@ vocabSize = 943 ; numLabels = 129 ; numIntents = 26    # number of words in voca
 TrainTagger = {
     action = "train"
     BrainScriptNetworkBuilder = {
+        # TODO: adapt _Solution files and web site to changed the random-init defaults. Also test Embedding and LSTM
         inputDim = $vocabSize$
         labelDim = $numLabels$
         embDim = 150
         hiddenDim = 300
 
         model = Sequential (
-            EmbeddingLayer {embDim} :                            # embedding
-            RecurrentLSTMLayer {hiddenDim, goBackwards=false} :  # LSTM
-            DenseLayer {labelDim, initValueScale=7}              # output layer
+            EmbeddingLayer {embDim} :                                # embedding
+            RecurrentLSTMLayer {hiddenDim, goBackwards=false} :      # LSTM
+            DenseLayer {labelDim, init='uniform', initValueScale=7}  # output layer
         )
 
         # features
@@ -175,7 +176,7 @@ TrainTagger = {
 
         # loss and metric
         ce   = CrossEntropyWithSoftmax (slotLabels, z)
-        errs = ErrorPrediction         (slotLabels, z)
+        errs = ClassificationError     (slotLabels, z)
 
         featureNodes    = (query)
         labelNodes      = (slotLabels)
@@ -189,8 +190,8 @@ TrainTagger = {
 
         minibatchSize = 70
 
-        learningRatesPerSample = 0.01*2:0.005*12:0.001
-        gradUpdateType = "FSAdaGrad"
+        learningRatesPerSample = 0.003*2:0.0015*12:0.0003
+        gradUpdateType = "fsAdaGrad"
         gradientClippingWithTruncation = true ; clippingThresholdPerSample = 15.0
 
         firstMBsToShowResult = 10 ; numMBsToShowResult = 100
@@ -269,25 +270,25 @@ This will execute our configuration, beginning with model training
 as defined in the section we named `TrainTagger`.
 After a somewhat chatty initial log output, you will soon see this:
 
-    Training 722379 parameters in 18 out of 18 parameter tensors and 55 nodes with gradient
+    Training 721479 parameters in 6 parameter tensors.
 
 followed by output like this:
 
-	Finished Epoch[ 1 of 8]: [Training] ce = 0.76911110 * 36004; errs = 13.421% * 36004
-	Finished Epoch[ 2 of 8]: [Training] ce = 0.17202000 * 36016; errs = 3.687% * 36016
-	Finished Epoch[ 3 of 8]: [Training] ce = 0.09698671 * 35987; errs = 2.034% * 35987
-	Finished Epoch[ 4 of 8]: [Training] ce = 0.08239653 * 36001; errs = 1.794% * 36001
-	Finished Epoch[ 5 of 8]: [Training] ce = 0.06255381 * 36003; errs = 1.408% * 36003
-	Finished Epoch[ 6 of 8]: [Training] ce = 0.05456162 * 35993; errs = 1.242% * 35993
-	Finished Epoch[ 7 of 8]: [Training] ce = 0.04772332 * 36003; errs = 1.072% * 36003
-	Finished Epoch[ 8 of 8]: [Training] ce = 0.04061887 * 36000; errs = 0.981% * 36000
+    Finished Epoch[ 1 of 8]: [Training] ce = 0.57958386 * 36007; errs = 11.395% * 36007
+    Finished Epoch[ 2 of 8]: [Training] ce = 0.18913803 * 36001; errs = 4.197% * 36001
+    Finished Epoch[ 3 of 8]: [Training] ce = 0.10371572 * 36005; errs = 2.264% * 36005
+    Finished Epoch[ 4 of 8]: [Training] ce = 0.08458400 * 35997; errs = 1.895% * 35997
+    Finished Epoch[ 5 of 8]: [Training] ce = 0.05965896 * 36000; errs = 1.442% * 36000
+    Finished Epoch[ 6 of 8]: [Training] ce = 0.05522761 * 35999; errs = 1.333% * 35999
+    Finished Epoch[ 7 of 8]: [Training] ce = 0.05093294 * 35997; errs = 1.267% * 35997
+    Finished Epoch[ 8 of 8]: [Training] ce = 0.03992263 * 36018; errs = 1.013% * 36018
 
 This shows how learning proceeds over epochs (passes through the data).
 For example, after two epochs, the cross-entropy criterion, which we had named `ce` in
-the configuration file, has reached 0.172 as measured on the 36016 samples of this epoch,
-and that the error rate is 3.687% on those same 36016 training samples.
+the configuration file, has reached 0.189 as measured on the 36001 samples of this epoch,
+and that the error rate is 4.197% on those same 36016 training samples.
 
-The 36016 comes from the fact that our configuration defined the epoch size as 36000.
+The 36001 comes from the fact that our configuration defined the epoch size as 36000.
 The epoch size is the number of samples--counted as *word tokens*, not sentences--to
 process between model checkpoints.
 Since the sentences have varying length and do not necessarily sum up to
@@ -296,7 +297,7 @@ multiples of precisely 36000 words, you will see some small variation.
 Once the training has completed (a little less than 2 minutes on a Titan-X or a Surface Book),
 CNTK will proceed with the `EvalTagger` action
 
-    Final Results: Minibatch[1-1]: errs = 2.449% * 10984; ce = 0.13176048 * 10984; perplexity = 1.14083503
+    Final Results: Minibatch[1-1]: errs = 2.476% * 10984; ce = 0.12464432 * 10984; perplexity = 1.13274549
 
 I.e., on our testing set, slot labels have been predicted with an error rate of 2.5%.
 Not at all bad, for such a simple system!
@@ -307,20 +308,20 @@ you can enable tracing to see partial results, which should appear reasonably qu
 
     cntk  configFile=SLUHandsOn.cntk  traceLevel=1
 
-    Epoch[ 1 of 8]-Minibatch[ -98-   1, 0.19%]: ce = 4.88844825 * 58; errs = 100.000% * 58
-    Epoch[ 1 of 8]-Minibatch[ -97-   2, 0.39%]: ce = 4.88994150 * 68; errs = 100.000% * 68
-    Epoch[ 1 of 8]-Minibatch[ -96-   3, 0.58%]: ce = 4.86496958 * 65; errs = 100.000% * 65
+    Epoch[ 1 of 8]-Minibatch[   1-   1, 0.19%]: ce = 4.87679553 * 67; errs = 100.000% * 67
+    Epoch[ 1 of 8]-Minibatch[   2-   2, 0.39%]: ce = 4.78424363 * 63; errs = 52.381% * 63
+    Epoch[ 1 of 8]-Minibatch[   3-   3, 0.58%]: ce = 4.61027976 * 68; errs = 29.412% * 68
     ...
 
 If you do not want to wait until this finishes, you can run an intermediate model, e.g.
 
-    cntk  configFile=SLUHandsOn.cntk  command=TestTagger  modelPath=Model/slu.4
-    Final Results: Minibatch[1-1]: errs = 2.922% * 10984; ce = 0.15126143 * 10984; perplexity = 1.16330074
+    cntk  configFile=SLUHandsOn.cntk  command=TestTagger  modelPath=Models/slu.cmf.4
+    Final Results: Minibatch[1-1]: errs = 3.086% * 10984; ce = 0.15014542 * 10984; perplexity = 1.16200321
 
 or test our pre-trained model as well, which you can find in the working folder:
 
     cntk  configFile=SLUHandsOn.cntk  command=TestTagger  modelPath=slu.forward.nobn.cmf
-    Final Results: Minibatch[1-1]: errs = 2.449% * 10984; ce = 0.13176048 * 10984; perplexity = 1.14083503
+    Final Results: Minibatch[1-1]: errs = 2.476% * 10984; ce = 0.12464432 * 10984; perplexity = 1.13274549
 
 ## Modifying the Model
 
