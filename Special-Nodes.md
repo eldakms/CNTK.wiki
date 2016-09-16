@@ -11,6 +11,7 @@ FeatureNodes=(features)
 LabelNodes=(labels)
 CriterionNodes=(CrossEntropy)
 EvalNodes=(ErrPredictOutputNodes, Plus2)
+OutputNodes=(ScaledLogLikelihood)
 ```
 
 ### Special Tags
