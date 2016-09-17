@@ -106,7 +106,10 @@ The SGD configuration block has the following structure and default values:
         numMBsToShowResult = 10
         numMBsToCUDAProfile = 0
 
-        # Gradient Check
+        # Precompute
+        useAllDataForPreComputedNode = true
+
+        # Gradient check
         gradientCheck = false
         sigFigs = 6
     }
