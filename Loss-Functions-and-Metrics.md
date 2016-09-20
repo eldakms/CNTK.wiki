@@ -129,7 +129,7 @@ See also [this article](./Train-a-multilabel-classifier) on training multi-class
 
 # ClassificationError{}
 
-Computes the error rate for prediction of categorical labels.
+Computes the error rate for prediction of categorical labels. For binary labels you can use [hamming loss](./Train-a-multilabel-classifier)
 
     ClassificationError (y, z)
 
