@@ -21,6 +21,7 @@ Train models
 * [[Train a DSSM (or a convolutional-DSSM) model]]?
 
 Evaluate models
+* [[Do early stopping]]?
 * [Set the dropout rate to 0 during evaluation/testing](Dropout-during-evaluation)?
 * [[Evaluate my newly trained model but output the activations at an intermediate layer]]?
 * [[Associate an id with a prediction]]?
