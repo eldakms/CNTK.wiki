@@ -14,4 +14,4 @@ hl = hammingLoss(multiLabels,probabilities)
 evaluationNodes = (hl)
 ...
 ```
-The Xor produces a 1 if  p[i]>0.5 and y[i]=0 or p[i]<=0.5 and y[i]=1. It produces 0 otherwise. Then we sum up all the outputs. 
+This counts the number of times y[i] disagrees with p[i]>0.5. 
