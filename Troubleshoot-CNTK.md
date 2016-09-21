@@ -1,5 +1,9 @@
 This page collects some of the most frequent pitfalls users encounter.
 
+#### During training of my binary classifier I always see a ClassificationError of 0 even from the first minibatch
+
+ClassificationError only works correctly for multiclass problems. For binary classification please use [this simple recipe](./Express-the-error-rate-of-my-binary-classifier)
+
 #### Although the model was trained with a larger set than the evaluation set, CNTK runs out of memory during evaluation.
 
 Training the model usually has a `minibatchSize` property set in its CNTK configuration file. When evaluating the model using CNTK.exe, ensure that the `minibatchSize` is appropriate. To quickly determine if this property is causing the issue, set the property to a low value (e.g. `minibatchSize=2`) in the configuration file for the evaluation command. (cf. Issue #468)
