@@ -8,6 +8,7 @@ In the **Solution Explorer**, find the CNTK project and right click on **Propert
 Assuming you have your CNTK source at C:/src: 
 
 set the Command Arguments field to: `configFile=C:/src/cntk/Examples/Other/Simple2d/Config/Simple.cntk deviceId=auto RootDir =C:/src/cntk/Examples/Other/Simple2d`
+
 set the Working Directory field to: `C:/src/cntk/Examples/Other/Simple2d`
 
 If you have your CNTK source somewhere else, make the appropriate changes
