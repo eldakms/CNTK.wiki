@@ -355,7 +355,7 @@ Note that GPU id may be different. `deviceId` parameter defines what processor t
 * `deviceId=auto` means use GPU, select GPU automatically
 
 #### Debugging CNTK'source code in Visual Studio
-To debug the the source source code in CNTK with Visual Studio, follow the steps [here](Debugging CNTKs source code in Visual Studio).
+To debug the the source source code in CNTK with Visual Studio, follow the steps [here](Debugging CNTK source code in Visual Studio).
 
 ### Contributing to CNTK code
 
