@@ -5,7 +5,7 @@ In the **Solution Explorer**, find the CNTK project and make sure it is the star
 
 In the **Solution Explorer**, find the CNTK project and right click on **Properties**.  From the **Properties** dialog, click on **Configuration Properties** and then on **Debugging**.
 
-Assuming you have your CNTK source at C:/src: 
+Assuming you have your CNTK source at C:/src and you want to debug with config file Simple2d: 
 
 set the Command Arguments field to: 
 
@@ -15,7 +15,7 @@ set the Working Directory field to:
 
 `C:/src/cntk/Examples/Other/Simple2d`
 
-If you have your CNTK source somewhere else, make the appropriate changes
+If you have your CNTK source somewhere else or you want to debug a different config file, make the appropriate changes
 
 Set your build target as "Debug"
 
