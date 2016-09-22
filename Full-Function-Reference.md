@@ -133,9 +133,8 @@ The primitive operations and layers are declared in the global namespace. Additi
  - `BS.Sequences.BroadcastSequenceAs (type, data1)`  
  - [`BS.Sequences.Gather (where, x)`](Gather-and-Scatter#gather-scatter)  
    [`BS.Sequences.Scatter (where, y)`](Gather-and-Scatter#gather-scatter)  
-   [`Where (cond)`](Gather-and-Scatter#where-isfirst-islast)  
-   [`IsFirst (x)`](Gather-and-Scatter#where-isfirst-islast)  
-   [`IsLast (x)`](Gather-and-Scatter#where-isfirst-islast)  
+   [`BS.Sequences.IsFirst (x)`](Gather-and-Scatter#isfirst-islast)  
+   [`BS.Sequences.IsLast (x)`](Gather-and-Scatter#isfirst-islast)  
 
 #### Recurrence
  - [`OptimizedRNNStack`](./OptimizedRNNStack)`(weights, input, hiddenDims,  
