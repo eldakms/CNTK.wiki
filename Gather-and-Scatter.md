@@ -7,8 +7,8 @@ Shorten or lengthen a data sequence based on a mask.
 
 ### Parameters
 
-`maskSequence`: a sequence of 0 or 1 (static tensor dimension `[1]`), where 1 indicate samples to keep. (Any other value gives rise to undefined behavior and may change in the future.)
-`dataSequence`: the data sequence to process. For `Gather()`, its length must be the same as that of `maskSequence`, while for `Scatter()`, it must be equal to the number of ones in `maskSequence`.
+* `maskSequence`: a sequence of 0 or 1 (static tensor dimension `[1]`), where 1 indicate samples to keep. (Any other value gives rise to undefined behavior and may change in the future.)
+* `dataSequence`: the data sequence to process. For `Gather()`, its length must be the same as that of `maskSequence`, while for `Scatter()`, it must be equal to the number of ones in `maskSequence`.
 
 ### Return value
 
@@ -82,7 +82,7 @@ Create a mask for use with `Gather()` to select the first and last sample of a s
 
 ### Parameters
 
-`dataSequence`: any sequence, e.g. a word sequence
+* `dataSequence`: any sequence, e.g. a word sequence
 
 ### Return value
 
