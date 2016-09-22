@@ -66,6 +66,8 @@ If you already have VS 2013 installed, make sure you have **Update 5**. Help->Ab
 
 **IMPORTANT** Today CNTK is designed to be compiled with Visual Studio 2013 with Update 5. Though it is possible to compile with other Visual Studio versions, it may require extra debugging and configuration work. Also in case of GPU configurations be aware that NVIDIA CUDA 7.5 does NOT support Visual Studio versions higher than 2013 as [described here](http://docs.nvidia.com/cuda/cuda-installation-guide-microsoft-windows/#system-requirements).
 
+**OPTIONAL** If you want to contribute in the Examples/CNTKv2 project you will need Python Tools for Visual Studio. Download the MSI file for your Visual Studio version from the [PTVS 2.2.2 page](https://github.com/Microsoft/PTVS/releases/v2.2.2).
+
 ### Git
 
 You need to have *Git* installed to work with the CNTK code base. You may use the following methods:
