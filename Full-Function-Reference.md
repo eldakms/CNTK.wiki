@@ -131,11 +131,11 @@ The primitive operations and layers are declared in the global namespace. Additi
  - `TransposeDimensions (x, axis1, axis2)`  
    `Transpose (x) = TransposeDimensions (x, 1, 2)`  
  - `BS.Sequences.BroadcastSequenceAs (type, data1)`  
- - [`BS.Sequences.Gather (where, x)`](BS.Sequences.Gather-Scatter#gather-scatter)  
-   [`BS.Sequences.Scatter (where, y)`](BS.Sequences.Gather-Scatter#gather-scatter)  
-   [`Where (cond)`](BS.Sequences.Gather-Scatter#where-isfirst-islast)  
-   [`IsFirst (x)`](BS.Sequences.Gather-Scatter#where-isfirst-islast)  
-   [`IsLast (x)`](BS.Sequences.Gather-Scatter#where-isfirst-islast)  
+ - [`BS.Sequences.Gather (where, x)`](Gather-Scatter#gather-scatter)  
+   [`BS.Sequences.Scatter (where, y)`](Gather-Scatter#gather-scatter)  
+   [`Where (cond)`](Gather-Scatter#where-isfirst-islast)  
+   [`IsFirst (x)`](Gather-Scatter#where-isfirst-islast)  
+   [`IsLast (x)`](Gather-Scatter#where-isfirst-islast)  
 
 #### Recurrence
  - [`OptimizedRNNStack`](./OptimizedRNNStack)`(weights, input, hiddenDims,  
