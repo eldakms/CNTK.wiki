@@ -40,13 +40,14 @@ For example:
 
 #### Recurrent language model
 
-Given a word sequence of the form `<s> A B C ... </s>`, a language model takes the `input` of the form `<s> A B C ...` to predict `labels` of the form `A B C ... </s>`:
+Given a word sequence of the form `<s> A B C ... </s>`, a language model takes the `input` of the form `<s> A B C ...` to predict `labels` of the form `A B C ... </s>`. `Gather()` allows a single word sequence to be read
+from file, and then create the `input` and `labels` by dropping the trailing `</s>` and leading `<s>`, respectively:
 
     words  = Input {inputDim}
     inputMask  = !BS.Sequences.IsFirst (words)
     labelsMask = !BS.Sequences.IsLast  (words)
-    input  =                       Gather (inputMask,  words)          # strip trailing </s>
-    labels = ReconcileDynamicAxis (Gather (labelsMask, words), input)  # strip leading <s>
+    input  =                       Gather (inputMask,  words)          # drop trailing </s>
+    labels = ReconcileDynamicAxis (Gather (labelsMask, words), input)  # drop leading <s>
 
     lstmLM = Sequential
     (
