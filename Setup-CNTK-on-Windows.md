@@ -32,7 +32,7 @@ setx      BOOST_LIB_PATH c:\local\boost_1_60_0\lib64-msvc-12.0
 setx       CNTK_MKL_PATH c:\local\CNTKCustomMKL
 setx     OPENCV_PATH_V31 C:\src\opencv\build
 setx           ZLIB_PATH C:\zip
-setx            CNTK_MKL 1
+setx            CNTK_MKL 2
 ```
 Depending on your configuration, you may also need this:
 ```
@@ -49,7 +49,7 @@ dir %CUB_PATH%
 dir %CUDNN_PATH%
 dir %BOOST_INCLUDE_PATH%
 dir %BOOST_LIB_PATH%
-dir %CNTK_MKL_PATH%\1
+dir %CNTK_MKL_PATH%\%CNTK_MKL%
 dir %OPENCV_PATH_V31%
 dir %ZLIB_PATH%
 ```
@@ -89,9 +89,9 @@ You can NOT directly build CNTK using a regular installed Intel MKL SDK, the bui
 
 Installing the CNTK custom MKL library: 
 
-* Set the environment variable `CNTK_MKL` to `1`:
+* Set the environment variable `CNTK_MKL` to `2`:
 ```
-setx CNTK_MKL 1
+setx CNTK_MKL 2
 ```
 * Create a directory on your machine to hold CNTK custom MKL versions, e.g.:
 ```
@@ -101,7 +101,7 @@ mkdir c:\local\CNTKCustomMKL
 ```
 setx CNTK_MKL_PATH c:\local\CNTKCustomMKL
 ```
-* Download this file: [CNTKCustomMKL-Windows-1.zip](https://www.cntk.ai/mkl/CNTKCustomMKL-Windows-1.zip). Unzip it into your CNTK MKL path, creating a numbered sub directory within. For example, if you are on latest master, download  and extract its contents to `c:\local\CNTKCustomMKL\1` (the top-level folder inside the ZIP archive is called `1`). For more information, see the [CNTK web site](https://www.cntk.ai/mkl).
+* Download this file: [CNTKCustomMKL-Windows-2.zip](https://www.cntk.ai/mkl/CNTKCustomMKL-Windows-2.zip). Unzip it into your CNTK MKL path, creating a numbered sub directory within. For example, if you are on latest master, download  and extract its contents to `c:\local\CNTKCustomMKL\2` (the top-level folder inside the ZIP archive is called `2`). For more information, see the [CNTK web site](https://www.cntk.ai/mkl).
 
   Note: if you want to build other CNTK source versions, you may need to install alternate CNTK custom MKL versions.
   Check the tag `<CNTKCustomMKLVersion>` in the CNTK build properties file `CNTK.Cpp.props` to determine which.
