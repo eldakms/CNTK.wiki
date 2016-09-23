@@ -32,13 +32,12 @@ setx      BOOST_LIB_PATH c:\local\boost_1_60_0\lib64-msvc-12.0
 setx       CNTK_MKL_PATH c:\local\CNTKCustomMKL
 setx     OPENCV_PATH_V31 C:\src\opencv\build
 setx           ZLIB_PATH C:\zip
-setx            CNTK_MKL 2
 ```
 Depending on your configuration, you may also need this:
 ```
 setx CNTK_ENABLE_1BitSGD true
 ```
-If Visual Studio is currently open, please close it and open it again so it picks up your new environment variables. Note that if you forget to set CNTK_MKL, when you compile, you will see errors like: cannot open include file mpi.h and cannot open include file cblas.h.
+If Visual Studio is currently open, please close it and open it again so it picks up your new environment variables.
 
 After completing the installation steps below, you may verify that the required `PATH` environment variables were set by running the following set of commands:
 
@@ -49,7 +48,7 @@ dir %CUB_PATH%
 dir %CUDNN_PATH%
 dir %BOOST_INCLUDE_PATH%
 dir %BOOST_LIB_PATH%
-dir %CNTK_MKL_PATH%\%CNTK_MKL%
+dir %CNTK_MKL_PATH%\2
 dir %OPENCV_PATH_V31%
 dir %ZLIB_PATH%
 ```
@@ -89,10 +88,6 @@ You can NOT directly build CNTK using a regular installed Intel MKL SDK, the bui
 
 Installing the CNTK custom MKL library: 
 
-* Set the environment variable `CNTK_MKL` to `2`:
-```
-setx CNTK_MKL 2
-```
 * Create a directory on your machine to hold CNTK custom MKL versions, e.g.:
 ```
 mkdir c:\local\CNTKCustomMKL
