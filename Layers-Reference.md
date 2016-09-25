@@ -480,7 +480,7 @@ A function that implements the desired delay operation.
 
 ### Description
 
-This operation delays an input sequence by `T` time steps.
+This operation delays an input sequence by `T` steps (default 1).
 This useful, for example, to turn a word sequence into a sequence of overlapping word triples.
 
 Consider an input sequence "a b c b", which shall be encoded as a sequence of one-hot vectors as follows:
@@ -490,14 +490,14 @@ Consider an input sequence "a b c b", which shall be encoded as a sequence of on
     0 0 1 0
 
 Here, every column is a one-hot vector and corresponds to a word.
-Applying `DelayLayer{1}` to this input will generate this sequence:
+Applying `DelayLayer{T=1}` to this input will generate this sequence:
 
     0 1 0 0
     0 0 1 0
     0 0 0 1
 
 All tokens get delayed by one, and the first position gets filled in as a 0 vector.
-Likewise, using `DelayLayer{-1}` (negative delay) will give access to the future values, and pad
+Likewise, using `DelayLayer{T=-1}` (negative delay) will give access to the future values, and pad
 from the right with a zero:
 
     0 0 0 0
@@ -511,10 +511,10 @@ This layer is a wrapper around the `PastValue()` and `FutureValue()` primitives.
 
 The following shows how to stack three neighbor words into a trigram vector:
 
-    x  = ...                  # input value, e.g. a N-dimensional one-hot vector
-    xp = DelayLayer{} (x)     # previous value
-    xn = DelayLayer{-1} (x)   # next value (negative delay)
-    tg = Splice (xp : x : xn)   # concatenate all into a 3N-dimensional three-hot vector
+    x  = ...                   # input value, e.g. a N-dimensional one-hot vector
+    xp = DelayLayer{} (x)      # previous value
+    xn = DelayLayer{T-1} (x)   # next value (negative delay)
+    tg = Splice (xp : x : xn)  # concatenate all into a 3N-dimensional three-hot vector
 
 # BatchNormalizationLayer{}, LayerNormalizationLayer{}, StabilizerLayer{}
 
