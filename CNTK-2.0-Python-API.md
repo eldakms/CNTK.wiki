@@ -43,7 +43,7 @@ The API documentation is currently under progress. Docstrings are available from
  
 # Examples:
 A good way to learn about the APIs, is to look at the following examples in the [CNTK clone root]/bindings/python/examples directory:
- 
+
 1) MNIST: A fully connected feedforward model for classification of MNIST images. (follow the instructions in Examples/Image/MNIST/README.md)
 
 2) CifarRest: An image classification ResNet model for training on the CIFAR image dataset. (follow the instructions in Examples/Image/Miscellaneous/CIFAR-10/README.md to get the CIFAR dataset and convert it to the CNTK supported format)
