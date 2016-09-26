@@ -14,7 +14,7 @@ The first cut of the CNTK v2 Python and C++ APIs are now available. These APIs e
 
 4. Upgrade pip: **python -m pip install --upgrade pip**
 
-[Note: If you get an error about insufficient permissions, run the command from an elevated command prompt]
+   [Note: If you get an error about insufficient permissions, run the command from an elevated command prompt]
 
 5. Install CNTK Pip package: 
 
