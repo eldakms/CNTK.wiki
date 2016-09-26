@@ -7,6 +7,7 @@ The first cut of the CNTK v2 Python and C++ APIs are now available. These APIs e
 2. Install Python 3.4 https://repo.continuum.io/archive/Anaconda3-2.3.0-Windows-x86_64.exe or create a Python 3.4.3 environment in your existing Python 3.5 anaconda or miniconda installation using the following commands:
 
       **conda create --name cntk python=3.4.3 numpy scipy**
+
       **activate cntk**
 
 3. Make sure that the python version installed above is what you use for the remainder of the instructions.
