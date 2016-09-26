@@ -7,46 +7,59 @@ The first cut of the CNTK v2 Python and C++ APIs are now available. These APIs e
 2) Install Python 3.4 https://repo.continuum.io/archive/Anaconda3-2.3.0-Windows-x86_64.exe or create a Python 3.4.3 environment in your existing Python 3.5 anaconda or miniconda installation using the following commands:
 	conda create --name cntk python=3.4.3 numpy scipy
 	activate cntk
+
 3) Make sure that the python version installed above is what you use for the remainder of the instructions.
+
 4) Upgrade pip: python -m pip install --upgrade pip
 [Note: If you get an error about insufficient permissions, run the command from an elevated command prompt]
+
 5) Install CNTK Pip package: 
 Windows: pip install --upgrade \\amitaga-win-dt3\share\pip_packages\cntk-0.0.0-cp34-cp34m-win_amd64.whl
 Linux:  pip install --upgrade <Linux pip package path>
+
 6) Do a clone of the CNTK repository to get the python examples and training data files used in these examples.
+
 7) Include the examples directory in PYTHONPATH: setx PYTHONPATH %PYTHONPATH%;<CNTK repo root>\bindings\python\examples
+
 8) Run an example from inside the <CNTK clone root>/bindings/python directory to verify your installation: python examples/NumpyInterop/feedforwardNet.py
 	 
 ## From CNTK sources: 
 1. If you do not have CNTK development environment already setup on your machine, follow the instructions on the CNTK github wiki to do so.
+
 2. Do a build of CNTK (Release flavor).
+
 3. Download and install SWIG 3.0.10 (http://www.swig.org/download.html)
+
 4. Install Python 3.4 https://repo.continuum.io/archive/Anaconda3-2.3.0-Windows-x86_64.exe or create a Python 3.4.3 environment in your existing Python 3.5 anaconda or miniconda installation using the following commands:
 	conda create --name cntk python=3.4.3 numpy scipy
 	activate cntk
+
 5. Follow the instructions in <CNTK clone root>/bindings/python/readme.txt file to build the python bindings. You should properly set the PYTHON_LIB and SWIG variables in the “bindings/python/cntk/swig/swig.bat” file to the corresponding installation locations on your machine for a successful build of the python bindings.
+
 6. Follow the instructions in “section # a” of <CNTK clone root>/bindings/python/readme.txt to setup PATH and PYTHONPATH appropriately and then run the examples from inside the <CNTK clone root>/bindings/python directory, to verify your installation (python examples/NumpyInterop/feedforwardNet.py)
  
-
 # Documentation:
-
 The API documentation is currently under progress. Docstrings are available from most of the python API that are displayed by intellisense.
  
 # Examples:
-
 A good way to learn about the APIs, is to look at the following examples in the <CNTK clone root>/bindings/python/examples directory:
  
 1) MNIST: A fully connected feedforward model for classification of MNIST images. (follow the instructions in Examples/Image/MNIST/README.md)
+
 2) CifarRest: An image classification ResNet model for training on the CIFAR image dataset. (follow the instructions in Examples/Image/Miscellaneous/CIFAR-10/README.md to get the CIFAR dataset and convert it to the CNTK supported format)
+
 3) SequenceClassification: An LSTM sequence classification model for text data.
+
 4) Sequence2Sequence: A sequence to sequence grapheme to phoneme translation model that trains on the CMUDict corpus.
+
 5) NumpyInterop – numpy interop example showing how to train a simple feedforward network with training data fed using numpy arrays.
 
 
 # Other notes:
-
 This is an alpha release meant for early users to try the bits and provide feedback on the usability and functional aspects of the API:
  
-· These bits have undergone limited testing so expect some rough edges.
-· Currently only a subset of the planned functionality is available; features like distributed training, automatic LR and MB size search and API extensibility will become available over the next few weeks. 
-Please expect the API to undergo further changes over the coming weeks, which may break backwards compatibility of programs written against the alpha release.
+- These bits have undergone limited testing so expect some rough edges.
+
+- Currently only a subset of the planned functionality is available; features like distributed training, automatic LR and MB size search and API extensibility will become available over the next few weeks. 
+
+- Please expect the API to undergo further changes over the coming weeks, which may break backwards compatibility of programs written against the alpha release.
