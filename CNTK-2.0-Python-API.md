@@ -1,9 +1,7 @@
 The first cut of the CNTK v2 Python and C++ APIs are now available. These APIs enable programmatically defining CNTK and drive their training/evaluation of CNTK model using either built-in readers or data in native Python numpy/C++ arrays. 
  
 # Installation:
- 
 ## Pip Package:
-
 1) Follow the instructions on the CNTK github wiki page https://github.com/Microsoft/CNTK/wiki/CNTK-Binary-Download-and-Configuration to install the necessary prerequisites for running CNTK binary installation on your machine. Please only follow the prerequisites section – download of the binaries is not required since they are part of the pip package you will install in the next step.
 2) Install Python 3.4 https://repo.continuum.io/archive/Anaconda3-2.3.0-Windows-x86_64.exe or create a Python 3.4.3 environment in your existing Python 3.5 anaconda or miniconda installation using the following commands:
 	conda create --name cntk python=3.4.3 numpy scipy
@@ -18,9 +16,7 @@ Linux:  pip install --upgrade <Linux pip package path>
 7) Include the examples directory in PYTHONPATH: setx PYTHONPATH %PYTHONPATH%;<CNTK repo root>\bindings\python\examples
 8) Run an example from inside the <CNTK clone root>/bindings/python directory to verify your installation: python examples/NumpyInterop/feedforwardNet.py
 	 
- 
 ## From CNTK sources: 
- 
 1. If you do not have CNTK development environment already setup on your machine, follow the instructions on the CNTK github wiki to do so.
 2. Do a build of CNTK (Release flavor).
 3. Download and install SWIG 3.0.10 (http://www.swig.org/download.html)
