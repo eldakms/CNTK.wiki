@@ -36,12 +36,14 @@ The first cut of the CNTK v2 Python and C++ APIs are now available. These APIs e
 3. Download and install SWIG 3.0.10 (http://www.swig.org/download.html)
 
 4. Install Python 3.4 https://repo.continuum.io/archive/Anaconda3-2.3.0-Windows-x86_64.exe or create a Python 3.4.3 environment in your existing Python 3.5 anaconda or miniconda installation using the following commands:
-	conda create --name cntk python=3.4.3 numpy scipy
-	activate cntk
 
-5. Follow the instructions in <CNTK clone root>/bindings/python/readme.txt file to build the python bindings. You should properly set the PYTHON_LIB and SWIG variables in the “bindings/python/cntk/swig/swig.bat” file to the corresponding installation locations on your machine for a successful build of the python bindings.
+        **conda create --name cntk python=3.4.3 numpy scipy**
 
-6. Follow the instructions in “section # a” of <CNTK clone root>/bindings/python/readme.txt to setup PATH and PYTHONPATH appropriately and then run the examples from inside the <CNTK clone root>/bindings/python directory, to verify your installation (python examples/NumpyInterop/feedforwardNet.py)
+	**activate cntk**
+
+5. Follow the instructions in [CNTK clone root]/bindings/python/readme.txt file to build the python bindings. You should properly set the PYTHON_LIB and SWIG variables in the “bindings/python/cntk/swig/swig.bat” file to the corresponding installation locations on your machine for a successful build of the python bindings.
+
+6. Follow the instructions in “section # a” of [CNTK clone root]/bindings/python/readme.txt to setup PATH and PYTHONPATH appropriately and then run the examples from inside the <CNTK clone root>/bindings/python directory, to verify your installation (python examples/NumpyInterop/feedforwardNet.py)
  
 # Documentation:
 The API documentation is currently under progress. Docstrings are available from most of the python API that are displayed by intellisense.
