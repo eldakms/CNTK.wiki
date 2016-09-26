@@ -12,12 +12,15 @@ The first cut of the CNTK v2 Python and C++ APIs are now available. These APIs e
 
 3. Make sure that the python version installed above is what you use for the remainder of the instructions.
 
-4. Upgrade pip: python -m pip install --upgrade pip
+4. Upgrade pip: **python -m pip install --upgrade pip**
+
 [Note: If you get an error about insufficient permissions, run the command from an elevated command prompt]
 
 5. Install CNTK Pip package: 
-Windows: pip install --upgrade \\amitaga-win-dt3\share\pip_packages\cntk-0.0.0-cp34-cp34m-win_amd64.whl
-Linux:  pip install --upgrade <Linux pip package path>
+
+Windows: **pip install --upgrade \\amitaga-win-dt3\share\pip_packages\cntk-0.0.0-cp34-cp34m-win_amd64.whl**
+
+Linux:   **pip install --upgrade <Linux pip package path>**
 
 6. Do a clone of the CNTK repository to get the python examples and training data files used in these examples.
 
