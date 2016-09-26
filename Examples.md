@@ -17,4 +17,4 @@ Please refer to the Readme file in the corresponding repository folder for furth
 |[Image/MNIST](https://github.com/Microsoft/CNTK/blob/master/Examples/Image/MNIST/README.md) | Image data (MNIST handwritten digit recognition) | CNN 
 |[Text/PennTreebank](https://github.com/Microsoft/CNTK/blob/master/Examples/Text/PennTreebank/README.md) | Text data (penn treebank) | RNN
 |[Text/ATIS](https://github.com/Microsoft/CNTK/blob/master/Examples/Text/ATIS/README.md) | Language understanding task (ATIS) | LSTM
-|[SequenceToSequence/CMUDict](https://github.com/Microsoft/CNTK/blob/master/Examples/SequenceToSequence/CMUDict/README.md) | Letter-to-sound (CMUDict) | Sequence -to-sequence
+|[SequenceToSequence/CMUDict](https://github.com/Microsoft/CNTK/blob/master/Examples/SequenceToSequence/README.md) | Letter-to-sound (CMUDict) | Sequence -to-sequence
