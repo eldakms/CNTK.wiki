@@ -79,6 +79,14 @@ Please refer to the [NuGet Package](./Eval-NuGet) page for details on how to get
 ###Eval samples in CNTK binary download package for Windows
 The CNTK binary download package for Windows also includes samples for using the eval library in C++ and C#. Please refer to the [Binary Download](https://github.com/Microsoft/CNTK/wiki/CNTK-Binary-Download-and-Configuration) page for details.
 
+###Shipping Eval functionality with your Windows application
+If you own application uses CNTK Eval you need to distribute these DLLs with your application:
+* evaldll.dll
+* evalWrapper.dll
+* libiomp5md.dll
+* math.dll 
+* mkl_cntk_p.dll
+
 ##Evaluating a model programmatically in Linux
 The CNTK evaluation library in Linux is provided as a C++ library. 
 
