@@ -88,6 +88,7 @@ If you own application uses CNTK Eval you need to distribute these DLLs with you
 * Math.dll
 * libiomp5md.dll
 * mkl_cntk_p.dll
+
 All these dlls can be found in the CNTK [Binary Download Package](https://github.com/Microsoft/CNTK/wiki/CNTK-Binary-Download-and-Configuration).
 
 ##Evaluating a model programmatically in Linux
