@@ -34,7 +34,7 @@ The usage pattern for this dll is the following:
 5. Evaluate some input against the model and obtain the corresponding output.    
 6. Dispose the model when done.    
 
-The CNTK source code solution contains a C++ example (named [CPPEvalClient](https://github.com/Microsoft/CNTK/blob/master/Examples/Evaluation/CPPEvalClient)) illustrating the usage pattern above. The sample is located under the Examples/Evaluation/CPPEvalClient folder in the source code.
+The CNTK source code solution contains a C++ example (named [CPPEvalClient](https://github.com/Microsoft/CNTK/blob/master/Examples/Evaluation/CPPEvalClient)) illustrating the usage pattern above. The sample is located under the Examples/Evaluation/CPPEvalClient folder in the source code. Please make sure the path to CNTK Eval dlls and its [dependencies](https://github.com/Microsoft/CNTK/wiki/CNTK-Evaluation-Overview#shipping-eval-functionality-with-your-windows-application) are included in the search path of dlls for your application.
 
 **Note: The Windows C++ project must be compiled with an x64 target configuration platform, otherwise some issues arise when calling the EvalDLL library. Refer to the [[Troubleshoot CNTK]] page for more information.**
 
