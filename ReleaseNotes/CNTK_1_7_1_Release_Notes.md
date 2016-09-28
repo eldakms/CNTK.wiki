@@ -49,7 +49,7 @@ We have made the following performance related improvements:
 
 ### Bug Fixes
 
-You will the following fixes in this release:
+You will find the following fixes in this release:
 
 * Fix for packed sequences
 * Correctness for Sequence2Sequence
