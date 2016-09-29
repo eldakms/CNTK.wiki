@@ -1,6 +1,7 @@
 * ACM Conference on Knowledge Discovery and Data ... (KDD)
 * Society for Imaging Informatics in Medicine Conference on Machine Intelligence in Medical Imaging (SIIM)
 * GTC China 2016
+* [oreillyai](http://conferences.oreilly.com/artificial-intelligence/ai-deep-learning-bots-ny)
 * Microsoft Machine Learning Data Science Summit at Ignite
 * GTC Europe 2016
 * GTC Japan 2016
