@@ -4,12 +4,12 @@
 * [O'Reilly AI](http://conferences.oreilly.com/artificial-intelligence/ai-deep-learning-bots-ny)
 * Microsoft Machine Learning Data Science Summit at Ignite
 * [GTC Europe 2016](https://www.gputechconf.eu/Home.aspx)
-* GTC Japan 2016
-* GTC India 2016
+* [GTC Japan 2016](http://www.gputechconf.jp)
+* [GTC India 2016](http://www.gputechconf.in)
 * China AI Conference
-* China High-performance Computing Conference
-* China Information Security Conference
-* Asian Machine Learning Conference
+* [China High-performance Computing Conference](http://www.nature.com/natureevents/science/events/47573-HPCCT_2016_High_Performance_Computing_and_Cluster_Technologies_Conference_Ei_Compendex)
+* [China Information Security Conference](http://10times.com/conference-on-information-security)
+* [Asian Machine Learning Conference](http://acml-conf.org/2016)
 * AAAI 2017
 * The BIG CUP competition at WWW 2017
 * The HongKong-Macau Student Contest on Big Ideas
