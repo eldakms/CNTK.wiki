@@ -14,6 +14,7 @@
 * [[Examples]]
 * [[Articles]]
 * [[Presentations]]
+* [[Conference Appearances]]
 
 **CNTK Configuration Reference**
 * CNTK Configuration File
