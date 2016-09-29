@@ -13,4 +13,4 @@
 * AAAI 2017
 * The BIG CUP competition at WWW 2017
 * The HongKong-Macau Student Contest on Big Ideas
-* Microsoft Ignite China
+* [Microsoft Ignite China](https://www.microsoft.com/china/ignite/2016/)
