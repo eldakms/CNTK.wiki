@@ -8,7 +8,7 @@
 * [GTC India 2016](http://www.gputechconf.in)
 * China AI Conference
 * [China High-performance Computing Conference](http://www.nature.com/natureevents/science/events/47573-HPCCT_2016_High_Performance_Computing_and_Cluster_Technologies_Conference_Ei_Compendex)
-* [China Information Security Conference](http://10times.com/conference-on-information-security)
+* [China Information Hiding and Security Conference](http://www.cihw.org.cn)
 * [Asian Machine Learning Conference](http://acml-conf.org/2016)
 * AAAI 2017
 * The BIG CUP competition at WWW 2017
