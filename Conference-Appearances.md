@@ -8,7 +8,7 @@
 * [GTC India 2016](http://www.gputechconf.in)
 * [China AI Conference](http://ccai.caai.cn)
 * [China High Performance Computing User Forum](http://www.asc-events.org/HPCUF/2016)
-* [China Information Hiding and Security Conference](http://www.cihw.org.cn)
+* [China Information Hiding and Multimedia Security Workshop](http://www.cihw.org.cn)
 * [Asian Machine Learning Conference](http://acml-conf.org/2016)
 * AAAI 2017
 * The BIG CUP competition at WWW 2017
