@@ -4,6 +4,7 @@
 * Microsoft Machine Learning Data Science Summit at Ignite
 * GTC Europe
 * GTC Japan
+* GTC India
 * China AI Conference
 * China High-performance Computing Conference
 * China Information Security Conference
