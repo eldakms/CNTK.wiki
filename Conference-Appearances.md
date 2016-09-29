@@ -1,10 +1,10 @@
 * ACM Conference on Knowledge Discovery and Data ... (KDD)
 * Society for Imaging Informatics in Medicine Conference on Machine Intelligence in Medical Imaging (SIIM)
-* GTC China
+* GTC China 2016
 * Microsoft Machine Learning Data Science Summit at Ignite
-* GTC Europe
-* GTC Japan
-* GTC India
+* GTC Europe 2016
+* GTC Japan 2016
+* GTC India 2016
 * China AI Conference
 * China High-performance Computing Conference
 * China Information Security Conference
