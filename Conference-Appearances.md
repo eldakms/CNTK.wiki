@@ -1,0 +1,13 @@
+* ACM Conference on Knowledge Discovery and Data ... (KDD)
+* Society for Imaging Informatics in Medicine Conference on Machine Intelligence in Medical Imaging (SIIM)
+* GTC China (GTC is NVIDA show)
+* Microsoft Machine Learning Data Science Summit at Ignite
+* GTC Europe (talk is tomorrow)
+* GTC Japan (Oct 5)
+* A keynote at China AI Conference (introducing our recent research on deep learning, and CNTK)
+* A keynote in China High-performance Computing Conference (introducing our recent research on deep learning, and CNTK)
+* A tutorial at China Information Security Conference (on deep learning and CNTK)
+* A tutorial at Asian Machine Learning Conference (on distributed machine learning and CNTK)
+* A workshop at AAAI 2017 (on distributed machine learning, and I will try to find an opportunity to highlight CNTK)
+* The BIG CUP competition at WWW 2017 (CNTK as the platform for the competition)
+* The HongKong-Macau Student Contest on Big Ideas (CNTK as the platform)
