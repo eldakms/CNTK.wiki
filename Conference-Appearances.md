@@ -3,7 +3,7 @@
 * [GTC China 2016](http://www.gputechconf.cn/page/home.html)
 * [O'Reilly AI](http://conferences.oreilly.com/artificial-intelligence/ai-deep-learning-bots-ny)
 * Microsoft Machine Learning Data Science Summit at Ignite
-* GTC Europe 2016
+* [GTC Europe 2016](https://www.gputechconf.eu/Home.aspx)
 * GTC Japan 2016
 * GTC India 2016
 * China AI Conference
