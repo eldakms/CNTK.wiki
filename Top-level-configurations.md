@@ -50,3 +50,10 @@ The default value is `0` and specifies minimal output. The higher the number the
 
 ## `traceGPUMemoryAllocations`
 Trace GPU memory allocation. The default value is `0` and specifies no output. Setting it to `1` enables tracing.
+
+## `forceDeterministicAlgorithms`
+Default value is `false`.
+
+Due to high level of parallelism, training of CNTK is not always deterministic. In order to force use of deterministic algorithms, please use `forceDeterministicAlgorithms` flag in the outermost scope of your configuration. Setting this flag to `true` forces CNTK to use a single tread for MKL/OMP calculations and require convolutions to use only deterministic algorithms. This can impact performance, so we do not recommend it for performance critical tasks.
+
+In case the deterministic algorithms are not available for a particular network setup, an exception will be thrown with appropriate error message.
