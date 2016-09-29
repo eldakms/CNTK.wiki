@@ -1,5 +1,5 @@
 * [KDD -- ACM Conference on Knowledge Discovery and Data 2016](http://www.kdd.org/kdd2016)
-* Society for Imaging Informatics in Medicine Conference on Machine Intelligence in Medical Imaging (SIIM)
+* [SIIM -- Society for Imaging Informatics in Medicine Conference on Machine Intelligence in Medical Imaging 2016](http://siim.org/page/2016CMIMI)
 * [GTC China 2016](http://www.gputechconf.cn/page/home.html)
 * [O'Reilly AI](http://conferences.oreilly.com/artificial-intelligence/ai-deep-learning-bots-ny)
 * Microsoft Machine Learning Data Science Summit at Ignite
