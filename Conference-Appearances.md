@@ -7,7 +7,7 @@
 * [GTC Japan 2016](http://www.gputechconf.jp)
 * [GTC India 2016](http://www.gputechconf.in)
 * [China AI Conference](http://ccai.caai.cn)
-* [China High-performance Computing Conference](http://www.nature.com/natureevents/science/events/47573-HPCCT_2016_High_Performance_Computing_and_Cluster_Technologies_Conference_Ei_Compendex)
+* [China High Performance Computing User Forum](http://www.asc-events.org/HPCUF/2016)
 * [China Information Hiding and Security Conference](http://www.cihw.org.cn)
 * [Asian Machine Learning Conference](http://acml-conf.org/2016)
 * AAAI 2017
