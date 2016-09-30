@@ -1,4 +1,6 @@
-The first cut of the CNTK v2 Python and C++ APIs are now available. These APIs enable programmatically defining CNTK and drive their training/evaluation of CNTK model using either built-in readers or data in native Python numpy/C++ arrays. Note that this is an alpha release meant for early users to try the bits and provide feedback on the usability and functional aspects of the API.
+The first cut of the CNTK v2 Python and C++ APIs are now available. These APIs enable programmatically defining CNTK and drive their training/evaluation of CNTK model using either built-in readers or data in native Python numpy/C++ arrays. 
+
+[Note that this is an alpha release meant for early users to try the bits and provide feedback on the usability and functional aspects of the API.]
  
 # Installation:
 ## Pip Package:
