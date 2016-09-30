@@ -45,7 +45,7 @@ Linux   (GPU and CPU): **pip install --upgrade [Windows pip package path]**]
 
 7. Include the examples directory in PYTHONPATH:
 
-   **setx PYTHONPATH %PYTHONPATH%;<CNTK repo root>\bindings\python\examples**
+   **setx PYTHONPATH [CNTK repo root]\bindings\python\examples;%PYTHONPATH%**
 
 8. Run an example from inside the [CNTK clone root]/bindings/python directory to verify your installation:
 
