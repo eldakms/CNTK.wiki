@@ -2,7 +2,6 @@ The first cut of the CNTK v2 Python and C++ APIs are now available. These APIs e
  
 # Installation:
 ## Pip Package:
-***
 
 1. Follow the instructions on the CNTK github wiki page [CNTK Binary Download and Configuration](https://github.com/Microsoft/CNTK/wiki/CNTK-Binary-Download-and-Configuration) to install the necessary prerequisites for running CNTK binary installation on your machine. 
    
