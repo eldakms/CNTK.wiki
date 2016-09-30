@@ -61,12 +61,12 @@ The first cut of the CNTK v2 Python and C++ APIs are now available. These APIs e
 6. Follow the instructions in “section # a” of [CNTK clone root]/bindings/python/readme.txt to setup PATH and PYTHONPATH appropriately and then run the examples from inside the [CNTK clone root]/bindings/python directory, to verify your installation (python examples/NumpyInterop/feedforwardNet.py)
 
 # Documentation:
-The API documentation is currently under progress. Docstrings are available from most of the python API that are displayed by intellisense.
+The API documentation is currently under progress. Docstrings are available for most of the python APIs that are displayed by intellisense.
  
 # Examples:
-A good way to learn about the APIs, is to look at the following examples in the [CNTK clone root]/bindings/python/examples directory:
+The best way to learn about the APIs currently, is to look at the following examples in the [CNTK clone root]/bindings/python/examples directory:
 
-- MNIST: A fully connected feedforward model for classification of MNIST images. (follow the instructions in Examples/Image/MNIST/README.md)
+- MNIST: A fully connected feed-forward model for classification of MNIST images. (follow the instructions in Examples/Image/MNIST/README.md)
 
 - CifarRest: An image classification ResNet model for training on the CIFAR image dataset. (follow the instructions in Examples/Image/Miscellaneous/CIFAR-10/README.md to get the CIFAR dataset and convert it to the CNTK supported format)
 
@@ -74,7 +74,7 @@ A good way to learn about the APIs, is to look at the following examples in the 
 
 - Sequence2Sequence: A sequence to sequence grapheme to phoneme translation model that trains on the CMUDict corpus.
 
-- NumpyInterop – numpy interop example showing how to train a simple feedforward network with training data fed using numpy arrays.
+- NumpyInterop – numpy interop example showing how to train a simple feed-forward network with training data fed using numpy arrays.
 
 
 # Other notes:
