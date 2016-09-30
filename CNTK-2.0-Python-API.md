@@ -60,7 +60,10 @@ The first cut of the CNTK v2 Python and C++ APIs are now available. These APIs e
 
 2. Do a build of CNTK (Release flavor).
 
-3. Download and install [SWIG 3.0.10](http://www.swig.org/download.html)
+3. Install SWIG:
+
+   Windows: [SWIG 3.0.10](http://www.swig.org/download.html)
+   Linux:   Run the [CNTK clone root]/bindings/python/cntk/swig/swig_install.sh script
 
 2. On Linux install [Anaconda python 3.5](https://repo.continuum.io/archive/Anaconda3-4.2.0-Linux-x86_64.sh)
 
