@@ -5,7 +5,12 @@ The first cut of the CNTK v2 Python and C++ APIs are now available. These APIs e
 # Installation:
 ## Pip Package:
 
-[Note: If you have already installed an earlier version of the CNTK 2.0 python pip package, you can simply update your installation by running the command: **pip install --upgrade [Windows pip package path]**]
+[Note: If you have already installed an earlier version of the CNTK 2.0 python pip package, you can simply update your installation by running this command from your Python 3.5 (on Linux) and Python 3.4 (on Windows) environment: 
+
+Windows (CPU only):    **pip install --upgrade [Windows pip package path]**]
+Windows (GPU and CPU): **pip install --upgrade [Windows pip package path]**]
+Linux   (CPU only):    **pip install --upgrade [Windows pip package path]**]
+Linux   (GPU and CPU): **pip install --upgrade [Windows pip package path]**]
 
 
 
