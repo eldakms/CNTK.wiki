@@ -28,7 +28,7 @@ The first cut of the CNTK v2 Python and C++ APIs are now available. These APIs e
    
    **pip install --upgrade [Linux pip package path]**
 
-6. Do a clone of the CNTK repository to get the python examples and training data files used in these examples.
+6. Get a clone of the CNTK repository to get the python examples and training data files used in these examples.
 
 7. Include the examples directory in PYTHONPATH: **setx PYTHONPATH %PYTHONPATH%;<CNTK repo root>\bindings\python\examples**
 
