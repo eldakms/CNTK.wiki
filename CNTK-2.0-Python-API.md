@@ -20,9 +20,11 @@ The first cut of the CNTK v2 Python and C++ APIs are now available. These APIs e
 
 5. Install CNTK Pip package: 
 
-   Windows: **pip install --upgrade \\amitaga-win-dt3\share\pip_packages\cntk-0.0.0-cp34-cp34m-win_amd64.whl**
+   Windows:
+   **pip install --upgrade \\amitaga-win-dt3\share\pip_packages\cntk-0.0.0-cp34-cp34m-win_amd64.whl**
 
-   Linux:   **pip install --upgrade [Linux pip package path]**
+   Linux:
+   **pip install --upgrade [Linux pip package path]**
 
 6. Do a clone of the CNTK repository to get the python examples and training data files used in these examples.
 
