@@ -1,6 +1,6 @@
 ## CNTK v.1.7.1 Release Notes
 
-This is a summary on what's new in CNTK 1.7 Binary Release. 
+This is a summary on what's new in CNTK 1.7.1 Binary Release. 
 
 ### Breaking changes
 
