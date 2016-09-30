@@ -30,7 +30,7 @@ Evaluate models
 
 Adapt models
 * [Use a trained model as a feature extractor](How-do-I-use-a-trained-model-as-a-feature-extractor)?
-* [[Use an already trained network multiple times inside a larger network]]?
+* [[Use an already trained network multiple times insider a larger network]]?
 * [[Adapt a model I trained on one task to another]]
 * [Save and reload weights from one model to another](Adapt-a-model-I-trained-on-one-task-to-another)
 * [Continue training from a previously saved (snapshot from auto adjust) model](Continue-training-from-a-previously-saved model)?
