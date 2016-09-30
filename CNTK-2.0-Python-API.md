@@ -79,11 +79,17 @@ The best way to learn about the APIs currently, is to look at the following exam
 - [NumpyInterop](https://github.com/Microsoft/CNTK/blob/master/bindings/python/examples/NumpyInterop/FeedForwardNet.py) – numpy interop example showing how to train a simple feed-forward network with training data fed using numpy arrays.
 
 
-# Other notes:
-This is an alpha release meant for early users to try the bits and provide feedback on the usability and functional aspects of the API:
- 
-- These bits have undergone limited testing so expect some rough edges.
+# Known issues and limitations:
+This is an alpha release meant for early users to try the bits and provide feedback on the usability and functional aspects of the API. These bits have undergone limited testing so far, so expect some rough edges. Also, currently only a subset of the planned functionality is available; features like distributed training, automatic LR and MB size search and API extensibility will become available over the next few weeks. **Finally please expect the API to undergo further changes over the coming weeks, which may break backwards compatibility of programs written against the alpha release**.
 
-- Currently only a subset of the planned functionality is available; features like distributed training, automatic LR and MB size search and API extensibility will become available over the next few weeks. 
+## Known bugs:
 
-- Please expect the API to undergo further changes over the coming weeks, which may break backwards compatibility of programs written against the alpha release.
+- A known memory leak related message appears upon the first use of the API (swig/python detected a memory leak of type 'std::vector< CNTK::Parameter,std::allocator< CNTK::Parameter > > *', no destructor found.)
+  
+- The core API itself is implemented in C++ for speed and efficiency and python bindings are created through SWIG. We are increasingly creating thin python wrappers for the APIs to attach docstrings to, but this is a work in progress and for some of the APIs, you may directly encounter SWIG generated API definitions (which are not the prettiest to read)
+
+- We have docstrings for many APIs but for few APIs, docstrings are not available. In such cases, you may want to directly refer to the core C++ API definitions in [CNTKLibrary.h](https://github.com/Microsoft/CNTK/blob/master/Source/CNTKv2LibraryDll/API/CNTKLibrary.h) that contains detailed documentation for the entire API.
+
+- Shape and dimension inference support is currently unavailable and the shapes of all Variable objects have to be fully specified.
+
+- There is a known issue with the current model saving functionality due to which the names of Functions and Variables are not retained across save and load.
