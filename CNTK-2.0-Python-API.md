@@ -36,7 +36,8 @@ The first cut of the CNTK v2 Python and C++ APIs are now available. These APIs e
    **python examples/NumpyInterop/feedforwardNet.py**
 
 
-## From CNTK sources: 
+
+## From CNTK sources (use this option if you want the latest and greatest live code): 
 1. If you do not have CNTK development environment already setup on your machine, follow the instructions on the CNTK github wiki to do so.
 
    [Setting up CNTK on Windows](https://github.com/Microsoft/CNTK/wiki/Setup-CNTK-on-Windows)
