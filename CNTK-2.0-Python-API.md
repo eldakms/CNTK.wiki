@@ -63,7 +63,7 @@ The first cut of the CNTK v2 Python and C++ APIs are now available. These APIs e
    **python examples/NumpyInterop/feedforwardNet.py**
 
 # Documentation:
-The API documentation is currently under progress. Docstrings are available for most of the python APIs that are displayed by intellisense.
+The API documentation is currently in progress and detailed operator and tutorials will become available very soon. Currently the main form of documentation are Docstrings which are available for most of the python APIs that are displayed by intellisense. Also the core C++ APIs [CNTKLibrary.h](https://github.com/Microsoft/CNTK/blob/master/Source/CNTKv2LibraryDll/API/CNTKLibrary.h) have fairly detailed documentation for the entire API, in case you want to lookup something that doesn't yet have a python docstring documentation though SWIG generated python wrapper is available for use.
  
 # Examples:
 The best way to learn about the APIs currently, is to look at the following examples in the [CNTK clone root]/bindings/python/examples directory:
@@ -89,8 +89,6 @@ This is an alpha release meant for early users to try the bits and provide feedb
   **swig/python detected a memory leak of type 'std::vector< CNTK::Parameter,std::allocator< CNTK::Parameter > > *', no destructor found.**
   
 - The core API itself is implemented in C++ for speed and efficiency and python bindings are created through SWIG. We are increasingly creating thin python wrappers for the APIs to attach docstrings to, but this is a work in progress and for some of the APIs, you may directly encounter SWIG generated API definitions (which are not the prettiest to read)
-
-- We have docstrings for many APIs but for few APIs, docstrings are not available. In such cases, you may want to directly refer to the core C++ API definitions in [CNTKLibrary.h](https://github.com/Microsoft/CNTK/blob/master/Source/CNTKv2LibraryDll/API/CNTKLibrary.h) that contains detailed documentation for the entire API.
 
 - Shape and dimension inference support is currently unavailable and the shapes of all Variable objects have to be fully specified.
 
