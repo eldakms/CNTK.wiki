@@ -4,7 +4,7 @@ The first cut of the CNTK v2 Python and C++ APIs are now available. These APIs e
 ## Pip Package:
 1. Follow the instructions on the CNTK github wiki page https://github.com/Microsoft/CNTK/wiki/CNTK-Binary-Download-and-Configuration to install the necessary prerequisites for running CNTK binary installation on your machine. 
    
-[Note: Please only follow the prerequisites section – download of the binaries is not required since they are part of the pip package you will install in the next step.]
+   [Note: Please only follow the prerequisites section – download of the binaries is not required since they are part of the pip package you will install in the next step.]
 
 2. Install Python 3.4 https://repo.continuum.io/archive/Anaconda3-2.3.0-Windows-x86_64.exe or create a Python 3.4.3 environment in your existing Python 3.5 anaconda or miniconda installation using the following commands:
 
