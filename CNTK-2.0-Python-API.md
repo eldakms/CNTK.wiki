@@ -48,7 +48,7 @@ Linux   (GPU and CPU): **pip install --upgrade [Windows pip package path]**]
    Windows: **setx PYTHONPATH [CNTK repo root]\bindings\python\examples;%PYTHONPATH%**
    Linux:   **export PYTHONPATH=[CNTK repo root]\bindings\python\examples:$PYTHONPATH** 
 
-8. In a new  Run an example from inside the [CNTK clone root]/bindings/python directory to verify your installation:
+8. Start a new command window/shell, verify PYTHONPATH is appropriately updated and run an example from inside the [CNTK clone root]/bindings/python directory to verify your installation:
 
    **python examples/NumpyInterop/feedforwardNet.py**
 
