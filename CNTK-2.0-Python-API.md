@@ -1,11 +1,11 @@
-The first cut of the CNTK v2 Python and C++ APIs are now available. These APIs enable programmatically defining CNTK and drive their training/evaluation of CNTK model using either built-in readers or data in native Python numpy/C++ arrays. 
+The first cut of the CNTK v2 Python and C++ APIs are now available. These APIs enable programmatically defining CNTK models and drive their training/evaluation, using either built-in data readers or user supplied data in native Python numpy/C++ arrays. 
 
-[Note that this is an alpha release meant for early users to try the bits and provide feedback on the usability and functional aspects of the API.]
+[Note: This is an alpha release meant for early users to try the bits and provide feedback on the usability and functional aspects of the API. Currently there are a few known limitations and rough edges (listed at the bottom of this page) that are being addressed. ]
  
 # Installation:
 ## Pip Package:
 
-[Note: If you have already installed an earlier version of the CNTK 2.0 python pip package, you can simply update your installation by running this command from your Python 3.5 (on Linux) and Python 3.4 (on Windows) environment and : 
+[Note: If you previously installed an earlier version of the CNTK 2.0 python pip package, you can simply update your installation by running this command from your Python 3.5 (on Linux) and Python 3.4 (on Windows) environment and : 
 
 Windows (CPU only):    **pip install --upgrade [Windows pip package path]**]
 
@@ -37,18 +37,24 @@ Linux   (GPU and CPU): **pip install --upgrade [Windows pip package path]**]
 
 5. Install CNTK Pip package: 
 
-   Windows: **pip install --upgrade [Windows pip package path]**
+   Windows (CPU only):    **pip install --upgrade [Windows pip package path]**]
 
-   Linux:   **pip install --upgrade [Linux pip package path]**
+   Windows (GPU and CPU): **pip install --upgrade [Windows pip package path]**]
 
-6. Get a clone of the CNTK repository to get the python examples and training data files used in these examples.
+   Linux   (CPU only):    **pip install --upgrade [Windows pip package path]**]
+
+   Linux   (GPU and CPU): **pip install --upgrade [Windows pip package path]**]
+
+
+6. Get a clone (or update your existing clone) of the CNTK repository (master branch) to get the python examples and training data files used in these examples.
 
 7. Include the examples directory in PYTHONPATH:
 
    Windows: **setx PYTHONPATH [CNTK repo root]\bindings\python\examples;%PYTHONPATH%**
-   Linux:   **export PYTHONPATH=[CNTK repo root]\bindings\python\examples:$PYTHONPATH** 
 
-8. Start a new command window/shell, verify PYTHONPATH is appropriately updated and run an example from inside the [CNTK clone root]/bindings/python directory to verify your installation:
+   Linux:   **export PYTHONPATH=[CNTK repo root]/bindings/python/examples:$PYTHONPATH** 
+
+8. Verify PYTHONPATH is appropriately updated (on Windows this will require launching a new command window) and run an example from inside the [CNTK clone root]/bindings/python directory to verify your installation:
 
    **python examples/NumpyInterop/feedforwardNet.py**
 
@@ -65,7 +71,9 @@ Linux   (GPU and CPU): **pip install --upgrade [Windows pip package path]**]
 
 3. Download and install [SWIG 3.0.10](http://www.swig.org/download.html)
 
-2. Install [Anaconda Python 3.4](https://repo.continuum.io/archive/Anaconda3-2.3.0-Windows-x86_64.exe) or create a Python 3.4.3 environment in your existing Python 3.5 anaconda or miniconda installation using the following commands:
+2. On Linux install [Anaconda python 3.5](https://repo.continuum.io/archive/Anaconda3-4.2.0-Linux-x86_64.sh)
+
+   On Windows, currently the bindings only work with Python 3.4 so either install [Anaconda Python 3.4](https://repo.continuum.io/archive/Anaconda3-2.3.0-Windows-x86_64.exe) or create a Python 3.4.3 environment in your existing Python 3.5 anaconda or miniconda installation using the following commands:
 
       **conda create --name cntk python=3.4.3 numpy scipy**
 
