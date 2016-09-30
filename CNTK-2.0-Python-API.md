@@ -13,7 +13,7 @@ The first cut of the CNTK v2 Python and C++ APIs are now available. These APIs e
 
       **activate cntk**
 
-3. Make sure that the python version installed above is what you use for the remainder of the instructions.
+   [Note: Make sure that the python version installed above is what you use for the remainder of the instructions.]
 
 4. Upgrade pip: **python -m pip install --upgrade pip**
 
