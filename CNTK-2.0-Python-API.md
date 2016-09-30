@@ -46,13 +46,15 @@ The first cut of the CNTK v2 Python and C++ APIs are now available. These APIs e
 
 2. Do a build of CNTK (Release flavor).
 
-3. Download and install SWIG 3.0.10 (http://www.swig.org/download.html)
+3. Download and install [SWIG 3.0.10](http://www.swig.org/download.html)
 
-4. Install Python 3.4 https://repo.continuum.io/archive/Anaconda3-2.3.0-Windows-x86_64.exe or create a Python 3.4.3 environment in your existing Python 3.5 anaconda or miniconda installation using the following commands:
+2. Install [Anaconda Python 3.4](https://repo.continuum.io/archive/Anaconda3-2.3.0-Windows-x86_64.exe) or create a Python 3.4.3 environment in your existing Python 3.5 anaconda or miniconda installation using the following commands:
 
       **conda create --name cntk python=3.4.3 numpy scipy**
 
       **activate cntk**
+
+   [Note: Make sure that the python version installed above is what you use for the remainder of the instructions.]
 
 5. Follow the instructions in [CNTK clone root]/bindings/python/readme.txt file to build the python bindings. You should properly set the PYTHON_LIB and SWIG variables in the “bindings/python/cntk/swig/swig.bat” file to the corresponding installation locations on your machine for a successful build of the python bindings.
 
