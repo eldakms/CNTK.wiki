@@ -49,7 +49,9 @@ Start with one of the following commands to learn the usage and options of the
 TestDriver:
 
 `python TestDriver.py -h`
+
 `python TestDriver.py run -h`
+
 `python TestDriver.py list -h`
 
 To list all available end-to-end tests run
