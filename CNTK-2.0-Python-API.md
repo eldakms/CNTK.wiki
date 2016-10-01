@@ -76,9 +76,20 @@ The first cut of the CNTK v2 Python and C++ APIs are now available. These APIs e
 
    [Note: Make sure that the python version installed above is what you use for the remainder of the instructions.]
 
-5. Follow the instructions in [CNTK clone root]/bindings/python/readme.txt file to build the python bindings. You should properly set the PYTHON_LIB and SWIG variables in the “bindings/python/cntk/swig/swig.bat” file to the corresponding installation locations on your machine for a successful build of the python bindings.
+5. On Linux:
 
-6. Follow the instructions in “section # a” of [CNTK clone root]/bindings/python/readme.txt to setup PATH and PYTHONPATH appropriately and then run the examples from inside the [CNTK clone root]/bindings/python directory, to verify your installation:
+   cd [CNTK clone root]/bindings/python/cntk/swig]
+   ./swig.sh
+   cd ../..
+   python setup.py
+
+   Verify your installation by running
+
+   On Windows:
+
+   Follow the instructions in [CNTK clone root]/bindings/python/readme.txt file to build the python bindings. You should   properly set the PYTHON_LIB and SWIG variables in the “bindings/python/cntk/swig/swig.bat” file to the corresponding installation locations on your machine for a successful build of the python bindings.
+
+   Then follow the instructions in “section # a” of [CNTK clone root]/bindings/python/readme.txt to setup PATH and PYTHONPATH appropriately and then run the examples from inside the [CNTK clone root]/bindings/python directory, to verify your installation:
 
    **python examples/NumpyInterop/feedforwardNet.py**
 
