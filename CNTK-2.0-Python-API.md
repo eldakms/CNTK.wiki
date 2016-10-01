@@ -58,7 +58,7 @@ The first cut of the CNTK v2 Python and C++ APIs are now available. These APIs e
 
    [Setting up CNTK on Linux](https://github.com/Microsoft/CNTK/wiki/Setup-CNTK-on-Linux)
 
-2. Do a build of CNTK (Release flavor).
+2. Do a build of CNTK (Release flavor). On Linux you must build the GPU SKU.
 
 3. Install SWIG:
 
