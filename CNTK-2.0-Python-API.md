@@ -26,15 +26,14 @@ The first cut of the CNTK v2 Python and C++ APIs are now available. These APIs e
 
    [Note: If you get an error about insufficient permissions, run the command from an elevated command prompt]
 
-5. Install CNTK Pip package: 
-   
-   Download the CNTK 2.0 alpha2 pip package for your platform and unzip locally:
+5. Download the CNTK 2.0 alpha2 pip package for your platform and unzip locally:
 
    [Windows](https://cntk.ai/PipPackages/gpu/cntk-2.0a2-cp34-cp34m-win_amd64.zip)
 
    [Linux](https://cntk.ai/PipPackages/gpu/cntk-2.0a2-cp34-cp34m-linux_x86_64.zip)
 
-   Install the package: **pip install --upgrade [Local unzipped pip package path]
+
+   Install the package: **pip install --upgrade [Local unzipped pip package path]**
 
 
 6. Get a clone (or update your existing clone) of the CNTK repository (master branch) to get the python examples and training data files used in these examples.
