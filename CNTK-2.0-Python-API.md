@@ -76,7 +76,7 @@ The first cut of the CNTK v2 Python and C++ APIs are now available. These APIs e
 
    [Note: Make sure that the python version installed above is what you use for the remainder of the instructions.]
 
-5. On Linux:
+5. **On Linux:**
 
    **cd [CNTK clone root]/bindings/python/cntk/swig]**
 
@@ -100,7 +100,7 @@ The first cut of the CNTK v2 Python and C++ APIs are now available. These APIs e
    Minibatch: 40, Train Loss: 1.0378565979003906, Train Evaluation Criterion: 0.64
    Minibatch: 60, Train Loss: 0.6558118438720704, Train Evaluation Criterion: 0.56
 
-   On Windows:
+   **On Windows:**
 
    Follow the instructions in [CNTK clone root]/bindings/python/readme.txt file to build the python bindings. You should   properly set the PYTHON_LIB and SWIG variables in the “bindings/python/cntk/swig/swig.bat” file to the corresponding installation locations on your machine for a successful build of the python bindings.
 
