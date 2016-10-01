@@ -81,9 +81,16 @@ The first cut of the CNTK v2 Python and C++ APIs are now available. These APIs e
    cd [CNTK clone root]/bindings/python/cntk/swig]
    ./swig.sh
    cd ../..
-   python setup.py
+   python ./setup.py build_ext
+   cp ./build/lib.linux-x86_64-3.5/_cntk_py.cpython-35m-x86_64-linux-gnu.so .
+   export PYTHONPATH=[CNTK clone root]/bindings/python:$PYTHONPATH
+   python examples/NumpyInterop/FeedForwardNet.py
 
-   Verify your installation by running
+   If your build and setup succeeded, you should following output on the console:
+   Minibatch: 0, Train Loss: 0.7915553283691407, Train Evaluation Criterion: 0.48
+   Minibatch: 20, Train Loss: 0.6266774368286133, Train Evaluation Criterion: 0.48
+   Minibatch: 40, Train Loss: 1.0378565979003906, Train Evaluation Criterion: 0.64
+   Minibatch: 60, Train Loss: 0.6558118438720704, Train Evaluation Criterion: 0.56
 
    On Windows:
 
