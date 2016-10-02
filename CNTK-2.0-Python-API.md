@@ -47,7 +47,7 @@ The first cut of the CNTK v2 Python and C++ APIs are now available. These APIs e
 
 
 
-## From CNTK sources (build latest live bits): 
+## From CNTK sources (build latest bits): 
 1. If you do not have CNTK development environment already setup on your machine, follow the instructions on CNTK github wiki to do so.
 
    [Setting up CNTK on Windows](https://github.com/Microsoft/CNTK/wiki/Setup-CNTK-on-Windows)
