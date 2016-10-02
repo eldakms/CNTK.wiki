@@ -26,7 +26,7 @@ The first cut of the CNTK v2 Python and C++ APIs are now available. These APIs e
 
    [Note: If you get an error about insufficient permissions, run the command from an elevated command prompt]
 
-5. Install the CNTK 2.0 alpha2 pip package for your platform:
+5. Install the CNTK 2.0 alpha2 pip package:
 
    Windows: **pip install --upgrade https://cntk.ai/PipPackages/gpu/cntk-2.0a2-cp34-cp34m-win_amd64.whl**
 
