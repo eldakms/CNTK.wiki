@@ -14,7 +14,7 @@ The first cut of the CNTK v2 Python and C++ APIs are now available. These APIs e
 
 2. On Linux install [Anaconda python 3.5](https://repo.continuum.io/archive/Anaconda3-4.2.0-Linux-x86_64.sh)
 
-   On Windows, currently the bindings only work with Python 3.4 so either install [Anaconda Python 3.4](https://repo.continuum.io/archive/Anaconda3-2.3.0-Windows-x86_64.exe) or create a Python 3.4.3 environment in your existing Python 3.5 anaconda or miniconda installation using the following commands:
+   On Windows, currently the bindings only work with Python 3.4 so **either** install [Anaconda Python 3.4](https://repo.continuum.io/archive/Anaconda3-2.3.0-Windows-x86_64.exe) **or** create a Python 3.4.3 environment in your existing Python 3.5 anaconda or miniconda installation using the following commands:
 
       **conda create --name cntk python=3.4.3 numpy scipy**
 
@@ -64,7 +64,7 @@ The first cut of the CNTK v2 Python and C++ APIs are now available. These APIs e
 
 2. On Linux install [Anaconda python 3.5](https://repo.continuum.io/archive/Anaconda3-4.2.0-Linux-x86_64.sh)
 
-   On Windows, currently the bindings only work with Python 3.4 so either install [Anaconda Python 3.4](https://repo.continuum.io/archive/Anaconda3-2.3.0-Windows-x86_64.exe) or create a Python 3.4.3 environment in your existing Python 3.5 anaconda or miniconda installation using the following commands:
+   On Windows, currently the bindings only work with Python 3.4 so **either** install [Anaconda Python 3.4](https://repo.continuum.io/archive/Anaconda3-2.3.0-Windows-x86_64.exe) **or** create a Python 3.4.3 environment in your existing Python 3.5 anaconda or miniconda installation using the following commands:
 
       **conda create --name cntk python=3.4.3 numpy scipy**
 
