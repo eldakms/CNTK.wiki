@@ -72,6 +72,10 @@ The first cut of the CNTK v2 Python and C++ APIs are now available. These APIs e
 
    [Note: Make sure that the python version installed above is what you use for the remainder of the instructions.]
 
+4. If you previously installed any version of the CNTK 2.0 pip-package on your machine, uninstall it:
+
+   **pip uninstall cntk**
+
 5. **On Linux:**
 
    **cd [CNTK clone root]/bindings/python/cntk/swig]**
