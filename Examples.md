@@ -14,7 +14,7 @@ Please refer to the Readme file in the corresponding repository folder for furth
 |:------------------------|:-------------------------------------------------|:----------------|
 |[Other/Simple2d](https://github.com/Microsoft/CNTK/blob/master/Examples/Other/Simple2d/README.md) | Synthetic 2d data | FF (CPU and GPU)
 |[Speech/AN4](https://github.com/Microsoft/CNTK/blob/master/Examples/Speech/AN4/README.md) | Speech data (CMU AN4) | FF and LSTM
-|[Image/MNIST](https://github.com/Microsoft/CNTK/blob/master/Examples/Image/MNIST/README.md) | Image data (MNIST handwritten digit recognition) | CNN 
+|[Image/GettingStarted](https://github.com/Microsoft/CNTK/blob/master/Examples/Image/GettingStarted/README.md) | Image data (MNIST handwritten digit recognition) | CNN 
 |[Text/PennTreebank](https://github.com/Microsoft/CNTK/blob/master/Examples/Text/PennTreebank/README.md) | Text data (penn treebank) | RNN
 |[Text/ATIS](https://github.com/Microsoft/CNTK/blob/master/Examples/Text/ATIS/README.md) | Language understanding task (ATIS) | LSTM
 |[SequenceToSequence/CMUDict](https://github.com/Microsoft/CNTK/blob/master/Examples/SequenceToSequence/README.md) | Letter-to-sound (CMUDict) | Sequence -to-sequence
