@@ -2,3 +2,4 @@
 * [[GRUs on CNTK with BrainScript]]
 * [[Deep Crossing on CNTK]]
 * [[Sequence-to-Sequence: Deep Recurrent Neural Networks in CNTK -- part 1]]
+* [[Sequence-to-Sequence: Deep Recurrent Neural Networks in CNTK -- part 2]]
