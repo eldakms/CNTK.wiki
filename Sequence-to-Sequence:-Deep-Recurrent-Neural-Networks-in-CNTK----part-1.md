@@ -2,7 +2,7 @@ by William Darling
 
 In a previous post, I talked about the different paradigms of neural networks and how they can be nicely divided into 5 different categories. Andrej Karpathy's diagram is a great illustration of that paradigm: 
 
-![im3](./Articles2/071316_1312_RecurrentNe3.jpg)[3]
+![im3](./Articles2/071316_1312_RecurrentNe3.jpg)
 
 In that post, I talked in detail about sequence classification which fits the "many-to-one" paradigm. A sequence could be a query or a whole document or even a video, and the output is a single category. In that example I talked specifically about query classification and how knowing what type of question a user is asking can help us to know what to do with a query before trying to rank it.
 
