@@ -92,5 +92,5 @@ The model I trained could be improved in many easy (and some more complex) ways.
 # Notes #
 
 1. For a great explanation of this problem, see the presentation "[Translating across domains is hard](http://www.clsp.jhu.edu/user_uploads/ws12/daume/Domain%20Adaptation%20in%20Statistical%20Machine%20Translation.pdf)". 
-1. By the way, for all the information about BLEU I'm just paraphrasing the Wikipedia page so if you're interested in this stuff at all it's probably best that you go read directly from the source. 
+1. By the way, for all the information about BLEU I'm just paraphrasing the [Wikipedia page](https://en.wikipedia.org/wiki/BLEU) so if you're interested in this stuff at all it's probably best that you go read directly from the source. 
 1. Yes, they really do still use Perl.
