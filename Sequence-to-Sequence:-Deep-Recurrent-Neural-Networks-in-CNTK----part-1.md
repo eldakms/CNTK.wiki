@@ -1,6 +1,6 @@
 by William Darling
 
-In a previous post, I talked about the different paradigms of neural networks and how they can be nicely divided into 5 different categories. Andrej Karpathy's diagram is a great illustration of that paradigm: 
+In a previous [post](https://github.com/Microsoft/CNTK/wiki/Recurrent-Neural-Networks-with-CNTK-and-applications-to-the-world-of-ranking), I talked about the different paradigms of neural networks and how they can be nicely divided into 5 different categories. Andrej Karpathy's diagram is a great illustration of that paradigm: 
 
 ![im3](./Articles2/071316_1312_RecurrentNe3.jpg)
 
