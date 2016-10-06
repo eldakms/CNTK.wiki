@@ -66,11 +66,11 @@ So, I have 61,268 segments scored (each sentence I made a segment -- not sure if
 
 A quick Bing search led me to a paper from 2002, "[A Phrase-Based, Joint Probability Model for Statistical Machine Translation](http://anthology.aclweb.org/W/W02/W02-1018.pdf)" by Daniel Marcu and William Wong, that uses the Hansard dataset to train their "traditional" MT model. They translate French->English instead of the other way around, but the numbers should be roughly on-par. They present numbers for their MT system (with special word-alignments, etc.) and for another baseline: Giza (the IBM Model 4). Remember I'm not claiming this to be rigorous, but I do think it suggests that as a total MT newb, with seq2seq, you can get a pretty good model: 
 
-Table Header-1 | Table Header-2 | Table Header-3
-:--- | :---: | ---:
-Table Data-1 | Table Data-2 | Table Data-3
-TD-4 | Td-5 | TD-6
-Table Data-7 | Table Data-8 | Table Data-9
+| Model| BLEU Score| 
+| ------------- |:-------------:| 
+| IBM Model 4| 0.2158| 
+| Phrase-based joint probability model| 0.2325| 
+| CNTK Sequence-to-Sequence MT Newb model| **0.2695**| 
 
 Not bad!
 
