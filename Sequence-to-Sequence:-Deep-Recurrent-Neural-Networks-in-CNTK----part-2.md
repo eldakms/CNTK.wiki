@@ -12,9 +12,10 @@ The training data can be downloaded [here](http://www.isi.edu/natural-language/d
 
 An example sequence pair from this data looks like this (after some very basic NLTK-based tokenizing): 
 
-Table Data-1 | Table Data-2 | Table Data-3
-TD-4 | Td-5 | TD-6
-Table Data-7 | Table Data-8 | Table Data-9
+| Language      | Sentence      | 
+| ------------- |:-------------:| 
+| English| that motion also called on the federal government to take action to tackle energy inefficiency | 
+| French| cette motion exigeait également que le gouvernement fédéral prenne des mesures pour résoudre les problèmes dans ce domaine | 
 
 # Model #
 
@@ -22,11 +23,14 @@ I trained a sequence-to-sequence network with attention, 2 LSTM layers of encode
 
 After about a weekend's worth of training (around 10 full passes over the data – which is probably too much but remember this is just for fun), I had what looked like a good enough model. I tried some basic things: 
 
-Table Header-1 | Table Header-2 | Table Header-3
-:--- | :---: | ---:
-Table Data-1 | Table Data-2 | Table Data-3
-TD-4 | Td-5 | TD-6
-Table Data-7 | Table Data-8 | Table Data-9
+| Language      | Sentence      | 
+| ------------- |:-------------:| 
+| English| house of commons | 
+| French | chambre des communes | 
+| English| i am here to help you| 
+| French| je suis ici pour vous aider | 
+| English| translating is not so difficult | 
+| French| ce n'est pas une question | 
 
 So all in all not so bad except that the translation of the third sentence means "it is not a question" (almost like talking to a bot!). As discussed above, however, having something close enough to "translating is not so difficult" that the model could learn to generalize to that was said in the House of Commons transcripts is pretty unlikely. That's the same reason that when I tried "hello world" the model guessed "le monde entier" which means "the entire world".[1] 
 
