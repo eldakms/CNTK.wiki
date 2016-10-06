@@ -60,7 +60,7 @@ The first cut of the CNTK v2 Python and C++ APIs are now available. These APIs e
 
    Windows: [SWIG 3.0.10](http://www.swig.org/download.html)
 
-   Linux:   Run the [CNTK clone root]/bindings/python/cntk/swig/swig_install.sh script
+   Linux:   Run the [CNTK clone root]/bindings/python/cntk/swig_install.sh script
 
 2. On Linux install [Anaconda python 3.5](https://repo.continuum.io/archive/Anaconda3-4.2.0-Linux-x86_64.sh)
 
@@ -78,11 +78,9 @@ The first cut of the CNTK v2 Python and C++ APIs are now available. These APIs e
 
 5. **On Linux:**
 
-   **cd [CNTK clone root]/bindings/python/cntk/swig]**
+   **cd [CNTK clone root]/bindings/python]**
 
-   **./swig.sh** (Ignore any warnings reported by this step - they are currently expected)
-
-   **cd ../..**
+   **swig -version** (Make sure swig with version >= 3.0.10 is in path)
 
    **python ./setup.py build_ext** (Ignore any warnings reported by this step - they are currently expected)
 
@@ -106,9 +104,7 @@ The first cut of the CNTK v2 Python and C++ APIs are now available. These APIs e
 
    **On Windows:**
 
-   Follow the instructions in [CNTK clone root]/bindings/python/readme.txt file to build the python bindings. You should   properly set the PYTHON_LIB and SWIG variables in the “bindings/python/cntk/swig/swig.bat” file to the corresponding installation locations on your machine for a successful build of the python bindings. Ignore any warnings reported by this step - they are currently expected.
-
-   Then follow the instructions in “section # a” of [CNTK clone root]/bindings/python/readme.txt to setup PATH and PYTHONPATH appropriately and then run the examples from inside the [CNTK clone root]/bindings/python directory, to verify your installation:
+   Follow the instructions in “section # a” of [CNTK clone root]/bindings/python/readme.txt for setup. Then run the examples from inside the [CNTK clone root]/bindings/python directory, to verify your installation:
 
    **python examples/NumpyInterop/feedforwardNet.py**
 
