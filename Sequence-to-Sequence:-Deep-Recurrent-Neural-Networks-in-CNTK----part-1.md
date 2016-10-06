@@ -59,7 +59,7 @@ To get started with sequence-to-sequence networks in CNTK, you can start with th
 - *maxLayer* is the number (starting from 0, sorry) of the layers of encoders and decoders 
 - *isBidirectional* is a Boolean indicating if your encoder is unidirectional (runs backward by default) or bidirectional (runs forward and backward and combines the result) 
 - *maxLength* sets the maximum length of your input sequences and is required for the attention window 
--* inputVocabSize* and *labelVocabSize* are obvious (often we use the same vocab but it can be useful to have separate vocabs for a task like translation)
+- *inputVocabSize* and *labelVocabSize* are obvious (often we use the same vocab but it can be useful to have separate vocabs for a task like translation)
 
 For the most part, the rest can be kept as defaults (besides setting your training data, etc.) and then refine things like the learning rate and the mini-batch sizes through iterating… 
 
