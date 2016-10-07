@@ -27,6 +27,7 @@ Evaluate models
 * [Set the dropout rate to 0 during evaluation/testing](Dropout-during-evaluation)?
 * [[Evaluate my newly trained model but output the activations at an intermediate layer]]?
 * [[Associate an id with a prediction]]?
+* [[Deploy model evaluation on Windows]]?
 * [[Evaluate a model in an Azure WebApi]]
 
 Adapt models
