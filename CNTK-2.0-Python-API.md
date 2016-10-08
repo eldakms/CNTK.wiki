@@ -134,12 +134,6 @@ This is an alpha release meant for early users to try the bits and provide feedb
 
 - On Windows only Python 3.4 is supported and not Python 3.5 since the latter requires Visual Studio 2015 which CNTK has not yet migrated to. This will also be addressed before the upcoming beta release.
 
-- A known memory leak related message appears upon the first use of the API:
-
-  **swig/python detected a memory leak of type 'std::vector< CNTK::Parameter,std::allocator< CNTK::Parameter > > *', no destructor found.**
-  
 - The core API itself is implemented in C++ for speed and efficiency and python bindings are created through SWIG. We are increasingly creating thin python wrappers for the APIs to attach docstrings to, but this is a work in progress and for some of the APIs, you may directly encounter SWIG generated API definitions (which are not the prettiest to read)
 
 - Shape and dimension inference support is currently unavailable and the shapes of all Variable objects have to be fully specified.
-
-- There is a known issue with the current model saving functionality due to which the names of Functions and Variables are not retained across save and load.
