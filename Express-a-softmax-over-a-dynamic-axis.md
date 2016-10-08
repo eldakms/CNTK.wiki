@@ -1,4 +1,6 @@
 A softmax over a dynamic axis can be done via a recurrence:
+
+BrainScript:
 ```
 SoftMaxOverSequence (z) = {
     # define a recursive expression for \log(\sum_{i=1}^t \exp(z_i))
