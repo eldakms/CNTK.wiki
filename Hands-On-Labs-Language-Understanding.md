@@ -623,7 +623,7 @@ Let's try 256 instead of 70:
     Finished Epoch[ 8 of 8]: [Training] ce = 0.01312233 * 2686; errs = 0.186% * 2686
 
 This system learns much better! (Note, though, that this difference is
-likely an artifact caused by our Adam-like `fsAdagrad` gradient-normalization scheme,
+likely an artifact caused by our `fsAdagrad` gradient-normalization scheme,
 and typically will disappear soon when using larger data sets.)
 
 The resulting error rate is higher, though:
