@@ -57,6 +57,8 @@ The first cut of the CNTK v2 Python and C++ APIs are now available. These APIs e
    Minibatch: 60, Train Loss: 0.6558118438720704, Train Evaluation Criterion: 0.56
 
 
+
+
    **Note:** If you see an error saying "RuntimeError: module compiled against API version 0xa but this version of numpy is 0x9", your numpy version is outdated and needs to be updated:
 
    **pip install --upgrade numpy**
@@ -124,7 +126,9 @@ The first cut of the CNTK v2 Python and C++ APIs are now available. These APIs e
    Minibatch: 60, Train Loss: 0.6558118438720704, Train Evaluation Criterion: 0.56
 
 
-   If you see an error saying "RuntimeError: module compiled against API version 0xa but this version of numpy is 0x9", your numpy version is outdated and needs to be updated:
+
+
+   **Note:** If you see an error saying "RuntimeError: module compiled against API version 0xa but this version of numpy is 0x9", your numpy version is outdated and needs to be updated:
 
    **pip install --upgrade numpy**
 
