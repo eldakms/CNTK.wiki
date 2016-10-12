@@ -46,6 +46,22 @@ The first cut of the CNTK v2 Python and C++ APIs are now available. These APIs e
    **python examples/NumpyInterop/feedforwardNet.py**
 
 
+   If your build and setup succeeded, you should following output on the console:
+
+   Minibatch: 0, Train Loss: 0.7915553283691407, Train Evaluation Criterion: 0.48
+
+   Minibatch: 20, Train Loss: 0.6266774368286133, Train Evaluation Criterion: 0.48
+
+   Minibatch: 40, Train Loss: 1.0378565979003906, Train Evaluation Criterion: 0.64
+
+   Minibatch: 60, Train Loss: 0.6558118438720704, Train Evaluation Criterion: 0.56
+
+
+   If you see an error saying "RuntimeError: module compiled against API version 0xa but this version of numpy is 0x9", your numpy version is outdated and needs to be updated:
+
+   **pip install --upgrade numpy**
+
+
 
 ## From CNTK sources (build latest bits): 
 1. If you do not have CNTK development environment already setup on your machine, follow the instructions on CNTK github wiki to do so.
@@ -91,6 +107,13 @@ The first cut of the CNTK v2 Python and C++ APIs are now available. These APIs e
    **python examples/NumpyInterop/FeedForwardNet.py**
 
 
+   **On Windows:**
+
+   Follow the instructions in “section # a” of [CNTK clone root]/bindings/python/readme.txt for setup. Then run the examples from inside the [CNTK clone root]/bindings/python directory, to verify your installation:
+
+   **python examples/NumpyInterop/feedforwardNet.py**
+
+
    If your build and setup succeeded, you should following output on the console:
 
    Minibatch: 0, Train Loss: 0.7915553283691407, Train Evaluation Criterion: 0.48
@@ -102,11 +125,10 @@ The first cut of the CNTK v2 Python and C++ APIs are now available. These APIs e
    Minibatch: 60, Train Loss: 0.6558118438720704, Train Evaluation Criterion: 0.56
 
 
-   **On Windows:**
+   If you see an error saying "RuntimeError: module compiled against API version 0xa but this version of numpy is 0x9", your numpy version is outdated and needs to be updated:
 
-   Follow the instructions in “section # a” of [CNTK clone root]/bindings/python/readme.txt for setup. Then run the examples from inside the [CNTK clone root]/bindings/python directory, to verify your installation:
+   **pip install --upgrade numpy**
 
-   **python examples/NumpyInterop/feedforwardNet.py**
 
 # Documentation:
 The API documentation is currently in progress and detailed operator and tutorials will become available very soon. Currently the main form of documentation are Docstrings which are available for most of the python APIs that are displayed by intellisense. Also the core C++ APIs [CNTKLibrary.h](https://github.com/Microsoft/CNTK/blob/master/Source/CNTKv2LibraryDll/API/CNTKLibrary.h) have fairly detailed documentation for the entire API, in case you want to lookup something that doesn't yet have a python docstring documentation though SWIG generated python wrapper is available for use.
