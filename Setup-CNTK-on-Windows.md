@@ -7,7 +7,7 @@ CNTK may be successfully run in many Windows configurations, but in case you wan
 #### Known limitations
 **IMPORTANT!** There are some limitations in the CNTK build machine configuration. We are working on fixing this, but for the time being please ensure the following:
 * System locale on Build Machine is set to English (known [bug](../issues/47))
-* Do not use very long paths to CNTK code and build directories. Build procedure using XCOPY that usually has issues with the paths over 259 characters
+* Do not use very long paths to CNTK code and build directories. Build procedure uses XCOPY that sometimes has issues with the paths over 256 characters
 * We found that if you have Visual Studio 2013 and Visual Studio 2012 or Visual Studio 2010 installed simultaneously it may cause build failures. Therefore we recommend to have a "clean" installation of Visual Studio 2013.
 
 And now let's proceed to the setup.
