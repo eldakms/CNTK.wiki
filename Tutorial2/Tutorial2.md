@@ -34,7 +34,7 @@ MNIST is a popular image dataset of handwritten digits. It is divided into a tra
  
 ## Getting the Data
 
-CNTK comes with a Python script that fetches and prepares the MNIST data for CNTK consumption. You find it here: [mnist_convert.py](https://github.com/Microsoft/CNTK/blob/master/Examples/Image/MNIST/AdditionalFiles/mnist_convert.py).
+CNTK comes with a Python script that fetches and prepares the MNIST data for CNTK consumption. You find it here: [install_mnist.py](https://github.com/Microsoft/CNTK/blob/master/Examples/Image/DataSets/MNIST/install_mnist.py).
 
 # Some Important CNTK Concepts
 
