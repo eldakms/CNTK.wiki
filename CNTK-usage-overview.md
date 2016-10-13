@@ -17,7 +17,7 @@ Training a neural network with CNTK involves three components that must be confi
 
 You need to provide this information through a configuration file as the first argument when calling the CNTK executable. The configuration file uses a specific syntax. Please see [[Config file overview]] for details on config files.
 
-In the following we use the CNTK configuration and results from the MNIST example, in particular the configuration '01_OneHidden_ndl_deprecated.cntk' (see [Image/MNIST](https://github.com/Microsoft/CNTK/blob/master/Examples/Image/MNIST/README.md) and [01_OneHidden_ndl_deprecated.cntk](https://github.com/Microsoft/CNTK/blob/master/Examples/Image/MNIST/Config/01_OneHidden_ndl_deprecated.cntk) for full details).
+In the following we use the CNTK configuration and results from the MNIST example, in particular the configuration '01_OneHidden_ndl_deprecated.cntk' (see [Image/GettingStarted](https://github.com/Microsoft/CNTK/blob/master/Examples/Image/GettingStarted/README.md) and [01_OneHidden.cntk](https://github.com/Microsoft/CNTK/blob/master/Examples/Image/GettingStarted/01_OneHidden_ndl_deprecated.cntk) for full details).
 
 The CNTK command line for this example is `cntk  configFile=01_OneHidden_ndl_deprecated.cntk`. The following snippet provides an overview of the config file contents that are relevant for training.
 
