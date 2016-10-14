@@ -63,7 +63,7 @@ If you already have VS 2013 installed, make sure you have **Update 5**. Help->Ab
 * Start Visual Studio and go the following Menu: Tools -> Extensions and Updates -> Updates -> Product Updates -> Visual Studio 2013 Update 5.
 * Download the [Update 5 for Visual Studio 2013](https://www.microsoft.com/en-us/download/details.aspx?id=48129).
 
-**IMPORTANT** Today CNTK is designed to be compiled with Visual Studio 2013 with Update 5. Though it is possible to compile with other Visual Studio versions, it may require extra debugging and configuration work. Also in case of GPU configurations be aware that NVIDIA CUDA 7.5 does NOT support Visual Studio versions higher than 2013 as [described here](http://docs.nvidia.com/cuda/cuda-installation-guide-microsoft-windows/#system-requirements).
+**IMPORTANT** Today CNTK is designed to be compiled with Visual Studio 2013 with Update 5. Though it is possible to compile with other Visual Studio versions, it may require extra debugging and configuration work. Also in case of GPU configurations be aware that NVIDIA CUDA 7.5 does NOT support Visual Studio versions higher than 2013 as [described here](http://developer.download.nvidia.com/compute/cuda/7.5/Prod/docs/sidebar/CUDA_Installation_Guide_Windows.pdf) (Section 1.1, Table 2).
 
 **OPTIONAL** If you want to contribute in the Examples/CNTKv2 project you will need Python Tools for Visual Studio. Download the MSI file for your Visual Studio version from the [PTVS 2.2.2 page](https://github.com/Microsoft/PTVS/releases/v2.2.2).
 
@@ -141,7 +141,7 @@ You need a [CUDA](https://developer.nvidia.com/cuda-zone)-compatible graphic car
 **IMPORTANT.** Currently CNTK is set to be built with CUDA 7.5. Building it with higher versions of CUDA may result in build errors.
 
 Download and install the NVIDIA CUDA 7.5 Toolkit:
-* Download the required package from [this download page](https://developer.nvidia.com/cuda-downloads)
+* Download the required package from [this download page](https://developer.nvidia.com/cuda-toolkit-archive)
 * Run the installation procedure
 
 **IMPORTANT!** CUDA installation will propose to install a certain version of the Graphics Driver. Accept this selection **even if you have a newer driver installed**. Otherwise the *GPU Deployment Kit* component required by CNTK will NOT be installed. You will install the latest Graphics Driver in the next section.
