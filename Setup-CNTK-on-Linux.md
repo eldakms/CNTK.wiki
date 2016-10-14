@@ -133,10 +133,10 @@ sudo start lightdm
 
 **IMPORTANT.** Currently CNTK is set to be built with CUDA 7.5. Building it with higher versions of CUDA may result in build errors.
 
-The procedure below explains how to install CUDA using ```.run``` file distribution. You can also use ```DEB``` or ```RPM``` packages installation. You will find the package for your system at [NVIDIA CUDA 7.5 Download page](https://developer.nvidia.com/cuda-downloads) and installation instructions in [CUDA Online Documentation](http://docs.nvidia.com/cuda/cuda-installation-guide-linux/index.html).
+The procedure below explains how to install CUDA using ```.run``` file distribution. You can also use ```DEB``` or ```RPM``` packages installation. You will find the package for your system at [NVIDIA CUDA 7.5 Download page](https://developer.nvidia.com/cuda-75-downloads-archive) and installation instructions in [CUDA Online Documentation](http://developer.download.nvidia.com/compute/cuda/7.5/Prod/docs/sidebar/CUDA_Installation_Guide_Linux.pdf).
 
 Download and install the NVIDIA CUDA 7.5 Toolkit:
-* Find the ```.run``` file for your platform [here](https://developer.nvidia.com/cuda-downloads) and download it.
+* Find the ```.run``` file for your platform [here](https://developer.nvidia.com/cuda-75-downloads-archive) and download it.
 
 * If your X Windows manager is running, the installation will likely fail. Open a remote terminal session to your machine and stop the X Windows manager. Refer to your platform documentation for the exact commands.
 

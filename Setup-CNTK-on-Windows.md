@@ -141,7 +141,7 @@ You need a [CUDA](https://developer.nvidia.com/cuda-zone)-compatible graphic car
 **IMPORTANT.** Currently CNTK is set to be built with CUDA 7.5. Building it with higher versions of CUDA may result in build errors.
 
 Download and install the NVIDIA CUDA 7.5 Toolkit:
-* Download the required package from [this download page](https://developer.nvidia.com/cuda-toolkit-archive)
+* Download the required package from [this download page](https://developer.nvidia.com/cuda-75-downloads-archive)
 * Run the installation procedure
 
 **IMPORTANT!** CUDA installation will propose to install a certain version of the Graphics Driver. Accept this selection **even if you have a newer driver installed**. Otherwise the *GPU Deployment Kit* component required by CNTK will NOT be installed. You will install the latest Graphics Driver in the next section.
