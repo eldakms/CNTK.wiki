@@ -1,4 +1,4 @@
-## Setting up BrainScript Configurations
+## BrainScript Basics
 
   * [Overview](./Config-File-Overview)
   * [[Train, Test, Eval]]
