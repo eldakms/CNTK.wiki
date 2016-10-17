@@ -17,6 +17,7 @@
 * [[Conference Appearances]]
 
 **CNTK Configuration Reference**
+* [[Using CNTK with BrainScript]]
 * CNTK Configuration File
   * [Overview](./Config-File-Overview)
   * [[Train, Test, Eval]]
