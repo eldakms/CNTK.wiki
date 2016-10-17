@@ -6,7 +6,7 @@ source working code.
 Here are a few pages to get started:
 * [Setting up CNTK on your machine](./Setup-CNTK-on-your-machine)
 * [[Tutorials, Examples, etc..]]
-* [[CNTK usage overview]]
+* Using CNTK with [[Using CNTK with BrainScript]]
 * [How to contribute to CNTK](./Contributing-to-CNTK)
 
 Note to search the pages of this wiki, in the search box, type: Language:Markdown yourSearchText 
