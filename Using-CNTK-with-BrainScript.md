@@ -25,5 +25,8 @@
   * [[Image Reader]]
   * [Understanding and Extending Readers](./Understanding-and-Extending-Readers)
   * [UCI Fast Reader (deprecated)](./UCI-Fast-Reader)
+
+## Setting up Learners with BrainScript
+
 * [SGD Configuration](./SGD-Block)
 
