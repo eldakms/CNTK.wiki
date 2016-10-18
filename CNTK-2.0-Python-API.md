@@ -143,7 +143,6 @@ The first cut of the CNTK v2 Python and C++ APIs are now available. These APIs e
    environment as suggested above.
 
    Make sure that Visual Studio sees the updated environment variables.
-   If in doubt, sign out and sign in again, then restart Visual Studio.
 
    Build a Release configuration in the CNTK Visual Studio solution, CNTK.sln.
 
@@ -179,7 +178,10 @@ The first cut of the CNTK v2 Python and C++ APIs are now available. These APIs e
    **pip install --upgrade numpy**
 
 # Documentation:
-The API documentation is currently in progress and detailed operator and tutorials will become available very soon. Currently the main form of documentation are Docstrings which are available for most of the python APIs that are displayed by intellisense. Also the core C++ APIs [CNTKLibrary.h](https://github.com/Microsoft/CNTK/blob/master/Source/CNTKv2LibraryDll/API/CNTKLibrary.h) have fairly detailed documentation for the entire API, in case you want to lookup something that doesn't yet have a python docstring documentation though SWIG generated python wrapper is available for use.
+The API documentation is currently [in progress](http://cntk.ai/pythondocs) and detailed operator and
+tutorials will become available very soon.
+Currently the main form of documentation are Docstrings which are available for
+most of the Python APIs that are displayed by IntelliSense.
  
 # Examples:
 The best way to learn about the APIs currently is to look at the following examples in the [CNTK clone root]/bindings/python/examples directory:
@@ -193,6 +195,8 @@ The best way to learn about the APIs currently is to look at the following examp
 - [Sequence2Sequence](https://github.com/Microsoft/CNTK/blob/master/bindings/python/examples/Sequence2Sequence/Sequence2Sequence.py): A sequence to sequence grapheme to phoneme translation model that trains on the CMUDict corpus.
 
 - [NumpyInterop](https://github.com/Microsoft/CNTK/blob/master/bindings/python/examples/NumpyInterop/FeedForwardNet.py) – numpy interop example showing how to train a simple feed-forward network with training data fed using numpy arrays.
+
+- [SLUHandson](https://github.com/Microsoft/CNTK/blob/master/bindings/python/examples/SLUHandson/SLUHandson.py) – Language Understanding.
 
 
 # Known issues and limitations:
