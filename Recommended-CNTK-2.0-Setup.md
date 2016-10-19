@@ -58,12 +58,12 @@ Please follow the steps below to install the binaries. The script will additiona
 
 -	Type and run: `set-executionpolicy -executionpolicy unrestricted`. Upon being prompted, *select A*
 
-<p style="text-align:center"><img src="https://cntk.ai/jup/v2doc/pswin-with-admin.png", width=300></p>
+<p style="text-align:center"><img src="https://cntk.ai/jup/v2doc/pswin-with-admin.png", width=600></p>
 
 - Close the PowerShell window
 - Start a new Windows PowerShell application similar to previous step (not in Administrator mode )
 
-<p style="text-align:center"><img src="https://cntk.ai/jup/v2doc/pswin-noadmin.png", width=300></p>
+<p style="text-align:center"><img src="https://cntk.ai/jup/v2doc/pswin-noadmin.png", width=400></p>
 
 **Step 2**: Run PowerShell scripts
 
