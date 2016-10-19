@@ -44,7 +44,7 @@ There are two steps in CNTK V2 binary installation:
 - Install CNTK V2 binary package.
 
 
-#### Installation steps for Windows
+## Installation steps for Windows
 
 Please follow the steps below to install the binaries. The script will additionally clone the CNTK repository into `C:\repos\cntk`.
 
@@ -106,7 +106,7 @@ The script automates the following installation steps:
   - Clone the CNTK repositories into `C:\repos\cntk`
 
 
-#### Installation steps for Linux
+## Installation steps for Linux
 
 Please follow the steps below to install the binaries. The script will additionally clone the CNTK repository into `/home/[USERNAME]/repos/cntk`. Note: we have tested the script on Ubuntu 16.0.4. We first summarize what the script installs for you and sets the environment variables.
 
