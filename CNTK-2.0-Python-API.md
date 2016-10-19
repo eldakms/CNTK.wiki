@@ -113,8 +113,6 @@ The first cut of the CNTK v2 Python and C++ APIs are now available. These APIs e
 
    **cd bindings/python**
 
-   **cp ./build/lib.linux-x86_64-3.4/_cntk_py.cpython-34m-x86_64-linux-gnu.so cntk**
-
    **export PYTHONPATH=$PWD/bindings/python:$PYTHONPATH**
 
    **export LD_LIBRARY_PATH=$PWD/cntk/libs:$LD_LIBRARY_PATH**
