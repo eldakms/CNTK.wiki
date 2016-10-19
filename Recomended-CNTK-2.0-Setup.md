@@ -22,9 +22,8 @@ CNTK V2 provides Python and C++ APIs. These APIs enables programmatically defini
 You can install CNTK with in three different ways:
 
 - Binary install with prepackaged scripts (Recommended): **See the steps below.** This provides the fastest way to get started with CNTK.
-- Binary install with manual steps.  Only for those who need highly customized installations (not recommended). Click [here](https://github.com/Microsoft/CNTK/wiki/CNTK-2.0-Setup#step-by-step-cntk-v2-installation) for instructions.
-- Build from sources (for developers): Those interested in contributing to CNTK.  Click [here](https://github.com/Microsoft/CNTK/wiki/CNTK-2.0-Setup#build-from-sources) for instructions.
-
+- [Binary install with manual steps](https://github.com/Microsoft/CNTK/wiki/CNTK-2.0-Setup#step-by-step-cntk-v2-installation).  Only for those who need highly customized installations (not recommended). 
+- [Build from sources](https://github.com/Microsoft/CNTK/wiki/CNTK-2.0-Setup#build-from-sources) (for developers): Those interested in contributing to CNTK.  
 
 ### Binary installation with scripts (recommended)
 
