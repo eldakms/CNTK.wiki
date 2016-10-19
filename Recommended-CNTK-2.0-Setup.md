@@ -49,7 +49,7 @@ Please follow the steps below to install the binaries. The script will additiona
 
 **Step 1**: Prepare to run PowerShell scripts:
 
--	Downloaded the scripts from [here](https://github.com/Microsoft/CNTK/releases). Unzip/extract in a local folder say `C:\scripts`. One can create the director by executing `mkdir C:\scripts` from a Windows command prompt.
+-	Downloaded the scripts from [here](https://cntk.ai/pippackages/cntk2a4_WindowsBinaryInstall.zip). Unzip/extract in a local folder say `C:\scripts`. One can create the director by executing `mkdir C:\scripts` from a Windows command prompt.
 -	Open PowerShell with administrator priviledges
 -   Click on Windows Start
 -   Search for Windows [PowerShell](https://cntk.ai/jup/v2doc/pswin-noadmin.png) (see below), Right click on the icon and select *Run as administrator*
@@ -69,8 +69,8 @@ Please follow the steps below to install the binaries. The script will additiona
 
 - Run: `cd [Path to your unzipped PS scripts]`
 -	Choose a wheel file appropriate for your machine:
-  -	CPU [LINK TO CPU WHEEL]
-  -	GPU [LINK TO GPU WHEEL]
+  -	CPU: https://cntk.ai/pippackages/cpu/cntk-2.0a4-cp34-cp34m-win_amd64.whl
+  -	GPU: https://cntk.ai/pippackages/gpu/cntk-2.0a4-cp34-cp34m-win_amd64.whl
 - Run: `.\install.ps1 -Execute -cntkWhl [Location of the Whl file]`
 
 
@@ -110,13 +110,13 @@ The script automates the following installation steps:
 Please follow the steps below to install the binaries. The script will additionally clone the CNTK repository into `/home/[USERNAME]/repos/cntk`. Note: we have tested the script on Ubuntu 16.0.4. We first summarize what the script installs for you and sets the environment variables.
 
 **Step 1**: Prepare to run scripts:
--	Downloaded the scripts from [here](https://github.com/Microsoft/CNTK/releases). Create a directory under `/home/[USERNAME]` and unzip the scripts in that folder.
+-	Downloaded the scripts from [here](https://cntk.ai/pippackages/cntk2a4_LinuxBinaryInstall.zip). Create a directory under `/home/[USERNAME]` and unzip the scripts in that folder.
 
 **Step 2**: Run the bash scripts:
 
 -	Choose a wheel file appropriate for your machine:
- -	CPU [LINK TO CPU WHEEL]
- -	GPU [LINK TO GPU WHEEL]
+ -	CPU: https://cntk.ai/pippackages/cpu/cntk-2.0a4-cp34-cp34m-linux_x86_64.whl
+ -	GPU: https://cntk.ai/pippackages/gpu/cntk-2.0a4-cp34-cp34m-linux_x86_64.whl
 
  Run: `bash pycntkv2_linux_install.sh <url-of-wheel>`
 
