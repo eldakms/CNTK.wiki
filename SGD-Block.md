@@ -75,7 +75,7 @@ The SGD configuration block has the following structure and default values:
                 blockSize = (120000 * #workers)
                 blockMomentumAsTimeConstant = (-blockSize / log(1 - 1/#workers))
                 resetSGDMomentum = true;
-                useNesterovBlockMomentum = true;
+                useNesterovMomentum = true;
                 blockLearningRate = 1.0
             }
             # for parallelizationMethod = "modelAveragingSGD"
