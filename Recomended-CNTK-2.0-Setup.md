@@ -51,7 +51,7 @@ Please follow the steps below to install the binaries. The script will additiona
 
 -	Downloaded the scripts from [here](https://github.com/Microsoft/CNTK/releases). Unzip/extract in a local folder say `C:\scripts`. One can create the director by executing `mkdir C:\scripts` from a Windows command prompt.
 -	Open PowerShell with administrator priviledges
--   Click on windows start
+-   Click on Windows Start
 -   Search for Windows [PowerShell](https://cntk.ai/jup/v2doc/pswin-noadmin.png) (see below), Right click on the icon and select *Run as administrator*
 
 <p style="text-align:center"><img src="https://cntk.ai/jup/v2doc/ps-with-admin.png", width=150></p>
