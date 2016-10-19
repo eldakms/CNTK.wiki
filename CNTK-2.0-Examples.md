@@ -1,4 +1,3 @@
-# Examples:
 The best way to learn about the APIs currently is to look at the following examples in the [CNTK clone root]/bindings/python/examples directory:
 
 - [MNIST](https://github.com/Microsoft/CNTK/blob/master/bindings/python/examples/MNIST/SimpleMNIST.py): A fully connected feed-forward model for classification of MNIST images. (follow the instructions in Examples/Image/DataSets/MNIST/README.md)
