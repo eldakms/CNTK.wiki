@@ -4,6 +4,10 @@ We only build release versions after milestones. We encourage users to enlist th
 source code to get most updated features and bug fixes, and to contribute back to the 
 toolkit community.
 
+# Table of Contents
+1. [Windows](#Windows)
+2. [Linux](#Linux)
+
 #### Windows
 
 ##### Download
