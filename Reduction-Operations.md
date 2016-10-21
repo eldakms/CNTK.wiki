@@ -38,7 +38,7 @@ These operations do not support reduction over sequences.
 Instead, you can achieve this with a recurrence.
 For example, to sum up all elements of a sequence `x`, you can say:
 
-    sum = x + PastValue (0, sum, initialHiddenActivation=0)
+    sum = x + PastValue (0, sum, defaultHiddenActivation=0)
 
 ### Examples
 
