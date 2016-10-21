@@ -5,8 +5,8 @@ source code to get most updated features and bug fixes, and to contribute back t
 toolkit community.
 
 # Table of Contents
-1. [Windows](#Windows)
-2. [Linux](#Linux)
+1. [Windows](#windows)
+2. [Linux](#linux)
 
 #### Windows
 
