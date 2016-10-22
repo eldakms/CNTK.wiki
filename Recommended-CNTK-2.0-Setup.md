@@ -35,9 +35,9 @@ There are two steps in CNTK V2 binary installation:
 
 Please follow the links for:
 
-- [Windows](https://github.com/Microsoft/CNTK/wiki/Recommended-CNTK-2.0-Setup/installation-steps-for-windows)
+- [Windows](https://github.com/Microsoft/CNTK/wiki/Recommended-CNTK-2.0-Setup#installation-steps-for-windows)
 
-- [Linux](https://github.com/Microsoft/CNTK/wiki/Recommended-CNTK-2.0-Setup/installation-steps-for-linux)
+- [Linux](https://github.com/Microsoft/CNTK/wiki/Recommended-CNTK-2.0-Setup#installation-steps-for-linux)
 
 ## Installation steps for Windows
 
