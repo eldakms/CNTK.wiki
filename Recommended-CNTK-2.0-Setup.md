@@ -1,9 +1,14 @@
 # CNTK V2 Setup and Installation
 
-You have the choice of installing CNTK from binary distributions or from the GitHub sources for both *Windows* and *Linux* environment with optional support for Nvidia GPU. For users intending to use this library, we recommend the binary distributions. We also provide scripts for the binary installation for further convenience.  Using CNTK from GitHub sources is recommended for developers intending to contribute.
+You can install CNTK with in three different ways on Windows and Linux :
 
-[Note: The CNTK v2 APIs are an alpha release meant for early users to try the bits and provide feedback on the usability and functional aspects of the API.]
+- [Binary install with prepackaged scripts](https://github.com/Microsoft/CNTK/wiki/Recommended-CNTK-2.0-Setup/_edit#binary-installation-with-scripts-recommended) (**Recommended**): This provides the fastest way to get started with CNTK and applicable to most practitioners. **See the steps below.** 
 
+- [Binary install with manual steps](https://github.com/Microsoft/CNTK/wiki/CNTK-2.0-Setup#step-by-step-cntk-v2-installation): Only for those who need highly customized installations. 
+
+- [Build from sources](https://github.com/Microsoft/CNTK/wiki/CNTK-2.0-Setup#build-from-sources) (for developers): Those interested in contributing to CNTK.
+
+[Note: The CNTK v2 APIs are an alpha release for early users to try and provide feedback on the usability and functional aspects of the API.]
 
 **Language Support**:
 
@@ -16,32 +21,21 @@ CNTK V2 provides Python and C++ APIs. These APIs enables programmatically defini
 
 - *Brainscript*:
   - CNTK V2 also supports the BrainScript framework.
+  
 
-## Install CNTK
-
-You can install CNTK with in three different ways:
-
-- Binary install with prepackaged scripts (**Recommended**): This provides the fastest way to get started with CNTK. **See the steps below.** 
-- [Binary install with manual steps](https://github.com/Microsoft/CNTK/wiki/CNTK-2.0-Setup#step-by-step-cntk-v2-installation).  Only for those who need highly customized installations (not recommended). 
-- [Build from sources](https://github.com/Microsoft/CNTK/wiki/CNTK-2.0-Setup#build-from-sources) (for developers): Those interested in contributing to CNTK.  
-
-### Binary installation with scripts (recommended)
+## Binary installation with scripts (recommended)
 
 There are two steps in CNTK V2 binary installation:
 
-**Step 1:** Prerequisites
+**Step 1:** Prerequisites installation
 
-- We provide scripts for both Windows and Linux (Ubuntu) platforms to install the pre-requisites. Refer to the descriptions below.
+**Step 2:** Python (Anaconda environment) installation and CNTK V2 binary package installation
 
+**Step 3:** Clone from Github examples and tutorials
 
-**Step 2:** Python (Anaconda environment) installation
-
-- We use the popular Anaconda as our Python environment of choice. This installation will preserve pre-existing settings and creates an environment specific to CNTK. The scripts provided automates the following steps for you:
-- Install Anaconda.
-- Create a conda environment for CNTK V2 along with the packages needed to run iPython tutorial notebooks.
-- Activate the conda environment for CNTK V2.
-- Install CNTK V2 binary package.
-
+Please follow the links for:
+1. [Windows](https://github.com/Microsoft/CNTK/wiki/Recommended-CNTK-2.0-Setup/_edit#installation-steps-for-windows)
+2. [Linux](https://github.com/Microsoft/CNTK/wiki/Recommended-CNTK-2.0-Setup/_edit#installation-steps-for-linux)
 
 ## Installation steps for Windows
 
@@ -82,28 +76,6 @@ Open a windows command window or an anaconda command window
 -	If you want to deploy a new CNTK wheel package at a later time simply re-run:
 - Run: `pip install –upgrade [Location of the wheel file]`
 
-##### Script install details
-The script automates the following installation steps:
-
--  Pre-requisites:
-  - Visual C++ Redistributable Package for Visual Studio 2013
-  -	Visual C++ Redistributable Package for Visual Studio 2012
-  -	Microsoft MPI of version 7 (7.0.12437.6).
-  -	For NVIDIA GPU systems: ensures the latest NVIDIA driver are installed
-
->
-
-- Python setup:
-  -	Install Anaconda (can take a while)
-  -	Create an Anaconda CNTK environment cntk-py34 with conda create and install packages to run iPython notebook (can take some time)
-  -	Install CNTK V2 Python Packages using pip
-
->
-
-- Example / Tutorial:
-  - Git installation
-  - Clone the CNTK repositories into `C:\repos\cntk`
-
 
 ## Installation steps for Linux
 
@@ -126,25 +98,6 @@ Please follow the steps below to install the binaries. The script will additiona
 
 -	If you want to deploy a new CNTK wheel package at a later time simply re-run: `pip install –upgrade [Whl file location]`
 
-##### Script install details
-The script automates the following installation steps:
-
-- Pre-requisites:
-  - Install for Open MPI
-  - Install for NVIDIA GPU to the latest NVIDIA driver
-
->
-
-- Python:
-  -	Install Anaconda (can take a while)
-  -	Create a CNTK environment cntk-py34 with conda create
-  -	Install CNTK binaries using pip
-
->
-
-- Example / Tutorial:
-  -	Git installation
-  -	Clone the CNTK repositories. Default directory is `/home/[USERNAME]/repos/cntk`
 
 The script installs a CNTK Python 3.4 environment with Anaconda 4.1.1 located at `$HOME/anaconda3/envs/cntk-py34` with all packages required for CNTK v2 Python and notebooks.
 
