@@ -5,7 +5,7 @@ This page will walk through the manual installation steps for both Binary and bu
 
 >Option 2. Binary install with manual steps.
 
->Option 3. [Build from sources](https://github.com/Microsoft/CNTK/wiki/CNTK-2.0-Python-API) (for developers): We expect individuals interested in contributing to CNTK shall choose this option.
+>Option 3. [Build from sources](https://github.com/Microsoft/CNTK/wiki/CNTK-2.0-Setup#build-from-sources) (for developers): We expect individuals interested in contributing to CNTK shall choose this option.
 
 
 <a id='#Binary from sources'></a>
