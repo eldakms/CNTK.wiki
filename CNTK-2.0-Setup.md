@@ -30,9 +30,9 @@ CNTK V2 on windows requires the following prerequisites to be installed on your 
 
 **Step 2**: Python setup
 
->If you *do not* have Anaconda environment: install Anaconda Python for [Windows](https://repo.continuum.io/archive/Anaconda3-2.3.0-Windows-x86_64.exe)
+If you *do not* have Anaconda environment: install Anaconda Python for [Windows](https://repo.continuum.io/archive/Anaconda3-2.3.0-Windows-x86_64.exe)
 
->If you *already have* existing Anaconda env or after your have installed the environment above:
+If you *already have* existing Anaconda env or after your have installed the environment above:
 >Create a conda environment, activate the `cntk-py34` environment, update the pip version by running the following commands from the anaconda / windows shell
 
       ```
@@ -52,6 +52,9 @@ CNTK V2 on windows requires the following prerequisites to be installed on your 
 
 - Brainscript (optional)
 
+Download the required binary package from [CNTK Releases page](../releases) and extract it to your machine.
+
+From Windows cmd prompt run: `set PATH=%PATH%;[binary folder]\cntk\cntk'
 
 **Step 5**: Verify set up
 
