@@ -2,7 +2,7 @@
 
 You can install CNTK with in three different ways on Windows and Linux :
 
-- [Binary install with prepackaged scripts](https://github.com/Microsoft/CNTK/wiki/Recommended-CNTK-2.0-Setup/_edit#binary-installation-with-scripts-recommended) (**Recommended**): This provides the fastest way to get started with CNTK and applicable to most practitioners. **See the steps below.** 
+- [Binary install with prepackaged scripts](https://github.com/Microsoft/CNTK/wiki/Recommended-CNTK-2.0-Setup/binary-installation-with-scripts-recommended) (**Recommended**): This provides the fastest way to get started with CNTK and applicable to most practitioners. **See the steps below.** 
 
 - [Binary install with manual steps](https://github.com/Microsoft/CNTK/wiki/CNTK-2.0-Setup#step-by-step-cntk-v2-installation): Only for those who need highly customized installations. 
 
@@ -34,8 +34,8 @@ There are two steps in CNTK V2 binary installation:
 **Step 3:** Clone from Github examples and tutorials
 
 Please follow the links for:
-1. [Windows](https://github.com/Microsoft/CNTK/wiki/Recommended-CNTK-2.0-Setup/_edit#installation-steps-for-windows)
-2. [Linux](https://github.com/Microsoft/CNTK/wiki/Recommended-CNTK-2.0-Setup/_edit#installation-steps-for-linux)
+1. [Windows](https://github.com/Microsoft/CNTK/wiki/Recommended-CNTK-2.0-Setup/installation-steps-for-windows)
+2. [Linux](https://github.com/Microsoft/CNTK/wiki/Recommended-CNTK-2.0-Setup/installation-steps-for-linux)
 
 ## Installation steps for Windows
 
