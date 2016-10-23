@@ -34,11 +34,11 @@ CNTK V2 on windows requires the following prerequisites to be installed on your 
 
 - If you *already have* existing Anaconda env or after your have installed the environment above:
 Create a conda environment, activate the `cntk-py34` environment, update the pip version by running the following commands from the anaconda / windows shell
-      ```
-      conda create --name cntk-py34 python=3.4.3 numpy scipy jupyter matplotlib
-      activate cntk-py34
-      python -m pip install --upgrade pip**
-      ```
+```
+conda create --name cntk-py34 python=3.4.3 numpy scipy jupyter matplotlib
+activate cntk-py34
+python -m pip install --upgrade pip**
+```
 
 **Step 3**: Install CNTK
  
@@ -62,10 +62,10 @@ Brainscript (optional)
 
 - Clone the CNTK repository (we assume `c:\repos\CNTK` as the repository root) to get the python examples and tutorials and include examples directory in `PYTHONPATH` by running:
 ```
-    git clone --recursive https://github.com/Microsoft/CNTK/
-    cd c:\repos\cntk 
-    git checkout v2.alpha4
-    setx PYTHONPATH [CNTK repo root]\bindings\python\examples;%PYTHONPATH%
+git clone --recursive https://github.com/Microsoft/CNTK/
+cd c:\repos\cntk 
+git checkout v2.alpha4
+setx PYTHONPATH [CNTK repo root]\bindings\python\examples;%PYTHONPATH%
 ```
 
 **Step 5**: Verify setup
@@ -112,11 +112,11 @@ CNTK V2 on Linux requires the following prerequisites to be installed from the l
 - If you *do not* have Anaconda environment: install Anaconda Python 3.5 for [Linux](https://repo.continuum.io/archive/Anaconda3-4.1.1-Linux-x86_64.sh)
 
 - If you *already have* existing Anaconda env or after your have installed the environment above, create a conda environment, upgrade the pip package by running (if needed under elevated command prompt)
-      ```
-      conda create --name cntk-py34 python=3.4.3 numpy scipy jupyter matplotlib
-      activate cntk-py34
-      python -m pip install --upgrade pip
-      ```
+```
+conda create --name cntk-py34 python=3.4.3 numpy scipy jupyter matplotlib
+activate cntk-py34
+python -m pip install --upgrade pip
+```
 
 Note: Make sure that this Python version above is what you use for the remainder of the instructions.]
 
@@ -206,11 +206,12 @@ These steps are intended for contributors and developers. Jump to specific platf
 - Install [SWIG 3.0.10](http://www.swig.org/download.html):
 
 - Install Anaconda recommended ([Anaconda Python 3.4](https://repo.continuum.io/archive/Anaconda3-2.3.0-Windows-x86_64.exe)) **or** create a Python 3.4.3 environment within your existing Python Anaconda or miniconda installation using the following commands:
-      ```
-      conda create --name cntk-py34 python=3.4.3 numpy scipy jupyter matplotlib
+```
+conda create --name cntk-py34 python=3.4.3 numpy scipy jupyter matplotlib
 
-      activate cntk-py34
-      ```
+activate cntk-py34
+```
+
 [Note: Make sure that the python version installed above is what you use for the remainder of the instructions.]
 
 **Step 4**: Uninstall previous CNTK 2.0 package
