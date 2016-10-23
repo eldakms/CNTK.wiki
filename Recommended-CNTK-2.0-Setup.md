@@ -4,11 +4,11 @@ You can install CNTK with in three different ways on Windows and Linux :
 
 - [Binary install with prepackaged scripts](https://github.com/Microsoft/CNTK/wiki/Recommended-CNTK-2.0-Setup#binary-installation-with-scripts-recommended) (**Recommended**): This provides the fastest way to get started with CNTK and applicable to most practitioners. **See the steps below.** 
 
-- [Binary install with manual steps](https://github.com/Microsoft/CNTK/wiki/CNTK-2.0-Setup#step-by-step-cntk-v2-installation): Only for those who need highly customized installations. 
+- [Binary install with manual steps](https://github.com/Microsoft/CNTK/wiki/CNTK-2.0-Setup#step-by-step-cntk-v2-installation) (**Not Recommended**): Only for those who need highly customized installations. 
 
 - [Build from sources](https://github.com/Microsoft/CNTK/wiki/CNTK-2.0-Setup#build-from-sources) (for developers): Those interested in contributing to CNTK.
 
-[Note: The CNTK v2 APIs are an alpha release for early users to try and provide feedback on the usability and functional aspects of the API.]
+[Note: The CNTK new Python and C++ APIs are an alpha release for early users to try and provide feedback on the usability and functional aspects of the API.  Use of CNTK as an exe with BrainScript is not alpha, and in production]
 
 **Language Support**:
 
