@@ -34,7 +34,6 @@ CNTK V2 on windows requires the following prerequisites to be installed on your 
 
 - If you *already have* existing Anaconda env or after your have installed the environment above:
 Create a conda environment, activate the `cntk-py34` environment, update the pip version by running the following commands from the anaconda / windows shell
-
       ```
       conda create --name cntk-py34 python=3.4.3 numpy scipy jupyter matplotlib
       activate cntk-py34
@@ -62,7 +61,6 @@ Brainscript (optional)
 - Install [GIT](https://git-scm.com/book/en/v2/Getting-Started-Installing-Git) 
 
 - Clone the CNTK repository (we assume `c:\repos\CNTK` as the repository root) to get the python examples and tutorials and include examples directory in `PYTHONPATH` by running:
-
 ```
     git clone --recursive https://github.com/Microsoft/CNTK/
     cd c:\repos\cntk 
@@ -75,7 +73,6 @@ Brainscript (optional)
 Python 
 
 Run the examples from inside the `[CNTK clone root]/bindings/python` directory, to verify your installation. Run `python examples/NumpyInterop/feedforwardNet.py`. You should following output on the console:
-
 ```
 Minibatch: 0, Train Loss: 0.7915553283691407, Train Evaluation Criterion: 0.48
 
@@ -89,7 +86,6 @@ Minibatch: 60, Train Loss: 0.6558118438720704, Train Evaluation Criterion: 0.56
 Brainscript (optional)
 
 Please run the following self contained example: 
-
 ```
 cd C:\repos\CNTK\Examples\Other\Simple2d
 
@@ -116,7 +112,6 @@ CNTK V2 on Linux requires the following prerequisites to be installed from the l
 - If you *do not* have Anaconda environment: install Anaconda Python 3.5 for [Linux](https://repo.continuum.io/archive/Anaconda3-4.1.1-Linux-x86_64.sh)
 
 - If you *already have* existing Anaconda env or after your have installed the environment above, create a conda environment, upgrade the pip package by running (if needed under elevated command prompt)
-
       ```
       conda create --name cntk-py34 python=3.4.3 numpy scipy jupyter matplotlib
       activate cntk-py34
@@ -139,7 +134,6 @@ Python
 Brainscript
 
 - Set the following environment variables (we assume that the CNTK archive is extracted to ```/home/username/cntkbin```):
-
 ```
 export PATH=/home/username/cntkbin/cntk/bin:$PATH
 export LD_LIBRARY_PATH=/home/username/cntkbin/cntk/lib:/home/username/cntkbin/cntk/dependencies/lib:$LD_LIBRARY_PATH
@@ -150,7 +144,6 @@ export LD_LIBRARY_PATH=/home/username/cntkbin/cntk/lib:/home/username/cntkbin/cn
 - Install [GIT](https://git-scm.com/download/linux) 
 
 - Clone the CNTK repository (we assume `c:\repos\CNTK` as the repository root) to get the python examples and tutorials and include examples directory in `PYTHONPATH` by running:
-
 ```
     git clone --recursive https://github.com/Microsoft/CNTK/
     cd c:\repos\cntk 
@@ -163,7 +156,6 @@ export LD_LIBRARY_PATH=/home/username/cntkbin/cntk/lib:/home/username/cntkbin/cn
 Python 
 
 - You may run the Python test included in the CNTK module
-
 ```
 pip install pytest
 
@@ -171,8 +163,8 @@ python -c "import cntk, os; print(os.path.dirname(os.path.abspath(cntk.__file__)
 
 pytest [the directory output by the previous command]
 ```
-- Run the examples from inside the `[CNTK clone root]/bindings/python` directory, to verify your installation. Run `python examples/NumpyInterop/feedforwardNet.py`. You should following output on the console:
 
+- Run the examples from inside the `[CNTK clone root]/bindings/python` directory, to verify your installation. Run `python examples/NumpyInterop/feedforwardNet.py`. You should following output on the console:
 ```
 Minibatch: 0, Train Loss: 0.7915553283691407, Train Evaluation Criterion: 0.48
 
@@ -186,16 +178,12 @@ Minibatch: 60, Train Loss: 0.6558118438720704, Train Evaluation Criterion: 0.56
 Brainscript (optional)
 
 Please run the following self contained example: 
-
 ```
 cd /home/username/repos/CNTK/Examples/Other/Simple2d
 
 CNTK configFile=Config/Simple.cntk currentDirectory=Data
 ```
 You should be able to see the results getting printed on the console.
-
-
-
 
 ## Build from sources
 
@@ -218,7 +206,6 @@ These steps are intended for contributors and developers. Jump to specific platf
 - Install [SWIG 3.0.10](http://www.swig.org/download.html):
 
 - Install Anaconda recommended ([Anaconda Python 3.4](https://repo.continuum.io/archive/Anaconda3-2.3.0-Windows-x86_64.exe)) **or** create a Python 3.4.3 environment within your existing Python Anaconda or miniconda installation using the following commands:
-
       ```
       conda create --name cntk-py34 python=3.4.3 numpy scipy jupyter matplotlib
 
@@ -253,7 +240,6 @@ These steps are intended for contributors and developers. Jump to specific platf
 - Install [Anaconda python 3.5](https://repo.continuum.io/archive/Anaconda3-4.2.0-Linux-x86_64.sh)
 
 - Create a Python 3.4.3 environment in your existing Python 3.5 anaconda or miniconda installation using the following commands:
-
 ```
 conda create --name cntk-py34 python=3.4.3 numpy scipy jupyter matplotlib
 
@@ -266,7 +252,6 @@ activate cntk-py34
 
 **Step 5**: Build Python Package
 - Run the following set of commands:
-
 ```
 cd [CNTK clone root]/bindings/python]
 
@@ -287,7 +272,6 @@ python examples/NumpyInterop/FeedForwardNet.py
 ```
 
 - If your build and setup succeeded, you should following output on the console:
-
 ```
 Minibatch: 0, Train Loss: 0.7915553283691407, Train Evaluation Criterion: 0.48
 
