@@ -201,9 +201,9 @@ You should be able to see the results getting printed on the console.
 
 These steps are intended for contributors and developers. Jump to specific platforms of interest:
 
-1. [Windows]
+1. [Windows](https://github.com/Microsoft/CNTK/wiki/CNTK-2.0-Setup#steps-for-windows-1)
 
-2. [Linux]
+2. [Linux](https://github.com/Microsoft/CNTK/wiki/CNTK-2.0-Setup#steps-for-linux-1)
 
 ### Steps for Windows
 
