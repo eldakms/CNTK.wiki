@@ -203,47 +203,33 @@ These steps are intended for contributors and developers.
 
 ### On Windows
 
-**Step 1**:
->If you do not have CNTK development environment already setup on your machine, follow the instructions on CNTK github ([Setting up CNTK on Windows](https://github.com/Microsoft/CNTK/wiki/Setup-CNTK-on-Windows)).
+**Step 1**: Install pre-requisites and build dependencies
+- If you do not have CNTK development environment already setup on your machine, follow the instructions on CNTK github ([Setting up CNTK on Windows](https://github.com/Microsoft/CNTK/wiki/Setup-CNTK-on-Windows)).
 
-**Step 2**:
-> Build CNTK (Release version).
+**Step 2**: Build CNTK
+- Build CNTK (Release version).
 
-**Step 3**:
-> Install [SWIG 3.0.10](http://www.swig.org/download.html):
+**Step 3**: Build Python 
+- Install [SWIG 3.0.10](http://www.swig.org/download.html):
 
-**Step 4**:
-> Install Anaconda recommended ([Anaconda Python 3.4](https://repo.continuum.io/archive/Anaconda3-2.3.0-Windows-x86_64.exe)) **or** create a Python 3.4.3 environment within your existing Python Anaconda or miniconda installation using the following commands:
+- Install Anaconda recommended ([Anaconda Python 3.4](https://repo.continuum.io/archive/Anaconda3-2.3.0-Windows-x86_64.exe)) **or** create a Python 3.4.3 environment within your existing Python Anaconda or miniconda installation using the following commands:
 
       ```
       conda create --name cntk-py34 python=3.4.3 numpy scipy jupyter matplotlib
 
       activate cntk-py34
       ```
->[Note: Make sure that the python version installed above is what you use for the remainder of the instructions.]
+[Note: Make sure that the python version installed above is what you use for the remainder of the instructions.]
 
-**Step 5**:
-> If you previously installed any version of the CNTK 2.0 pip-package on your machine, uninstall it by running: `pip uninstall cntk-py34`
+**Step 4**: Uninstall previous CNTK 2.0 package
+- If you previously installed any version of the CNTK 2.0 pip-package on your machine, uninstall it by running: `pip uninstall cntk-py34`
 
-**Step 6**:
+**Step 5**: Building python package
+- Follow the instructions [here](https://github.com/Microsoft/CNTK/wiki/CNTK-2.0-Python-API) for building a python APIs locally or a where package for distribution. 
 
-> Follow the instructions in “section # a” of `[CNTK clone root]/bindings/python/readme.txt` for setup. Then run the examples from inside the `[CNTK clone root]/bindings/python` directory, to verify your installation:
-
-> Run `python examples/NumpyInterop/feedforwardNet.py`
-
-**Step 7**:
-> If your build and setup succeeded, you should following output on the console:
-
-```
-Minibatch: 0, Train Loss: 0.7915553283691407, Train Evaluation Criterion: 0.48
-
-Minibatch: 20, Train Loss: 0.6266774368286133, Train Evaluation Criterion: 0.48
-
-Minibatch: 40, Train Loss: 1.0378565979003906, Train Evaluation Criterion: 0.64
-
-Minibatch: 60, Train Loss: 0.6558118438720704, Train Evaluation Criterion: 0.56
-```
-
+**Step 6**: Testing
+- Please follow the instructions [here] to clone the examples/tutorials and run them against your build.
+ 
 **Note**: If you see an error saying "RuntimeError: module compiled against API version 0xa but this version of numpy is 0x9", your numpy version is outdated and needs to be updated, run: `pip install --upgrade numpy`
 
 ### On Linux
