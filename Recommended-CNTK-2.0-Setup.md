@@ -39,6 +39,8 @@ Please follow the links for:
 
 - [Linux](https://github.com/Microsoft/CNTK/wiki/Recommended-CNTK-2.0-Setup#installation-steps-for-linux)
 
+Note: The script installs a CNTK Python 3.4 environment with Anaconda 4.1.1 located at `$HOME/anaconda3/envs/cntk-py34` with all packages required for CNTK v2 Python and notebooks.
+
 ## Installation steps for Windows
 
 Please follow the steps below to install the binaries. The script will additionally clone the CNTK repository into `C:\repos\cntk`.
@@ -82,8 +84,7 @@ Open a windows command window or an anaconda command window
 
 - Python 
 
-Run the examples from inside the `[CNTK clone root]/bindings/python` directory, to verify your installation. Run `python examples/NumpyInterop/feedforwardNet.py`. You should following output on the console:
-
+    - Run the examples from inside the `[CNTK clone root]/bindings/python` directory, to verify your installation. Run `python examples/NumpyInterop/feedforwardNet.py`. You should following output on the console:
 ```
 Minibatch: 0, Train Loss: 0.7915553283691407, Train Evaluation Criterion: 0.48
 
@@ -96,8 +97,7 @@ Minibatch: 60, Train Loss: 0.6558118438720704, Train Evaluation Criterion: 0.56
 
 - Brainscript (optional)
 
-Please run the following self contained example: 
-
+    - Please run the following self contained example: 
 ```
 cd C:\repos\CNTK\Examples\Other\Simple2d
 
@@ -115,8 +115,8 @@ Please follow the steps below to install the binaries. The script will additiona
 **Step 2**: Run the bash scripts:
 
 -	Choose a wheel file appropriate for your machine:
- -	CPU: https://cntk.ai/pippackages/cpu/cntk-2.0a4-cp34-cp34m-linux_x86_64.whl
- -	GPU: https://cntk.ai/pippackages/gpu/cntk-2.0a4-cp34-cp34m-linux_x86_64.whl
+-	CPU: https://cntk.ai/pippackages/cpu/cntk-2.0a4-cp34-cp34m-linux_x86_64.whl
+-	GPU: https://cntk.ai/pippackages/gpu/cntk-2.0a4-cp34-cp34m-linux_x86_64.whl
 
  Run: `bash pycntkv2_linux_install.sh <url-of-wheel>`
 
@@ -130,15 +130,14 @@ Please follow the steps below to install the binaries. The script will additiona
 
 - Python
 
->Change to where the examples are located and run the python script: 
-
+    - Change to where the examples are located and run the python script: 
 ```
-   cd c:\repos\CNTK\bindings\python\examples\NumpyInterop
+cd c:\repos\CNTK\bindings\python\examples\NumpyInterop
 
-   python FeedForwardNet.py
+python FeedForwardNet.py
 ```
 
->A successful implementation should run the python example and you should be able to see output in the console.
+> A successful implementation should run the python example and you should be able to see output in the console.
 
 ```
 Minibatch: 0, Train Loss: 0.7915553283691407, Train Evaluation Criterion: 0.48
@@ -153,7 +152,7 @@ Minibatch: 60, Train Loss: 0.6558118438720704, Train Evaluation Criterion: 0.56
 
 - Brainscript (optional)
 
-Please run the following self contained example: 
+    - Please run the following self contained example: 
 
 ```
 cd C:\repos\CNTK\Examples\Other\Simple2d
@@ -162,5 +161,4 @@ CNTK configFile=Config/Simple.cntk currentDirectory=Data
 ```
 You should be able to see the results getting printed on the console.
 
-The script installs a CNTK Python 3.4 environment with Anaconda 4.1.1 located at `$HOME/anaconda3/envs/cntk-py34` with all packages required for CNTK v2 Python and notebooks.
 
