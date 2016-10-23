@@ -199,12 +199,17 @@ You should be able to see the results getting printed on the console.
 
 ## Build from sources
 
-These steps are intended for contributors and developers.
+These steps are intended for contributors and developers. Jump to specific platforms of interest:
+
+1. [Windows]
+
+2. [Linux]
 
 ### On Windows
 
 **Step 1**: Install pre-requisites and build dependencies
 - If you do not have CNTK development environment already setup on your machine, follow the instructions on CNTK github ([Setting up CNTK on Windows](https://github.com/Microsoft/CNTK/wiki/Setup-CNTK-on-Windows)).
+- Please follow the instructions for Steps 4 [here](https://github.com/Microsoft/CNTK/wiki/CNTK-2.0-Setup#steps-for-windows) to clone the repository.
 
 **Step 2**: Build CNTK
 - Build CNTK (Release version).
@@ -225,40 +230,42 @@ These steps are intended for contributors and developers.
 - If you previously installed any version of the CNTK 2.0 pip-package on your machine, uninstall it by running: `pip uninstall cntk-py34`
 
 **Step 5**: Building python package
-- Follow the instructions [here](https://github.com/Microsoft/CNTK/wiki/CNTK-2.0-Python-API) for building a python APIs locally or a where package for distribution. 
+- Follow the instructions [here](https://github.com/Microsoft/CNTK/wiki/CNTK-2.0-Python-API) for building python APIs locally or a wheel package for distribution. 
 
 **Step 6**: Testing
-- Please follow the instructions [here] to clone the examples/tutorials and run them against your build.
+- Please follow the instructions for Steps 5 [here](https://github.com/Microsoft/CNTK/wiki/CNTK-2.0-Setup#steps-for-windows) to run the examples against your build.
  
 **Note**: If you see an error saying "RuntimeError: module compiled against API version 0xa but this version of numpy is 0x9", your numpy version is outdated and needs to be updated, run: `pip install --upgrade numpy`
 
 ### On Linux
 
-**Step 1**:
->If you do not have CNTK development environment already setup on your machine, follow the instructions on CNTK github ([Setting up CNTK on Linux](https://github.com/Microsoft/CNTK/wiki/Setup-CNTK-on-Linux)).
+**Step 1**: Install pre-requisites and build dependencies
 
-**Step 2**:
-> Build of CNTK (Release flavor) with the GPU SKU.
+- If you do not have CNTK development environment already setup on your machine, follow the instructions on ([Setting up CNTK on Linux](https://github.com/Microsoft/CNTK/wiki/Setup-CNTK-on-Linux)).
+- Please follow the instructions for Steps 4 [here](https://github.com/Microsoft/CNTK/wiki/CNTK-2.0-Setup#steps-for-Linux) to clone the repository.
 
-**Step 3**:
-> Install SWIG by running the script: `[CNTK clone root]/bindings/python/cntk/swig_install.sh`
+**Step 2**: Build CNTK
+- Build of CNTK (Release flavor) with the GPU SKU.
 
-**Step 4**:
-> Install [Anaconda python 3.5](https://repo.continuum.io/archive/Anaconda3-4.2.0-Linux-x86_64.sh)
-> Create a Python 3.4.3 environment in your existing Python 3.5 anaconda or miniconda installation using the following commands:
+**Step 3**: Build Python APIs
+- Install SWIG by running the script: `[CNTK clone root]/bindings/python/cntk/swig_install.sh`
+
+- Install [Anaconda python 3.5](https://repo.continuum.io/archive/Anaconda3-4.2.0-Linux-x86_64.sh)
+
+- Create a Python 3.4.3 environment in your existing Python 3.5 anaconda or miniconda installation using the following commands:
 
 ```
 conda create --name cntk-py34 python=3.4.3 numpy scipy jupyter matplotlib
 
 activate cntk-py34
 ```
-> [Note: Make sure that the python version installed above is what you use for the remainder of the instructions.]
+[Note: Make sure that the python version installed above is what you use for the remainder of the instructions.]
 
-**Step 5**:
-> If you previously installed any version of the CNTK 2.0 pip-package on your machine, uninstall it by running: `pip uninstall cntk-py34`
+**Step 4**: Uninstall previous CNTK 2.0 package
+- If you previously installed any version of the CNTK 2.0 pip-package on your machine, uninstall it by running: `pip uninstall cntk-py34`
 
-**Step 6**:
-> Run the following set of commands:
+**Step 5**: Build Python Package
+- Run the following set of commands:
 
 ```
 cd [CNTK clone root]/bindings/python]
@@ -269,14 +276,17 @@ python ./setup.py build_ext (Ignore any warnings reported by this step - they ar
 
 cp ./build/lib.linux-x86_64-3.5/_cntk_py.cpython-35m-x86_64-linux-gnu.so .
 
+```
+
+**Step 6**: Testing
+- Run the examples to ensure the build worked
+```
 export PYTHONPATH=[CNTK clone root]/bindings/python:$PYTHONPATH
 
 python examples/NumpyInterop/FeedForwardNet.py
-
 ```
 
-**Step 7**:
-> If your build and setup succeeded, you should following output on the console:
+- If your build and setup succeeded, you should following output on the console:
 
 ```
 Minibatch: 0, Train Loss: 0.7915553283691407, Train Evaluation Criterion: 0.48
@@ -289,6 +299,3 @@ Minibatch: 60, Train Loss: 0.6558118438720704, Train Evaluation Criterion: 0.56
 ```
 
 **Note**: If you see an error saying "RuntimeError: module compiled against API version 0xa but this version of numpy is 0x9", your numpy version is outdated and needs to be updated, run: `pip install --upgrade numpy`
-
-
-> Download instructions for the previous CNTK installs: [CNTK Binary Download and Configuration](https://github.com/Microsoft/CNTK/wiki/CNTK-Binary-Download-and-Configuration) to install the necessary prerequisites for running CNTK binary installation on your machine.
