@@ -3,18 +3,18 @@
 This page will walk through the manual installation steps for both binary and build from sources.
 
 
->Option 2. Binary install with manual steps.
+- Binary install with manual steps.
 
->Option 3. [Build from sources](https://github.com/Microsoft/CNTK/wiki/CNTK-2.0-Setup#build-from-sources) (for developers): We expect individuals interested in contributing to CNTK shall choose this option.
+- [Build from sources](https://github.com/Microsoft/CNTK/wiki/CNTK-2.0-Setup#build-from-sources) (for developers): We expect individuals interested in contributing to CNTK shall choose this option.
 
-### Option 2: Binary installation (manual steps)
+### Binary installation (manual steps)
 
 This section is for those individuals who want deploy CNTK V2 binary package following manual steps of Windows and Linux. 
 
 
 ### Steps for Windows
 
-[Note: If you previously installed an earlier version of the CNTK 2.0 Python pip package, you can skip steps 1 through 3 below and directly jump to step 4 to update your existing CNTK 2.0 package installation from your Python 3.4 environment]
+[Note: If you previously installed an earlier version of the CNTK 2.0 Python pip package, you can jump to step 3 to update existing CNTK 2.0 package installation from your Python 3.4 environment]
 
 **Step 1**: Install pre-requisites
 
@@ -33,69 +33,101 @@ CNTK V2 on windows requires the following prerequisites to be installed on your 
 If you *do not* have Anaconda environment: install Anaconda Python for [Windows](https://repo.continuum.io/archive/Anaconda3-2.3.0-Windows-x86_64.exe)
 
 If you *already have* existing Anaconda env or after your have installed the environment above:
->Create a conda environment, activate the `cntk-py34` environment, update the pip version by running the following commands from the anaconda / windows shell
+Create a conda environment, activate the `cntk-py34` environment, update the pip version by running the following commands from the anaconda / windows shell
 
       ```
       conda create --name cntk-py34 python=3.4.3 numpy scipy jupyter matplotlib
       activate cntk-py34
       python -m pip install --upgrade pip**
-
       ```
 **Step 3**: Install CNTK
+ 
+Python 
+
+- Choose a wheel file suitable for your machine 
+    - For CPU: https://cntk.ai/PipPackages/gpu/cntk-2.0a3-cp34-cp34m-win_amd64.whl
+    - For GPU: https://cntk.ai/PipPackages/gpu/cntk-2.0a3-cp34-cp34m-win_amd64.whl
+
+- From the anaconda / windows shell run:  ```pip install --upgrade <Location of wheel file>```
+
+Brainscript (optional)
+
+- Download the required binary package from [CNTK Releases page](../releases) and extract it to your machine.
+
+- From Windows cmd prompt run: `set PATH=%PATH%;[binary folder]\cntk\cntk`
+
+**Step 5**: Download the examples and tutorials
+
+- Install [GIT](https://git-scm.com/book/en/v2/Getting-Started-Installing-Git) 
+
+- Clone the CNTK repository (we assume `c:\repos\CNTK` as the repository root) to get the python examples and tutorials and include examples directory in `PYTHONPATH` by running:
+
+```
+    git clone --recursive https://github.com/Microsoft/CNTK/
+    cd c:\repos\cntk 
+    git checkout v2.alpha4
+    setx PYTHONPATH [CNTK repo root]\bindings\python\examples;%PYTHONPATH%
+```
+
+**Step 6**: Verify setup
+
 - Python 
 
-> Install the CNTK 2.0 alpha2 pip package
->- For CPU: https://cntk.ai/PipPackages/gpu/cntk-2.0a3-cp34-cp34m-win_amd64.whl
->- For GPU: https://cntk.ai/PipPackages/gpu/cntk-2.0a3-cp34-cp34m-win_amd64.whl
+Run the examples from inside the `[CNTK clone root]/bindings/python` directory, to verify your installation. Run `python examples/NumpyInterop/feedforwardNet.py`. You should following output on the console:
 
-> From the anaconda / windows shell run:  ```pip install --upgrade <Location of wheel file>```
+```
+Minibatch: 0, Train Loss: 0.7915553283691407, Train Evaluation Criterion: 0.48
+
+Minibatch: 20, Train Loss: 0.6266774368286133, Train Evaluation Criterion: 0.48
+
+Minibatch: 40, Train Loss: 1.0378565979003906, Train Evaluation Criterion: 0.64
+
+Minibatch: 60, Train Loss: 0.6558118438720704, Train Evaluation Criterion: 0.56
+```
 
 - Brainscript (optional)
 
-Download the required binary package from [CNTK Releases page](../releases) and extract it to your machine.
+Please run the following self contained example: 
 
-From Windows cmd prompt run: `set PATH=%PATH%;[binary folder]\cntk\cntk'
+```
+cd C:\repos\CNTK\Examples\Other\Simple2d
 
-**Step 5**: Verify set up
+CNTK configFile=Config/Simple.cntk currentDirectory=Data
+```
+You should be able to see the results getting printed on the console.
 
--Python
-> Install [GIT](https://git-scm.com/book/en/v2/Getting-Started-Installing-Git) and clone the CNTK repository to get the python examples and tutorials by running:
 
-```git clone ```
 
-> Include the examples directory in `PYTHONPATH`:
-
-> Run:  `setx PYTHONPATH [CNTK repo root]\bindings\python\examples;%PYTHONPATH%`
 
 ### Steps for Linux
 
 [Note: If you previously installed an earlier version of the CNTK 2.0 Python pip package, you can skip steps 1 through 3 below and directly jump to step 4 to update your existing CNTK 2.0 package installation from your Python 3.4 environment]
 
-**Step 1**:
->Follow the instructions on the CNTK Github Wiki page [CNTK Binary Download and Configuration](https://github.com/Microsoft/CNTK/wiki/CNTK-Binary-Download-and-Configuration) to install the necessary prerequisites for running CNTK binary installation on your machine.
+**Step 1**: Download and install pre-requisites
 
-   [Note: Please only follow the prerequisites section – download of the binaries is not required since they are part of the pip package you will install in the next step.]
+If you are using **Docker** please go to the [corresponding section](https://github.com/Microsoft/CNTK/wiki/CNTK-Docker-Containers). Please continue reading otherwise
+
+CNTK V2 on Linux requires the following prerequisites to be installed on your system. Please install them from the links below: 
+
+- [C++ Compiler](https://github.com/Microsoft/CNTK/wiki/Setup-CNTK-on-Linux#c-compiler)
+- [Open MPI](https://github.com/Microsoft/CNTK/wiki/Setup-CNTK-on-Linux#open-mpi)
+**IMPORTANT!** We strongly recommend to follow Open MPI installation procedure described by the link above to ensure the correct work of CNTK.
+- For GPU systems ensure that you have the [latest NVIDIA driver](http://www.nvidia.com/drivers)
 
 **Step 2**:
->If you *do not* have Anaconda environment: install Anaconda Python 3.5 for [Linux](https://repo.continuum.io/archive/Anaconda3-4.1.1-Linux-x86_64.sh)
+- If you *do not* have Anaconda environment: install Anaconda Python 3.5 for [Linux](https://repo.continuum.io/archive/Anaconda3-4.1.1-Linux-x86_64.sh)
 
->If you *already have* existing Anaconda env or after your have installed the environment above:
->Create a conda environment by running
+- If you *already have* existing Anaconda env or after your have installed the environment above, create a conda environment, upgrade the pip package by running (if needed under elevated command prompt)
 
       ```
       conda create --name cntk-py34 python=3.4.3 numpy scipy jupyter matplotlib
       activate cntk-py34
+      python -m pip install --upgrade pip
       ```
 
-   [Note: Make sure that this Python version above is what you use for the remainder of the instructions.]
+Note: Make sure that this Python version above is what you use for the remainder of the instructions.]
 
 **Step 3**:
->Upgrade pip: **python -m pip install --upgrade pip**
-
-   [Note: If you get an error about insufficient permissions, run the command from an elevated command prompt]
-
-
-**Step 4**:
 > Install the CNTK 2.0 alpha2 pip package
 >- For CPU: https://cntk.ai/PipPackages/gpu/cntk-2.0a3-cp34-cp34m-win_amd64.whl
 >- For GPU: https://cntk.ai/PipPackages/gpu/cntk-2.0a3-cp34-cp34m-win_amd64.whl
