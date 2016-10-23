@@ -25,11 +25,11 @@ CNTK can act as a library and provides Python and C++ APIs. Additionally, CNTK c
 
 ## Binary installation with scripts (recommended)
 
-There are two steps in CNTK V2 binary installation:
+There are two steps in CNTK binary installation:
 
 **Step 1:** Prerequisites installation
 
-**Step 2:** Python (Anaconda environment) installation and CNTK V2 binary package installation
+**Step 2:** Python (Anaconda environment) installation and CNTK binary package installation
 
 **Step 3:** Clone from Github examples and tutorials
 
