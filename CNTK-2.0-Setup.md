@@ -30,9 +30,9 @@ CNTK V2 on windows requires the following prerequisites to be installed on your 
 
 **Step 2**: Python setup
 
-If you *do not* have Anaconda environment: install Anaconda Python for [Windows](https://repo.continuum.io/archive/Anaconda3-2.3.0-Windows-x86_64.exe)
+- If you *do not* have Anaconda environment: install Anaconda Python for [Windows](https://repo.continuum.io/archive/Anaconda3-2.3.0-Windows-x86_64.exe)
 
-If you *already have* existing Anaconda env or after your have installed the environment above:
+- If you *already have* existing Anaconda env or after your have installed the environment above:
 Create a conda environment, activate the `cntk-py34` environment, update the pip version by running the following commands from the anaconda / windows shell
 
       ```
@@ -40,6 +40,7 @@ Create a conda environment, activate the `cntk-py34` environment, update the pip
       activate cntk-py34
       python -m pip install --upgrade pip**
       ```
+
 **Step 3**: Install CNTK
  
 Python 
@@ -56,7 +57,7 @@ Brainscript (optional)
 
 - From Windows cmd prompt run: `set PATH=%PATH%;[binary folder]\cntk\cntk`
 
-**Step 5**: Download the examples and tutorials
+**Step 4**: Download the examples and tutorials
 
 - Install [GIT](https://git-scm.com/book/en/v2/Getting-Started-Installing-Git) 
 
@@ -69,9 +70,9 @@ Brainscript (optional)
     setx PYTHONPATH [CNTK repo root]\bindings\python\examples;%PYTHONPATH%
 ```
 
-**Step 6**: Verify setup
+**Step 5**: Verify setup
 
-- Python 
+Python 
 
 Run the examples from inside the `[CNTK clone root]/bindings/python` directory, to verify your installation. Run `python examples/NumpyInterop/feedforwardNet.py`. You should following output on the console:
 
@@ -85,7 +86,7 @@ Minibatch: 40, Train Loss: 1.0378565979003906, Train Evaluation Criterion: 0.64
 Minibatch: 60, Train Loss: 0.6558118438720704, Train Evaluation Criterion: 0.56
 ```
 
-- Brainscript (optional)
+Brainscript (optional)
 
 Please run the following self contained example: 
 
@@ -96,25 +97,22 @@ CNTK configFile=Config/Simple.cntk currentDirectory=Data
 ```
 You should be able to see the results getting printed on the console.
 
-
-
-
 ### Steps for Linux
 
 [Note: If you previously installed an earlier version of the CNTK 2.0 Python pip package, you can skip steps 1 through 3 below and directly jump to step 4 to update your existing CNTK 2.0 package installation from your Python 3.4 environment]
 
 **Step 1**: Download and install pre-requisites
 
-If you are using **Docker** please go to the [corresponding section](https://github.com/Microsoft/CNTK/wiki/CNTK-Docker-Containers). Please continue reading otherwise
+**Docker** users please follow the instructions [here](https://github.com/Microsoft/CNTK/wiki/CNTK-Docker-Containers). Others please continue reading.
 
-CNTK V2 on Linux requires the following prerequisites to be installed on your system. Please install them from the links below: 
+CNTK V2 on Linux requires the following prerequisites to be installed from the links below: 
 
 - [C++ Compiler](https://github.com/Microsoft/CNTK/wiki/Setup-CNTK-on-Linux#c-compiler)
 - [Open MPI](https://github.com/Microsoft/CNTK/wiki/Setup-CNTK-on-Linux#open-mpi)
 **IMPORTANT!** We strongly recommend to follow Open MPI installation procedure described by the link above to ensure the correct work of CNTK.
 - For GPU systems ensure that you have the [latest NVIDIA driver](http://www.nvidia.com/drivers)
 
-**Step 2**:
+**Step 2**: Python setup
 - If you *do not* have Anaconda environment: install Anaconda Python 3.5 for [Linux](https://repo.continuum.io/archive/Anaconda3-4.1.1-Linux-x86_64.sh)
 
 - If you *already have* existing Anaconda env or after your have installed the environment above, create a conda environment, upgrade the pip package by running (if needed under elevated command prompt)
@@ -127,30 +125,76 @@ CNTK V2 on Linux requires the following prerequisites to be installed on your sy
 
 Note: Make sure that this Python version above is what you use for the remainder of the instructions.]
 
-**Step 3**:
-> Install the CNTK 2.0 alpha2 pip package
->- For CPU: https://cntk.ai/PipPackages/gpu/cntk-2.0a3-cp34-cp34m-win_amd64.whl
->- For GPU: https://cntk.ai/PipPackages/gpu/cntk-2.0a3-cp34-cp34m-win_amd64.whl
+**Step 3**: Install CNTK2.0
 
-Run ```pip install --upgrade <Location of wheel file>```
+Python 
 
-**Step 5**: [Optional]
+- Choose a wheel file suitable for your machine 
 
-You may run the Python test included in the CNTK module
- ```
+    - For CPU: https://cntk.ai/PipPackages/gpu/cntk-2.0a3-cp34-cp34m-win_amd64.whl
+    - For GPU: https://cntk.ai/PipPackages/gpu/cntk-2.0a3-cp34-cp34m-win_amd64.whl
+
+- Run ```pip install --upgrade <Location of wheel file>```
+
+Brainscript
+
+- Set the following environment variables (we assume that the CNTK archive is extracted to ```/home/username/cntkbin```):
+
+```
+export PATH=/home/username/cntkbin/cntk/bin:$PATH
+export LD_LIBRARY_PATH=/home/username/cntkbin/cntk/lib:/home/username/cntkbin/cntk/dependencies/lib:$LD_LIBRARY_PATH
+```
+
+**Step 4**: Download the examples and tutorials
+
+- Install [GIT](https://git-scm.com/download/linux) 
+
+- Clone the CNTK repository (we assume `c:\repos\CNTK` as the repository root) to get the python examples and tutorials and include examples directory in `PYTHONPATH` by running:
+
+```
+    git clone --recursive https://github.com/Microsoft/CNTK/
+    cd c:\repos\cntk 
+    git checkout v2.alpha4
+    setx PYTHONPATH [CNTK repo root]\bindings\python\examples;%PYTHONPATH%
+```
+
+**Step 5**: Verify setup
+
+Python 
+
+- You may run the Python test included in the CNTK module
+
+```
 pip install pytest
 
 python -c "import cntk, os; print(os.path.dirname(os.path.abspath(cntk.__file__)))"
 
 pytest [the directory output by the previous command]
 ```
+- Run the examples from inside the `[CNTK clone root]/bindings/python` directory, to verify your installation. Run `python examples/NumpyInterop/feedforwardNet.py`. You should following output on the console:
 
-**Step 6**:
->Get a clone (or update your existing clone) of the CNTK repository (master branch) to get the Python examples and training data files used in these examples.
+```
+Minibatch: 0, Train Loss: 0.7915553283691407, Train Evaluation Criterion: 0.48
 
-**Step 7**:
->Include the examples directory in PYTHONPATH:
-> Run: `export PYTHONPATH=[CNTK repo root]/bindings/python/examples:$PYTHONPATH`
+Minibatch: 20, Train Loss: 0.6266774368286133, Train Evaluation Criterion: 0.48
+
+Minibatch: 40, Train Loss: 1.0378565979003906, Train Evaluation Criterion: 0.64
+
+Minibatch: 60, Train Loss: 0.6558118438720704, Train Evaluation Criterion: 0.56
+```
+
+Brainscript (optional)
+
+Please run the following self contained example: 
+
+```
+cd /home/username/repos/CNTK/Examples/Other/Simple2d
+
+CNTK configFile=Config/Simple.cntk currentDirectory=Data
+```
+You should be able to see the results getting printed on the console.
+
+
 
 
 ## Build from sources
