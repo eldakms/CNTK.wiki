@@ -12,15 +12,15 @@ You can install CNTK with in three different ways on Windows and Linux :
 
 **Language Support**:
 
-CNTK V2 provides Python and C++ APIs. These APIs enables programmatically defining CNTK models and drive their training/evaluation, using either built-in data readers or user supplied data in native Python numpy/C++ arrays.
+CNTK can act as a library and provides Python and C++ APIs. Additionally, CNTK can be used as a standalone exe with BrainScript.  When CNTK is used a library, these APIs enables programmatically defining CNTK models and drive their training/evaluation, using either built-in data readers or user supplied data in native Python numpy/C++ arrays.
 
 - *Python*:
-  - CNTK V2 with Python APIs is supported natively on Windows with Python **3.4.4** and on Linux with Python **3.5**. For both the platforms one can create a 3.4.4 python environment within any Anaconda (Python 2.7 or 3.x version).
+  - CNTK with Python APIs is supported natively on Windows with Python **3.4.4** and on Linux with Python **3.5**. For both the platforms one can create a 3.4.4 python environment within any Anaconda (Python 2.7 or 3.x version).
 
 >
 
 - *Brainscript*:
-  - CNTK V2 also supports the BrainScript framework.
+  - CNTK also supports the BrainScript framework.
   
 
 ## Binary installation with scripts (recommended)
