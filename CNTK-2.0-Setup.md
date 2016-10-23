@@ -9,7 +9,7 @@ This page will walk through the manual installation steps for both binary and bu
 
 ### Binary installation (manual steps)
 
-This section is for those individuals who want deploy CNTK V2 binary package following manual steps of Windows and Linux. 
+This section is for those individuals who want deploy CNTK V2 binary package following manual steps of [Windows](https://github.com/Microsoft/CNTK/wiki/CNTK-2.0-Setup#steps-for-windows) and [Linux](https://github.com/Microsoft/CNTK/wiki/CNTK-2.0-Setup#steps-for-linux). 
 
 
 ### Steps for Windows
