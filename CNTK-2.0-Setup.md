@@ -205,7 +205,7 @@ These steps are intended for contributors and developers. Jump to specific platf
 
 2. [Linux]
 
-### On Windows
+### Steps for Windows
 
 **Step 1**: Install pre-requisites and build dependencies
 - If you do not have CNTK development environment already setup on your machine, follow the instructions on CNTK github ([Setting up CNTK on Windows](https://github.com/Microsoft/CNTK/wiki/Setup-CNTK-on-Windows)).
@@ -237,7 +237,7 @@ These steps are intended for contributors and developers. Jump to specific platf
  
 **Note**: If you see an error saying "RuntimeError: module compiled against API version 0xa but this version of numpy is 0x9", your numpy version is outdated and needs to be updated, run: `pip install --upgrade numpy`
 
-### On Linux
+### Steps for Linux
 
 **Step 1**: Install pre-requisites and build dependencies
 
