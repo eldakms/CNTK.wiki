@@ -125,7 +125,7 @@ setx BOOST_LIB_PATH c:\local\boost_1_60_0\lib64-msvc-12.0
 
 ### Protobuf
 
-We use protobuf for serialization.
+We use Protocol Buffers for serialization.
 * Install CMake from [cmake.org](https://cmake.org/download/). Any version >= 2.8.2 should do.
 * Download and unpack protobuf sources from [https://github.com/google/protobuf/archive/v3.1.0.zip](https://github.com/google/protobuf/archive/v3.1.0.zip).
 

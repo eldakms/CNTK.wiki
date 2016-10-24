@@ -96,7 +96,7 @@ export LD_LIBRARY_PATH=/usr/local/mpi/lib:$LD_LIBRARY_PATH
 
 ### Protobuf
 
-We use protobuf for serialization. For installation please follow these steps:
+We use Protocol Buffers for serialization. For installation please follow these steps:
 
 1) install the required packages using `sudo apt-get install autoconf automake libtool curl make g++ unzip`
 2) Download and unpack protobuf sources
