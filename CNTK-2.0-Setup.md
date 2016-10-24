@@ -121,7 +121,7 @@ Note: Make sure that this Python version above is what you use for the remainder
 
 Python 
 
-- Choose a wheel file suitable for your machine 
+- Choose a wheel file suitable for your machine # TODO pick from local wheel
 
     - For CPU: https://cntk.ai/PipPackages/gpu/cntk-2.0a3-cp34-cp34m-win_amd64.whl
     - For GPU: https://cntk.ai/PipPackages/gpu/cntk-2.0a3-cp34-cp34m-win_amd64.whl
@@ -132,6 +132,7 @@ Brainscript
 
 - Set the following environment variables (we assume that the CNTK archive is extracted to ```/home/username/cntkbin```):
 ```
+# TODO make sure: if openmpi built yourself, add to LD_LIBRARY_PATH (.../openmpi-1.10.3/lib)
 export PATH=/home/username/cntkbin/cntk/bin:$PATH
 export LD_LIBRARY_PATH=/home/username/cntkbin/cntk/lib:/home/username/cntkbin/cntk/dependencies/lib:$LD_LIBRARY_PATH
 ```
@@ -144,7 +145,7 @@ export LD_LIBRARY_PATH=/home/username/cntkbin/cntk/lib:/home/username/cntkbin/cn
 ```
     git clone --recursive https://github.com/Microsoft/CNTK/
     cd c:\repos\cntk 
-    git checkout v2.alpha4
+    git checkout v2.alpha4 # TODO update
     setx PYTHONPATH [CNTK repo root]\bindings\python\examples;%PYTHONPATH%
 ```
 
