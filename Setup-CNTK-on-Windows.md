@@ -132,6 +132,7 @@ We use Protocol Buffers for serialization.
 The following steps assume that the protobuf sources have been unzipped to `c:\sources\protobuf-3.1.0'. This folder can be removed after installation. If the location differs in your case please adapt correspondingly in the steps below.
 
 1) Open a command line and run `"C:\Program Files (x86)\Microsoft Visual Studio 12.0\VC\vcvarsall.bat" amd64`
+
 2) Create a build directory:  
 ```
 cd C:\sources\protobuf-3.1.0\cmake
