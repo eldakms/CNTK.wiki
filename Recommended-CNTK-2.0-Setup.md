@@ -152,21 +152,17 @@ SimpleNetworkBuilder Using GPU 0
 Please follow the steps below to install the binaries. The script will additionally clone the CNTK repository into `/home/[USERNAME]/repos/cntk`. Note: we have tested the script on Ubuntu 16.0.4. We first summarize what the script installs for you and sets the environment variables.
 
 **Step 1**: Prepare to run scripts:
--	Downloaded the scripts from [here](https://cntk.ai/pippackages/cntk2a4_LinuxBinaryInstall.zip). Create a directory under `/home/[USERNAME]` and unzip the scripts in that folder.
+-	**Step 1**: Download the appropriate binary package from [CNTK Releases page](https://github.com/Microsoft/CNTK/releases). Unpack the Tar.gz archive and change directory to the unpacked content.
 
 **Step 2**: Run the bash scripts:
 
--	Choose a wheel file appropriate for your machine:
--	CPU: https://cntk.ai/pippackages/cpu/cntk-2.0a4-cp34-cp34m-linux_x86_64.whl
--	GPU: https://cntk.ai/pippackages/gpu/cntk-2.0a4-cp34-cp34m-linux_x86_64.whl
-
- Run: `bash pycntkv2_linux_install.sh <url-of-wheel>`
+ Run: `bash Scripts/linux/install-cntk.sh`
 
 **Step 3**: Python updates
 
--	RUN:  `source $HOME/anaconda3/bin/activate $HOME/anaconda3/envs/cntk-py34` to activate the python environment after the environment updates are completed.
+-	RUN:  `source activate-cntk` to activate the CNTK environment.
 
--	If you want to deploy a new CNTK wheel package at a later time simply re-run: `pip install –upgrade [Whl file location]`
+-	TODO If you want to deploy a new CNTK wheel package at a later time simply re-run: `pip install –upgrade [Whl file location]`
 
 **Step 4**: Verify setup
 
