@@ -41,7 +41,7 @@ python -m pip install --upgrade pip**
  
 Python 
 
-- Choose a wheel file suitable for your machine 
+- Choose a wheel file suitable for your machine TODO pick wheel from local drop
     - For CPU: https://cntk.ai/PipPackages/gpu/cntk-2.0a3-cp34-cp34m-win_amd64.whl
     - For GPU: https://cntk.ai/PipPackages/gpu/cntk-2.0a3-cp34-cp34m-win_amd64.whl
 
