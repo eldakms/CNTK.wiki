@@ -1,14 +1,12 @@
-# Step-by-Step CNTK V2 installation
-
 This page will walk through the manual installation steps for [build from sources]https://github.com/Microsoft/CNTK/wiki/CNTK-2.0-Setup#build-from-sources) (for developers): We expect individuals interested in contributing to CNTK shall choose this option.
 
 These steps are intended for contributors and developers. Jump to specific platforms of interest:
 
-1. [Windows](https://github.com/Microsoft/CNTK/wiki/CNTK-2.0-Setup#steps-for-windows-1)
+1. [Windows](https://github.com/Microsoft/CNTK/wiki/CNTK-2.0-Setup-from-Sources##steps-for-windows)
 
-2. [Linux](https://github.com/Microsoft/CNTK/wiki/CNTK-2.0-Setup#steps-for-linux-1)
+2. [Linux](https://github.com/Microsoft/CNTK/wiki/CNTK-2.0-Setup-from-Sources#steps-for-linux)
 
-### Steps for Windows
+## Steps for Windows
 
 **Step 1**: Install pre-requisites and build dependencies
 - If you do not have CNTK development environment already setup on your machine, follow the instructions on CNTK github ([Setting up CNTK on Windows](https://github.com/Microsoft/CNTK/wiki/Setup-CNTK-on-Windows)).
@@ -40,7 +38,7 @@ activate cntk-py34
  
 **Note**: If you see an error saying "RuntimeError: module compiled against API version 0xa but this version of numpy is 0x9", your numpy version is outdated and needs to be updated, run: `pip install --upgrade numpy`
 
-### Steps for Linux
+## Steps for Linux
 
 **Step 1**: Install pre-requisites and build dependencies
 
