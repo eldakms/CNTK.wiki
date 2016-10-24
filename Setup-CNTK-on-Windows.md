@@ -157,7 +157,7 @@ nmake
 nmake install
 cd ..
 ```
-5) Set the environment variable `PROTOBUF_PATH` to the protobuf location:
+5) Set the environment variable `PROTOBUF_PATH` to the protobuf location (Note: this is the install location used in the cmake command above, not the sources location.):
 ```
 setx PROTOBUF_PATH c:\local\protobuf-3.1.0
 ```
