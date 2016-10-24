@@ -24,15 +24,6 @@ CNTK can act as a library and provides Python and C++ APIs. Additionally, CNTK c
   
 
 ## Binary installation with scripts (recommended)
-
-There are two steps in CNTK binary installation:
-
-**Step 1:** Prerequisites installation
-
-**Step 2:** Python (Anaconda environment) installation and CNTK binary package installation
-
-**Step 3:** Clone from Github examples and tutorials
-
 Please follow the links for:
 
 - [Windows](https://github.com/Microsoft/CNTK/wiki/Recommended-CNTK-2.0-Setup#installation-steps-for-windows)
@@ -43,11 +34,12 @@ Note: The script installs a CNTK Python 3.4 environment with Anaconda 4.1.1 loca
 
 ## Installation steps for Windows
 
-Please follow the steps below to install the binaries. The script will additionally clone the CNTK repository into `C:\repos\cntk`.
+Please follow the steps below to install the binaries. The installation script will additionally download the necessary dependencies and clone the CNTK repository, so Internet connection is required when running the script.
 
-**Step 1**: Prepare to run PowerShell scripts:
+**Step 1**: Download the appropriate binary package from [CNTK Releases page](https://github.com/Microsoft/CNTK/releases). Unpack the zip archive.
 
--	Downloaded the scripts from [here](https://cntk.ai/pippackages/cntk2a4_WindowsBinaryInstall.zip). Unzip/extract in a local folder say `C:\scripts`. One can create the director by executing `mkdir C:\scripts` from a Windows command prompt.
+**Step 2**: Prepare to run PowerShell scripts:
+
 -	Open PowerShell with administrator priviledges
 -   Click on Windows Start
 -   Search for Windows [PowerShell](https://cntk.ai/jup/v2doc/pswin-noadmin.png) (see below), Right click on the icon and select *Run as administrator*
@@ -63,47 +55,97 @@ Please follow the steps below to install the binaries. The script will additiona
 
 <p style="text-align:center"><img src="https://cntk.ai/jup/v2doc/pswin-noadmin.png", width=400></p>
 
-**Step 2**: Run PowerShell scripts
+**Step 2**: Run PowerShell Installation script
 
-- Run: `cd [Path to your unzipped PS scripts]`
--	Choose a wheel file appropriate for your machine:
-  -	CPU: https://cntk.ai/pippackages/cpu/cntk-2.0a4-cp34-cp34m-win_amd64.whl
-  -	GPU: https://cntk.ai/pippackages/gpu/cntk-2.0a4-cp34-cp34m-win_amd64.whl
-- Run: `.\install.ps1 -Execute -cntkWhl [Location of the Whl file]`
+Below we assume that you have unzipped the CNTK Binary package to `c:\local\`. 
 
-
-**Step 3**: Run Python setup
-
-Open a windows command window or an anaconda command window
--	Run: `[Anaconda install folder root]\Scripts\activate cntk-py34`
-
--	If you want to deploy a new CNTK wheel package at a later time simply re-run:
-- Run: `pip install –upgrade [Location of the wheel file]`
-
-**Step 4**: Verify setup
-
-- Python 
-
-    - Run the examples from inside the `[CNTK clone root]/bindings/python` directory, to verify your installation. Run `python examples/NumpyInterop/feedforwardNet.py`. You should following output on the console:
+- Run:
 ```
-Minibatch: 0, Train Loss: 0.7915553283691407, Train Evaluation Criterion: 0.48
+cd c:\local\cntk\Scripts\windows
+.\install.ps1
+```
+The script will tell you what changes it is about to do on your machine and will emulate the installation steps. **No actual changes will be done to your machine at this point.**
 
-Minibatch: 20, Train Loss: 0.6266774368286133, Train Evaluation Criterion: 0.48
+If you are satisfied with the proposed changes, proceed to the actual installation. We recommend closing all running programs to avoid conflicts with the different installation procedures to be executed. Start the installation by running:
+```
+.\install.ps1 -execute
+```
+**IMPORTANT!** Expect *multiple* prompts from UAC (User Account Control) asking your agreement to run certain installation programs. 
 
-Minibatch: 40, Train Loss: 1.0378565979003906, Train Evaluation Criterion: 0.64
+Because the script needs to download some installation packages from remote locations expect, that running it will take some time (expect at least 20 minutes if none of the required per-requisites are detected on your system).
 
-Minibatch: 60, Train Loss: 0.6558118438720704, Train Evaluation Criterion: 0.56
+By the end of the successful setup the script will inform you about the location of the CNTK Python environment batch file and of the location of CNTK Python examples. 
+
+
+**Step 3**: Verify the setup (Python)
+
+Open command prompt and activate CNTK Python environment by executing the batch file specified by the Installation script (see previous step). In our example it will be:
+```
+C:\local\cntk\scripts\cntkpy34.bat
 ```
 
-- Brainscript (optional)
-
-    - Please run the following self contained example: 
+Run the following commands:
 ```
-cd C:\repos\CNTK\Examples\Other\Simple2d
-
-CNTK configFile=Config/Simple.cntk currentDirectory=Data
+cd c:\repos\CNTK\bindings\python
+python examples/NumpyInterop/feedforwardNet.py
 ```
-You should be able to see the results getting printed on the console.
+
+If everything works correct you should get a console output like the one below:
+```
+Minibatch: 0, Train Loss: 0.6915470886230469, Train Evaluation Criterion: 0.52
+Minibatch: 60, Train Loss: 0.6610990142822266, Train Evaluation Criterion: 0.56
+Minibatch: 120, Train Loss: 0.31225751876831054, Train Evaluation Criterion: 0.2
+Minibatch: 180, Train Loss: 0.1848754119873047, Train Evaluation Criterion: 0.08
+Minibatch: 240, Train Loss: 0.19827106475830078, Train Evaluation Criterion: 0.08
+Minibatch: 300, Train Loss: 0.16531991958618164, Train Evaluation Criterion: 0.04
+Minibatch: 360, Train Loss: 0.8258456420898438, Train Evaluation Criterion: 0.28
+Minibatch: 420, Train Loss: 0.31327741622924804, Train Evaluation Criterion: 0.16
+Minibatch: 480, Train Loss: 0.14627487182617188, Train Evaluation Criterion: 0.04
+Minibatch: 540, Train Loss: 0.19005121231079103, Train Evaluation Criterion: 0.12
+Minibatch: 600, Train Loss: 0.15139059066772462, Train Evaluation Criterion: 0.04
+Minibatch: 660, Train Loss: 0.10627300262451173, Train Evaluation Criterion: 0.04
+Minibatch: 720, Train Loss: 0.33113689422607423, Train Evaluation Criterion: 0.12
+Minibatch: 780, Train Loss: 0.3315776443481445, Train Evaluation Criterion: 0.12
+Error: 0.120000
+```
+
+**Step 4 (Optional)**: Verify the setup (BarinScript)
+
+Perform the following command in the CNTK Python environment command prompt (see previous step):
+
+```
+cd C:\repos\CNTK\Examples\Other\Simple2d\Data
+```
+
+Before each new run of the tests below you need to delete the trained model by executing:
+```
+del ..\Output\Models\*.*
+```
+
+* Testing with CPU
+
+Ensure ```..\Output\Models``` directory is empty or does not exist.
+
+Run the following command
+```
+cntk configFile=../Config/Simple.cntk 1> out.txt 2>&1
+```
+Look for the string ```Builder Using```  in the resulting file ```out.txt```.  You should be able to find this line:
+```
+SimpleNetworkBuilder Using CPU
+```
+* Testing with GPU
+
+Ensure ```..\Output\Models``` directory is empty or does not exist.
+
+Run the following command
+```
+cntk configFile=../Config/Simple.cntk deviceId=auto 1> out.txt 2>&1
+```
+Look for the string ```Builder Using```  in the resulting file ```out.txt```.  You should be able to find a line like this:
+```
+SimpleNetworkBuilder Using GPU 0
+```
 
 ## Installation steps for Linux
 
