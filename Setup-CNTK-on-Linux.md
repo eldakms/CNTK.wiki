@@ -93,6 +93,26 @@ sudo make install
 export PATH=/usr/local/mpi/bin:$PATH
 export LD_LIBRARY_PATH=/usr/local/mpi/lib:$LD_LIBRARY_PATH
 ```
+
+### Protobuf
+
+We use protobuf for serialization. For installation please follow these steps:
+
+1) install the required packages using `sudo apt-get install autoconf automake libtool curl make g++ unzip`
+2) Download and unpack protobuf sources
+```
+wget https://github.com/google/protobuf/archive/v3.1.0.tar.gz
+tar -xzf v3.1.0.tar.gz
+```
+3) Compile protobuf
+```
+cd protobuf-3.1.0
+./autogen.sh
+./configure CFLAGS=-fPIC CXXFLAGS=-fPIC --disable-shared --prefix=/usr/local/protobuf-3.1.0
+make -j $(nproc)
+sudo make install
+```
+
 ----------
 ### GPU Specific Packages
 This section outlines the packages you need to setup in order for CNTK to leverage GPUs.
