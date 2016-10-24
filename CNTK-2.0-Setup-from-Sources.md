@@ -33,9 +33,31 @@ activate cntk-py34
 **Step 5**: Building python package
 - Follow the instructions [here](https://github.com/Microsoft/CNTK/wiki/CNTK-2.0-Python-API) for building python APIs locally or a wheel package for distribution. 
 
-**Step 6**: Testing
-- Please follow the instructions for Steps 5 [here](https://github.com/Microsoft/CNTK/wiki/CNTK-2.0-Setup#steps-for-windows) to run the examples against your build.
- 
+**Step 6**: Verify setup
+
+Python 
+
+- Run the examples from inside the `[CNTK clone root]/bindings/python` directory, to verify your installation. Run `python examples/NumpyInterop/feedforwardNet.py`. You should following output on the console:
+```
+Minibatch: 0, Train Loss: 0.7915553283691407, Train Evaluation Criterion: 0.48
+
+Minibatch: 20, Train Loss: 0.6266774368286133, Train Evaluation Criterion: 0.48
+
+Minibatch: 40, Train Loss: 1.0378565979003906, Train Evaluation Criterion: 0.64
+
+Minibatch: 60, Train Loss: 0.6558118438720704, Train Evaluation Criterion: 0.56
+```
+
+Brainscript (optional)
+
+- Please run the following self contained example: 
+```
+cd C:\repos\CNTK\Examples\Other\Simple2d
+
+CNTK configFile=Config/Simple.cntk currentDirectory=Data
+```
+You should be able to see the results getting printed on the console.
+
 **Note**: If you see an error saying "RuntimeError: module compiled against API version 0xa but this version of numpy is 0x9", your numpy version is outdated and needs to be updated, run: `pip install --upgrade numpy`
 
 ## Steps for Linux
@@ -77,15 +99,20 @@ cp ./build/lib.linux-x86_64-3.5/_cntk_py.cpython-35m-x86_64-linux-gnu.so .
 
 ```
 
-**Step 6**: Testing
-- Run the examples to ensure the build worked
-```
-export PYTHONPATH=[CNTK clone root]/bindings/python:$PYTHONPATH
+**Step 6**: Verify setup
 
-python examples/NumpyInterop/FeedForwardNet.py
+Python
+
+- You may run the Python test included in the CNTK module
+```
+pip install pytest
+
+python -c "import cntk, os; print(os.path.dirname(os.path.abspath(cntk.__file__)))"
+
+pytest [the directory output by the previous command]
 ```
 
-- If your build and setup succeeded, you should following output on the console:
+- Run the examples from inside the `[CNTK clone root]/bindings/python` directory, to verify your installation. Run `python examples/NumpyInterop/feedforwardNet.py`. You should following output on the console:
 ```
 Minibatch: 0, Train Loss: 0.7915553283691407, Train Evaluation Criterion: 0.48
 
@@ -95,5 +122,16 @@ Minibatch: 40, Train Loss: 1.0378565979003906, Train Evaluation Criterion: 0.64
 
 Minibatch: 60, Train Loss: 0.6558118438720704, Train Evaluation Criterion: 0.56
 ```
+
+Brainscript (optional)
+
+- Please run the following self contained example: 
+```
+cd /home/username/repos/CNTK/Examples/Other/Simple2d
+
+CNTK configFile=Config/Simple.cntk currentDirectory=Data
+```
+You should be able to see the results getting printed on the console.
+
 
 **Note**: If you see an error saying "RuntimeError: module compiled against API version 0xa but this version of numpy is 0x9", your numpy version is outdated and needs to be updated, run: `pip install --upgrade numpy`
