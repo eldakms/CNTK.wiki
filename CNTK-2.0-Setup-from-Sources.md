@@ -71,7 +71,7 @@ You should be able to see the results getting printed on the console.
 - Build of CNTK (Release flavor) with the GPU SKU.
 
 **Step 3**: Build Python APIs
-- Install SWIG by running the script: `[CNTK clone root]/bindings/python/cntk/swig_install.sh`
+- Install SWIG by running the script: `[CNTK clone root]/bindings/python/swig_install.sh`
 
 - Install [Anaconda python 3.5](https://repo.continuum.io/archive/Anaconda3-4.2.0-Linux-x86_64.sh)
 
