@@ -123,6 +123,44 @@ setx BOOST_LIB_PATH c:\local\boost_1_60_0\lib64-msvc-12.0
 ```
 * To integrate Boost into the Visual Studio Test Framework you can install a runner for Boost tests in Visual Studio from the <a href="https://visualstudiogallery.msdn.microsoft.com/5f4ae1bd-b769-410e-8238-fb30beda987f" target="_blank">Visual Studio Gallery</a>.
 
+### Protobuf
+
+We are protobuf for serialization.
+* Install CMake from [cmake.org](https://cmake.org/download/). Any version >= 2.8.2 should do.
+* Download and unpack protobuf sources from [https://github.com/google/protobuf/archive/v3.1.0.zip](https://github.com/google/protobuf/archive/v3.1.0.zip).
+
+The following steps assume that the protobuf sources have been unzipped to `c:\local\protobuf-3.1.0'. If the location differs in your case please adapt correspondingly in the steps below.
+
+1) Open a command line and run `"C:\Program Files (x86)\Microsoft Visual Studio 12.0\VC\vcvarsall.bat" amd64`
+2) Create a build directory:  
+```
+cd C:\local\protobuf-3.1.0\cmake
+mkdir build
+cd build
+```
+3) Create a debug build: 
+```
+mkdir Debug
+cd Debug
+cmake -G "NMake Makefiles" -DCMAKE_BUILD_TYPE=Debug -Dprotobuf_BUILD_TESTS=OFF -Dprotobuf_MSVC_STATIC_RUNTIME=OFF -DCMAKE_INSTALL_PREFIX="c:\local\protobuf-3.1.0" ..\..
+nmake
+nmake install
+cd ..
+```
+4) Create a release build:
+```
+mkdir Release
+cd Release
+cmake -G "NMake Makefiles" -DCMAKE_BUILD_TYPE=Release -Dprotobuf_BUILD_TESTS=OFF -Dprotobuf_MSVC_STATIC_RUNTIME=OFF -DCMAKE_INSTALL_PREFIX="c:\local\protobuf-3.1.0" ..\..
+nmake 
+nmake install
+cd ..
+```
+5) Set the environment variable `PROTOBUF_PATH` to the protobuf location:
+```
+setx PROTOBUF_PATH c:\local\protobuf-3.1.0
+```
+
 ----------
 ### GPU Specific Packages
 This section outlines the packages you need to setup in order for CNTK to leverage GPUs.
