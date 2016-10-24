@@ -1,13 +1,10 @@
-# Step-by-Step CNTK V2 installation
+# Step-by-Step installation
 
-This page will walk through the manual installation steps for both binary and build from sources.
+This page will walk through the manual installation steps for binary install one component at a time. This is intended for those users who want to have a customized installation. 
 
+If you are a developer intending to contribute to CNTK please follow the instructions to [build from sources](https://github.com/Microsoft/CNTK/wiki/CNTK-2.0-Setup-from-Sources) 
 
-- Binary install with manual steps.
-
-- [Build from sources](https://github.com/Microsoft/CNTK/wiki/CNTK-2.0-Setup-from-Sources) (for developers): We expect individuals interested in contributing to CNTK shall choose this option.
-
-### Binary installation (manual steps)
+## Binary installation (manual steps)
 
 This section is for those individuals who want deploy CNTK V2 binary package following manual steps of [Windows](https://github.com/Microsoft/CNTK/wiki/CNTK-2.0-Setup#steps-for-windows) and [Linux](https://github.com/Microsoft/CNTK/wiki/CNTK-2.0-Setup#steps-for-linux). 
 
