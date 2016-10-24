@@ -2,7 +2,7 @@ This page will walk through the manual installation steps for [build from source
 
 These steps are intended for contributors and developers. Jump to specific platforms of interest:
 
-1. [Windows](https://github.com/Microsoft/CNTK/wiki/CNTK-2.0-Setup-from-Sources##steps-for-windows)
+1. [Windows](https://github.com/Microsoft/CNTK/wiki/CNTK-2.0-Setup-from-Sources#steps-for-windows)
 
 2. [Linux](https://github.com/Microsoft/CNTK/wiki/CNTK-2.0-Setup-from-Sources#steps-for-linux)
 
