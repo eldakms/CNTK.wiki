@@ -61,7 +61,7 @@ Brainscript (optional)
 ```
 git clone --recursive https://github.com/Microsoft/CNTK/
 cd c:\repos\cntk 
-git checkout v2.alpha4
+git checkout v2.alpha4 # TODO update
 setx PYTHONPATH [CNTK repo root]\bindings\python\examples;%PYTHONPATH%
 ```
 
