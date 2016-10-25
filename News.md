@@ -8,7 +8,7 @@ With the today's Release we start delivering CNTK V2 - a major upgrade of Micros
 Expect a set of Beta Releases in the Coming Weeks.
 
 Highlights of this Release:
-* CNTK can now be used as a library with C++ and brand new Python APIs
+* CNTK can now be used as a library with [brand new C++ and Python APIs](https://github.com/microsoft/cntk/wiki/CNTK-Library-API)
 * New Python Examples and Tutorials
 * Support of Fast R-CNN algorithm
 * Improvements in CNTK Evaluation library including support of CNTK APIs
