@@ -1,7 +1,7 @@
 ## October 2016
 *2016-10-25.* New CNTK Name, new Web Site and V 2.0 Beta 1 Release  
 
-CNTK becomes **The Microsoft Cognitive Toolkit**. See more at our [new Web Site](https://www.microsoft.com/en-us/research/product/cognitive-toolkit/)!
+CNTK becomes **The Microsoft Cognitive Toolkit**. See more at our [new Web Site](https://www.microsoft.com/en-us/research/product/cognitive-toolkit/).
 
 With the today's Release we start delivering CNTK V2 - a major upgrade of Microsoft Cognitive Toolkit.
 
