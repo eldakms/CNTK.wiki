@@ -58,7 +58,7 @@ Brainscript (optional)
 ```
 git clone --recursive https://github.com/Microsoft/CNTK/
 cd c:\repos\cntk 
-git checkout v2.alpha4 # TODO update
+git checkout v2.0.beta1.0 # TODO update
 setx PYTHONPATH [CNTK repo root]\bindings\python\examples;%PYTHONPATH%
 ```
 
@@ -158,7 +158,7 @@ export LD_LIBRARY_PATH=/home/username/cntkbin/cntk/lib:/home/username/cntkbin/cn
 ```
     git clone --recursive https://github.com/Microsoft/CNTK/
     cd $HOME/[USERNAME]/repos/cntk 
-    git checkout v2.alpha4 # TODO update
+    git checkout v2.0.beta1.0
     export PYTHONPATH=$PWD/bindings/python:$PYTHONPATH
 ```
 
