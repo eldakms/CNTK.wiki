@@ -1,4 +1,4 @@
-## # Python API
+## Python API
 
 [CNTK Python API](https://www.cntk.ai/pythondocs/) consists of abstractions for model definition and compute, learning algorithms, data reading and distributed training. These abstractions orthogonally compose offering both flexibility and conciseness in definition and training of arbitrary neural networks. Simple yet efficient data interfaces to the compute engine allow users to efficiently feed data in the form of native numpy arrays to the compute engine. Additionally, CNTKs built-in efficient and scalable data readers for Image, text format and speech HTK data formats are also available from the python APIs for ease of directly training with existing data in the supported formats without users having to author any data reading code.
 
@@ -14,7 +14,7 @@ All the core computation, learning, and data reading API abstractions in the CNT
 
 
 
-## # C++ API
+## C++ API
 
 CNTK's core computational, neural network composition & training, efficient data reading capabilities, and scalable model training facilities are all available as part of the V2 C++ library. The C++ APIs are fully featured for both model training as well as evaluation, allowing both training and model serving to be driven from native code. This enables your native model serving code, to also simultaneously refine your models online by tuning them using new data that is seen as part of serving requests (i.e. online learning).
 
