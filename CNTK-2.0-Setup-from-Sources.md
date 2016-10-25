@@ -38,7 +38,7 @@ We are going to build the Python module using the CNTK Visual Studio solution, `
 setx SWIG_PATH [path to the folder containing swig.exe]
 setx CNTK_PY34_PATH [paths for your Python 3.4 environment]
 ```
-    -Note: the value for the CNTK_PY34_PATH environment variable can be determined by running
+-Note: the value for the `CNTK_PY34_PATH` environment variable can be determined by running
 `conda ..activate cmd.exe [name-or-path-of-your-environment]`
 For example, run `conda ..activate cmd.exe cntk-py34`, if you have set up the Python environment as suggested above.
 
@@ -46,9 +46,9 @@ For example, run `conda ..activate cmd.exe cntk-py34`, if you have set up the Py
 
 - Make sure that Visual Studio sees the updated environment variables.
 
-- Build a Release configuration in the CNTK Visual Studio solution, CNTK.sln. This will build the CNTK Python module inside bindings/python/cntk and also produce a package (.whl) in a subfolder Python of your build output folder (e.g., x64\Release\Python).
+- Build a Release configuration in the CNTK Visual Studio solution, CNTK.sln. This will build the CNTK Python module inside bindings/python/cntk and also produce a package (.whl) in a subfolder `Python` of your build output folder (e.g., `x64\Release\Python`).
 
-- Make sure your path includes the build output folder (e.g., x64\Release), and that PYTHONPATH includes the bindings/python directory:
+- Make sure your path includes the build output folder (e.g., `x64\Release`), and that `PYTHONPATH` includes the `bindings/python` directory:
 
 
 **(c)** Set python code/ build paths
