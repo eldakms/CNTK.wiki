@@ -13,6 +13,7 @@ CNTK supports representation of recurrent models in symbolic form as cycles in t
 All the core computation, learning, and data reading API abstractions in the CNTK python API are very easily extensible from both Python and C++ allowing users to easily implement new operators, learners and data readers which freely compose with the built-in facilities of the library. The extensibility features are not available in the initial Beta release and will become available in subsequent updates in a few weeks.
 
 
+
 # C++ API
 
 CNTK's core computational, neural network composition & training, efficient data reading capabilities, and scalable model training facilities are all available as part of the V2 C++ library. The C++ APIs are fully featured for both model training as well as evaluation, allowing both training and model serving to be driven from native code. This enables your native model serving code, to also simultaneously refine your models online by tuning them using new data that is seen as part of serving requests (i.e. online learning).
