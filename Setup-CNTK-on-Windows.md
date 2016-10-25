@@ -237,7 +237,7 @@ This section describes how to build CNTK v2 with Python support.
 
 - Install Anaconda recommended ([Anaconda Python 3.4](https://repo.continuum.io/archive/Anaconda3-2.3.0-Windows-x86_64.exe)) **or** create a Python 3.4.3 environment within your existing Python Anaconda or miniconda installation using the following commands:
 ```
-conda create --name cntk-py34 python=3.4.3 numpy scipy jupyter matplotlib
+conda create --name cntk-py34 python=3.4.3 numpy scipy jupyter matplotlib pillow
 
 activate cntk-py34
 ```

@@ -28,12 +28,11 @@ CNTK on Windows requires the following prerequisites to be installed on your sys
 
 **Step 2**: Python setup
 
-- If you *do not* have Anaconda environment: install Anaconda Python for [Windows](https://repo.continuum.io/archive/Anaconda3-2.3.0-Windows-x86_64.exe)
+- If you *do not* have an Anaconda installation: install Anaconda Python for [Windows](https://repo.continuum.io/archive/Anaconda3-4.1.1-Windows-x86_64.exe)
 
-- If you *already have* existing Anaconda env or after your have installed the environment above:
-Create a conda environment, activate the `cntk-py34` environment, update the pip version by running the following commands from the anaconda / windows shell
+- In your Anaconda installation, create a conda environment (called `cntk-py34` here), activate it, and update the pip version by running the following commands from the anaconda / windows shell:
 ```
-conda create --name cntk-py34 python=3.4.3 numpy scipy jupyter matplotlib
+conda create --name cntk-py34 python=3.4.3 numpy scipy jupyter matplotlib pillow
 activate cntk-py34
 python -m pip install --upgrade pip**
 ```
@@ -128,12 +127,12 @@ Download the required binary package from [CNTK Releases page](../releases) and 
 
 - If you *already have* existing Anaconda env or after your have installed the environment above, create a conda environment, upgrade the pip package by running (if needed under elevated command prompt)
 ```
-conda create --name cntk-py34 python=3.4.3 numpy scipy jupyter matplotlib
+conda create --name cntk-py34 python=3.4.3 numpy scipy jupyter matplotlib pillow
 activate cntk-py34
 python -m pip install --upgrade pip
 ```
 
-Note: Make sure that this Python version above is what you use for the remainder of the instructions.]
+Note: Make sure that this Python version above is what you use for the remainder of the instructions.
 
 **Step 3**: Install CNTK
 
@@ -145,19 +144,23 @@ Brainscript
 
 - Set the following environment variables (we assume that the CNTK archive is extracted to ```/home/username/cntkbin```):
 ```
-# TODO make sure: if openmpi built yourself, add to LD_LIBRARY_PATH (.../openmpi-1.10.3/lib)
 export PATH=/home/username/cntkbin/cntk/bin:$PATH
 export LD_LIBRARY_PATH=/home/username/cntkbin/cntk/lib:/home/username/cntkbin/cntk/dependencies/lib:$LD_LIBRARY_PATH
+```
+Note: If you've built openmpi yourself (for example, on Ubuntu 14), make sure to add its library directory to `LD_LIBRARY_PATH` as well:
+```
+export LD_LIBRARY_PATH=[path-to-your-openmpi-installation]/lib:$LD_LIBRARY_PATH
 ```
 
 **Step 4**: Download the examples and tutorials
 
 - Install [GIT](https://git-scm.com/download/linux) 
 
-- Clone the CNTK repository (we assume `c:\repos\CNTK` as the repository root) to get the python examples and tutorials and include examples directory in `PYTHONPATH` by running:
+- Clone the CNTK repository (we assume `$HOME/repos/CNTK` as the repository root) to get the python examples and tutorials and include examples directory in `PYTHONPATH` by running:
 ```
-    git clone --recursive https://github.com/Microsoft/CNTK/
-    cd $HOME/[USERNAME]/repos/cntk 
+    cd $HOME/repos
+    git clone --recursive https://github.com/Microsoft/CNTK
+    cd CNTK
     git checkout v2.0.beta1.0
     export PYTHONPATH=$PWD/bindings/python:$PYTHONPATH
 ```
@@ -166,7 +169,7 @@ export LD_LIBRARY_PATH=/home/username/cntkbin/cntk/lib:/home/username/cntkbin/cn
 
 Python 
 
-- Run the examples from inside the `[CNTK clone root]/bindings/python` directory, to verify your installation. Run `python examples/NumpyInterop/FeedForwardNet.py`. You should following output on the console:
+- Run the examples from inside the `[CNTK clone root]/bindings/python` directory, to verify your installation. Run `python examples/NumpyInterop/FeedForwardNet.py`. You should see the following output on the console:
 ```
 Minibatch: 0, Train Loss: 0.7915553283691407, Train Evaluation Criterion: 0.48
 
