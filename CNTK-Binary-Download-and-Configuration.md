@@ -42,7 +42,10 @@ Note: The script installs a CNTK Python 3.4 environment with Anaconda 4.1.1 loca
 
 Please follow the steps below to install the binaries. The installation script will additionally download the necessary dependencies and clone the CNTK repository, so an Internet connection is required when running the script.
 
-**Step 1**: Download the appropriate binary package from [CNTK Releases page](https://github.com/Microsoft/CNTK/releases). Unpack the zip file into a local folder.
+**Step 1**: Download the appropriate binary package from [CNTK Releases page](https://github.com/Microsoft/CNTK/releases).
+Windows might try to block script execution from a downloaded package from the Internet.
+Right-click on the downloaded .zip file, choose Properties, and, if near the bottom it says "This file came from another computer and might be blocked to help protect this computer",, click the checkobx "Unblock" and and "OK".
+Only then unpack the zip file into a local folder.
 
 **Step 2**: Prepare to run PowerShell scripts:
 
