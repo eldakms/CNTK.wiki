@@ -28,7 +28,7 @@ We have prepared a set of Python Examples and Tutorials (the latter implemented 
 
 With this release we introduce the possibility of automated environment configuration and installation of all CNTK pre-requisites for run-time. 
 
-See more on the new installation options at this [Wiki page](https://github.com/Microsoft/CNTK/wiki/Recommended-CNTK-2.0-Setup).
+See more on the new installation options at this [Wiki page](https://github.com/Microsoft/CNTK/wiki/CNTK-Binary-Download-and-Configuration).
 
 ### Fast R-CNN algorithm
 
