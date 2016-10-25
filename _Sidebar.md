@@ -18,7 +18,6 @@
 
 **How to use CNTK**
 * [Using CNTK with Python](https://www.cntk.ai/pythondocs)
-* [Using CNTK with C++](https://github.com/Microsoft/CNTK/wiki/CNTK-Library-API#c-api)
 * [[Using CNTK with BrainScript]]
 
 **Using CNTK Models in Your Code**
