@@ -183,7 +183,7 @@ Minibatch: 60, Train Loss: 0.6558118438720704, Train Evaluation Criterion: 0.56
     - Please run the following self contained example: 
 
 ```
-cd C:\repos\CNTK\Examples\Other\Simple2d
+cd /home/[USERNAME]/repos/CNTK/Examples/Other/Simple2d
 
 cntk configFile=Config/Simple.cntk currentDirectory=Data
 ```
