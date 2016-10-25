@@ -14,7 +14,8 @@ This is described here:
 
 - [Build from sources](./Setup-CNTK-on-your-machine): Those interested in contributing to CNTK.
 
-[Note: The CNTK new Python and C++ APIs are a Beta release for early users to try and provide feedback on the usability and functional aspects of the API. CNTK executable with  BrainScript suport is in production]
+[Note: The CNTK new Python and C++ APIs are a Beta release for users to try and provide feedback on the usability and functional aspects of the API.
+CNTK executable with BrainScript support is in production]
 
 **Language Support**:
 
@@ -39,28 +40,28 @@ Note: The script installs a CNTK Python 3.4 environment with Anaconda 4.1.1 loca
 
 #### Installation steps for Windows
 
-Please follow the steps below to install the binaries. The installation script will additionally download the necessary dependencies and clone the CNTK repository, so Internet connection is required when running the script.
+Please follow the steps below to install the binaries. The installation script will additionally download the necessary dependencies and clone the CNTK repository, so an Internet connection is required when running the script.
 
 **Step 1**: Download the appropriate binary package from [CNTK Releases page](https://github.com/Microsoft/CNTK/releases). Unpack the zip file into a local folder.
 
 **Step 2**: Prepare to run PowerShell scripts:
 
--	Open PowerShell with administrator priviledges
--   Click on Windows Start
--   Search for Windows [PowerShell](https://cntk.ai/jup/v2doc/pswin-noadmin.png) (see below), Right click on the icon and select *Run as administrator*
+- Open PowerShell with administrator privileges
+- Click on Windows Start
+- Search for Windows [PowerShell](https://cntk.ai/jup/v2doc/pswin-noadmin.png) (see below), Right click on the icon and select *Run as administrator*
 
 <p style="text-align:center"><img src="https://cntk.ai/jup/v2doc/ps-with-admin.png", width=150></p>
 
--	Type and run: `set-executionpolicy -executionpolicy unrestricted`. Upon being prompted, *select A*
+- Type and run: `set-executionpolicy -executionpolicy unrestricted`. Upon being prompted, *select A*
 
 <p style="text-align:center"><img src="https://cntk.ai/jup/v2doc/pswin-with-admin.png", width=600></p>
 
 - Close the PowerShell window
-- Start a new Windows PowerShell application similar to previous step (not in Administrator mode )
+- Start a new Windows PowerShell application similar to previous step (not in Administrator mode)
 
 <p style="text-align:center"><img src="https://cntk.ai/jup/v2doc/pswin-noadmin.png", width=400></p>
 
-**Step 3**: Run PowerShell Installation script
+**Step 3**: Run the PowerShell Installation script
 
 Below we assume that you have unzipped the CNTK Binary package to `c:\local\`. 
 
@@ -85,7 +86,7 @@ By the end of the successful setup the script will inform you about the location
 
 **Step 4**: Verify the setup (Python)
 
-Open Windows command prompt and activate CNTK Python environment by executing the batch file specified by the Installation script (see previous step). In our example it will be:
+Open Windows command prompt and activate the CNTK Python environment by executing the batch file specified by the Installation script (see previous step). In our example it will be:
 ```
 C:\local\cntk\scripts\cntkpy34.bat
 ```
@@ -96,7 +97,7 @@ cd c:\repos\CNTK\bindings\python
 python examples/NumpyInterop/FeedForwardNet.py
 ```
 
-If everything works correct you should get a console output like the one below:
+If everything works correctly you should get a console output like the one below:
 ```
 Minibatch: 0, Train Loss: 0.6915470886230469, Train Evaluation Criterion: 0.52
 Minibatch: 60, Train Loss: 0.6610990142822266, Train Evaluation Criterion: 0.56
@@ -145,11 +146,13 @@ SimpleNetworkBuilder Using GPU 0
  
 ### Installation steps for Linux
 
-Please follow the steps below to install the binaries. The installation script will additionally download the necessary dependencies and clone the CNTK repository, so Internet connection is required when running the script.
+Please follow the steps below to install the binaries. The installation script will additionally download the necessary dependencies and clone the CNTK repository, so an Internet connection is required when running the script.
 
 The script was tested on Ubuntu 14.04 and 16.04 *only*. It will generate a warning about possible failures if run on any other platform.
 
 **Step 1**: Download the appropriate binary package from [CNTK Releases page](https://github.com/Microsoft/CNTK/releases). Unpack the tar.
+
+Note: Choose a GPU binary download *only* if your machine has an NVidia GPU.
 
 **Step 2**: Run bash Installation script
 
@@ -158,17 +161,16 @@ Below we assume that you have unpacked the CNTK Binary package to `/home/usernam
 - Run:
 ```
 cd /home/username/cntk/Scripts/linux
-sudo ./install-cntk.sh
+./install-cntk.sh
 ```
  
-Because the script needs to download some installation packages from remote locations expect, that running it will take some time (expect at least 20 minutes on Ubuntu 16.04 and even more on Ubuntu 14.04 if none of the required pre-requisites are detected on your system).
+The script will download some installation packages from remote locations. Expect that running it will take some time (expect at least 20 minutes on Ubuntu 16.04 and even more on Ubuntu 14.04 if none of the required pre-requisites are detected on your system).
 
 By the end of the successful setup the script will inform you about the location of the CNTK Python environment script and of the location of CNTK BrainScript Examples and CNTK Python examples. 
 
-
 **Step 3**: Verify the setup (Python)
 
-Activate CNTK Python environment by executing the running the command specified by the Installation script (see previous step). In our example it will be:
+Activate CNTK Python environment by executing the command specified by the Installation script (see previous step). In our example it will be:
 ```
 source "/home/username/cntk/activate-cntk"
 ```
@@ -179,7 +181,7 @@ cd /home/username/repos/cntk/bindings/python/
 python examples/NumpyInterop/FeedForwardNet.py
 ```
 
-If everything works correct you should get a console output like the one below:
+If everything works correctly you should get a console output like the one below:
 ```
 Minibatch: 0, Train Loss: 0.8206577301025391, Train Evaluation Criterion: 0.52
 Minibatch: 60, Train Loss: 0.6785884857177734, Train Evaluation Criterion: 0.56
