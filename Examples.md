@@ -32,4 +32,4 @@ The best way to learn about the APIs currently is to look at the following examp
 
 - [NumpyInterop](https://github.com/Microsoft/CNTK/blob/master/bindings/python/examples/NumpyInterop/FeedForwardNet.py) – numpy interop example showing how to train a simple feed-forward network with training data fed using numpy arrays.
 
-- [SLUHandson](https://github.com/Microsoft/CNTK/blob/master/bindings/python/examples/SLUHandson/SLUHandson.py) – Language Understanding.
+- [Language Understanding](https://github.com/Microsoft/CNTK/blob/master/bindings/python/examples/LanguageUnderstanding/LanguageUnderstanding.py) – Language Understanding.
