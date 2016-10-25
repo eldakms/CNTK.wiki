@@ -60,18 +60,22 @@ Finally, the line `command = MNISTtrain` specifies which of the defined tasks to
 
 ## Evaluating a trained model
 
-To evaluate a trained model's accuracy, you use the `eval` or `test` command (see also [[Train, Test, Eval]] for full details). The corresponding configuration in the MNIST [01_OneHidden_ndl_deprecated.cntk](https://github.com/Microsoft/CNTK/blob/master/Examples/Image/MNIST/Config/01_OneHidden_ndl_deprecated.cntk) example looks as follows.
+To evaluate a trained model's accuracy, you use the `eval` or `test` command (see also [[Train, Test, Eval]] for full details). The corresponding configuration in the MNIST [01_OneHidden.cntk](https://github.com/Microsoft/CNTK/blob/master/Examples/Image/GettingStarted/01_OneHidden.cntk) example looks as follows.
+```
+testNetwork = {
+    action = "test"
+    minibatchSize = 1024    # reduce this if you run out of memory
 
-    MNISTtest = [
-        action = "test"
-        minibatchSize = 16
-    
-        reader = [
-            readerType = "CNTKTextFormatReader"
-            file = "$DataDir$/Test-28x28_cntk_text.txt"
-            ...
-        ]    
-    ]
+    reader = {
+        readerType = "CNTKTextFormatReader"
+        file = "$DataDir$/Test-28x28_cntk_text.txt"
+        input = {
+            features = { dim = 784 ; format = "dense" }
+            labels =   { dim = 10  ; format = "dense" }
+        }
+    }
+}
+```
 
 The `MNISTtest` block uses `action = "test"`. For the `test` action you need to define a model that should be used for testing using the `modelPath` parameter. In this example the `modelPath` is not defined inside the `MNISTtest` block but on the top level (see training part above) and is used by both the `train` and `test` actions. Inside the `reader` block you specify the data file that should be used for testing, `Test-28x28.txt` in the example. Finally, you have to set `command = MNISTtest` and run `cntk  configFile=01_OneHidden_ndl_deprecated.cntk` to execute the testing. The result on the command line is: 
 
