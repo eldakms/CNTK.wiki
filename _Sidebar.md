@@ -1,6 +1,6 @@
 * [[Home]]
 * [What's new](./News)
-* [Binary Download](./CNTK-Binary-Download-and-Configuration)
+* [Binary Download](./Recommended-CNTK-2.0-Setup)
 * [FAQ](./CNTK-FAQ)
 * [How do I...](https://github.com/Microsoft/CNTK/wiki/How-do-I)
 * [[Troubleshoot CNTK]]
