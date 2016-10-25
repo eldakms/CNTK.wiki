@@ -3,7 +3,6 @@
 * [Python](https://www.cntk.ai/pythondocs)
 * [Binary Download](./CNTK-Binary-Download-and-Configuration)
 * [FAQ](./CNTK-FAQ)
-
 * [How do I...](https://github.com/Microsoft/CNTK/wiki/How-do-I)
 * [[Troubleshoot CNTK]]
 
