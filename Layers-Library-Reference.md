@@ -418,7 +418,7 @@ Factory function to create a stateless LSTM 'Function', typically for use with `
 * `cell_shape` (optional): the dimension of the LSTM's cell. Normally this is identical to `shape`. If a different value is given, an additional linear projection will be inserted to convert from the cell dimension to the output.
 * `use_peepholes` (optional): if True, then use peephole connections in the LSTM
 * `init`: initializer descriptor for the weights. [See here](./Parameters-And-Constants#random-initialization) for a full list of initialization options.
-* `enable_self_stabilization` (optional): if True, insert a "stabilizer" operation similar to [`Stabilizer()`](./#batchnormalizationlayer-layernormalizationlayer-stabilizerlayer)
+* `enable_self_stabilization` (optional): if True, insert a "stabilizer" operation similar to [`Stabilizer()`](./#batchnormalization-layernormalization-stabilizer)
 
 ### Return Value
 
