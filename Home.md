@@ -15,6 +15,24 @@ For a general introduction to computational networks and the core algorithms, or
 
 # What's New
 
+## October 2016
+*2016-10-25.* New CNTK Name, new Web Site and V 2.0 Beta 1 Release  
+
+CNTK becomes **The Microsoft Cognitive Toolkit**. See more at our [new Web Site](https://www.microsoft.com/en-us/research/product/cognitive-toolkit/).
+
+With the today's Release we start delivering CNTK V2 - a major upgrade of Microsoft Cognitive Toolkit.
+
+Expect a set of Beta Releases in the Coming Weeks.
+
+Highlights of this Release:
+* CNTK can now be used as a library with C++ and brand new Python APIs
+* New Python Examples and Tutorials
+* Support of Fast R-CNN algorithm
+* Improvements in CNTK Evaluation library including support of CNTK APIs
+
+See more in the [Release Notes](https://github.com/Microsoft/CNTK/wiki/CNTK_2_0_beta_1_Release_Notes). You will find there links to the materials about the new features.  
+Get the Release from the [CNTK Releases page](https://github.com/Microsoft/CNTK/releases)
+
 ## September 2016
 *2016-09-28.* V 1.7.1 Binary release  
 Highlights of this Release:
