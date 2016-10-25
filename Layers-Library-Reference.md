@@ -6,8 +6,8 @@ have an additional pair of `()` to pass construction parameters or attributes.
 
 For example, this is the network description for a simple 1-hidden layer model using the `Dense()` layer:
 
-    h = Dense(1024, activation=relu) (features)
-    p = Dense(9000, activation=softmax) (h)
+    h = Dense(1024, activation=relu)(features)
+    p = Dense(9000, activation=softmax)(h)
 
 which can then, e.g., be used for training against a cross-entropy criterion:
 
@@ -18,14 +18,28 @@ If your network is a straight concatenation of operations (many are), you can us
 notation:
 
     from layers import *
+    from modelss import *
     my_model = Sequential ([
-        Dense(1024, activation=relu},
-        Dense(9000, activation=softmax}
+        Dense(1024, activation=relu),
+        Dense(9000, activation=softmax)
     ])
 
 and invoke it like this:
 
-    p = my_model (features)
+    p = my_model(features)
+
+Built on top of `Sequential()` is [`LayerStack()`](#layerstack), which allows to
+easily create models with repetitions. For example, a 2011-style feed-forward speech-recognition
+network with 6 hidden sigmoid layers of identical dimensions can be written like this:
+
+    from layers import *
+    from modelss import *
+    my_model = Sequential ([
+        LayerStack(6, lambda: Dense(2048, activation=sigmoid))
+        Dense(9000, activation=softmax)
+    ])
+    features = Input(40)
+    p = my_model(features)
 
 #### Example models
 
@@ -37,7 +51,7 @@ and then classifies each word:
     tagging_model = Sequential ([
         Embedding(150),         # embed into a 150-dimensional vector
         Recurrence(LSTM(300)),  # forward LSTM
-        Dense(labelDim)          # word-wise classification
+        Dense(labelDim)         # word-wise classification
     ])
 
 And the following is a simple convolutional network for image recognition:
@@ -62,7 +76,7 @@ If you say
 
     lay = Dense(1024, activation=sigmoid)
     h1 = lay(x)
-    h2 = lay(h1)  # same weights as `h1`
+    h2 = lay(h1)  # same weights as h1
 
 `h1` and `h2` will *share the same parameters*, as `lay()` is the *same function* in both cases.
 In the above case this is probably
@@ -85,7 +99,7 @@ identically with the same processing chain, and compares the resulting hidden ve
     )
     z_doc   = image_to_vec (doc)
     z_query = image_to_vec (query)  # same model as for z_doc
-    sim = CosDistance(zdoc, z_query)
+    sim = cos_distance(zdoc, z_query)
 
 where `image_to_vec` is the part of the model that converts images into flat vector.
 `image_to_vec` is a function object that in turn contains several function objects (e.g. three instances of
@@ -139,8 +153,8 @@ Each these factory functions create a function object that contains a learnable 
 unless `bias=False`, a learnable bias. The function object can be used like a function,
 which implements one of these formulas:
 
-    Dense(...) (v) = activation (v @ W + b)
-    Dense(...) (v) = v @ W + b
+    Dense(...)(v) = activation (v @ W + b)
+    Dense(...)(v) = v @ W + b
 
 where `W` is a weight matrix of dimension `((dimension of v), shape)`, `b` is the bias of dimension `(outdim,)`,
 and the resulting value has dimension (or tensor dimensions) as given by `shape`.
@@ -159,7 +173,7 @@ For more details on this, see the documentation of [`Times()`](./Times-And-Trans
 
 ### Example:
 
-    h = Dense(1024, activation=sigmoid) (v)
+    h = Dense(1024, activation=sigmoid)(v)
 
 or alternatively:
 
@@ -256,7 +270,7 @@ The filter kernel parameters' name as shown in the log's validation section will
 
 ### Example:
 
-    c = Convolution((3,3), 64, pad=True, strides=(1,1), bias=False) (x)
+    c = Convolution((3,3), 64, pad=True, strides=(1,1), bias=False)(x)
 
 # MaxPooling(), AveragePooling()
 
@@ -293,7 +307,7 @@ see [`Convolution()`](#convolution) for more detail.
 
 ### Example:
 
-    p = MaxPooling((3,3), strides=(2,2)) (c)
+    p = MaxPooling((3,3), strides=(2,2))(c)
 
 # Embedding()
 
@@ -333,7 +347,7 @@ our [1-bit SGD](./Multiple-GPUs-and-machines#21-data-parallel-training-with-1-bi
 A learned embedding that represents words from a vocabulary of 87636 as a 300-dimensional vector:
 
     input = Input(87636, is_sparse=True)  # word sequence, as one-hot vector, sparse format
-    embEn = Embedding(300) (input)        # embed word as a 300-dimensional continuous vector
+    embEn = Embedding(300)(input)        # embed word as a 300-dimensional continuous vector
 
 In addition to `is_sparse=True`, one should also declare an input as sparse in the `reader` config block.
 Here is an example of reading sparse text input with the [`CNTKTextFormatReader`](./CNTKTextFormat-Reader):
@@ -346,7 +360,7 @@ Here is an example of reading sparse text input with the [`CNTKTextFormatReader`
 If, instead, the embedding vectors already exist and should be loaded from a file, it would look like this:
 
     input = Input(87636, is_sparse=True)     # word sequence, as one-hot vector, sparse format
-    embEn = Embedding(300, weights=np.load_txt('embedding-en.txt')) (w) # embedding from disk
+    embEn = Embedding(300, weights=np.load_txt('embedding-en.txt'))(w) # embedding from disk
 
 where the file `'embedding-en.txt'` would be expected to consist of 87,636 text rows,
 each of which consisting of 300 space-separated numbers.
@@ -484,8 +498,8 @@ This layer is a wrapper around the `past_value()` and `future_value()` primitive
 The following shows how to stack three neighbor words into a trigram vector:
 
     x  = ...                   # input value, e.g. a N-dimensional one-hot vector
-    xp = Delay() (x)           # previous value
-    xn = Delay(T-1) (x)        # next value (negative delay)
+    xp = Delay()(x)           # previous value
+    xn = Delay(T-1)(x)        # next value (negative delay)
     tg = splice ([xp, x, xn])  # concatenate all into a 3N-dimensional three-hot vector
 
 # BatchNormalization(), LayerNormalization(), Stabilizer()
@@ -559,10 +573,10 @@ A typical layer in a convolutional network with batch normalization:
 
     my_layer(x, depth, init) =
     {
-        c = Convolution(depth, (5,5), pad=True, init=init) (x)
-        b = BatchNormalization(spatialRank = 2) (c)    #####
-        r = relu (b)
-        p = MaxPooling((3,3), strides=(2,2)) (r)
+        c = Convolution(depth, (5,5), pad=True, init=init)(x)
+        b = BatchNormalization(map_rank=1)(c)
+        r = relu(b)
+        p = MaxPooling((3,3), strides=(2,2))(r)
     ).p
 
 
@@ -710,7 +724,7 @@ for image recognition:
             Dense(num_classes, activation=None)
         ])
 
-The resulting model will have this structure:
+The resulting model will have this structure (read this from top to bottom):
 
 | VGG9           |
 | -------------- |
