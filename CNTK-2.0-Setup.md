@@ -37,11 +37,11 @@ activate cntk-py34
 python -m pip install --upgrade pip**
 ```
 
-**Step 3**: Install CNTK
+**Step 3**: Install CNTK (**TODO: UPDATE THE PATHS**)
  
 Python 
 
-- Choose a wheel file suitable for your machine TODO pick wheel from local drop
+- Choose a wheel file suitable for your machine pick wheel from local drop
     - For CPU: https://cntk.ai/PipPackages/gpu/cntk-2.0a3-cp34-cp34m-win_amd64.whl
     - For GPU: https://cntk.ai/PipPackages/gpu/cntk-2.0a3-cp34-cp34m-win_amd64.whl
 
@@ -117,7 +117,7 @@ python -m pip install --upgrade pip
 
 Note: Make sure that this Python version above is what you use for the remainder of the instructions.]
 
-**Step 3**: Install CNTK2.0
+**Step 3**: Install CNTK2.0 (**TODO: UPDATE THE PATHS**)
 
 Python 
 
