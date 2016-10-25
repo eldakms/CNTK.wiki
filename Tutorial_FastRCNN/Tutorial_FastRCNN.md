@@ -17,6 +17,7 @@ Compared to previous work, Fast R-CNN employs a `region of interest pooling` sch
 
 The following are the main resources for CNTK Fast R-CNN:
 
+|||
 |:-----------------|:---
 |Recipe            |[Brain Script config file](https://github.com/Microsoft/CNTK/blob/master/Examples/Image/Detection/FastRCNN/fastrcnn.cntk).
 |Pretrained models |Download pretrained Fast R-CNN models for the [grocery](https://www.cntk.ai/Models/FRCN_Grocery/Fast-RCNN.model) data or the [Pascal VOC](https://www.cntk.ai/Models/FRCN_Pascal/Fast-RCNN.model) data set. 
@@ -29,8 +30,8 @@ Additional material: a detailed tutorial for object detection using CNTK Fast R-
 These are examples images and object annotations for the grocery data set (left) and the Pascal VOC data set (right).
 
 <p align="center">
-<img src="svm_4WIN_20160803_12_37_07_Pro.jpg" alt="alt text" height="250"/>
-<img src="bus_01.jpg" alt="alt text" height="250"/>
+<img src="./Tutorial_FastRCNN/svm_4WIN_20160803_12_37_07_Pro.jpg" alt="image" height="250"/>
+<img src="./Tutorial_FastRCNN/bus_01.jpg" alt="image" height="250"/>
 </p>
 
 # Setup
@@ -70,7 +71,7 @@ Both the example dataset and the pre-trained AlexNet model can be downloaded by 
 
 # Run the toy example
 
-In the toy example we train a CNTK Fast  R-CNN model to detect grocery items in a refirgirator. 
+In the toy example we train a CNTK Fast  R-CNN model to detect grocery items in a refrigirator. 
 All required scripts are in `<cntkroot>/Examples/Image/Detection/FastRCNN`.
 
 ## Quick guide
@@ -109,11 +110,11 @@ DONE.
 To visualize the bounding boxes and predicted labels you can run `B3_VisualizeOutputROIs.py`:
 
 <p align="center">
-<img src="nn_0WIN_20160803_11_28_42_Pro.jpg" alt="alt text" height="250"/>
-<img src="nn_1WIN_20160803_11_42_36_Pro.jpg" alt="alt text" height="250"/>
-<img src="nn_2WIN_20160803_11_46_03_Pro.jpg" alt="alt text" height="250"/>
-<img src="nn_3WIN_20160803_11_48_26_Pro.jpg" alt="alt text" height="250"/>
-<img src="nn_4WIN_20160803_12_37_07_Pro.jpg" alt="alt text" height="250"/>
+<img src="./Tutorial_FastRCNN/nn_0WIN_20160803_11_28_42_Pro.jpg" alt="image" height="250"/>
+<img src="./Tutorial_FastRCNN/nn_1WIN_20160803_11_42_36_Pro.jpg" alt="image" height="250"/>
+<img src="./Tutorial_FastRCNN/nn_2WIN_20160803_11_46_03_Pro.jpg" alt="image" height="250"/>
+<img src="./Tutorial_FastRCNN/nn_3WIN_20160803_11_48_26_Pro.jpg" alt="image" height="250"/>
+<img src="./Tutorial_FastRCNN/nn_4WIN_20160803_12_37_07_Pro.jpg" alt="image" height="250"/>
 </p>
 
 ## Step details
@@ -319,7 +320,7 @@ and transposes the tensor to have the correct input shape.
 * One `CNTKTextFormatDeserializer` to read the ROI coordinates from `train.rois.txt`.
 * A second `CNTKTextFormatDeserializer` to read the ROI labels from `train.roislabels.txt`.
 
-The input file formats are described [in the next section](#CNTK-input-file-format).
+The input file formats are described in the next section.
 
 ```
 reader = {
@@ -352,6 +353,11 @@ reader = {
 There are three input files for CNTK Fast R-CNN corresponding to the three deserializers described above:
 
 1) `train.txt` contains in each line first a sequence number, then an image filenames and finally a `0` (which is currently still needed for legacy reasons of the ImageReader).  
+```
+0 image_01.jpg 0
+1 image_02.jpg 0
+...
+```
 2) `train.rois.txt` ([CNTK text format](https://github.com/Microsoft/CNTK/wiki/CNTKTextFormat-Reader)) 
 contains in each line first a sequence number, then the `|rois` identifier followed by a sequence of numbers. 
 These are groups of four numbers corresponding to (x, y, w, h) of an ROI, 
@@ -382,7 +388,7 @@ generated. (3) These region proposals, or Regions-of-Interests (ROIs), are then 
 which outputs a vector of e.g. 4096 floating point values for each ROI. Finally, (4) a classifier is learned which takes the 
 4096 float ROI representation as input and outputs a label and confidence to each ROI.  
 <p align="center">
-<img src="rcnnPipeline.JPG" alt="alt text" width="600" align="center"/>
+<img src="./Tutorial_FastRCNN/rcnnPipeline.JPG" alt="image" width="600" align="center"/>
 </p>
 
 While this approach works well in terms of accuracy, it is very costly to compute since the Neural Network has to be evaluated 
@@ -407,9 +413,9 @@ object locations in an image, independent of the class of the actual object. It 
 and then performing hierarchical clustering to combine segments from the same object into object proposals. 
 
 <p align="center">
-<img src="WIN_20160803_11_29_07_Pro.noGridNoFiltering.roi.jpg" alt="alt text" height="300"/>
-<img src="WIN_20160803_11_29_07_Pro.noGrid.roi.jpg" alt="alt text" height="300"/>
-<img src="WIN_20160803_11_29_07_Pro.roi.jpg" alt="alt text" height="300"/>
+<img src="./Tutorial_FastRCNN/WIN_20160803_11_29_07_Pro.noGridNoFiltering.roi.jpg" alt="image" height="300"/>
+<img src="./Tutorial_FastRCNN/WIN_20160803_11_29_07_Pro.noGrid.roi.jpg" alt="image" height="300"/>
+<img src="./Tutorial_FastRCNN/WIN_20160803_11_29_07_Pro.roi.jpg" alt="image" height="300"/>
 </p>
 
 To complement the detected ROIs from Selective Search, we add ROIs that uniform cover the image at different scales and aspect ratios. 
@@ -432,8 +438,8 @@ the same class. The threshold for the overlap can be set in `PARAMETERS.py` ([de
 
 Detection results before (left) and after (right) Non Maximum Suppression:
 <p align="center">
-<img src="nn_noNms4WIN_20160803_12_37_07_Pro.jpg" alt="alt text" height="300"/>
-<img src="nn_4WIN_20160803_12_37_07_Pro.jpg" alt="alt text" height="300"/>
+<img src="./Tutorial_FastRCNN/nn_noNms4WIN_20160803_12_37_07_Pro.jpg" alt="image" height="300"/>
+<img src="./Tutorial_FastRCNN/nn_4WIN_20160803_12_37_07_Pro.jpg" alt="image" height="300"/>
 </p>
 
 ## mAP (mean Average Precision)
@@ -453,7 +459,7 @@ as the mean precision at a set of eleven equally spaced
 recall levels [0,0.1, . . . ,1]:_
 
 <p align="center">
-<img src="AP.jpg" alt="alt text" height="70"/>
+<img src="./Tutorial_FastRCNN/AP.jpg" alt="image" height="70"/>
 </p>
 
 _The precision at each recall level r is interpolated by taking
@@ -461,7 +467,7 @@ the maximum precision measured for a method for which
 the corresponding recall exceeds r:_
 
 <p align="center">
-<img src="p_interp.jpg" alt="alt text" height="50"/>
+<img src="./Tutorial_FastRCNN/p_interp.jpg" alt="image" height="50"/>
 </p>
 
 _where p(˜r) is the measured precision at recall ˜r.
