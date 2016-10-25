@@ -33,7 +33,8 @@ easily create models with repetitions. For example, a 2011-style feed-forward sp
 network with 6 hidden sigmoid layers of identical dimensions can be written like this:
 
     my_model = Sequential ([
-        LayerStack(6, lambda: Dense(2048, activation=sigmoid))
+        LayerStack(6, lambda: \
+            Dense(2048, activation=sigmoid))
         Dense(9000, activation=softmax)
     ])
 
@@ -44,22 +45,22 @@ the training criterion).
 #### Specifying the same options to multliple layers
 Often, many layers share options. For example, typical image-recognition
 systems use the `relu` activation function throughout.
-You can use the Python `with` statement to define scopes with changed defaults, using this syntax:
+You can use the Python `with` statement with the CNTK `default_options()` function to define scopes with locally changed defaults, using this syntax:
 
     with default_options(OPT1=VAL1, OPT2=VAL2, ...):
         # scope with modified defaults
 
 The following options can be overridden with the `with` statement:
-`init` (default: `glorot_uniform()`): initializer specification, for [`Dense()`](#dense), [`Convolution()`](#convolution), and [`Embedding()`](#embedding)
-`activation` (default: `None`): activation function, for `Dense()` and `Convolution()`
-`bias` (default: `True`): have a bias, for `Dense()` and `Convolution()`
-`init_bias` (default: `0`): initializer specification for the bias, for `Dense()` and `Convolution()`
-`initial_state` (default: `None`): initial state to use in [`Recurrence()`](#recurrence)
-`use_peepholes` (default: `False`): use peephole connections in [`LSTM()`](#lstm)
+* `init` (default: `glorot_uniform()`): initializer specification, for [`Dense()`](#dense), [`Convolution()`](#convolution), and [`Embedding()`](#embedding)
+* `activation` (default: `None`): activation function, for `Dense()` and `Convolution()`
+* `bias` (default: `True`): have a bias, for `Dense()` and `Convolution()`
+* `init_bias` (default: `0`): initializer specification for the bias, for `Dense()` and `Convolution()`
+* `initial_state` (default: `None`): initial state to use in [`Recurrence()`](#recurrence)
+* `use_peepholes` (default: `False`): use peephole connections in [`LSTM()`](#lstm)
 
 Note that at present, it is not possible to set default options on a per-layer type.
 This would, for example, be valuable for the `pad` parameter which enables padding in convolution and pooling,
-but is not always set to the same for these two.
+but is not always set to the same for these two layer types.
 Per-layer type defaults are planned for the near future.
 
 #### Parameter sharing
@@ -84,10 +85,8 @@ identically with the same processing chain, and compares the resulting hidden ve
 
     with default_options(activation=relu):
         image_to_vec = Sequential (
-            Convolution((5,5), 32, pad=True),
-            MaxPooling((3,3), strides=(2,2)),
-            Convolution((5,5), 64, pad=True),
-            MaxPooling((3,3), strides=(2,2)),
+            Convolution((5,5), 32, pad=True), MaxPooling((3,3), strides=(2,2)),
+            Convolution((5,5), 64, pad=True), MaxPooling((3,3), strides=(2,2)),
             Dense(64),
             Dense(10, activation=None)
         )
@@ -151,7 +150,7 @@ The Python library described here is the equivalent of BrainScript's [Layers Lib
 
 # Dense()
 
-Factory function to create a fully-connected layer. `Dense()` takes an optional non-linearity.
+Factory function to create a fully-connected layer. `Dense()` takes an optional activation function.
 
     Dense(shape, init=init_default_or_glorot_uniform, activation=activation_default_or_None,
           input_rank=None, map_rank=None,
@@ -161,8 +160,8 @@ Factory function to create a fully-connected layer. `Dense()` takes an optional 
 
 * `shape`: output dimension of this layer
 * `activation` (default: `None`: pass a function here to be used as the activation function, such as `activation=relu`
-* `input_rank`: if given, number of inferred axes to add to weight (`map_rank` must not be given)
-* `map_rank`: if given, expand weight matrix to leave exactly `map_rank` axes (`input_rank` must not be given)
+* `input_rank`: if given, number of leading dimensions that are transformed by `Dense()` (`map_rank` must not be given)
+* `map_rank`: if given, the number of trailing dimensions that are not transformed by `Dense()` (`input_rank` must not be given)
 * `init`: initializer descriptor for the weights, e.g. `glorot_uniform()`. [See here](./Parameters-And-Constants#random-initialization) for a full list of random-initialization options.
 * `bias`: if False, do not include a bias parameter
 * `init_bias`: initializer for the bias
@@ -174,9 +173,7 @@ A function that implements the desired fully-connected layer. See description.
 ### Description
 
 Use these factory functions to create a fully-connected layer.
-Use `Dense()` if you would like an activation function to be included, otherwise `Dense()`.
-
-Each these factory functions create a function object that contains a learnable weight matrix and,
+It creates a function object that contains a learnable weight matrix and,
 unless `bias=False`, a learnable bias. The function object can be used like a function,
 which implements one of these formulas:
 
@@ -197,6 +194,14 @@ and `b` will have the tensor dimensions `(..., shape[1], shape[0])`.
 
 CNTK's matrix product will interpret these extra output or input dimensions as if they were flattened into a long vector.
 For more details on this, see the documentation of [`Times()`](./Times-And-TransposeTimes)
+
+The options `input_rank` and `map_rank`, which are mutually exclusive, can specify that not all of
+the input axes of a tensor should be transformed.
+`map_rank` specifies how many trailing axes are kept as dimensions in the result;
+those axes are not part of the projection, but rather each element along these axes
+is transformed independently ('mapped').
+`input_rank` is an alternative that instead specifies the how many leading axes are to be transformed
+(the remaining are mapped).
 
 ### Example:
 
