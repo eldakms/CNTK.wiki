@@ -110,11 +110,11 @@ DONE.
 To visualize the bounding boxes and predicted labels you can run `B3_VisualizeOutputROIs.py`:
 
 <p align="center">
-<img src="./Tutorial_FastRCNN/nn_0WIN_20160803_11_28_42_Pro.jpg" alt="image" height="250"/>
-<img src="./Tutorial_FastRCNN/nn_1WIN_20160803_11_42_36_Pro.jpg" alt="image" height="250"/>
-<img src="./Tutorial_FastRCNN/nn_2WIN_20160803_11_46_03_Pro.jpg" alt="image" height="250"/>
-<img src="./Tutorial_FastRCNN/nn_3WIN_20160803_11_48_26_Pro.jpg" alt="image" height="250"/>
-<img src="./Tutorial_FastRCNN/nn_4WIN_20160803_12_37_07_Pro.jpg" alt="image" height="250"/>
+<a target="_blank" href="./Tutorial_FastRCNN/nn_0WIN_20160803_11_28_42_Pro.jpg"><img src="./Tutorial_FastRCNN/nn_0WIN_20160803_11_28_42_Pro.jpg" alt="image" height="200"/></a>
+<a target="_blank" href="./Tutorial_FastRCNN/nn_1WIN_20160803_11_42_36_Pro.jpg"><img src="./Tutorial_FastRCNN/nn_1WIN_20160803_11_42_36_Pro.jpg" alt="image" height="200"/></a>
+<a target="_blank" href="./Tutorial_FastRCNN/nn_2WIN_20160803_11_46_03_Pro.jpg"><img src="./Tutorial_FastRCNN/nn_2WIN_20160803_11_46_03_Pro.jpg" alt="image" height="200"/></a>
+<a target="_blank" href="./Tutorial_FastRCNN/nn_3WIN_20160803_11_48_26_Pro.jpg"><img src="./Tutorial_FastRCNN/nn_3WIN_20160803_11_48_26_Pro.jpg" alt="image" height="200"/></a>
+<a target="_blank" href="./Tutorial_FastRCNN/nn_4WIN_20160803_12_37_07_Pro.jpg"><img src="./Tutorial_FastRCNN/nn_4WIN_20160803_12_37_07_Pro.jpg" alt="image" height="200"/></a>
 </p>
 
 ## Step details
