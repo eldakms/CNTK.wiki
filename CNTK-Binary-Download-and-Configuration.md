@@ -1,4 +1,4 @@
-The Computational Network Toolkit (CNTK) supports both Windows and Linux 64bit platforms.
+Microsoft Cognitive Toolkit (CNTK) supports both Windows and Linux 64bit platforms.
 
 We only build release versions after milestones. We encourage users to enlist the 
 source code to get most updated features and bug fixes, and to contribute back to the 
