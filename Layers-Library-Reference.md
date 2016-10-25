@@ -1,6 +1,6 @@
 CNTK predefines a number of common "layers," which makes it very easy to write simple networks
 that consist of standard layers layered on top of each other.
-Layers are function objects that can be used like regular `Function`s but
+Layers are function objects that can be used like regular `Functions` but
 hold learnable parameters and
 have an additional pair of `()` to pass construction parameters or attributes.
 
@@ -134,7 +134,7 @@ This would, for example, be valuable for the `pad` parameter which enables paddi
 but is not always set to the same for these two.
 Per-layer type defaults are planned for the near future.
 
-For an example, see above or [`LayerStack()`](#layerstack).
+For an example, see [above](#example-models) or [`LayerStack()`](#layerstack).
 
 #### Notes
 Many layers are wrappers around underlying CNTK primitives, along with the respective
