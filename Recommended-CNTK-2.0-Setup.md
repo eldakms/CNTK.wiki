@@ -185,7 +185,7 @@ Minibatch: 60, Train Loss: 0.6558118438720704, Train Evaluation Criterion: 0.56
 ```
 cd C:\repos\CNTK\Examples\Other\Simple2d
 
-CNTK configFile=Config/Simple.cntk currentDirectory=Data
+cntk configFile=Config/Simple.cntk currentDirectory=Data
 ```
 You should be able to see the results getting printed on the console.
 
