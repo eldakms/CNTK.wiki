@@ -1,6 +1,6 @@
 # CNTK
 
-CNTK - Microsoft Cognitive Toolkit - is a unified deep-learning toolkit by Microsoft Research. You can use CNTK as a library. [Read about the APIs here](https://github.com/Microsoft/CNTK/wiki/CNTK-Library-API). [Python](https://www.cntk.ai/pythondocs), [C++](https://github.com/Microsoft/CNTK/wiki/CNTK-Library-API#c-api) and [BrainScript](Using CNTK with BrainScript).  For Python, CNTK also supports [Layers](https://github.com/Microsoft/CNTK/wiki/Layers-Library-Reference), a higher level API. This Wiki describes how to setup CNTK, how to use, configure and test it and how to define your own networks. It is our hope that the community will take advantage of CNTK to share ideas more quickly through the exchange of open
+CNTK - Microsoft Cognitive Toolkit - is a unified deep-learning toolkit by Microsoft Research. You can use CNTK as a library.  [Read about the APIs here](https://github.com/Microsoft/CNTK/wiki/CNTK-Library-API).  [Python](https://www.cntk.ai/pythondocs), [C++](https://github.com/Microsoft/CNTK/wiki/CNTK-Library-API#c-api) and [BrainScript](Using CNTK with BrainScript).  For Python, CNTK also supports [Layers](https://github.com/Microsoft/CNTK/wiki/Layers-Library-Reference), a higher level API. This Wiki describes how to setup CNTK, how to use, configure and test it and how to define your own networks. It is our hope that the community will take advantage of CNTK to share ideas more quickly through the exchange of open
 source working code.
 
 Here are a few pages to get started:
