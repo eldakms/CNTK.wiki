@@ -41,32 +41,6 @@ Note that for most real-life inference scenarios, the output layer's
 `softmax` non-linearity is not needed (it is instead made part of
 the training criterion).
 
-#### Example models
-
-The following shows a slot tagger that embeds a word sequence, processes it with a recurrent LSTM,
-and then classifies each word:
-
-    from layers import *
-    from models import *
-    tagging_model = Sequential ([
-        Embedding(150),         # embed into a 150-dimensional vector
-        Recurrence(LSTM(300)),  # forward LSTM
-        Dense(labelDim)         # word-wise classification
-    ])
-
-And the following is a simple convolutional network for image recognition, using the [`default_options()`](#specifying-the-same-options-to-multliple-layers) pattern described below):
-
-    with default_options(activation=relu):
-        conv_net = Sequential ([
-            # 3 layers of convolution and dimension reduction by pooling
-            Convolution((5,5), 32, pad=True), MaxPooling((3,3), strides=(2,2)),
-            Convolution((5,5), 32, pad=True), MaxPooling((3,3), strides=(2,2)),
-            Convolution((5,5), 64, pad=True), MaxPooling((3,3), strides=(2,2)),
-            # 2 dense layers for classification
-            Dense(64),
-            Dense(10, activation=None)
-        ])
-
 #### Parameter sharing
 If you assign a layer to a variable and use it in multiple places,
 *the parameters will be shared*.
@@ -134,7 +108,31 @@ This would, for example, be valuable for the `pad` parameter which enables paddi
 but is not always set to the same for these two.
 Per-layer type defaults are planned for the near future.
 
-For an example, see [above](#example-models) or [`LayerStack()`](#layerstack).
+#### Example models
+
+The following shows a slot tagger that embeds a word sequence, processes it with a recurrent LSTM,
+and then classifies each word:
+
+    from layers import *
+    from models import *
+    tagging_model = Sequential ([
+        Embedding(150),         # embed into a 150-dimensional vector
+        Recurrence(LSTM(300)),  # forward LSTM
+        Dense(labelDim)         # word-wise classification
+    ])
+
+And the following is a simple convolutional network for image recognition, using the [`with default_options(...):`](#specifying-the-same-options-to-multliple-layers) pattern):
+
+    with default_options(activation=relu):
+        conv_net = Sequential ([
+            # 3 layers of convolution and dimension reduction by pooling
+            Convolution((5,5), 32, pad=True), MaxPooling((3,3), strides=(2,2)),
+            Convolution((5,5), 32, pad=True), MaxPooling((3,3), strides=(2,2)),
+            Convolution((5,5), 64, pad=True), MaxPooling((3,3), strides=(2,2)),
+            # 2 dense layers for classification
+            Dense(64),
+            Dense(10, activation=None)
+        ])
 
 #### Notes
 Many layers are wrappers around underlying CNTK primitives, along with the respective
