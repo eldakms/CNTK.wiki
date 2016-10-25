@@ -76,10 +76,11 @@ Because the script needs to download some installation packages from remote loca
 
 By the end of the successful setup the script will inform you about the location of the CNTK Python environment batch file and of the location of CNTK Python examples. 
 
+- Close the PowerShell window.
 
 **Step 4**: Verify the setup (Python)
 
-Open command prompt and activate CNTK Python environment by executing the batch file specified by the Installation script (see previous step). In our example it will be:
+Open Windows command prompt and activate CNTK Python environment by executing the batch file specified by the Installation script (see previous step). In our example it will be:
 ```
 C:\local\cntk\scripts\cntkpy34.bat
 ```
