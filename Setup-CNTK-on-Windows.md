@@ -32,6 +32,7 @@ setx      BOOST_LIB_PATH c:\local\boost_1_60_0\lib64-msvc-12.0
 setx       CNTK_MKL_PATH c:\local\CNTKCustomMKL
 setx     OPENCV_PATH_V31 C:\src\opencv\build
 setx           ZLIB_PATH C:\zip
+setx       PROTOBUF_PATH c:\local\protobuf-3.1.0
 ```
 Depending on your configuration, you may also need this:
 ```
@@ -51,6 +52,7 @@ dir %BOOST_LIB_PATH%
 dir %CNTK_MKL_PATH%\2
 dir %OPENCV_PATH_V31%
 dir %ZLIB_PATH%
+dir %PROTOBUF_PATH%
 ```
 You may also run the commands above at the end of the component installation to ensure all paths contain the required files.
 
