@@ -20,18 +20,18 @@ The following are the main resources for CNTK Fast R-CNN:
 |||
 |:-----------------|:---
 |Recipe            |[Brain Script config file](https://github.com/Microsoft/CNTK/blob/master/Examples/Image/Detection/FastRCNN/fastrcnn.cntk).
-|Pretrained models |Download pretrained Fast R-CNN models for the [grocery](https://www.cntk.ai/Models/FRCN_Grocery/Fast-RCNN.model) data or the [Pascal VOC](https://www.cntk.ai/Models/FRCN_Pascal/Fast-RCNN.model) data set. 
+|pre-trained models |Download pre-trained Fast R-CNN models for the [grocery](https://www.cntk.ai/Models/FRCN_Grocery/Fast-RCNN.model) data or the [Pascal VOC](https://www.cntk.ai/Models/FRCN_Pascal/Fast-RCNN.model) data set. 
 |Data              |[Example data](#example-data-and-baseline-model) (food items in a fridge) and [Pascal VOC data](#run-pascal-voc).
 |How to run        |Follow the description below.
 
 Additional material: a detailed tutorial for object detection using CNTK Fast R-CNN 
 (including optional SVM training and publishing the trained model as a Rest API) can be found [here](https://github.com/Azure/ObjectDetectionUsingCntk).
 
-These are examples images and object annotations for the grocery data set (left) and the Pascal VOC data set (right).
+These are examples images and object annotations for the grocery data set (left) and the Pascal VOC data set (right) used in this tutorial.
 
 <p align="center">
-<img src="./Tutorial_FastRCNN/svm_4WIN_20160803_12_37_07_Pro.jpg" alt="image" height="250"/>
-<img src="./Tutorial_FastRCNN/bus_01.jpg" alt="image" height="250"/>
+<a target="_blank" href="./Tutorial_FastRCNN/svm_4WIN_20160803_12_37_07_Pro.jpg"><img src="./Tutorial_FastRCNN/svm_4WIN_20160803_12_37_07_Pro.jpg" alt="image" height="250"/></a>
+<a target="_blank" href="./Tutorial_FastRCNN/bus_01.jpg"><img src="./Tutorial_FastRCNN/bus_01.jpg" alt="image" height="250"/></a>
 </p>
 
 # Setup
@@ -46,6 +46,7 @@ To run the code in this example, you need to install a few additional packages. 
 
 `pip install -r requirements.txt`
 
+Known issue: to install scikit-learn you might have to run `conda install scikit-learn`. 
 You will further need Scikit-Image and OpenCV to run these examples (and possibly numpy and scipy if your Python 3.4 package does not come with them). 
 You need to download the corresponding wheel packages and install them manually. For Windows users, visit http://www.lfd.uci.edu/~gohlke/pythonlibs/, and download:
 
@@ -64,7 +65,7 @@ The tutarial further assumes that the folder where cntk.exe resides is in your P
 
 ## Example data and baseline model
 
-We use a pretrained AlexNet model as the basis for Fast-R-CNN training. 
+We use a pre-trained AlexNet model as the basis for Fast-R-CNN training. 
 Both the example dataset and the pre-trained AlexNet model can be downloaded by running the following Python command from the FastRCNN folder:
 
 `python install_fastrcnn.py`
@@ -80,7 +81,7 @@ To run the toy example, make sure that in `PARAMETERS.py` the `datasetName` is s
 
 * Run `A1_GenerateInputROIs.py` to generate the input ROIs for training and testing.
 * Run `A2_RunCntk.py` to train a Fast R-CNN model and compute test results.
-  * Alternatively you can download the pretrained CNTK Fast R-CNN model for the grocery example [here](https://www.cntk.ai/Models/FRCN_Grocery/Fast-RCNN.model). ([Details](#using-a-pretrained-model))
+  * Alternatively you can download the pre-trained CNTK Fast R-CNN model for the grocery example [here](https://www.cntk.ai/Models/FRCN_Grocery/Fast-RCNN.model). ([Details](#using-a-pre-trained-model))
 * Run `A3_ParseAndEvaluateOutput.py` to compute the mAP ([mean average precision](#map-mean-average-precision)) of the trained model.
 
 The ouput from script A3 should contain the following:
@@ -107,7 +108,7 @@ Mean AP = 0.8688
 DONE.
 ```
 
-To visualize the bounding boxes and predicted labels you can run `B3_VisualizeOutputROIs.py`:
+To visualize the bounding boxes and predicted labels you can run `B3_VisualizeOutputROIs.py` (click on the images to enlarge): 
 
 <p align="center">
 <a target="_blank" href="./Tutorial_FastRCNN/nn_0WIN_20160803_11_28_42_Pro.jpg"><img src="./Tutorial_FastRCNN/nn_0WIN_20160803_11_28_42_Pro.jpg" alt="image" height="200"/></a>
@@ -129,7 +130,7 @@ The script generates the following folders and files under the `FastRCNN` folder
     * `rois` - contains the raw ROI coordinates for each image stored in text files.
     * `cntkFiles` - contains the formatted CNTK input files for images (`train.txt` and `test.txt`), ROI coordinates (`xx.rois.txt`) and ROI labels (`xx.roilabels.txt`) for `train` and `test`. (Format details are provided [below](#cntk-input-file-format).) 
 
-All parameters are contained in `PARAMETERS.py`, for example `cntk_nrRois = 2000` to set the number of ROIs used for training and testing. We describe all parameters in the section [Parameters](#parameters) below.
+All parameters are contained in `PARAMETERS.py`, for example `cntk_nrRois = 2000` to set the number of ROIs used for training and testing. We describe parameters in the section [Parameters](#parameters) below.
 
 __A2:__ The script `A2_RunCntk.py` runs cntk using cntk.exe and a brain script config file ([configuration details](#cntk-configuration)). 
 A script that uses the new CNTK Python API for Fast R-CNN training will be added soon.
@@ -140,11 +141,11 @@ During testing for each image and each corresponding ROI a label is predicted an
 __A3:__ The evaluation step parses the CNTK output and computes the [mAP](#map-mean-average-precision) comparing the predicted results with the ground truth annoations. 
 [Non maximum suppression](#NMS-Non-Maximum-Suppression) is used to merge overlapping ROIs. You can set the threshold for non maximum suppresion in `PARAMETERS.py` ([details](#parameters)).
 
-## Using a pretrained model
+## Using a pre-trained model
 
-Download links for pretrained models are provided at the top of this page. 
-Store the model in the `cntkFiles/Output` folder under the corresponding proc sub-folder, for example `proc\grocery_2000\cntkFiles\Output` for the toy example.
-__Note:__ if you are using a pretrained model you still need to run step A2 to compute the predicted labels, i.e. CNTK will skip the training and only run the testing.
+Download links for pre-trained models are provided at the top of this page. 
+Store the model in the `cntkFiles/Output` folder under the corresponding proc sub-folder, for example `proc/grocery_2000/cntkFiles/Output` for the toy example.
+__Note:__ if you are using a pre-trained model you still need to run step A2 to compute the predicted labels, i.e. CNTK will skip the training and only run the testing.
 
 ## Additional scripts
 
@@ -159,24 +160,24 @@ There are three optional scripts you can run to visualize and analyze the data:
 The [Pascal VOC](http://host.robots.ox.ac.uk/pascal/VOC/) (PASCAL Visual Object Classes) data is a well known set of standardised images for object class recognition. 
 Training or testing CNTK Fast R-CNN on the Pascal VOC data requires a GPU with at least 4GB of RAM. 
 Alternatively you can run using the CPU, which will however take _some_ time. 
-In this case we strongly recommend to download the pretrained model (see [Using a pretrained model](#using-a-pretrained-model)).
+In this case we strongly recommend to download the pre-trained model (see [Using a pre-trained model](#using-a-pre-trained-model)).
 
 ## Getting the Pascal VOC data
 
 You need the 2007 (trainval and test) and 2012 (trainval) data as well as the precomputed ROIs used in the original paper. 
 You need to follow the folder structure described below. 
-The scripts assume that the Pascal data resides in `<cntkroot>\Examples\Image\DataSets\Pascal`. 
+The scripts assume that the Pascal data resides in `<cntkroot>/Examples/Image/DataSets/Pascal`. 
 If you are using a different folder please set `pascalDataDir` in `PARAMETERS.py` correspondingly.
 
-* Download and unpack the 2012 trainval data to `DataSets\Pascal\VOCdevkit2012`
+* Download and unpack the 2012 trainval data to `DataSets/Pascal/VOCdevkit2012`
   * Website: [http://host.robots.ox.ac.uk/pascal/VOC/voc2012/](http://host.robots.ox.ac.uk/pascal/VOC/voc2012/)
   * Devkit: [http://host.robots.ox.ac.uk/pascal/VOC/voc2012/VOCtrainval_11-May-2012.tar](http://host.robots.ox.ac.uk/pascal/VOC/voc2012/VOCtrainval_11-May-2012.tar)
-* Download and unpack the 2007 trainval data to `DataSets\Pascal\VOCdevkit2007`
+* Download and unpack the 2007 trainval data to `DataSets/Pascal/VOCdevkit2007`
   * Website: [http://host.robots.ox.ac.uk/pascal/VOC/voc2007/](http://host.robots.ox.ac.uk/pascal/VOC/voc2007/)
   * Devkit: [http://host.robots.ox.ac.uk/pascal/VOC/voc2007/VOCtrainval_06-Nov-2007.tar](http://host.robots.ox.ac.uk/pascal/VOC/voc2007/VOCtrainval_06-Nov-2007.tar)
-* Download and unpack the 2007 test data into the same folder `DataSets\Pascal\VOCdevkit2007`
+* Download and unpack the 2007 test data into the same folder `DataSets/Pascal/VOCdevkit2007`
   * [http://host.robots.ox.ac.uk/pascal/VOC/voc2007/VOCtest_06-Nov-2007.tar](http://host.robots.ox.ac.uk/pascal/VOC/voc2007/VOCtest_06-Nov-2007.tar)
-* Download and unpack the precomputed ROIs to `DataSets\Pascal\selective_search_data`
+* Download and unpack the precomputed ROIs to `DataSets/Pascal/selective_search_data`
   * [http://www.cs.berkeley.edu/~rbg/fast-rcnn-data/selective_search_data.tgz](http://www.cs.berkeley.edu/~rbg/fast-rcnn-data/selective_search_data.tgz)
 
 The `VOCdevkit2007` folder should look like this (similar for 2012):
@@ -189,17 +190,17 @@ VOCdevkit2007/VOC2007/JPEGImages
 
 ## Running CNTK on Pascal VOC
 
-To run on the PAscal VOC data make sure that in `PARAMETERS.py` the `datasetName` is set to `"pascal"`.
+To run on the Pascal VOC data make sure that in `PARAMETERS.py` the `datasetName` is set to `"pascal"`.
 
 * Run `A1_GenerateInputROIs.py` to generate the CTNK formatted input files for training and testing from the downloaded ROI data.
 * Run `A2_RunCntk.py` to train a Fast R-CNN model and compute test results.
-  * If you downloaded the [pretrained model](#using-a-pretrained-model) you still need to run step A2 to compute the predicted labels. 
+  * If you downloaded the [pre-trained model](#using-a-pre-trained-model) you still need to run step A2 to compute the predicted labels. 
   To decrease the required time you can skip computing the predictions for the training data by setting `command = Train:WriteTest` (i.e. reomving `WriteTrain`) in the `fastrcnn.cntk` file.
 * Run `A3_ParseAndEvaluateOutput.py` to compute the mAP ([mean average precision](#map-mean-average-precision)) of the trained model.
   * Please note that this is work in progress and the results are preliminary as we are training new baseline models.
   * Please make sure to have the latest version from CNTK master for the files 
-  [fastRCNN\pascal_voc.py](https://github.com/Microsoft/CNTK/blob/master/Examples/Image/Detection/FastRCNN/fastRCNN/pascal_voc.py) and 
-  [fastRCNN\voc_eval.py](https://github.com/Microsoft/CNTK/blob/master/Examples/Image/Detection/FastRCNN/fastRCNN/voc_eval.py) 
+  [fastRCNN/pascal_voc.py](https://github.com/Microsoft/CNTK/blob/master/Examples/Image/Detection/FastRCNN/fastRCNN/pascal_voc.py) and 
+  [fastRCNN/voc_eval.py](https://github.com/Microsoft/CNTK/blob/master/Examples/Image/Detection/FastRCNN/fastRCNN/voc_eval.py) 
   to avoid encoding errors.
 
 # Train on your own data
@@ -208,9 +209,9 @@ To train a CNTK Fast R-CNN model on your own data set we provide two scripts to 
 The scripts will store the annotations in the correct format as required by the first step of running Fast R-CNN (`A1_GenerateInputROIs.py`).
 First, store your images in the following folder structure
 
-* `<your_image_folder>\negative` - images used for training that don't contain any objects
-* `<your_image_folder>\positive` - images used for training that do contain objects
-* `<your_image_folder>\testImages` - images used for testing that do contain objects
+* `<your_image_folder>/negative` - images used for training that don't contain any objects
+* `<your_image_folder>/positive` - images used for training that do contain objects
+* `<your_image_folder>/testImages` - images used for testing that do contain objects
 
 For the negative images you do not need to create any annotations. For the other two folders use the proveded scripts:
 
@@ -258,7 +259,7 @@ The part that is constructing the network is the `BrainScriptNetworkBuilder` sec
 
 ```
 BrainScriptNetworkBuilder = {
-    network     = BS.Network.Load ("../../../../../PretrainedModels/AlexNet.model")
+    network     = BS.Network.Load ("../../../../../pre-trainedModels/AlexNet.model")
     convLayers  = BS.Network.CloneFunction(network.features, network.conv5_y, parameters = "constant")
     fcLayers    = BS.Network.CloneFunction(network.pool3, network.h2_d)
 
@@ -293,16 +294,16 @@ BrainScriptNetworkBuilder = {
 }
 ```
 
-In the first line the pretrained AlexNet is loaded as the base model. Next two parts of the network are cloned: 
+In the first line the pre-trained AlexNet is loaded as the base model. Next two parts of the network are cloned: 
 `convLayers` contains the convolutional layers with constant weights, i.e. they are not trained further. 
-`fcLayers` contains the fully connected layers with the pretrained weights, which will be trained further. 
+`fcLayers` contains the fully connected layers with the pre-trained weights, which will be trained further. 
 The node names `network.features`, `network.conv5_y` etc. can be derived from looking at the log output of the cntk.exe call 
 (contained in the log output of the `A2_RunCntk.py` script).
 
 The model definition(`model (features, rois) = ...`) first normalizes the features by subtracting 114 for each channel and pixel. 
 Then the normalized features are pushed through the `convLayers` followed by the `ROIPooling` and finally the `fcLayers`. 
 The output shape (width:height) of the ROI pooling layer is set to `(6:6)` since this is the shape nd size that the 
-pretrained `fcLayers` from the AlexNet model expect. The output of the `fcLayers` is fed into a dense layer that 
+pre-trained `fcLayers` from the AlexNet model expect. The output of the `fcLayers` is fed into a dense layer that 
 predicts one value per label (`NumLabels`) for each ROI.
 
 The following six lines define the input: an image of size 1000 x 1000 x 3 (`$ImageH$:$ImageW$:$ImageC$`), 
@@ -388,7 +389,7 @@ generated. (3) These region proposals, or Regions-of-Interests (ROIs), are then 
 which outputs a vector of e.g. 4096 floating point values for each ROI. Finally, (4) a classifier is learned which takes the 
 4096 float ROI representation as input and outputs a label and confidence to each ROI.  
 <p align="center">
-<img src="./Tutorial_FastRCNN/rcnnPipeline.JPG" alt="image" width="600" align="center"/>
+<a target="_blank" href="./Tutorial_FastRCNN/nn_0WIN_20160803_11_28_42_Pro.jpg"><img src="./Tutorial_FastRCNN/rcnnPipeline.JPG" alt="image" width="600" align="center"/>
 </p>
 
 While this approach works well in terms of accuracy, it is very costly to compute since the Neural Network has to be evaluated 
@@ -413,9 +414,9 @@ object locations in an image, independent of the class of the actual object. It 
 and then performing hierarchical clustering to combine segments from the same object into object proposals. 
 
 <p align="center">
-<img src="./Tutorial_FastRCNN/WIN_20160803_11_29_07_Pro.noGridNoFiltering.roi.jpg" alt="image" height="300"/>
-<img src="./Tutorial_FastRCNN/WIN_20160803_11_29_07_Pro.noGrid.roi.jpg" alt="image" height="300"/>
-<img src="./Tutorial_FastRCNN/WIN_20160803_11_29_07_Pro.roi.jpg" alt="image" height="300"/>
+<a target="_blank" href="./Tutorial_FastRCNN/WIN_20160803_11_29_07_Pro.noGridNoFiltering.roi.jpg"><img src="./Tutorial_FastRCNN/WIN_20160803_11_29_07_Pro.noGridNoFiltering.roi.jpg" alt="image" height="300"/></a>
+<a target="_blank" href="./Tutorial_FastRCNN/WIN_20160803_11_29_07_Pro.noGrid.roi.jpg"><img src="./Tutorial_FastRCNN/WIN_20160803_11_29_07_Pro.noGrid.roi.jpg" alt="image" height="300"/></a>
+<a target="_blank" href="./Tutorial_FastRCNN/WIN_20160803_11_29_07_Pro.roi.jpg"><img src="./Tutorial_FastRCNN/WIN_20160803_11_29_07_Pro.roi.jpg" alt="image" height="300"/></a>
 </p>
 
 To complement the detected ROIs from Selective Search, we add ROIs that uniform cover the image at different scales and aspect ratios. 
@@ -438,8 +439,8 @@ the same class. The threshold for the overlap can be set in `PARAMETERS.py` ([de
 
 Detection results before (left) and after (right) Non Maximum Suppression:
 <p align="center">
-<img src="./Tutorial_FastRCNN/nn_noNms4WIN_20160803_12_37_07_Pro.jpg" alt="image" height="300"/>
-<img src="./Tutorial_FastRCNN/nn_4WIN_20160803_12_37_07_Pro.jpg" alt="image" height="300"/>
+<a target="_blank" href="./Tutorial_FastRCNN/nn_noNms4WIN_20160803_12_37_07_Pro.jpg"><img src="./Tutorial_FastRCNN/nn_noNms4WIN_20160803_12_37_07_Pro.jpg" alt="image" height="300"/></a>
+<a target="_blank" href="./Tutorial_FastRCNN/nn_4WIN_20160803_12_37_07_Pro.jpg"><img src="./Tutorial_FastRCNN/nn_4WIN_20160803_12_37_07_Pro.jpg" alt="image" height="300"/></a>
 </p>
 
 ## mAP (mean Average Precision)
