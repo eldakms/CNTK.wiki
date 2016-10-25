@@ -54,7 +54,7 @@ and then classifies each word:
         Dense(labelDim)         # word-wise classification
     ])
 
-And the following is a simple convolutional network for image recognition, using the `[default_options()]`(#default_options) pattern described below):
+And the following is a simple convolutional network for image recognition, using the [`default_options()`](#default_options) pattern described below):
 
     with default_options(activation=relu):
         conv_net = Sequential ([
@@ -113,15 +113,13 @@ layer has its input dimension inferred to match that of both `query` and `doc`.
 If their dimensions differ,
 then this network is malformed, and dimension inference/validation will fail with an error message.
 
-#### Common options
+#### Specifying the same options to multliple layers
 Often, many layers share options. For example, typical image-recognition
-systems all use the `relu` activation function.
+systems use the `relu` activation function throughout.
 You can use the Python `with` statement to define scopes with changed defaults, using this syntax:
 
     with default_options(OPT1=VAL1, OPT2=VAL2, ...):
         # scope with modified defaults
-
-For an example, see above.
 
 The following options can be overridden with the `with` statement:
 `init` (default: `glorot_uniform()`): initializer specification, for [`Dense()`](#dense), [`Convolution()`](#convolution), and [`Embedding()`](#embedding)
@@ -136,13 +134,20 @@ This would, for example, be valuable for the `pad` parameter which enables paddi
 but is not always set to the same for these two.
 Per-layer type defaults are planned for the near future.
 
+For an example, see above or [`LayerStack()`](#layerstack).
+
 #### Notes
 Many layers are wrappers around underlying CNTK primitives, along with the respective
-required learnable parameters. For example,
+required learnable parameters.
+For example,
 [`Convolution()`](#convolution) wraps the `convolution()` primitive.
 The benefits of using layers are:
 * layers contain learnable parameters of the correct dimension
 * layers are composable (cf. [`Sequential()`](#sequential))
+
+However, since the layers themselves are implemented in Python using the same CNTK primitives that are available to the user,
+if you find that a layer you need is not available, you can always write it yourself
+or write the formula directly as a CNTK expression.
 
 The Python library described here is the equivalent of BrainScript's [Layers Library](./Layers-Reference).
 
