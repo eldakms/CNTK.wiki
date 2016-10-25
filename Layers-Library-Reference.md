@@ -160,10 +160,10 @@ Factory function to create a fully-connected layer. `Dense()` takes an optional 
 
 * `shape`: output dimension of this layer
 * `activation` (default: `None`: pass a function here to be used as the activation function, such as `activation=relu`
-* `input_rank`: if given, number of leading dimensions that are transformed by `Dense()` (`map_rank` must not be given)
-* `map_rank`: if given, the number of trailing dimensions that are not transformed by `Dense()` (`input_rank` must not be given)
+* `input_rank`: if given, number of trailing dimensions that are transformed by `Dense()` (`map_rank` must not be given)
+* `map_rank`: if given, the number of leading dimensions that are not transformed by `Dense()` (`input_rank` must not be given)
 * `init` (default: `glorot_uniform()`): initializer descriptor for the weights. [See here](./Parameters-And-Constants#random-initialization) for a full list of random-initialization options.
-* `bias`: if False, do not include a bias parameter
+* `bias`: if `False`, do not include a bias parameter
 * `init_bias` (default: `0`): initializer for the bias
 
 ### Return Value
@@ -178,7 +178,7 @@ unless `bias=False`, a learnable bias. The function object can be used like a fu
 which implements one of these formulas:
 
     Dense(...)(v) = activation (v @ W + b)
-    Dense(...)(v) = v @ W + b
+    Dense(...)(v) = v @ W + b      # if activation is None
 
 where `W` is a weight matrix of dimension `((dimension of v), shape)`, `b` is the bias of dimension `(outdim,)`,
 and the resulting value has dimension (or tensor dimensions) as given by `shape`.
@@ -197,10 +197,10 @@ For more details on this, see the documentation of [`Times()`](./Times-And-Trans
 
 The options `input_rank` and `map_rank`, which are mutually exclusive, can specify that not all of
 the input axes of a tensor should be transformed.
-`map_rank` specifies how many trailing axes are kept as dimensions in the result;
+`map_rank` specifies how many leading axes are kept as dimensions in the result;
 those axes are not part of the projection, but rather each element along these axes
-is transformed independently ('mapped').
-`input_rank` is an alternative that instead specifies the how many leading axes are to be transformed
+is transformed independently (aka *mapped*).
+`input_rank` is an alternative that instead specifies the how many trailing axes are to be transformed
 (the remaining are mapped).
 
 ### Example:
@@ -222,7 +222,8 @@ Creates a convolution layer with optional non-linearity.
                 pad=pad_default_or_False,
                 strides=1,
                 bias=bias_default_or_True,
-                init_bias=init_bias_default_or_0)
+                init_bias=init_bias_default_or_0,
+                correlation=True)
 
 ### Parameters
 
@@ -230,12 +231,13 @@ Creates a convolution layer with optional non-linearity.
 * `num_filters`: number of output channels (number of filters)
 * `activation`: optional non-linearity, e.g. `activation=relu`
 * `init`: initializer descriptor for the weights, e.g. `glorot_uniform()`. [See here](./Parameters-And-Constants#random-initialization) for a full list of random-initialization options.
-* `pad`: if False (default), then the filter will be shifted over the "valid" area of input, that is, no value outside
-the area is used. If `pad` is True on the other hand, the filter will be applied to all input positions,
+* `pad`: if `False` (default), then the filter will be shifted over the "valid" area of input, that is, no value outside
+the area is used. If `pad` is `True` on the other hand, the filter will be applied to all input positions,
 and values outside the valid region will be considered zero.
 * `strides`: increment when sliding the filter over the input. E.g. `(2,2)` to reduce the dimensions by 2
-* `bias`: if False, do not include a bias parameter
+* `bias`: if `False`, do not include a bias parameter
 * `init_bias`: initializer for the bias
+* `correlation`: must currently always be `True`. It indicates that `Convolution()` actually computes the correlation rather than the true convolution
 
 ### Return Value
 
@@ -245,33 +247,35 @@ A function that implements the desired convolution operation.
 
 Use these factory functions to create a convolution layer.
 
-The resulting layer applies a convolution operation on an N-dimensional tensor.
-The caller specifies the spatial extend of the filter.
+The resulting layer applies a convolution operation on N-dimensional feature maps.
+The caller specifies the receptive field of the filter and the number of filters (output feature maps).
+
 A set of filters for a given receptive field (e.g. `(5,5)`) is correlated with every location of the input
 (e.g. a `(480, 640)`-sized image).
-Assuming padding is enabled (`pad`) and strides are 1, this will generate an output region of the same dimension
+Assuming padding is enabled (`pad`) and strides are 1, this will generate an output of the same dimension
 (`(480, 640)`).
 
-Typically, many filters are applied at the same time. `num_filters` specifies the number,
-so for every input location, an entire vector of `num_filters` is produced.
+Typically, many filters are applied at the same time, to create "per-pixel activation vectors". `num_filters` specifies the number:
+For every input location, an entire vector of `num_filters` is produced.
 For our example above, setting `num_filters` to 64 would in a `(64, 480, 640)`-sized tensor.
-That last axis is also called the *channel dimension* or the *number of feature maps*.
+That first axis is also called the *channel dimension* or the *feature-map axis*.
 
-When convolution is applied to an input with an channel dimension,
+When convolution is applied to an input with a channel dimension,
 each filter will also consist of vectors of the input's channel dimension.
 E.g. when applying convolution
-with a specified spatial filter extent of `(5,5)` to a `(3, 480, 640)`-sized color image,
+with a specified receptive field of `(5,5)` to a `(3, 480, 640)`-sized color image,
 each filter will be a `(3, 5, 5)]` tensor.
 
-All `num_filters` filters stacked together is called the *kernel*.
+All `num_filters` filters are stacked together into the so-called convolution *kernel*,
+which is a parameter tensor owned by and held inside this layer.
 In our example, the kernel shape will be `(64, 3, 5, 5)`.
 
 The following summarizes the relationship between the various dimensions and shapes:
 
-    input shape     : (              (#input channels), (spatial dims) )
-    receptive field : (                                 (rf_shape)     )
-    output shape    : ( num_filters,                    (spatial dims) )
-    kernel shape    : ( num_filters, (#input channels), (rf_shape)     )
+    input shape     : (              #input channels, (spatial dims) )
+    receptive field : (                               (rf_shape)     )
+    output shape    : ( num_filters,                  (spatial dims) )
+    kernel shape    : ( num_filters, #input channels, (rf_shape)     )
 
 which in our example are:
 
@@ -281,13 +285,13 @@ which in our example are:
     kernel shape    : ( num_filters, 3,   5, 5   )
 
 #### Padding
-If padding is not enabled, then the output region will be reduced by the boundary locations to which the full
+If padding is not enabled (`pad` not given or `False` for all dimensions), then the output size will be reduced
+by stripping the boundary locations to which the full
 filter extent cannot be applied. E.g. applying a `(5,5)`-extent filter to an image without padding,
 the outermost 2 rows and columns of pixels would cause the filter to be applied out of bounds.
-Hence, `Convolution()` will reduce the dimensions accordingly.
-
+Hence, `Convolution()` will reduce the dimensions accordingly:
 An `(480, 640)` image convolved with a `(5,5)` filter without padding
-will leave a `(476, 636)`-sized output region.
+will leave a `(476, 636)`-sized output.
 
 #### Strides
 The `strides` parameters specify the increment of filters.
@@ -299,6 +303,8 @@ region with padding, and `(238, 318)` without padding.
 This layer is a wrapper around the `convolution()` primitive.
 
 The filter kernel parameters' name as shown in the log's validation section will end in `.W`.
+
+Atrous convolution is at present not supported but planned for the near future.
 
 ### Example:
 
@@ -313,10 +319,10 @@ Factory functions to create a max- or average-pooling layer.
 
 ### Parameters
 
-* `rf_shape`: receptive field (region) to pool over, e.g. `(2,2)` (not including the input feature-map depth)
+* `rf_shape`: receptive field (window) to pool over, e.g. `(2,2)` (not including the input feature-map depth)
 * `strides`: increment when sliding the pool over the input. E.g. `(2,2)` to reduce the dimensions by 2
-* `pad`: if False (default), then the pool will be shifted over the "valid" area of input, that is, no value outside
-the area is used. If `pad` is True on the other hand, the pool will be applied to all input positions,
+* `pad`: if `False` (default), then the pool will be shifted over the "valid" area of input, that is, no value outside
+the area is used. If `pad` is `True` on the other hand, the pool will be applied to all input positions,
 and values outside the valid region will be considered zero. For average pooling, count for average does not include padded values. 
 
 ### Return Value
@@ -326,15 +332,16 @@ A function that implements the desired pooling layer.
 ### Description
 
 Use this factory function to create a pooling operation. Use `MaxPooling()` to
-compute the maximum over the values in the pool area, and `AveragePooling()` to take their average.
+compute the maximum over the values in the sliding pooling window, and `AveragePooling()` to take their average.
 
-The pooling operation slides a receptive field, or pool window, over the input,
+The pooling operation slides a receptive field, or pooling window, over the input,
 and computes either the maximum or the average of the values in the respective window.
+In case of average with `pad` being `True`, the padding regions are not included in the average.
 
 This operation is structurally very similar to convolution, except that the operation
 applied to the sliding window is of a different nature.
 
-All considerations regarding input dimensions, padding, and strides apply identically, so please
+All considerations regarding input dimensions, padding, and strides apply, so please
 see [`Convolution()`](#convolution) for more detail.
 
 ### Example:
@@ -343,12 +350,14 @@ see [`Convolution()`](#convolution) for more detail.
 
 # Embedding()
 
+Factory function to create a linear embedding layer, which is either learned or a constant passed from outside.
+
     Embedding(shape=None, init=None, weights=None)
 
 ### Parameters
 
-* `shape`: the dimension of the desired embedding vector
-* `init`: if given, initializer descriptor for the weights to be learned. [See here](./Parameters-And-Constants#random-initialization) for a full list of initialization options.
+* `shape`: the dimension of the desired embedding vector. Must not be `None` unless `weights` are passed
+* `init`: initializer descriptor for the weights to be learned. [See here](./Parameters-And-Constants#random-initialization) for a full list of initialization options.
 * `weights` (numpy array): if given, embeddings are not learned but specified by this array (which could be, e.g., loaded from a file) and not updated further during training
 
 ### Return Value
@@ -362,16 +371,17 @@ This layer assumes that the input is in one-hot form. E.g., for a vocabulary siz
 each input vector is expected to have dimension 10,000 and consist of zeroes except for one
 position that contains a 1. The index of that location is the index of the word or item it represents.
 
-In CNTK, the corresponding embedding vectors are stored as columns of a matrix.
+In CNTK, the corresponding embedding vectors are stored as rows of a matrix.
 Hence, mapping an input word to its embedding is implemented as a matrix product.
-For this to be very efficient, it is important that the input vectors are stored in sparse format.
+For this to be very efficient, it is important that the input vectors are stored in sparse format
+(specify `is_sparse=True` in the corresponding `Input()`).
 
 Fun fact: The gradient of an embedding matrix has the form of gradient vectors that are only
 non-zero for words seen in a minibatch. Since for realistic vocabularies of tens or hundreds of thousands,
-the vast majority of columns would be zero,
-CNTK implements has a specific optimization to represent the gradient in "column-sparse" form.
+the vast majority of rows would be zero,
+CNTK implements a specific optimization to represent the gradient in "row-sparse" form.
 
-Known issue: The above-mentioned column-sparse gradient form is currently not supported by
+Known issue: The above-mentioned row-sparse gradient form is currently not supported by
 our [1-bit SGD](./Multiple-GPUs-and-machines#21-data-parallel-training-with-1-bit-sgd) parallelization technique. Please use the [block-momentum](./Multiple-GPUs-and-machines#22-block-momentum-sgd) technique instead.
 
 ### Example
@@ -379,9 +389,9 @@ our [1-bit SGD](./Multiple-GPUs-and-machines#21-data-parallel-training-with-1-bi
 A learned embedding that represents words from a vocabulary of 87636 as a 300-dimensional vector:
 
     input = Input(87636, is_sparse=True)  # word sequence, as one-hot vector, sparse format
-    embEn = Embedding(300)(input)        # embed word as a 300-dimensional continuous vector
+    embEn = Embedding(300)(input)         # embed word as a 300-dimensional continuous vector
 
-In addition to `is_sparse=True`, one should also declare an input as sparse in the `reader` config block.
+In addition to `is_sparse=True`, one would also typically read sparse data from disk.
 Here is an example of reading sparse text input with the [`CNTKTextFormatReader`](./CNTKTextFormat-Reader):
 
     source = MinibatchSource(CTFDeserializer('en2fr.ctf', StreamDefs(
@@ -391,10 +401,10 @@ Here is an example of reading sparse text input with the [`CNTKTextFormatReader`
 
 If, instead, the embedding vectors already exist and should be loaded from a file, it would look like this:
 
-    input = Input(87636, is_sparse=True)     # word sequence, as one-hot vector, sparse format
+    input = Input(87636, is_sparse=True)   # word sequence, as one-hot vector, sparse format
     embEn = Embedding(300, weights=np.load_txt('embedding-en.txt'))(w) # embedding from disk
 
-where the file `'embedding-en.txt'` would be expected to consist of 87,636 text rows,
+where the file `'embedding-en.txt'` is the name of a file that would be expected to consist of 87,636 text rows,
 each of which consisting of 300 space-separated numbers.
 
 # Recurrence()
@@ -406,7 +416,7 @@ Factory function to create a single-layer or multi-layer recurrence.
 ### Parameters
 
 * `over`: the `Function` to recur over, for example `LSTM()`
-* `go_backwards` (optional): if True, the recurrence is run backwards
+* `go_backwards` (optional): if `True`, the recurrence is run backwards
 * `initial_state` (optional, default 0): initial value of the hidden variable that is recurred over.
 Currently, this cannot have a dynamic axis.
 
@@ -431,6 +441,12 @@ use `select_last` to extract the last item's hidden state only.
 
 To create a bidirectional model with `Recurrence()`, use two layers, one with `goBackwards=True`,
 and `splice()` the two outputs together.
+
+Currently, `initial_state` cannot have a dynamic batch axis.
+It can only be a constant or a learnable parameter tensor.
+As an initial state with dynamic batch axis would provide a very convenient
+way of describing sequence-to-sequence models,
+it is planned to be supported in the near future.
 
 ### Example
 
@@ -462,9 +478,9 @@ Factory function to create a stateless LSTM `Function`, typically for use with `
 
 * `shape`: dimension of the output
 * `cell_shape` (optional): the dimension of the LSTM's cell. Normally this is identical to `shape`. If a different value is given, an additional linear projection will be inserted to convert from the cell dimension to the output.
-* `use_peepholes` (optional): if True, then use peephole connections in the LSTM
+* `use_peepholes` (optional): if `True`, then use peephole connections in the LSTM
 * `init`: initializer descriptor for the weights. [See here](./Parameters-And-Constants#random-initialization) for a full list of initialization options.
-* `enable_self_stabilization` (optional): if True, insert a "stabilizer" operation similar to [`Stabilizer()`](./#batchnormalization-layernormalization-stabilizer)
+* `enable_self_stabilization` (optional): if `True`, insert a "stabilizer" operation similar to [`Stabilizer()`](./#batchnormalization-layernormalization-stabilizer)
 
 ### Return Value
 
@@ -473,6 +489,9 @@ A `Function` that implements stateless Long-Short-Term-Memory, typically for use
 ### Description
 
 This creates a `Function` object that implements the LSTM.
+It returns its current state, and takes the previous state as an additional input.
+The function is stateless; i.e., it is *not* a recurrent LSTM layer.
+Use `Recurrence()` to turn this into a recurrent layer that is applied along a dynamic axis.
 
 ### Example
 
@@ -513,9 +532,9 @@ Applying `Delay(T=1)` to this input will generate this sequence:
     0 1 0
     0 0 1
 
-All tokens get delayed by one, and the first position gets filled in as a 0 vector.
+All tokens get delayed by one, and the first position gets filled in by `initial_state` which defaults to 0.
 Likewise, using `Delay(T=-1)` (negative delay) will give access to the future values, and pad
-from the right with a zero:
+from the end with a zero:
 
     0 1 0
     0 0 1
@@ -530,16 +549,15 @@ This layer is a wrapper around the `past_value()` and `future_value()` primitive
 The following shows how to stack three neighbor words into a trigram vector:
 
     x  = ...                   # input value, e.g. a N-dimensional one-hot vector
-    xp = Delay()(x)           # previous value
-    xn = Delay(T-1)(x)        # next value (negative delay)
+    xp = Delay()(x)            # previous value
+    xn = Delay(T-1)(x)         # next value (negative delay)
     tg = splice ([xp, x, xn])  # concatenate all into a 3N-dimensional three-hot vector
 
 # BatchNormalization(), LayerNormalization(), Stabilizer()
 
 Factory functions to create layers for batch normalization, layer normalization, and self-stabilization.
 
-    BatchNormalization(map_rank=None,
-                       init_scale=1,
+    BatchNormalization(map_rank=None, init_scale=1,
                        normalization_time_constant=5000, blend_time_constant=0,
                        epsilon=0.00001, use_cntk_engine=True):
     LayerNormalization(initial_scale=1, initial_bias=0)
@@ -549,13 +567,13 @@ Factory functions to create layers for batch normalization, layer normalization,
 
 `BatchNormalization`:
 
-* `map_rank`: if given then normalize only over this many dimensions. E.g. 1 to tie all (h,w) in a (C, H, W)-shaped input. Currently
-allowed values are None (no pooling) and 1 (pooling across all pixel positions of an image)
+* `map_rank`: if given then normalize only over this many leading dimensions. E.g. 1 to tie all (h,w) in a (C, H, W)-shaped input. Currently,
+the only allowed values are `None` (no pooling) and `1` (e.g. pooling across all pixel positions of an image)
 * `normalization_time_constant` (default 5000): time constant in samples of the first-order low-pass filter
 that is used to compute mean/variance statistics for use in inference
 * `initial_scale`: initial value of scale parameter
 * `epsilon`: small value that gets added to the variance estimate when computing the inverse
-* `use_cntk_eEngine`: if True, use CNTK's native implementation. If false, use CuDNN's implementation (GPU only).
+* `use_cntk_engine`: if `True`, use CNTK's native implementation. If false, use cuDNN's implementation (GPU only).
 
 `LayerNormalization`:
 
@@ -580,9 +598,11 @@ and de-normalizes it with a learned scaling factor and bias.
 In inference, instead of using minibatch mean/variance,
 batch normalization uses a long-term running mean/var estimate.
 This estimate is computed during training by low-pass filtering minibatch statistics.
-The time constant of the low-pass filter can be modified by the `normalizationTimeConstant` parameter.
+The time constant of the low-pass filter can be modified by the `normalization_time_constant` parameter.
 We recommend to start with the default of (5000),
 but experiment with other values, typically on the order of several thousand to tens of thousand.
+
+Batch normalization currently requires a GPU for training.
 
 `LayerNormalization()` implements [Layer Normalization (Jimmy Lei Ba, Jamie Ryan Kiros, Geoffrey E. Hinton)](https://arxiv.org/abs/1607.06450).
 It normalizes each input sample by subtracting the mean across all elements of the sample,
@@ -596,21 +616,19 @@ we found it beneficial to use a sharpened softplus operation per the second auth
 which avoids both negative values and instability from the exponential.
 
 #### Notes
-`BatchNormalization()` is a wrapper around the [`BatchNormalization()`](./BatchNormalization) primitive.
-`LayerNormalization()` and `Stabilizer()` are expressed directly in BrainScript.
+`BatchNormalization()` is a wrapper around the `batch_normalization()` primitive.
+`LayerNormalization()` and `Stabilizer()` are expressed directly in Python as a CNTK expression.
 
 ### Example
 
 A typical layer in a convolutional network with batch normalization:
 
-    my_layer(x, depth, init) =
-    {
+    def my_convo_layer(x, depth, init):
         c = Convolution(depth, (5,5), pad=True, init=init)(x)
         b = BatchNormalization(map_rank=1)(c)
         r = relu(b)
         p = MaxPooling((3,3), strides=(2,2))(r)
-    ).p
-
+        return p
 
 # Sequential()
 
@@ -620,7 +638,7 @@ Composes an list of functions into a new function that calls these functions one
 
 ### Parameters
 
-`layers`: a list of functions, e.g. `[ LinearLayer(1024), sigmoid ]`
+`layers`: a list of functions which may be layer instances or single-argument primitives, e.g. `[ LinearLayer(1024), sigmoid ]`
 
 ### Return value
 
@@ -666,7 +684,8 @@ means something different from:
     layer = Dense(1024)
     z = Sequential([layer, layer])(x)
 
-In the latter form, the same function *with the same shared set of parameters* is applied twice,
+In the latter form, the same function *with the same shared set of parameters* is applied twice
+(typically not desired),
 while in the former, the two layers have separate sets of parameters.
 
 ### Example
@@ -693,13 +712,13 @@ Repeats a layer multiple times.
 
 ### Parameters
 
-`N`: number of repetitions
-`constructor`: a lambda with 0 or 1 argument that creates the layer
+* `N`: number of repetitions
+* `constructor`: a lambda with 0 or 1 argument that creates the layer
 
 ### Return value
 
 This function returns another Function. That returned function takes one argument, and returns the result
-of applying the repeated layers to the input, where each layer is a separate object with a distinct set of model parameters.
+of applying the repeated layers to the input, where each layer is a separate instance with a distinct set of model parameters.
 
 ### Description
 
