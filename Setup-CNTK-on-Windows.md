@@ -228,6 +228,71 @@ This completes GPU Specific section
 
 ----------
 
+### OPTIONAL. CNTK v2 Python support.
+
+TODO
+TODO also setx at the begininning of the page...
+**Step 3**: Build Python 
+- Install [SWIG 3.0.10](http://www.swig.org/download.html):
+
+- Install Anaconda recommended ([Anaconda Python 3.4](https://repo.continuum.io/archive/Anaconda3-2.3.0-Windows-x86_64.exe)) **or** create a Python 3.4.3 environment within your existing Python Anaconda or miniconda installation using the following commands:
+```
+conda create --name cntk-py34 python=3.4.3 numpy scipy jupyter matplotlib
+
+activate cntk-py34
+```
+
+[Note: Make sure that the python version installed above is what you use for the remainder of the instructions.]
+
+**Step 4**: Uninstall previous CNTK 2.0 package
+- If you previously installed any version of the CNTK 2.0 pip-package on your machine, uninstall it by running: `pip uninstall cntk-py34`
+
+**Step 5**: Building python package
+We are going to build the Python module using the CNTK Visual Studio solution, `CNTK.sln`. 
+
+  **(a)** Set up build environment variables
+```
+setx SWIG_PATH [path to the folder containing swig.exe]
+setx CNTK_PY34_PATH [paths for your Python 3.4 environment]
+```
+-Note: the value for the `CNTK_PY34_PATH` environment variable can be determined by running
+`conda ..activate cmd.exe [name-or-path-of-your-environment]`
+For example, run `conda ..activate cmd.exe cntk-py34`, if you have set up the Python environment as suggested above.
+
+  **(b)** Build the binaries
+
+- Make sure that Visual Studio sees the updated environment variables.
+
+- Build a Release configuration in the CNTK Visual Studio solution, CNTK.sln. This will build the CNTK Python module inside bindings/python/cntk and also produce a package (.whl) in a subfolder `Python` of your build output folder (e.g., `x64\Release\Python`).
+
+- Make sure your path includes the build output folder (e.g., `x64\Release`), and that `PYTHONPATH` includes the `bindings/python` directory:
+
+
+**(c)** Set python code/ build paths
+```
+setx PYTHONPATH [CNTK repo root]\bindings\python\;%PYTHONPATH%
+setx PATH [CNTK repo root][build output directory];%PATH%
+```
+
+- Note: in contrast to the setup shown for the Pip package installation, here we will load the CNTK module from the CNTK repository clone, not as an installed package in your Python environment.
+
+**Step 6**: Verify setup
+
+Python 
+
+- Run the examples from inside the `[CNTK clone root]/bindings/python` directory, to verify your installation. Run `python examples/NumpyInterop/feedforwardNet.py`. You should following output on the console:
+```
+Minibatch: 0, Train Loss: 0.7915553283691407, Train Evaluation Criterion: 0.48
+
+Minibatch: 20, Train Loss: 0.6266774368286133, Train Evaluation Criterion: 0.48
+
+Minibatch: 40, Train Loss: 1.0378565979003906, Train Evaluation Criterion: 0.64
+
+Minibatch: 60, Train Loss: 0.6558118438720704, Train Evaluation Criterion: 0.56
+```
+
+**Note**: If you see an error saying "RuntimeError: module compiled against API version 0xa but this version of numpy is 0x9", your numpy version is outdated and needs to be updated, run: `pip install --upgrade numpy`
+
 ### OPTIONAL. OpenCV
 If you want to build the **CNTK Image Reader**, you need to install [Open Source Computer Vision (OpenCV)](http://opencv.org/).
 
@@ -341,6 +406,18 @@ Open the CNTK solution and select the desired configuration:
  * **IMPORTANT!** When you open CNTK Solution *for the 1st time* ```Debug_CpuOnly``` build configuration is selected by default. If you do NOT perform the steps above and just build the solution, you will get a debug build, and your GPU will **not** be used
 
 Build the CNTK solution.
+
+TODO
+
+Brainscript (optional)
+
+- Please run the following self contained example: 
+```
+cd C:\repos\CNTK\Examples\Other\Simple2d
+
+CNTK configFile=Config/Simple.cntk currentDirectory=Data
+```
+You should be able to see the results getting printed on the console.
 
 ### Quick test of CNTK build functionality
 
