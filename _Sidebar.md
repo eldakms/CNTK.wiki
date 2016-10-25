@@ -1,8 +1,9 @@
 * [[Home]]
 * [What's new](./News)
+* [Python](https://www.cntk.ai/pythondocs)
 * [Binary Download](./CNTK-Binary-Download-and-Configuration)
 * [FAQ](./CNTK-FAQ)
-* [Python](https://www.cntk.ai/pythondocs)
+
 * [How do I...](https://github.com/Microsoft/CNTK/wiki/How-do-I)
 * [[Troubleshoot CNTK]]
 
