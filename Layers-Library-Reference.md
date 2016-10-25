@@ -637,3 +637,99 @@ work on speech recognition:
     )
     features = Input(40)
     p = my_model(features)
+
+
+# LayerStack()
+
+Repeats a layer multiple times.
+
+    LayerStack(N, constructor)
+
+### Parameters
+
+`N`: number of repetitions
+`constructor`: a lambda with 0 or 1 argument that creates the layer
+
+### Return value
+
+This function returns another Function. That returned function takes one argument, and returns the result
+of applying the repeated layers to the input, where each layer is a separate object with a distinct set of model parameters.
+
+### Description
+
+`LayerStack()` creates a sequential model by repeatedly executing a *constructor lambda* passed to it;
+that is, you pass a Python function that creates a layer, e.g. using the Python `lambda` syntax.
+
+For example, creating a stack of 3 Dense layers of identical shape:
+
+         +------------+   +------------+   +------------+
+    x -->| Dense(128) |-->| Dense(128) |-->| Dense(128) |--> y
+         +------------+   +------------+   +------------+
+
+is as easy as:
+
+    model = LayerStack(3, lambda: Dense(128))
+
+Note that because you pass in a lambda for creating the layer, each layer will
+be separately constructed. This is important, because this ensures that
+all layers have their own distinct set of model parameters.
+
+That constructor lambda can optionally take one parameter, the layer counter.
+E.g. if the output dimension should double in each layer,
+
+         +------------+   +------------+   +------------+
+    x -->| Dense(128) |-->| Dense(256) |-->| Dense(512) |--> y
+         +------------+   +------------+   +------------+
+
+the one-parameter lambda form allows you to say this (notice the `lambda i`, which defines
+a function that takes one parameter named `i`):
+
+    model = LayerStack(3, lambda i: Dense(128 * 2**i))
+
+or this:
+
+    dims = [128,256,512]
+    model = LayerStack(3, lambda i: Dense(dims[i]))
+
+### Example
+
+The following creates a 9-hidden-layer VGG-style model. VGG is a popular architecture
+for image recognition:
+
+    with default_options(activation=relu):
+        model = Sequential([
+            LayerStack(3, lambda i: [  # lambda with one parameter
+                Convolution((3,3), [64,96,128][i], pad=True),  # depth depends on i
+                Convolution((3,3), [64,96,128][i], pad=True),
+                MaxPooling((3,3), strides=(2,2))
+            ]),
+            LayerStack(2, lambda : [   # lambda without parameter
+                Dense(1024),
+                Dropout(0.5)
+            ]),
+            Dense(num_classes, activation=None)
+        ])
+
+The resulting model will have this structure:
+
+#       | VGG9          |
+#       | ------------- |
+#       | conv3-64      |
+#       | conv3-64      |
+#       | max3          |
+#       |               |
+#       | conv3-96      |
+#       | conv3-96      |
+#       | max3          |
+#       |               |
+#       | conv3-128     |
+#       | conv3-128     |
+#       | max3          |
+#       |               |
+#       | FC-1024       |
+#       | dropout0.5    |
+#       |               |
+#       | FC-1024       |
+#       | dropout0.5    |
+#       |               |
+#       | FC-10         | 
