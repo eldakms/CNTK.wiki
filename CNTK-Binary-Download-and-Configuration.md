@@ -94,6 +94,8 @@ Open Windows command prompt and activate the CNTK Python environment by executin
 C:\local\cntk\scripts\cntkpy34.bat
 ```
 
+Please note, if you run the batch file CNTKPY34.BAT, the batch file will add CNTK at the end of your current path. If you have previous versions of CNTK installed on your machine, you might want to remove them from the path environment.
+
 Run the following commands:
 ```
 cd c:\repos\CNTK\bindings\python
