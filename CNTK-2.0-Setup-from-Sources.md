@@ -31,7 +31,33 @@ activate cntk-py34
 - If you previously installed any version of the CNTK 2.0 pip-package on your machine, uninstall it by running: `pip uninstall cntk-py34`
 
 **Step 5**: Building python package
-- Follow the instructions [here](https://github.com/Microsoft/CNTK/wiki/CNTK-2.0-Python-API) for building python APIs locally or a wheel package for distribution. 
+We are going to build the Python module using the CNTK Visual Studio solution, `CNTK.sln`. 
+
+  **(a)** Set up build environment variables
+```
+setx SWIG_PATH [path to the folder containing swig.exe]
+setx CNTK_PY34_PATH [paths for your Python 3.4 environment]
+```
+    -Note: the value for the CNTK_PY34_PATH environment variable can be determined by running
+`conda ..activate cmd.exe [name-or-path-of-your-environment]`
+For example, run `conda ..activate cmd.exe cntk-py34`, if you have set up the Python environment as suggested above.
+
+  **(b)** Build the binaries
+
+- Make sure that Visual Studio sees the updated environment variables.
+
+- Build a Release configuration in the CNTK Visual Studio solution, CNTK.sln. This will build the CNTK Python module inside bindings/python/cntk and also produce a package (.whl) in a subfolder Python of your build output folder (e.g., x64\Release\Python).
+
+- Make sure your path includes the build output folder (e.g., x64\Release), and that PYTHONPATH includes the bindings/python directory:
+
+
+**(c)** Set python code/ build paths
+```
+setx PYTHONPATH [CNTK repo root]\bindings\python\;%PYTHONPATH%
+setx PATH [CNTK repo root][build output directory];%PATH%
+```
+
+- Note: in contrast to the setup shown for the Pip package installation, here we will load the CNTK module from the CNTK repository clone, not as an installed package in your Python environment.
 
 **Step 6**: Verify setup
 
@@ -71,7 +97,7 @@ You should be able to see the results getting printed on the console.
 - Build of CNTK (Release flavor) with the GPU SKU.
 
 **Step 3**: Build Python APIs
-- Install SWIG by running the script: `[CNTK clone root]/bindings/python/swig_install.sh`
+- Install SWIG by running the script: `[CNTK clone root]/bindings/python/swig_install.sh`. This creates the installed version into a `$HOME/swig-3.0.10/root` folder
 
 - Install [Anaconda python 3.5](https://repo.continuum.io/archive/Anaconda3-4.2.0-Linux-x86_64.sh)
 
@@ -87,17 +113,26 @@ activate cntk-py34
 - If you previously installed any version of the CNTK 2.0 pip-package on your machine, uninstall it by running: `pip uninstall cntk-py34`
 
 **Step 5**: Build Python Package
-- Run the following set of commands:
+
+- To configure a build with Python, include these two option when running `configure`:
 ```
-cd [CNTK clone root]/bindings/python]
-
-swig -version (Make sure swig with version >= 3.0.10 is in path)
-
-python ./setup.py build_ext (Ignore any warnings reported by this step - they are currently expected)
-
-cp ./build/lib.linux-x86_64-3.5/_cntk_py.cpython-35m-x86_64-linux-gnu.so .
-
+--with-swig[=directory]
+--with-py34-path[=directory]
 ```
+
+- Only Release builds are supported at this stage. For example, if you installed SWIG to `$HOME/swig-3.0.10` and your Python 3.4 environment is located at `$HOME/anaconda3/envs/cntk-py34` provide these additional parameters to configure:
+```
+--with-swig=$HOME/swig-3.0.10 --with-py34-path=$HOME/anaconda3/envs/cntk-py34
+```
+
+- Afterwards, run make as you normally would, which will build the CNTK Python module inside `bindings/python/cntk` and also produce a package (.whl) in a subfolder python of your build output folder (e.g., `build/gpu/release/python`).
+```
+cd bindings/python
+export PYTHONPATH=$PWD/bindings/python:$PYTHONPATH
+export LD_LIBRARY_PATH=$PWD/cntk/libs:$LD_LIBRARY_PATH
+```
+
+> Note: in contrast to the setup shown for the Pip package installation, here we will load the CNTK module from the CNTK repository clone, not as an installed package in your Python environment.
 
 **Step 6**: Verify setup
 
