@@ -103,7 +103,7 @@ then this network is malformed, and dimension inference/validation will fail wit
 #### Implementation note
 Many layers are wrappers around underlying CNTK primitives, along with the respective
 required learnable parameters. For example,
-[`Convolution()`](#convolutionallayer) wraps the `convolution()` primitive.
+[`Convolution()`](#convolution) wraps the `convolution()` primitive.
 The benefits of using layers are:
 * layers contain learnable parameters of the correct dimension
 * layers are composable (cf. [`Sequential()`](#sequential))
