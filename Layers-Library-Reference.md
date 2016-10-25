@@ -41,6 +41,27 @@ Note that for most real-life inference scenarios, the output layer's
 `softmax` non-linearity is not needed (it is instead made part of
 the training criterion).
 
+#### Specifying the same options to multliple layers
+Often, many layers share options. For example, typical image-recognition
+systems use the `relu` activation function throughout.
+You can use the Python `with` statement to define scopes with changed defaults, using this syntax:
+
+    with default_options(OPT1=VAL1, OPT2=VAL2, ...):
+        # scope with modified defaults
+
+The following options can be overridden with the `with` statement:
+`init` (default: `glorot_uniform()`): initializer specification, for [`Dense()`](#dense), [`Convolution()`](#convolution), and [`Embedding()`](#embedding)
+`activation` (default: `None`): activation function, for `Dense()` and `Convolution()`
+`bias` (default: `True`): have a bias, for `Dense()` and `Convolution()`
+`init_bias` (default: `0`): initializer specification for the bias, for `Dense()` and `Convolution()`
+`initial_state` (default: `None`): initial state to use in [`Recurrence()`](#recurrence)
+`use_peepholes` (default: `False`): use peephole connections in [`LSTM()`](#lstm)
+
+Note that at present, it is not possible to set default options on a per-layer type.
+This would, for example, be valuable for the `pad` parameter which enables padding in convolution and pooling,
+but is not always set to the same for these two.
+Per-layer type defaults are planned for the near future.
+
 #### Parameter sharing
 If you assign a layer to a variable and use it in multiple places,
 *the parameters will be shared*.
@@ -53,7 +74,7 @@ If you say
 `h1` and `h2` will *share the same parameters*, as `lay()` is the *same function* in both cases.
 In the above case this is probably
 not what was desired, so be aware.
-If both invocations of `lay()` above are meant to have different parameters,
+	If both invocations of `lay()` above are meant to have different parameters,
 remember to define two separate instances, for example `lay1 = Dense(...)` and `lay2 = Dense(...)`.
 
 So why this behavior?
@@ -86,27 +107,6 @@ since they are processed through the same function object, and that function obj
 layer has its input dimension inferred to match that of both `query` and `doc`.
 If their dimensions differ,
 then this network is malformed, and dimension inference/validation will fail with an error message.
-
-#### Specifying the same options to multliple layers
-Often, many layers share options. For example, typical image-recognition
-systems use the `relu` activation function throughout.
-You can use the Python `with` statement to define scopes with changed defaults, using this syntax:
-
-    with default_options(OPT1=VAL1, OPT2=VAL2, ...):
-        # scope with modified defaults
-
-The following options can be overridden with the `with` statement:
-`init` (default: `glorot_uniform()`): initializer specification, for [`Dense()`](#dense), [`Convolution()`](#convolution), and [`Embedding()`](#embedding)
-`activation` (default: `None`): activation function, for `Dense()` and `Convolution()`
-`bias` (default: `True`): have a bias, for `Dense()` and `Convolution()`
-`init_bias` (default: `0`): initializer specification for the bias, for `Dense()` and `Convolution()`
-`initial_state` (default: `None`): initial state to use in [`Recurrence()`](#recurrence)
-`use_peepholes` (default: `False`): use peephole connections in [`LSTM()`](#lstm)
-
-Note that at present, it is not possible to set default options on a per-layer type.
-This would, for example, be valuable for the `pad` parameter which enables padding in convolution and pooling,
-but is not always set to the same for these two.
-Per-layer type defaults are planned for the near future.
 
 #### Example models
 
