@@ -66,7 +66,7 @@ setx PYTHONPATH [CNTK repo root]\bindings\python\examples;%PYTHONPATH%
 
 Python 
 
-Run the examples from inside the `[CNTK clone root]/bindings/python` directory, to verify your installation. Run `python examples/NumpyInterop/feedforwardNet.py`. You should following output on the console:
+Run the examples from inside the `[CNTK clone root]/bindings/python` directory, to verify your installation. Run `python examples/NumpyInterop/FeedForwardNet.py`. You should following output on the console:
 ```
 Minibatch: 0, Train Loss: 0.7915553283691407, Train Evaluation Criterion: 0.48
 
@@ -166,7 +166,7 @@ export LD_LIBRARY_PATH=/home/username/cntkbin/cntk/lib:/home/username/cntkbin/cn
 
 Python 
 
-- Run the examples from inside the `[CNTK clone root]/bindings/python` directory, to verify your installation. Run `python examples/NumpyInterop/feedforwardNet.py`. You should following output on the console:
+- Run the examples from inside the `[CNTK clone root]/bindings/python` directory, to verify your installation. Run `python examples/NumpyInterop/FeedForwardNet.py`. You should following output on the console:
 ```
 Minibatch: 0, Train Loss: 0.7915553283691407, Train Evaluation Criterion: 0.48
 
@@ -175,15 +175,6 @@ Minibatch: 20, Train Loss: 0.6266774368286133, Train Evaluation Criterion: 0.48
 Minibatch: 40, Train Loss: 1.0378565979003906, Train Evaluation Criterion: 0.64
 
 Minibatch: 60, Train Loss: 0.6558118438720704, Train Evaluation Criterion: 0.56
-```
-
-- Additional test (Optional): You may run the Python test included in the CNTK module
-```
-pip install pytest
-
-python -c "import cntk, os; print(os.path.dirname(os.path.abspath(cntk.__file__)))"
-
-pytest [the directory output by the previous command]
 ```
 
 Brainscript (optional)

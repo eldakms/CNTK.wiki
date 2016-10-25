@@ -230,9 +230,9 @@ This completes GPU Specific section
 
 ### OPTIONAL. CNTK v2 Python support.
 
-TODO
-TODO also setx at the begininning of the page...
-**Step 3**: Build Python 
+This section describes how to build CNTK v2 with Python support.
+
+**Step 1**: Build Python 
 - Install [SWIG 3.0.10](http://www.swig.org/download.html):
 
 - Install Anaconda recommended ([Anaconda Python 3.4](https://repo.continuum.io/archive/Anaconda3-2.3.0-Windows-x86_64.exe)) **or** create a Python 3.4.3 environment within your existing Python Anaconda or miniconda installation using the following commands:
@@ -244,10 +244,10 @@ activate cntk-py34
 
 [Note: Make sure that the python version installed above is what you use for the remainder of the instructions.]
 
-**Step 4**: Uninstall previous CNTK 2.0 package
-- If you previously installed any version of the CNTK 2.0 pip-package on your machine, uninstall it by running: `pip uninstall cntk-py34`
+**Step 2**: Uninstall previous CNTK Python package
+- If you previously installed any version of the CNTK Python package on your machine, uninstall it by running: `pip uninstall cntk-py34`
 
-**Step 5**: Building python package
+**Step 3**: Building python package
 We are going to build the Python module using the CNTK Visual Studio solution, `CNTK.sln`. 
 
   **(a)** Set up build environment variables
@@ -276,11 +276,11 @@ setx PATH [CNTK repo root][build output directory];%PATH%
 
 - Note: in contrast to the setup shown for the Pip package installation, here we will load the CNTK module from the CNTK repository clone, not as an installed package in your Python environment.
 
-**Step 6**: Verify setup
+**Step 4**: Verify setup
 
 Python 
 
-- Run the examples from inside the `[CNTK clone root]/bindings/python` directory, to verify your installation. Run `python examples/NumpyInterop/feedforwardNet.py`. You should following output on the console:
+- Run the examples from inside the `[CNTK clone root]/bindings/python` directory, to verify your installation. Run `python examples/NumpyInterop/FeedForwardNet.py`. You should following output on the console:
 ```
 Minibatch: 0, Train Loss: 0.7915553283691407, Train Evaluation Criterion: 0.48
 
