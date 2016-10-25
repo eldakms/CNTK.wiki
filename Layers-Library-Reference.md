@@ -1,6 +1,6 @@
 CNTK predefines a number of common "layers," which makes it very easy to write simple networks
 that consist of standard layers layered on top of each other.
-Layers are function objects that can be used like regular 'Function's but
+Layers are function objects that can be used like regular `Function`s but
 hold learnable parameters and
 have an additional pair of `()` to pass construction parameters or attributes.
 
@@ -402,7 +402,7 @@ Factory function to create a single-layer or multi-layer recurrence.
 
 ### Parameters
 
-* `over`: the 'Function' to recur over, for example `LSTM()`
+* `over`: the `Function` to recur over, for example `LSTM()`
 * `go_backwards` (optional): if True, the recurrence is run backwards
 * `initial_state` (optional, default 0): initial value of the hidden variable that is recurred over.
 Currently, this cannot have a dynamic axis.
@@ -419,7 +419,7 @@ This operation automatically handles variable-length input.
 The initial value of the hidden state and cell are 0 unless specified by `initial_state`.
 
 Applying this layer to an input sequence
-will return the sequence of the hidden states of the 'Function' to recur over
+will return the sequence of the hidden states of the `Function` to recur over
 (in case of an LSTM, the LSTM's memory cell's value is not returned).
 The returned sequence has the same length as the input.
 If only the last state is desired, as in sequence-classification or some sequence-to-sequence scenarios,
@@ -449,7 +449,7 @@ To create a bidirectional one-layer LSTM (e.g. using half the hidden dimension c
 
 # LSTM()
 
-Factory function to create a stateless LSTM 'Function', typically for use with `Recurrence()`.
+Factory function to create a stateless LSTM `Function`, typically for use with `Recurrence()`.
 
     LSTM(shape, cell_shape=None, use_peepholes=use_peepholes_default_or_False,
          init=init_default_or_glorot_uniform, init_bias=init_bias_default_or_0,
@@ -465,7 +465,7 @@ Factory function to create a stateless LSTM 'Function', typically for use with `
 
 ### Return Value
 
-A 'Function' that implements stateless Long-Short-Term-Memory, typically for use with `Recurrence()`
+A `Function` that implements stateless Long-Short-Term-Memory, typically for use with `Recurrence()`
 
 ### Description
 
