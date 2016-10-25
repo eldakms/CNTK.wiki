@@ -1,18 +1,17 @@
-[./Layers-Library-Reference]
 CNTK predefines a number of common "layers," which makes it very easy to write simple networks
 that consist of standard layers layered on top of each other.
-Layers are function objects that can be used like regular BrainScript functions but
+Layers are function objects that can be used like regular 'Function's but
 hold learnable parameters and
-have an additional pair of `{}` to pass construction parameters or attributes.
+have an additional pair of `()` to pass construction parameters or attributes.
 
-For example, this is the network description for a simple 1-hidden layer model using the `Dense(}` layer:
+For example, this is the network description for a simple 1-hidden layer model using the `Dense()` layer:
 
-    h = Dense(1024, activation=reul) (features)
+    h = Dense(1024, activation=relu) (features)
     p = Dense(9000, activation=softmax) (h)
 
 which can then, e.g., be used for training against a cross-entropy criterion:
 
-    ce = cross_entropy(labels, p)
+    ce = cross_entropy(p, labels)
 
 If your network is a straight concatenation of operations (many are), you can use the alternative
 [`Sequential()`](#sequential)
@@ -356,109 +355,93 @@ each of which consisting of 300 space-separated numbers.
 
 Factory function to create a single-layer or multi-layer recurrence.
 
-    RecurrentLSTM(shape, cellShape = None,
-                        goBackwards=False,
-                        usePeepholes=False,
-                        init = 'glorotUniform', initValueScale = 1,
-                        enable_self_stabilization=False,
-                        allowOptimizedEngine=False)
-    RecurrentLSTMLayerStack {layerDims,
-                             cellShapes = None,
-                             usePeepholes=False,
-                             init = 'glorotUniform', initValueScale = 1,
-                             enable_self_stabilization=False,
-                             allowOptimizedEngine=False)
+    Recurrence(over, go_backwards=False, initial_state=initial_state_default_or_None)
 
 ### Parameters
 
-* `shape` (`RecurrentLSTM()`): dimension of the network's output. To denote a tensor of rank>1, this can be a vector, e.g. `(40:2)`
-* `layerDims` (`RecurrentLSTMLayerStack{)`): array of dimensions of the network's inner layers and output
-* `cellShape` ( (`RecurrentLSTM()`, optional): the dimension of the LSTM's cell. Normally this is identical to `shape`. If a different value is given, an additional linear projection will be inserted to convert from the cell dimension to the output.
-* `cellShapes` ( (`RecurrentLSTMLayerStack{)`, optional): array of values like `cellShape` for `RecurrentLSTMLayer()` to denote projection
-* `goBackwards` (optional): if True, the recurrence is run backwards
-* `usePeepholes` (optional): if True, then use peephole connections in the LSTM
-* `init`: initializer descriptor for the weights. [See here](./Parameters-And-Constants#random-initialization) for a full list of initialization options.
-* `enable_self_stabilization` (optional): if True, insert a "stabilizer" operation similar to [`Stabilizer()`](./#batchnormalizationlayer-layernormalizationlayer-stabilizerlayer)
-* `allowOptimizedEngine` (optional, default false): if True, then use cudnn5's optimized RNN engine where possible
+* `over`: the 'Function' to recur over, for example `LSTM()`
+* `go_backwards` (optional): if True, the recurrence is run backwards
+* `initial_state` (optional, default 0): initial value of the hidden variable that is recurred over.
+Currently, this cannot have a dynamic axis.
 
 ### Return Value
 
-A function that implements the desired layer(s) that applies/apply a recurrent LSTM to its input sequence.
-This layer (-stack) maps an input sequence to a sequence of hidden states of the same length.
+A function that implements the desired layer that applies/apply a recurrent model, such as an LSTM, to its input sequence.
+This layer maps an input sequence to a sequence of hidden states of the same length.
 
 ### Description
 
-This implements the recurrent LSTM to be applied to a sequence of inputs,
-in two variants: a single layer and a multi-layer stack.
+This implements the recurrence to be applied to a sequence of inputs.
 This operation automatically handles variable-length input.
-The initial value of the hidden state and cell are 0.
+The initial value of the hidden state and cell are 0 unless specified by `initial_state`.
 
 Applying this layer to an input sequence
-will return the sequence of the hidden states of the (top-of-stack) recurrent LSTM
-(the LSTM's memory cell's value is not returned).
+will return the sequence of the hidden states of the 'Function' to recur over
+(in case of an LSTM, the LSTM's memory cell's value is not returned).
 The returned sequence has the same length as the input.
 If only the last state is desired, as in sequence-classification or some sequence-to-sequence scenarios,
-use `BS.Sequences.Last()` to extract the last item's hidden state only.
-(In a backward recurrence, you would use `BS.Sequences.First()`.)
+use `select_last` to extract the last item's hidden state only.
+(In a backward recurrence, you would use `select_first`.)
 
-To create a bidirectional model with `RecurrentLSTMLayer()`, use two layers, one with `goBackwards=True`,
-and `Splice()` the two outputs together.
-`RecurrentLSTMLayerStack()` currently does not support bidirectional models,
-you must manually construct it using multiple `RecurrentLSTMLayer()/Splice()` combos.
-
-#### Using the CuDNN5 RNN engine
-This function will automatically use CuDNN5's optimized RNN engine if possible, that is, if
-
-* the specified model is one that can be implemented by CuDNN5's function
-  * no projection (no `cellShape` parameter)
-  * no peep-hole connections
-  * no self-stabilization
-  * not going backwards
-  * for `RecurrentLSTMLayerStack{)`, all layer dimensions have the same value
-* `allowOptimizedEngine=True`
-
-Specifically, CNTK requires to enable `allowOptimizedEngine=True`.
-This is because the CuDNN5 RNN is implemented as a CNTK primitive operation that requires a GPU.
-However, many real systems use GPUs for training but CPU-only servers in deployment.
-The CuDNN5 RNN is not suitable here.
-(It is theoretically possible to use the CuDNN5 RNN for training, and replace it for deployment
-with an [editing operation](./BS-Model-Editing) with an equivalent explicit LSTM implementation in BrainScript.)
-
-#### Notes
-If `allowOptimizedEngine=True` then these two layer variants
-are wrappers around the [`OptimizedRNNStack()`](./OptimizedRNNStack) primitive.
+To create a bidirectional model with `Recurrence()`, use two layers, one with `goBackwards=True`,
+and `splice()` the two outputs together.
 
 ### Example
 
 A simple text classifier, which runs a word sequence through a recurrence and then
 passes the *last* hidden state of the LSTM to a softmax classifer, could have this form:
 
-    w = Input{...)                   # word sequence (one-hot vectors)
-    e = Embedding(150) (w)     # embed as a 150-dimensional dense vector
-    h = RecurrentLSTM(300) (e) # left-to-right LSTM with hidden and cell dim 300
-    t = BS.Sequences.Last (h)        # extract last hidden state
-    z = Dense(10000, activation=Softmax) (t)  # softmax classifier
-
-To change the above example to a 3-layer stack that uses the CuDNN5 RNN engine, change this line:
-
-    h = RecurrentLSTMLayerStack {(300:300:300), allowOptimizedEngine=True) (e)
+    w = Input(...)                           # word sequence (one-hot vectors)
+    e = Embedding(150)(w)                    # embed as a 150-dimensional dense vector
+    h = Recurrent(LSTM(300))(e)              # left-to-right LSTM with hidden and cell dim 300
+    t = select_last(h)                       # extract last hidden state
+    z = Dense(10000, activation=softmax)(t)  # softmax classifier
 
 To create a bidirectional one-layer LSTM (e.g. using half the hidden dimension compared to above), use this:
 
-    hFwd = RecurrentLSTM(150) (e)
-    hBwd = RecurrentLSTM(150, goBackwards=True) (e)
-    h = Splice (hFwd:hBwd)
+    h_fwd = Recurrent(LSTM(150))(e)
+    h_bwd = Recurrent(LSTM(150), go_backwards=True)(e)
+    h = splice ([h_fwd, h_bwd])
+
+
+# LSTM()
+
+Factory function to create a stateless LSTM 'Function', typically for use with `Recurrence()`.
+
+    LSTM(shape, cell_shape=None, use_peepholes=use_peepholes_default_or_False,
+         init=init_default_or_glorot_uniform, init_bias=init_bias_default_or_0,
+         enable_self_stabilization=enable_self_stabilization_default_or_False)
+
+### Parameters
+
+* `shape`: dimension of the output
+* `cell_shape` (optional): the dimension of the LSTM's cell. Normally this is identical to `shape`. If a different value is given, an additional linear projection will be inserted to convert from the cell dimension to the output.
+* `use_peepholes` (optional): if True, then use peephole connections in the LSTM
+* `init`: initializer descriptor for the weights. [See here](./Parameters-And-Constants#random-initialization) for a full list of initialization options.
+* `enable_self_stabilization` (optional): if True, insert a "stabilizer" operation similar to [`Stabilizer()`](./#batchnormalizationlayer-layernormalizationlayer-stabilizerlayer)
+
+### Return Value
+
+A 'Function' that implements stateless Long-Short-Term-Memory, typically for use with `Recurrence()`
+
+### Description
+
+This creates a `Function` object that implements the LSTM.
+
+### Example
+
+See `Recurrence()`.
 
 # Delay()
 
 Factory function to create a layer that delays its input.
 
-    Delay(T=1, defaultHiddenActivation=0)
+    Delay(T=1, initial_state=None)
 
 ### Parameters
 
 * `T`: the number of time steps to delay. To access future values, use a negative value
-* `defaultHiddenActivation`: value to use for the delayed frames at the boundaries
+* `initial_state` (optiona, default=0): value to use for the delayed frames at the boundaries
 
 ### Return Value
 
@@ -469,65 +452,73 @@ A function that implements the desired delay operation.
 This operation delays an input sequence by `T` steps (default 1).
 This useful, for example, to turn a word sequence into a sequence of overlapping word triples.
 
-Consider an input sequence "a b c b", which shall be encoded as a sequence of one-hot vectors as follows:
+Consider an input sequence "a b c b", which shall be encoded as a sequence of 3-dimensional one-hot vectors as follows:
 
-    1 0 0 0
-    0 1 0 1
-    0 0 1 0
+    1 0 0
+    0 1 0
+    0 0 1
+    0 1 0
 
-Here, every column is a one-hot vector and corresponds to a word.
+Here, every row is a one-hot vector and corresponds to a word.
 Applying `Delay(T=1)` to this input will generate this sequence:
 
-    0 1 0 0
-    0 0 1 0
-    0 0 0 1
+    0 0 0
+    1 0 0
+    0 1 0
+    0 0 1
 
 All tokens get delayed by one, and the first position gets filled in as a 0 vector.
 Likewise, using `Delay(T=-1)` (negative delay) will give access to the future values, and pad
 from the right with a zero:
 
-    0 0 0 0
-    1 0 1 0
-    0 1 0 0
+    0 1 0
+    0 0 1
+    0 1 0
+    0 0 0
 
 #### Notes
-This layer is a wrapper around the `PastValue()` and `FutureValue()` primitives.
+This layer is a wrapper around the `past_value()` and `future_value()` primitives.
 
 ### Example
 
 The following shows how to stack three neighbor words into a trigram vector:
 
     x  = ...                   # input value, e.g. a N-dimensional one-hot vector
-    xp = Delay() (x)      # previous value
-    xn = Delay(T-1) (x)   # next value (negative delay)
+    xp = Delay() (x)           # previous value
+    xn = Delay(T-1) (x)        # next value (negative delay)
     tg = splice ([xp, x, xn])  # concatenate all into a 3N-dimensional three-hot vector
 
 # BatchNormalization(), LayerNormalization(), Stabilizer()
 
 Factory functions to create layers for batch normalization, layer normalization, and self-stabilization.
 
-    BatchNormalization(spatialRank = 0,
-                             normalizationTimeConstant = 5000,
-                             initialScale = 1, epsilon = 0.00001, useCntkEngine=True)
-    LayerNormalization(initialScale = 1, initialBias = 0)
-    Stabilizer()
+    BatchNormalization(map_rank=None,
+                       init_scale=1,
+                       normalization_time_constant=5000, blend_time_constant=0,
+                       epsilon=0.00001, use_cntk_engine=True):
+    LayerNormalization(initial_scale=1, initial_bias=0)
+    Stabilizer(steepness=4)
 
 ### Parameters
 
-`BatchNormalizationLayer`:
+`BatchNormalization`:
 
-* `spatialRank`: normalization parameters are pooled over the first `spatialRank` dimensions. Currently allowed
-values are 0 (no pooling) and 2 (pooling across all pixel positions of an image)
-* `normalizationTimeConstant` (default 5000): time constant in samples of the first-order low-pass filter
+* `map_rank`: if given then normalize only over this many dimensions. E.g. 1 to tie all (h,w) in a (C, H, W)-shaped input. Currently
+allowed values are None (no pooling) and 1 (pooling across all pixel positions of an image)
+* `normalization_time_constant` (default 5000): time constant in samples of the first-order low-pass filter
 that is used to compute mean/variance statistics for use in inference
-* `initialScale`: initial value of scale parameter
+* `initial_scale`: initial value of scale parameter
 * `epsilon`: small value that gets added to the variance estimate when computing the inverse
-* `useCntkEngine`: if True, use CNTK's native implementation. If false, use CuDNN's implementation (GPU only).
+* `use_cntk_eEngine`: if True, use CNTK's native implementation. If false, use CuDNN's implementation (GPU only).
 
-`LayerNormalizationLayer`:
+`LayerNormalization`:
 
-* `initialScale`: initial value of scale parameter
-* `initialBias`: initial value of bias parameter
+* `initial_scale`: initial value of scale parameter
+* `initial_bias`: initial value of bias parameter
+
+`Stabilizer`:
+
+* `steepness`: sharpness of the knee of the softplus function
 
 ### Return Value
 
@@ -573,3 +564,76 @@ A typical layer in a convolutional network with batch normalization:
         r = relu (b)
         p = MaxPooling((3,3), strides=(2,2)) (r)
     ).p
+
+
+# Sequential()
+
+Composes an list of functions into a new function that calls these functions one after another ("forward function composition").
+
+    Sequential(layers)
+
+### Parameters
+
+`layers`: a list of functions, e.g. `[ LinearLayer(1024), sigmoid ]`
+
+### Return value
+
+This function returns another Function. That returned function takes one argument, and returns the result
+of applying all given functions in sequence to the input.
+
+### Description
+
+`Sequential()` is a powerful operation that allows to compactly express a very common situation in neural networks
+where an input is processed by propagating it through a progression of layers.
+You may be familiar with it from other neural-network toolkits.
+
+`Sequential()` takes an array of functions as its argument,
+and returns a *new* function that invokes these function in order,
+each time passing the output of one to the next.
+Consider this example:
+
+    FGH = Sequential ([F, G, H])
+    y = FGH (x)
+
+The `FGH` function defined above means the same as
+
+    y = H(G(F(x))) 
+
+This is known as ["function composition"](https://en.wikipedia.org/wiki/Function_composition),
+and is especially convenient for expressing neural networks, which often have this form:
+
+         +-------+   +-------+   +-------+
+    x -->|   F   |-->|   G   |-->|   H   |--> y
+         +-------+   +-------+   +-------+
+
+which is perfectly expressed by `Sequential ([F, G, H])`.
+(An even shorter alternative way of writing it is `(F >> G >> H)`.)
+
+Lastly, please be aware that the following expression:
+
+    layer1 = Dense(1024)
+    layer2 = Dense(1024)
+    z = Sequential([layer1, layer2])(x)
+
+means something different from:
+
+    layer = Dense(1024)
+    z = Sequential([layer, layer])(x)
+
+In the latter form, the same function *with the same shared set of parameters* is applied twice,
+while in the former, the two layers have separate sets of parameters.
+
+### Example
+
+Standard 4-hidden layer feed-forward network as used in the earlier deep-neural network
+work on speech recognition:
+
+    my_model = Sequential ([
+        Dense(2048, activation=sigmoid),  # four hidden layers
+        Dense(2048, activation=sigmoid), 
+        Dense(2048, activation=sigmoid), 
+        Dense(2048, activation=sigmoid), 
+        Dense(9000, activation=softmax)   # note: last layer is a softmax 
+    )
+    features = Input(40)
+    p = my_model(features)
