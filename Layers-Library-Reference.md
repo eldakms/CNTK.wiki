@@ -106,7 +106,7 @@ required learnable parameters. For example,
 [`Convolution()`](#convolutionallayer) wraps the `convolution()` primitive.
 The benefits of using layers are:
 * layers contain learnable parameters of the correct dimension
-* layers are composable (cf. [`Sequential()`](./Sequential))
+* layers are composable (cf. [`Sequential()`](#sequential))
 
 # Dense()
 
