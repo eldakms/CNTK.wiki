@@ -712,24 +712,24 @@ for image recognition:
 
 The resulting model will have this structure:
 
-#       | VGG9          |
-#       | ------------- |
-#       | conv3-64      |
-#       | conv3-64      |
-#       | max3          |
-#       |               |
-#       | conv3-96      |
-#       | conv3-96      |
-#       | max3          |
-#       |               |
-#       | conv3-128     |
-#       | conv3-128     |
-#       | max3          |
-#       |               |
-#       | FC-1024       |
-#       | dropout0.5    |
-#       |               |
-#       | FC-1024       |
-#       | dropout0.5    |
-#       |               |
-#       | FC-10         | 
+| VGG9          |
+| ------------- |
+| conv3-64      |
+| conv3-64      |
+| max3          |
+|               |
+| conv3-96      |
+| conv3-96      |
+| max3          |
+|               |
+| conv3-128     |
+| conv3-128     |
+| max3          |
+|               |
+| FC-1024       |
+| dropout0.5    |
+|               |
+| FC-1024       |
+| dropout0.5    |
+|               |
+| FC-10         | 
