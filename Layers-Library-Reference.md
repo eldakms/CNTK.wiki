@@ -54,7 +54,7 @@ and then classifies each word:
         Dense(labelDim)         # word-wise classification
     ])
 
-And the following is a simple convolutional network for image recognition, using the [`default_options()`](#default_options) pattern described below):
+And the following is a simple convolutional network for image recognition, using the [`default_options()`](#specifying-the-same-options-to-multliple-layers) pattern described below):
 
     with default_options(activation=relu):
         conv_net = Sequential ([
