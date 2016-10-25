@@ -289,7 +289,7 @@ This operation is structurally very similar to convolution, except that the oper
 applied to the sliding window is of a different nature.
 
 All considerations regarding input dimensions, padding, and strides apply identically, so please
-see [`Convolution()`](#convolutionallayer) for more detail.
+see [`Convolution()`](#convolution) for more detail.
 
 ### Example:
 
