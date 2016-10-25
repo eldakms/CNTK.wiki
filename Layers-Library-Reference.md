@@ -223,11 +223,11 @@ Creates a convolution layer with optional non-linearity.
                 strides=1,
                 bias=bias_default_or_True,
                 init_bias=init_bias_default_or_0,
-                correlation=True)
+                use_correlation=True)
 
 ### Parameters
 
-* `rf_shape`: shape of receptive field of filter, e.g. `(5,5)` for a 2D filter (not including the input feature-map depth)
+* `rf_shape`: shape of receptive field of the filter, e.g. `(5,5)` for a 2D filter (not including the input feature-map depth)
 * `num_filters`: number of output channels (number of filters)
 * `activation`: optional non-linearity, e.g. `activation=relu`
 * `init`: initializer descriptor for the weights, e.g. `glorot_uniform()`. [See here](./Parameters-And-Constants#random-initialization) for a full list of random-initialization options.
@@ -237,7 +237,7 @@ and values outside the valid region will be considered zero.
 * `strides`: increment when sliding the filter over the input. E.g. `(2,2)` to reduce the dimensions by 2
 * `bias`: if `False`, do not include a bias parameter
 * `init_bias`: initializer for the bias
-* `correlation`: must currently always be `True`. It indicates that `Convolution()` actually computes the correlation rather than the true convolution
+* `use_correlation`: currently always `True` and cannot be changed. It indicates that `Convolution()` actually computes the cross-correlation rather than the true convolution
 
 ### Return Value
 
@@ -418,18 +418,19 @@ Factory function to create a single-layer or multi-layer recurrence.
 * `over`: the `Function` to recur over, for example `LSTM()`
 * `go_backwards` (optional): if `True`, the recurrence is run backwards
 * `initial_state` (optional, default 0): initial value of the hidden variable that is recurred over.
-Currently, this cannot have a dynamic axis.
+Currently, `initial_state` cannot have a dynamic axis.
 
 ### Return Value
 
-A function that implements the desired layer that applies/apply a recurrent model, such as an LSTM, to its input sequence.
+A function that implements the desired layer that recurrently applies a model, such as an LSTM, to an input sequence.
 This layer maps an input sequence to a sequence of hidden states of the same length.
 
 ### Description
 
-This implements the recurrence to be applied to a sequence of inputs.
-This operation automatically handles variable-length input.
-The initial value of the hidden state and cell are 0 unless specified by `initial_state`.
+This implements the recurrence to be applied to an input sequence
+along a dynamic axis.
+This operation automatically handles batches of variable-length input sequences.
+The initial value(s) of the hidden state variable(s) are 0 unless specified by `initial_state`.
 
 Applying this layer to an input sequence
 will return the sequence of the hidden states of the `Function` to recur over
@@ -439,7 +440,7 @@ If only the last state is desired, as in sequence-classification or some sequenc
 use `select_last` to extract the last item's hidden state only.
 (In a backward recurrence, you would use `select_first`.)
 
-To create a bidirectional model with `Recurrence()`, use two layers, one with `goBackwards=True`,
+To create a bidirectional model with `Recurrence()`, use two layers, one with `go_backwards=True`,
 and `splice()` the two outputs together.
 
 Currently, `initial_state` cannot have a dynamic batch axis.
@@ -453,11 +454,11 @@ it is planned to be supported in the near future.
 A simple text classifier, which runs a word sequence through a recurrence and then
 passes the *last* hidden state of the LSTM to a softmax classifer, could have this form:
 
-    w = Input(...)                           # word sequence (one-hot vectors)
-    e = Embedding(150)(w)                    # embed as a 150-dimensional dense vector
-    h = Recurrent(LSTM(300))(e)              # left-to-right LSTM with hidden and cell dim 300
-    t = select_last(h)                       # extract last hidden state
-    z = Dense(10000, activation=softmax)(t)  # softmax classifier
+    w = Input(...)                          # word sequence (one-hot vectors)
+    e = Embedding(150)(w)                   # embed as a 150-dimensional dense vector
+    h = Recurrent(LSTM(300))(e)             # left-to-right LSTM with hidden and cell dim 300
+    t = select_last(h)                      # extract last hidden state
+    z = Dense(10000, activation=softmax)(t) # softmax classifier
 
 To create a bidirectional one-layer LSTM (e.g. using half the hidden dimension compared to above), use this:
 
@@ -477,10 +478,11 @@ Factory function to create a stateless LSTM `Function`, typically for use with `
 ### Parameters
 
 * `shape`: dimension of the output
-* `cell_shape` (optional): the dimension of the LSTM's cell. Normally this is identical to `shape`. If a different value is given, an additional linear projection will be inserted to convert from the cell dimension to the output.
+* `cell_shape` (optional): the dimension of the LSTM's cell. If `None`, the cell shape
+is identical to `shape`. If specified, an additional linear projection will be inserted to project from the cell dimension to the output shape.
 * `use_peepholes` (optional): if `True`, then use peephole connections in the LSTM
 * `init`: initializer descriptor for the weights. [See here](./Parameters-And-Constants#random-initialization) for a full list of initialization options.
-* `enable_self_stabilization` (optional): if `True`, insert a "stabilizer" operation similar to [`Stabilizer()`](./#batchnormalization-layernormalization-stabilizer)
+* `enable_self_stabilization` (optional): if `True`, insert a [`Stabilizer()`](./#batchnormalization-layernormalization-stabilizer) for the hidden state and cell
 
 ### Return Value
 
