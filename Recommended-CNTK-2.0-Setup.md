@@ -117,30 +117,18 @@ Perform the following command in the CNTK Python environment command prompt (see
 cd C:\repos\CNTK\Examples\Other\Simple2d\Data
 ```
 
-Before each new run of the tests below you need to delete the trained model by executing:
+* Testing with CPU: Run the following command
 ```
-del ..\Output\Models\*.*
-```
-
-* Testing with CPU
-
-Ensure ```..\Output\Models``` directory is empty or does not exist.
-
-Run the following command
-```
-cntk configFile=../Config/Simple.cntk 1> out.txt 2>&1
+cntk configFile=../Config/Simple.cntk makeMode= false 1> out.txt 2>&1
 ```
 Look for the string ```Builder Using```  in the resulting file ```out.txt```.  You should be able to find this line:
 ```
 SimpleNetworkBuilder Using CPU
 ```
-* Testing with GPU
 
-Ensure ```..\Output\Models``` directory is empty or does not exist.
-
-Run the following command
+* Testing with GPU: Run the following command
 ```
-cntk configFile=../Config/Simple.cntk deviceId=auto 1> out.txt 2>&1
+cntk configFile=../Config/Simple.cntk deviceId=auto makeMode= false 1> out.txt 2>&1
 ```
 Look for the string ```Builder Using```  in the resulting file ```out.txt```.  You should be able to find a line like this:
 ```
@@ -152,17 +140,19 @@ SimpleNetworkBuilder Using GPU 0
 Please follow the steps below to install the binaries. The script will additionally clone the CNTK repository into `/home/[USERNAME]/repos/cntk`. Note: we have tested the script on Ubuntu 16.0.4. We first summarize what the script installs for you and sets the environment variables.
 
 **Step 1**: Prepare to run scripts:
--	**Step 1**: Download the appropriate binary package from [CNTK Releases page](https://github.com/Microsoft/CNTK/releases). Unpack the Tar.gz archive and change directory to the unpacked content.
+-	Download the appropriate binary package from **POINT TO RELEASE DIR** [CNTK Releases page](https://github.com/Microsoft/CNTK/releases) to `/home/[USERNAME]/local/` . Unpack the release package `tar.gz` archive at this location using the command: `tar xvfz [CNTK release tar.gz package]`
 
-**Step 2**: Run the bash scripts:
+**Step 2**: Run bash scripts:
+```
+cd /home/[USERNAME]/local/cntk
+bash Scripts/linux/install-cntk.sh
+```
 
- Run: `bash Scripts/linux/install-cntk.sh`
+**Step 3**: Install Python updates
 
-**Step 3**: Python updates
+-	RUN: `source /home/[USERNAME]/local/CNTK/activate-cntk` to activate the CNTK environment.
 
--	RUN:  `source activate-cntk` to activate the CNTK environment.
-
--	TODO If you want to deploy a new CNTK wheel package at a later time simply re-run: `pip install –upgrade [Whl file location]`
+-	If you want to deploy a new CNTK wheel package at a later time simply re-run: `pip install –upgrade /home/[USERNAME]/local/CNTK/CNTK/Python/[Whl file location]`
 
 **Step 4**: Verify setup
 
