@@ -30,7 +30,7 @@ Please follow the links for:
 
 - [Linux](https://github.com/Microsoft/CNTK/wiki/Recommended-CNTK-2.0-Setup#installation-steps-for-linux)
 
-Note: The script installs a CNTK Python 3.4 environment with Anaconda 4.1.1 located at `C:\local\Anaconda3-4.1.1-Windows-x86_64\envs\cntk-py34` (Windows) and `~/anaconda3/envs/cntk-py34/` with all packages required for CNTK v2 Python and notebooks.
+Note: The script installs a CNTK Python 3.4 environment with Anaconda 4.1.1 located at `C:\local\Anaconda3-4.1.1-Windows-x86_64\envs\cntk-py34` (Windows) or `~/anaconda3/envs/cntk-py34/` (Linux) with all packages required for CNTK v2 Python and notebooks.
 
 ## Installation steps for Windows
 
