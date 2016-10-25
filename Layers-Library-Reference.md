@@ -63,19 +63,19 @@ This would, for example, be valuable for the `pad` parameter which enables paddi
 but is not always set to the same for these two layer types.
 Per-layer type defaults are planned for the near future.
 
-#### Parameter sharing
+#### Weight sharing
 If you assign a layer to a variable and use it in multiple places,
-*the parameters will be shared*.
+*the weight parameters will be shared*.
 If you say
 
     lay = Dense(1024, activation=sigmoid)
     h1 = lay(x)
     h2 = lay(h1)  # same weights as h1
 
-`h1` and `h2` will *share the same parameters*, as `lay()` is the *same function* in both cases.
+`h1` and `h2` will *share the same weight parameters*, as `lay()` is the *same function* in both cases.
 In the above case this is probably
 not what was desired, so be aware.
-	If both invocations of `lay()` above are meant to have different parameters,
+If both invocations of `lay()` above are meant to have different parameters,
 remember to define two separate instances, for example `lay1 = Dense(...)` and `lay2 = Dense(...)`.
 
 So why this behavior?
