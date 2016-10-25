@@ -10,6 +10,13 @@
 
 # Summary
 
+<p align="center">
+<a target="_blank" href="./Tutorial_FastRCNN/svm_4WIN_20160803_12_37_07_Pro.jpg"><img src="./Tutorial_FastRCNN/svm_4WIN_20160803_12_37_07_Pro.jpg" alt="image" height="250"/></a>
+<a target="_blank" href="./Tutorial_FastRCNN/bus_01.jpg"><img src="./Tutorial_FastRCNN/bus_01.jpg" alt="image" height="250"/></a>
+</p>
+
+The above are examples images and object annotations for the grocery data set (left) and the Pascal VOC data set (right) used in this tutorial.
+
 `Fast R-CNN` is an object detection algorithm proposed by `Ross Girshick` in 2015. 
 The paper is accepted to ICCV 2015, and archived at https://arxiv.org/abs/1504.08083. 
 Fast R-CNN builds on previous work to efficiently classify object proposals using deep convolutional networks. 
@@ -26,13 +33,6 @@ The following are the main resources for CNTK Fast R-CNN:
 
 Additional material: a detailed tutorial for object detection using CNTK Fast R-CNN 
 (including optional SVM training and publishing the trained model as a Rest API) can be found [here](https://github.com/Azure/ObjectDetectionUsingCntk).
-
-These are examples images and object annotations for the grocery data set (left) and the Pascal VOC data set (right) used in this tutorial.
-
-<p align="center">
-<a target="_blank" href="./Tutorial_FastRCNN/svm_4WIN_20160803_12_37_07_Pro.jpg"><img src="./Tutorial_FastRCNN/svm_4WIN_20160803_12_37_07_Pro.jpg" alt="image" height="250"/></a>
-<a target="_blank" href="./Tutorial_FastRCNN/bus_01.jpg"><img src="./Tutorial_FastRCNN/bus_01.jpg" alt="image" height="250"/></a>
-</p>
 
 # Setup
 
