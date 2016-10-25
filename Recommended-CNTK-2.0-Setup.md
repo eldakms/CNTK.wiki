@@ -120,7 +120,7 @@ cd C:\repos\CNTK\Examples\Other\Simple2d\Data
 
 * Testing with CPU: Run the following command
 ```
-cntk configFile=../Config/Simple.cntk makeMode= false 1> out.txt 2>&1
+cntk configFile=../Config/Simple.cntk makeMode=false 1> out.txt 2>&1
 ```
 Look for the string ```Builder Using```  in the resulting file ```out.txt```.  You should be able to find this line:
 ```
@@ -129,7 +129,7 @@ SimpleNetworkBuilder Using CPU
 
 * Testing with GPU: Run the following command
 ```
-cntk configFile=../Config/Simple.cntk deviceId=auto makeMode= false 1> out.txt 2>&1
+cntk configFile=../Config/Simple.cntk deviceId=auto makeMode=false 1> out.txt 2>&1
 ```
 Look for the string ```Builder Using```  in the resulting file ```out.txt```.  You should be able to find a line like this:
 ```
