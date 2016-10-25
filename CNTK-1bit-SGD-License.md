@@ -1,4 +1,4 @@
-We offer two licensing options for Microsoft 1-bit Stochastic Gradient Descent for the Computational Network Toolkit (CNTK 1bit-SGD):
+We offer two licensing options for Microsoft 1-bit Stochastic Gradient Descent for the Microsoft Cognitive Toolkit (CNTK 1bit-SGD):
 
 (**IMPORTANT!** When using the links below please ensure that you select *master* in *"Browsing changes in"* menu at CNTK 1bit-SGD Source Code web page)
 
