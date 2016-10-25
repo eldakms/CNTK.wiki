@@ -32,14 +32,14 @@ Built on top of `Sequential()` is [`LayerStack()`](#layerstack), which allows to
 easily create models with repetitions. For example, a 2011-style feed-forward speech-recognition
 network with 6 hidden sigmoid layers of identical dimensions can be written like this:
 
-    from layers import *
-    from modelss import *
     my_model = Sequential ([
         LayerStack(6, lambda: Dense(2048, activation=sigmoid))
         Dense(9000, activation=softmax)
     ])
-    features = Input(40)
-    p = my_model(features)
+
+Note that for most real-life inference scenarios, the output layer's
+`softmax` non-linearity is not needed (it is instead made part of
+the training criterion).
 
 #### Example models
 
@@ -54,20 +54,18 @@ and then classifies each word:
         Dense(labelDim)         # word-wise classification
     ])
 
-And the following is a simple convolutional network for image recognition:
+And the following is a simple convolutional network for image recognition, using the `[default_options()]`(#default_options) pattern described below):
 
-    conv_net = Sequential ([
-        # 3 layers of convolution and dimension reduction by pooling
-        Convolution((5,5), 32, pad=True, activation=relu),
-        MaxPooling((3,3), strides=(2,2)),
-        Convolution((5,5), 32, pad=True, activation=relu),
-        MaxPooling((3,3), strides=(2,2)),
-        Convolution((5,5), 64, pad=True, activation=relu),
-        MaxPooling((3,3), strides=(2,2)),
-        # 2 dense layers for classification
-        Dense(64, activation=relu),
-        Dense(10)
-    ])
+    with default_options(activation=relu):
+        conv_net = Sequential ([
+            # 3 layers of convolution and dimension reduction by pooling
+            Convolution((5,5), 32, pad=True), MaxPooling((3,3), strides=(2,2)),
+            Convolution((5,5), 32, pad=True), MaxPooling((3,3), strides=(2,2)),
+            Convolution((5,5), 64, pad=True), MaxPooling((3,3), strides=(2,2)),
+            # 2 dense layers for classification
+            Dense(64),
+            Dense(10, activation=None)
+        ])
 
 #### Parameter sharing
 If you assign a layer to a variable and use it in multiple places,
@@ -89,14 +87,15 @@ Layers allow to share parameters across sections of a model.
 Consider a DSSM model which processes two input images, say `doc` and `query`
 identically with the same processing chain, and compares the resulting hidden vectors:
 
-    image_to_vec = Sequential (
-        Convolution((5,5), 32, pad=True, activation=relu),
-        MaxPooling((3,3), strides=(2,2)),
-        Convolution((5,5), 64, pad=True, activation=relu),
-        MaxPooling((3,3), strides=(2,2)),
-        Dense(64, activation=relu),
-        Dense(10)
-    )
+    with default_options(activation=relu):
+        image_to_vec = Sequential (
+            Convolution((5,5), 32, pad=True),
+            MaxPooling((3,3), strides=(2,2)),
+            Convolution((5,5), 64, pad=True),
+            MaxPooling((3,3), strides=(2,2)),
+            Dense(64),
+            Dense(10, activation=None)
+        )
     z_doc   = image_to_vec (doc)
     z_query = image_to_vec (query)  # same model as for z_doc
     sim = cos_distance(zdoc, z_query)
@@ -114,13 +113,38 @@ layer has its input dimension inferred to match that of both `query` and `doc`.
 If their dimensions differ,
 then this network is malformed, and dimension inference/validation will fail with an error message.
 
-#### Implementation note
+#### Common options
+Often, many layers share options. For example, typical image-recognition
+systems all use the `relu` activation function.
+You can use the Python `with` statement to define scopes with changed defaults, using this syntax:
+
+    with default_options(OPT1=VAL1, OPT2=VAL2, ...):
+        # scope with modified defaults
+
+For an example, see above.
+
+The following options can be overridden with the `with` statement:
+`init` (default: `glorot_uniform()`): initializer specification, for [`Dense()`](#dense), [`Convolution()`](#convolution), and [`Embedding()`](#embedding)
+`activation` (default: `None`): activation function, for `Dense()` and `Convolution()`
+`bias` (default: `True`): have a bias, for `Dense()` and `Convolution()`
+`init_bias` (default: `0`): initializer specification for the bias, for `Dense()` and `Convolution()`
+`initial_state` (default: `None`): initial state to use in [`Recurrence()`](#recurrence)
+`use_peepholes` (default: `False`): use peephole connections in [`LSTM()`](#lstm)
+
+Note that at present, it is not possible to set default options on a per-layer type.
+This would, for example, be valuable for the `pad` parameter which enables padding in convolution and pooling,
+but is not always set to the same for these two.
+Per-layer type defaults are planned for the near future.
+
+#### Notes
 Many layers are wrappers around underlying CNTK primitives, along with the respective
 required learnable parameters. For example,
 [`Convolution()`](#convolution) wraps the `convolution()` primitive.
 The benefits of using layers are:
 * layers contain learnable parameters of the correct dimension
 * layers are composable (cf. [`Sequential()`](#sequential))
+
+The Python library described here is the equivalent of BrainScript's [Layers Library](./Layers-Reference).
 
 # Dense()
 
