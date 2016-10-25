@@ -144,23 +144,14 @@ export LD_LIBRARY_PATH=/home/username/cntkbin/cntk/lib:/home/username/cntkbin/cn
 - Clone the CNTK repository (we assume `c:\repos\CNTK` as the repository root) to get the python examples and tutorials and include examples directory in `PYTHONPATH` by running:
 ```
     git clone --recursive https://github.com/Microsoft/CNTK/
-    cd c:\repos\cntk 
+    cd $HOME/[USERNAME]/repos/cntk 
     git checkout v2.alpha4 # TODO update
-    setx PYTHONPATH [CNTK repo root]\bindings\python\examples;%PYTHONPATH%
+    export PYTHONPATH=$PWD/bindings/python:$PYTHONPATH
 ```
 
 **Step 5**: Verify setup
 
 Python 
-
-- You may run the Python test included in the CNTK module
-```
-pip install pytest
-
-python -c "import cntk, os; print(os.path.dirname(os.path.abspath(cntk.__file__)))"
-
-pytest [the directory output by the previous command]
-```
 
 - Run the examples from inside the `[CNTK clone root]/bindings/python` directory, to verify your installation. Run `python examples/NumpyInterop/feedforwardNet.py`. You should following output on the console:
 ```
@@ -173,12 +164,23 @@ Minibatch: 40, Train Loss: 1.0378565979003906, Train Evaluation Criterion: 0.64
 Minibatch: 60, Train Loss: 0.6558118438720704, Train Evaluation Criterion: 0.56
 ```
 
+- Additional test (Optional): You may run the Python test included in the CNTK module
+```
+pip install pytest
+
+python -c "import cntk, os; print(os.path.dirname(os.path.abspath(cntk.__file__)))"
+
+pytest [the directory output by the previous command]
+```
+
+
+
 Brainscript (optional)
 
-Please run the following self contained example: 
+- Please run the following self contained example: 
 ```
 cd /home/username/repos/CNTK/Examples/Other/Simple2d
 
-CNTK configFile=Config/Simple.cntk currentDirectory=Data
+cntk configFile=Config/Simple.cntk currentDirectory=Data
 ```
-You should be able to see the results getting printed on the console.
+> You should be able to see the results getting printed on the console.
