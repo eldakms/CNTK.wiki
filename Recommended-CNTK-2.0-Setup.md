@@ -109,7 +109,7 @@ Minibatch: 780, Train Loss: 0.3315776443481445, Train Evaluation Criterion: 0.12
 Error: 0.120000
 ```
 
-**Step 4 (Optional)**: Verify the setup (BarinScript)
+**Step 4 (Optional)**: Verify the setup (BrainScript)
 
 Perform the following command in the CNTK Python environment command prompt (see previous step):
 
@@ -150,7 +150,7 @@ bash Scripts/linux/install-cntk.sh
 
 **Step 3**: Install Python updates
 
--	RUN: `source /home/[USERNAME]/local/CNTK/activate-cntk` to activate the CNTK environment.
+-	RUN: `source /home/[USERNAME]/local/cntk/activate-cntk` to activate the CNTK environment.
 
 -	If you want to deploy a new CNTK wheel package at a later time simply re-run: `pip install –upgrade /home/[USERNAME]/local/CNTK/CNTK/Python/[Whl file location]`
 
