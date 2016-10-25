@@ -330,7 +330,7 @@ This section describes how to build CNTK v2 with Python support.
 
 - Create a Python 3.4.3 environment in your existing Python 3.5 anaconda or miniconda installation using the following commands:
 ```
-conda create --name cntk-py34 python=3.4.3 numpy scipy jupyter matplotlib
+conda create --name cntk-py34 python=3.4.3 numpy scipy jupyter matplotlib pillow
 
 activate cntk-py34
 ```
