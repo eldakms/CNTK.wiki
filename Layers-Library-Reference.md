@@ -162,9 +162,9 @@ Factory function to create a fully-connected layer. `Dense()` takes an optional 
 * `activation` (default: `None`: pass a function here to be used as the activation function, such as `activation=relu`
 * `input_rank`: if given, number of leading dimensions that are transformed by `Dense()` (`map_rank` must not be given)
 * `map_rank`: if given, the number of trailing dimensions that are not transformed by `Dense()` (`input_rank` must not be given)
-* `init`: initializer descriptor for the weights, e.g. `glorot_uniform()`. [See here](./Parameters-And-Constants#random-initialization) for a full list of random-initialization options.
+* `init` (default: `glorot_uniform()`): initializer descriptor for the weights. [See here](./Parameters-And-Constants#random-initialization) for a full list of random-initialization options.
 * `bias`: if False, do not include a bias parameter
-* `init_bias`: initializer for the bias
+* `init_bias` (default: `0`): initializer for the bias
 
 ### Return Value
 
