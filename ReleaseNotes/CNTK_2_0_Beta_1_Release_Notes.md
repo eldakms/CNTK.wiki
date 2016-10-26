@@ -2,8 +2,6 @@
 
 With this Release we start delivering CNTK V2 - a major upgrade of Microsoft Cognitive Toolkit (former Microsoft Computational Network Toolkit).
 
-Expect a set of Beta Releases in the Coming Weeks.
-
 This is a summary of new features delivered with the first Beta release of CNTK V.2.0.
 
 ### CNTK as a Library. Python and C++ API
@@ -23,6 +21,10 @@ We have prepared a set of Python Examples and Tutorials (the latter implemented 
 
 * [Python Examples](https://cntk.ai/pythondocs/examples.html)
 * [Python Tutorials (Jupyter Notebooks)](https://cntk.ai/pythondocs/tutorials.html)
+
+### Protocol Buffers serialization
+
+CNTK now supports Google Protocol Buffers serialization for Model and Checkpoint saving.
 
 ### New automated installation procedures
 

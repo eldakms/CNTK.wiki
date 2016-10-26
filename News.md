@@ -10,7 +10,9 @@ Expect a set of Beta Releases in the Coming Weeks.
 Highlights of this Release:
 * CNTK can now be used as a library with [brand new C++ and Python APIs](https://github.com/microsoft/cntk/wiki/CNTK-Library-API)
 * New Python Examples and Tutorials
+* Support of Protocol Buffers serialization
 * Support of Fast R-CNN algorithm
+* New automated installation procedures
 * Improvements in CNTK Evaluation library including support of CNTK APIs
 
 See more in the [Release Notes](https://github.com/Microsoft/CNTK/wiki/CNTK_2_0_beta_1_Release_Notes). You will find there links to the materials about the new features.  
