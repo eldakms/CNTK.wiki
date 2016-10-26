@@ -1,6 +1,6 @@
 ## CNTK v.2.0 Beta 1 Release Notes
 
-With this Release we start delivering CNTK V2 - a major upgrade of Microsoft Coginitive Toolkit (former Microsoft Computational Network Toolkit).
+With this Release we start delivering CNTK V2 - a major upgrade of Microsoft Cognitive Toolkit (former Microsoft Computational Network Toolkit).
 
 Expect a set of Beta Releases in the Coming Weeks.
 
@@ -32,7 +32,7 @@ See more on the new installation options at this [Wiki page](https://github.com/
 
 ### Fast R-CNN algorithm
 
-CNTK now supports object recognition using Fast R-CNN algorithm.
+CNTK now supports [object recognition using Fast R-CNN](https://github.com/Microsoft/CNTK/wiki/Object-Detection-using-Fast-R-CNN) algorithm.
 
 
 ### CNTK Evaluation library
