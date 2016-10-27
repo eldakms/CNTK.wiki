@@ -75,7 +75,7 @@ cd c:\local\cntk\Scripts\windows
 ```
 The script will tell you what changes it is about to do on your machine and will emulate the installation steps. **No actual changes will be done to your machine at this point.**
 
-If you are satisfied with the proposed changes, proceed to the actual installation. We recommend closing all running programs to avoid conflicts with the different installation procedures to be executed. Start the installation by running:
+If you are satisfied with the proposed changes, proceed to the actual installation. We recommend closing all running programs to avoid conflicts with the different installation procedures to be executed. **Start the installation** by running:
 ```
 .\install.ps1 -execute
 ```
@@ -86,6 +86,8 @@ Because the script needs to download some installation packages from remote loca
 By the end of the successful setup the script will inform you about the location of the CNTK Python environment batch file and of the location of CNTK Python examples. 
 
 - Close the PowerShell window.
+
+- For **GPU Systems**: Please ensure that you have the [latest NVIDIA driver](http://www.nvidia.com/drivers)
 
 **Step 4**: Verify the setup (Python)
 
@@ -172,6 +174,8 @@ cd /home/username/cntk/Scripts/linux
 The script will download some installation packages from remote locations. Expect that running it will take some time (expect at least 20 minutes on Ubuntu 16.04 and even more on Ubuntu 14.04 if none of the required pre-requisites are detected on your system).
 
 By the end of the successful setup the script will inform you about the location of the CNTK Python environment script and of the location of CNTK BrainScript Examples and CNTK Python examples. 
+
+- For **GPU Systems**: Please ensure that you have the [latest NVIDIA driver](http://www.nvidia.com/drivers)
 
 **Step 3**: Verify the setup (Python)
 
