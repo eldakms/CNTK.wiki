@@ -263,7 +263,7 @@ For example, run `conda ..activate cmd.exe cntk-py34`, if you have set up the Py
 
   **(b)** Build the binaries
 
-- Make sure that Visual Studio sees the updated environment variables.
+- Make sure that Visual Studio sees the updated environment variables by starting the solution file after setting the aforementioned environment variables.
 
 - Build a Release configuration in the CNTK Visual Studio solution, CNTK.sln. This will build the CNTK Python module inside bindings\python\cntk and also produce a package (.whl) in a subfolder `Python` of your build output folder (e.g., `x64\Release\Python`).
 
