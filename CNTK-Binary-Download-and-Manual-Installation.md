@@ -128,7 +128,7 @@ Download the required binary package from [CNTK Releases page](../releases) and 
 - If you *already have* existing Anaconda env or after your have installed the environment above, create a conda environment, upgrade the pip package by running (if needed under elevated command prompt)
 ```
 conda create --name cntk-py34 python=3.4.3 numpy scipy jupyter matplotlib pillow
-activate cntk-py34
+source activate cntk-py34
 python -m pip install --upgrade pip
 ```
 

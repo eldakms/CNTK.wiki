@@ -332,7 +332,7 @@ This section describes how to build CNTK v2 with Python support.
 ```
 conda create --name cntk-py34 python=3.4.3 numpy scipy jupyter matplotlib pillow
 
-activate cntk-py34
+source activate cntk-py34
 ```
 [Note: Make sure that the python version installed above is what you use for the remainder of the instructions.]
 
