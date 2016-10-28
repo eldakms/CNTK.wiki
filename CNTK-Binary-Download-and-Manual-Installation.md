@@ -65,7 +65,9 @@ set PYTHONPATH=[CNTK repo root]\bindings\python\examples;%PYTHONPATH%
 
 Python 
 
-Run the examples from inside the `[CNTK clone root]\bindings\python\examples` directory, to verify your installation. Run `python NumpyInterop\FeedForwardNet.py`. You should following output on the console:
+- **Activate** the `CNTK-py34` environment by running: `activate CNTK-py34`.
+
+- **Run the examples** from inside the `[CNTK clone root]\bindings\python\examples` directory, to verify your installation. Run `python NumpyInterop\FeedForwardNet.py`. You should following output on the console:
 ```
 Minibatch: 0, Train Loss: 0.7915553283691407, Train Evaluation Criterion: 0.48
 
@@ -75,6 +77,13 @@ Minibatch: 40, Train Loss: 1.0378565979003906, Train Evaluation Criterion: 0.64
 
 Minibatch: 60, Train Loss: 0.6558118438720704, Train Evaluation Criterion: 0.56
 ```
+
+- **Run the tutorials** by executing the following commands
+```
+cd c:\repos\CNTK\bindings\python\tutorials
+jupyter notebook
+```
+> This should spawn a browser with all available notebooks ready to be run. Should the notebooks fail to execute, additionally run `conda install jupyter` from the activated CNTK environment `cntk-py34`.
 
 Brainscript (optional)
 
@@ -169,7 +178,9 @@ export PYTHONPATH=$PWD/bindings/python/examples:$PYTHONPATH
 
 Python 
 
-- Run the examples from inside the `[CNTK clone root]/bindings/python/examples` directory, to verify your installation. Run `python NumpyInterop/FeedForwardNet.py`. You should see the following output on the console:
+- **Activate** the python environment by running: `source "/home/username/cntk/activate-cntk"`
+
+- **Run the examples** from inside the `[CNTK clone root]/bindings/python/examples` directory, to verify your installation. Run `python NumpyInterop/FeedForwardNet.py`. You should see the following output on the console:
 ```
 Minibatch: 0, Train Loss: 0.7915553283691407, Train Evaluation Criterion: 0.48
 
@@ -179,6 +190,14 @@ Minibatch: 40, Train Loss: 1.0378565979003906, Train Evaluation Criterion: 0.64
 
 Minibatch: 60, Train Loss: 0.6558118438720704, Train Evaluation Criterion: 0.56
 ```
+
+- **Run the tutorials** by executing the following commands:
+```
+cd /home/username/repos/CNTK/bindings/python/tutorials
+jupyter notebook
+```
+> This should spawn a browser with all available notebooks ready to be run. Should the notebooks fail to execute, additionally run `conda install jupyter` from the activated CNTK environment `cntk-py34`.
+
 
 Brainscript (optional)
 
