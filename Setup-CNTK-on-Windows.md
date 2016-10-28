@@ -138,26 +138,19 @@ The following steps assume that the protobuf sources have been unzipped to `c:\s
 2) Create a build directory:  
 ```
 cd C:\sources\protobuf-3.1.0\cmake
-mkdir build
-cd build
+C:\sources\protobuf-3.1.0\cmake>mkdir build && cd build
 ```
 3) Create a debug build: 
 ```
-mkdir Debug
-cd Debug
-cmake -G "NMake Makefiles" -DCMAKE_BUILD_TYPE=Debug -Dprotobuf_BUILD_TESTS=OFF -Dprotobuf_MSVC_STATIC_RUNTIME=OFF -DCMAKE_INSTALL_PREFIX="c:\local\protobuf-3.1.0" ..\..
-nmake
-nmake install
-cd ..
+C:\sources\protobuf-3.1.0\cmake\build>mkdir debug && cd debug
+C:\sources\protobuf-3.1.0\cmake\build\debug>cmake -G "NMake Makefiles" -DCMAKE_BUILD_TYPE=Debug -Dprotobuf_BUILD_TESTS=OFF -Dprotobuf_MSVC_STATIC_RUNTIME=OFF -DCMAKE_INSTALL_PREFIX="c:\local\protobuf-3.1.0" ..\..
+C:\sources\protobuf-3.1.0\cmake\build\debug>nmake && nmake install && cd ..
 ```
 4) Create a release build:
 ```
-mkdir Release
-cd Release
-cmake -G "NMake Makefiles" -DCMAKE_BUILD_TYPE=Release -Dprotobuf_BUILD_TESTS=OFF -Dprotobuf_MSVC_STATIC_RUNTIME=OFF -DCMAKE_INSTALL_PREFIX="c:\local\protobuf-3.1.0" ..\..
-nmake 
-nmake install
-cd ..
+C:\sources\protobuf-3.1.0\cmake\build>mkdir release && cd release
+C:\sources\protobuf-3.1.0\cmake\build\release>cmake -G "NMake Makefiles" -DCMAKE_BUILD_TYPE=Release -Dprotobuf_BUILD_TESTS=OFF -Dprotobuf_MSVC_STATIC_RUNTIME=OFF -DCMAKE_INSTALL_PREFIX="c:\local\protobuf-3.1.0" ..\..
+C:\sources\protobuf-3.1.0\cmake\build\release>nmake && nmake install && cd ..
 ```
 5) Set the environment variable `PROTOBUF_PATH` to the protobuf location (Note: this is the install location used in the cmake command above, not the sources location.):
 ```
