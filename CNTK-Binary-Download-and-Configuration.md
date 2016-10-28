@@ -91,22 +91,14 @@ By the end of the successful setup the script will inform you about the location
 
 **Step 4**: Verify the setup (Python)
 
-Open Windows command prompt and activate the CNTK Python environment by executing the batch file specified by the Installation script (see previous step). In our example it will be:
+- **Activate CNTK environment** by opening Windows command prompt and activate the CNTK Python environment by executing the batch file specified by the installation script (see previous step). In our example it will be:
 ```
-C:\local\cntk\scripts\cntkpy34.bat
-```
-
-Please note, if you run the batch file CNTKPY34.BAT, it will add CNTK at the end of your current path. If you have previous versions of CNTK installed on your machine, you might want to remove them from the path environment.
-
-- Test the examples
-
->Run the following commands:
-```
-cd c:\repos\CNTK\bindings\python\examples
-python NumpyInterop\FeedForwardNet.py
+c:\local\cntk\scripts\cntkpy34.bat
 ```
 
->If everything works correctly you should get a console output like the one below:
+> Please note, if you run the batch file CNTKPY34.BAT, it will add CNTK at the end of your current path. If you have previous versions of CNTK installed on your machine, you might want to remove them from the path environment.
+
+- **Run the examples** from inside the `[CNTK clone root]\bindings\python\examples` directory, to verify your installation. Run `python NumpyInterop/FeedForwardNet.py`. You should see the following output on the console:
 ```
 Minibatch: 0, Train Loss: 0.6915470886230469, Train Evaluation Criterion: 0.52
 Minibatch: 120, Train Loss: 0.31225751876831054, Train Evaluation Criterion: 0.2
@@ -117,15 +109,12 @@ Minibatch: 600, Train Loss: 0.15139059066772462, Train Evaluation Criterion: 0.0
 Minibatch: 720, Train Loss: 0.33113689422607423, Train Evaluation Criterion: 0.12
 Error: 0.120000
 ```
-
-- Try the tutorials
- 
->Run tutorials by running the following commands
+- **Run the tutorials** by executing the following commands:
 ```
 cd c:\repos\CNTK\bindings\python\tutorials
-c:\local\cntk\scripts\cntkpy34.bat
 jupyter notebook
 ```
+
 > This should spawn a browser with the available notebooks. Should your notebooks fail to execute, run `conda install jupyter` from the activated CNTK environment `cntk-py34`.
 
 **Step 5 (Optional)**: Verify the setup (BrainScript)
@@ -133,7 +122,7 @@ jupyter notebook
 Perform the following command in the CNTK Python environment command prompt (see previous step):
 
 ```
-cd C:\repos\CNTK\Examples\Other\Simple2d\Data
+cd c:\repos\CNTK\Examples\Other\Simple2d\Data
 ```
 
 * Testing with CPU: Run the following command
@@ -184,35 +173,25 @@ By the end of the successful setup the script will inform you about the location
 
 **Step 3**: Verify the setup (Python)
 
-Activate CNTK Python environment by executing the command specified by the Installation script (see previous step). In our example it will be:
+- **Activate CNTK environment** by executing the command specified by the Installation script (see previous step). In our example it will be:
 ```
 source "/home/username/cntk/activate-cntk"
 ```
 
-- Test the examples
-> Run the following commands:
+- **Run the examples** from inside the `[CNTK clone root]/bindings/python/examples` directory, to verify your installation. Run `python NumpyInterop/FeedForwardNet.py`. You should see the following output on the console:
 ```
-cd /home/username/repos/cntk/bindings/python/examples
-python NumpyInterop/FeedForwardNet.py
+Minibatch: 0, Train Loss: 0.7915553283691407, Train Evaluation Criterion: 0.48
+
+Minibatch: 20, Train Loss: 0.6266774368286133, Train Evaluation Criterion: 0.48
+
+Minibatch: 40, Train Loss: 1.0378565979003906, Train Evaluation Criterion: 0.64
+
+Minibatch: 60, Train Loss: 0.6558118438720704, Train Evaluation Criterion: 0.56
 ```
 
-> If everything works correctly you should get a console output like the one below:
-```
-Minibatch: 0, Train Loss: 0.8206577301025391, Train Evaluation Criterion: 0.52
-Minibatch: 120, Train Loss: 0.3107606506347656, Train Evaluation Criterion: 0.2
-Minibatch: 240, Train Loss: 0.1765269470214844, Train Evaluation Criterion: 0.08
-Minibatch: 360, Train Loss: 0.7618668365478516, Train Evaluation Criterion: 0.28
-Minibatch: 480, Train Loss: 0.14263723373413087, Train Evaluation Criterion: 0.04
-Minibatch: 600, Train Loss: 0.1465793228149414, Train Evaluation Criterion: 0.04
-Minibatch: 720, Train Loss: 0.33099319458007814, Train Evaluation Criterion: 0.12
-Error: 0.120000
-```
-
-- Test the tutorials
-> Run the following commands
+- **Run the tutorials** by executing the following commands:
 ```
 cd /home/username/repos/CNTK/bindings/python/tutorials
-source "/home/username/cntk/activate-cntk"
 jupyter notebook
 ```
 > This should spawn a browser with all available notebooks ready to be run. Should the notebooks fail to execute, additionally run `conda install jupyter` from the activated CNTK environment `cntk-py34`.
@@ -220,7 +199,6 @@ jupyter notebook
 **Step 4 (Optional)**: Verify the setup (BrainScript)
 
 Perform the following command in the CNTK Python environment (see previous step):
-
 ```
 cd /home/username/cntk/Examples/Other/Simple2d/Data/
 ```
