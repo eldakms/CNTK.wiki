@@ -10,7 +10,7 @@ way to get started. *See the steps below for instructions*
 You can also install a CNTK binary download manually or, if you're a developer, build it from sources.
 This is described here:
 
-- [Binary install with manual steps](./CNTK-Binary-Download-and-Manual-Installation): Only for those who need customized installations (setting differently from the packaged installation scripts). 
+- [Binary install with manual steps](./CNTK-Binary-Download-and-Manual-Installation): For those who need custom installation (with setting being different from the pre-packaged scripts). 
 
 - [Build from sources](./Setup-CNTK-on-your-machine): Those interested in contributing to CNTK.
 
@@ -96,32 +96,37 @@ Open Windows command prompt and activate the CNTK Python environment by executin
 C:\local\cntk\scripts\cntkpy34.bat
 ```
 
-Please note, if you run the batch file CNTKPY34.BAT, the batch file will add CNTK at the end of your current path. If you have previous versions of CNTK installed on your machine, you might want to remove them from the path environment.
+Please note, if you run the batch file CNTKPY34.BAT, it will add CNTK at the end of your current path. If you have previous versions of CNTK installed on your machine, you might want to remove them from the path environment.
 
-Run the following commands:
+- Test the examples
+
+>Run the following commands:
 ```
 cd c:\repos\CNTK\bindings\python\examples
 python NumpyInterop\FeedForwardNet.py
 ```
 
-If everything works correctly you should get a console output like the one below:
+>If everything works correctly you should get a console output like the one below:
 ```
 Minibatch: 0, Train Loss: 0.6915470886230469, Train Evaluation Criterion: 0.52
-Minibatch: 60, Train Loss: 0.6610990142822266, Train Evaluation Criterion: 0.56
 Minibatch: 120, Train Loss: 0.31225751876831054, Train Evaluation Criterion: 0.2
-Minibatch: 180, Train Loss: 0.1848754119873047, Train Evaluation Criterion: 0.08
 Minibatch: 240, Train Loss: 0.19827106475830078, Train Evaluation Criterion: 0.08
-Minibatch: 300, Train Loss: 0.16531991958618164, Train Evaluation Criterion: 0.04
 Minibatch: 360, Train Loss: 0.8258456420898438, Train Evaluation Criterion: 0.28
-Minibatch: 420, Train Loss: 0.31327741622924804, Train Evaluation Criterion: 0.16
 Minibatch: 480, Train Loss: 0.14627487182617188, Train Evaluation Criterion: 0.04
-Minibatch: 540, Train Loss: 0.19005121231079103, Train Evaluation Criterion: 0.12
 Minibatch: 600, Train Loss: 0.15139059066772462, Train Evaluation Criterion: 0.04
-Minibatch: 660, Train Loss: 0.10627300262451173, Train Evaluation Criterion: 0.04
 Minibatch: 720, Train Loss: 0.33113689422607423, Train Evaluation Criterion: 0.12
-Minibatch: 780, Train Loss: 0.3315776443481445, Train Evaluation Criterion: 0.12
 Error: 0.120000
 ```
+
+- Try the tutorials
+ 
+>Run tutorials by running the following commands
+```
+cd c:\repos\CNTK\bindings\python\tutorials
+c:\local\cntk\scripts\cntkpy34.bat
+jupyter notebook
+```
+> This should spawn a browser with the available notebooks. Should your notebooks fail to execute, run `conda install jupyter` from the activated CNTK environment `cntk-py34`.
 
 **Step 5 (Optional)**: Verify the setup (BrainScript)
 
@@ -184,30 +189,33 @@ Activate CNTK Python environment by executing the command specified by the Insta
 source "/home/username/cntk/activate-cntk"
 ```
 
-Run the following commands:
+- Test the examples
+> Run the following commands:
 ```
 cd /home/username/repos/cntk/bindings/python/examples
 python NumpyInterop/FeedForwardNet.py
 ```
 
-If everything works correctly you should get a console output like the one below:
+> If everything works correctly you should get a console output like the one below:
 ```
 Minibatch: 0, Train Loss: 0.8206577301025391, Train Evaluation Criterion: 0.52
-Minibatch: 60, Train Loss: 0.6785884857177734, Train Evaluation Criterion: 0.56
 Minibatch: 120, Train Loss: 0.3107606506347656, Train Evaluation Criterion: 0.2
-Minibatch: 180, Train Loss: 0.18287521362304687, Train Evaluation Criterion: 0.08
 Minibatch: 240, Train Loss: 0.1765269470214844, Train Evaluation Criterion: 0.08
-Minibatch: 300, Train Loss: 0.1621664810180664, Train Evaluation Criterion: 0.04
 Minibatch: 360, Train Loss: 0.7618668365478516, Train Evaluation Criterion: 0.28
-Minibatch: 420, Train Loss: 0.3137692451477051, Train Evaluation Criterion: 0.16
 Minibatch: 480, Train Loss: 0.14263723373413087, Train Evaluation Criterion: 0.04
-Minibatch: 540, Train Loss: 0.1877730369567871, Train Evaluation Criterion: 0.12
 Minibatch: 600, Train Loss: 0.1465793228149414, Train Evaluation Criterion: 0.04
-Minibatch: 660, Train Loss: 0.10579365730285645, Train Evaluation Criterion: 0.04
 Minibatch: 720, Train Loss: 0.33099319458007814, Train Evaluation Criterion: 0.12
-Minibatch: 780, Train Loss: 0.3307284164428711, Train Evaluation Criterion: 0.12
 Error: 0.120000
 ```
+
+- Test the tutorials
+> Run the following commands
+```
+cd /home/username/repos/CNTK/bindings/python/tutorials
+source "/home/username/cntk/activate-cntk"
+jupyter notebook
+```
+> This should spawn a browser with all available notebooks ready to be run. Should the notebooks fail to execute, additionally run `conda install jupyter` from the activated CNTK environment `cntk-py34`.
 
 **Step 4 (Optional)**: Verify the setup (BrainScript)
 
