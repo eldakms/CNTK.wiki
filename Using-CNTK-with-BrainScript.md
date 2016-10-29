@@ -3,7 +3,6 @@
   * [Overview](./Config-File-Overview)
   * [[Train, Test, Eval]]
   * [[Top-level Configurations]]
-  * [[Multiple GPUs and Machines]]
   * [SimpleNetworkBuilder](./Simple-Network-Builder)
 
 ## Network Definition with BrainScript
