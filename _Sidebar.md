@@ -20,6 +20,7 @@
 **How to use CNTK**
 * [Using CNTK with Python](https://www.cntk.ai/pythondocs)
 * [[Using CNTK with BrainScript]]
+* [[Multiple GPUs and Machines]]
 
 **Using CNTK Models in Your Code**
 * [Overview](./CNTK-Evaluation-Overview)
