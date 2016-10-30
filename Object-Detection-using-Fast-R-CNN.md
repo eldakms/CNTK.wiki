@@ -26,7 +26,7 @@ The following are the main resources for CNTK Fast R-CNN:
 
 |||
 |:-----------------|:---
-|Recipe            |[Brain Script config file](https://github.com/Microsoft/CNTK/blob/master/Examples/Image/Detection/FastRCNN/fastrcnn.cntk).
+|Recipe            |[Brain Script config file](https://github.com/Microsoft/CNTK/blob/master/Examples/Image/Detection/FastRCNN) (see fastrnn.cntk).
 |pre-trained models |Download pre-trained Fast R-CNN models for the [grocery](https://www.cntk.ai/Models/FRCN_Grocery/Fast-RCNN.model) data or the [Pascal VOC](https://www.cntk.ai/Models/FRCN_Pascal/Fast-RCNN.model) data set. 
 |Data              |[Example data](#example-data-and-baseline-model) (food items in a fridge) and [Pascal VOC data](#run-pascal-voc).
 |How to run        |Follow the description below.
