@@ -10,9 +10,9 @@ way to get started. *See the steps below for instructions*
 You can also install a CNTK binary download manually or, if you're a developer, build it from sources.
 This is described here:
 
-- [[Automated binary install]]
+- [[Automated binary install]] (**Recommended**): Script guided installation
 
-- [Binary install with manual steps](./CNTK-Binary-Download-and-Manual-Installation): For those who need custom installation (with setting being different from the pre-packaged scripts). 
+- [Binary install with manual steps](./CNTK-Binary-Download-and-Manual-Installation) (**Not Recommended**): For those who need custom installation (with setting being different from the pre-packaged scripts). 
 
 - [Build from sources](./Setup-CNTK-on-your-machine): Those interested in contributing to CNTK.
 
