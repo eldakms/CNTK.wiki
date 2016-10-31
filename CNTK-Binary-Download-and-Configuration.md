@@ -4,11 +4,7 @@ We only build release versions after milestones. We encourage users to enlist th
 source code to get most updated features and bug fixes, and to contribute back to the 
 toolkit community.
 
-This page describes the CNTK binary using the prepackaged scripts, which is the recommended
-way to get started. *See the steps below for instructions*
-
-You can also install a CNTK binary download manually or, if you're a developer, build it from sources.
-This is described here:
+You can also install CNTK in one of the following ways:
 
 - [[Automated binary install]] (**Recommended**): Script guided installation
 
