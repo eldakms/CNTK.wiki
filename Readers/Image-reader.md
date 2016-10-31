@@ -3,6 +3,23 @@ Image reader can be used to read images and apply some image-specific transforms
 /home/user/data/train/n01440764/n01440764_10026.JPEG<tab>0
 /home/user/data/train/n01440764/n01440764_10027.JPEG<tab>0
 ```
+
+ImageReader supports "..." syntax in the mapping file. If the file path stored in the map file starts with "...", then "..." is subsituted by the directory of the mapping file itself.
+
+For example, if a file *C:\work\CNTK\data\train.map* contains
+```
+...\images\img1.png 1
+...\images\img2.png 2
+...\images\img3.png 3
+```
+
+then the reader will read files as if the following absolute path was specified:
+```
+C:\work\CNTK\data\images\img1.png 1
+C:\work\CNTK\data\images\img2.png 2
+C:\work\CNTK\data\images\img3.png 3
+```
+
 As some image datasets can be pretty large (e.g. millions of images), it is sometimes beneficial to put these images into a container. Image reader currently supports one container type: ZIP files. In this case it is recommended to use STORE compression mode as it provides fastest access to the contents of the .zip file, also, images usually do not require compression anyway. For example (note the @ sign at the end of .zip file name):
 ```
 /home/user/data/train.zip@/n01440764/n01440764_10026.JPEG<tab>0
