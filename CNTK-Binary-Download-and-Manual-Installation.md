@@ -34,7 +34,7 @@ CNTK on Windows requires the following prerequisites to be installed on your sys
 ```
 conda create --name cntk-py34 python=3.4.3 numpy scipy jupyter matplotlib pillow
 activate cntk-py34
-python -m pip install --upgrade pip**
+pip install --upgrade pip**
 ```
 
 **Step 3**: Install CNTK
