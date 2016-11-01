@@ -53,7 +53,7 @@ Brainscript (optional)
 
 - Install [GIT](https://git-scm.com/book/en/v2/Getting-Started-Installing-Git) 
 
-- Clone the CNTK repository (we assume `c:\repos\CNTK` as the repository root) to get the Python examples and tutorials and include examples directory in `PYTHONPATH` by running:
+- Clone the CNTK repository (we assume `c:\repos\CNTK` as the repository root, also called `[CNTK repo root]`) to get the Python examples and tutorials and include examples directory in `PYTHONPATH` by running:
 ```
 git clone --recursive https://github.com/Microsoft/CNTK/
 cd c:\repos\cntk 
@@ -165,7 +165,7 @@ export LD_LIBRARY_PATH=[path-to-your-openmpi-installation]/lib:$LD_LIBRARY_PATH
 
 - Install [GIT](https://git-scm.com/download/linux) 
 
-- Clone the CNTK repository (we assume `$HOME/repos/CNTK` as the repository root) to get the Python examples and tutorials and include examples directory in `PYTHONPATH` by running:
+- Clone the CNTK repository (we assume `$HOME/repos/CNTK` as the repository root, also called `[CNTK repo root]`) to get the Python examples and tutorials and include examples directory in `PYTHONPATH` by running:
 ```
 cd $HOME/repos
 git clone --recursive https://github.com/Microsoft/CNTK
@@ -180,7 +180,7 @@ Python
 
 - **Activate** the python environment by running: `source "/home/username/cntk/activate-cntk"`
 
-- **Run the examples** from inside the `[CNTK clone root]/bindings/python/examples` directory, to verify your installation. Run `python NumpyInterop/FeedForwardNet.py`. You should see the following output on the console:
+- **Run the examples** from inside the `[CNTK repo root]/bindings/python/examples` directory, to verify your installation. Run `python NumpyInterop/FeedForwardNet.py`. You should see the following output on the console:
 ```
 Minibatch: 0, Train Loss: 0.7915553283691407, Train Evaluation Criterion: 0.48
 
