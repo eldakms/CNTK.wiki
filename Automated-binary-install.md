@@ -69,15 +69,18 @@ c:\local\cntk\scripts\cntkpy34.bat
 
 - **Run the examples** from inside the `[CNTK clone root]\bindings\python\examples` directory, to verify your installation. Run `python NumpyInterop/FeedForwardNet.py`. You should see the following output on the console:
 ```
-Minibatch: 0, Train Loss: 0.6915470886230469, Train Evaluation Criterion: 0.52
-Minibatch: 120, Train Loss: 0.31225751876831054, Train Evaluation Criterion: 0.2
-Minibatch: 240, Train Loss: 0.19827106475830078, Train Evaluation Criterion: 0.08
-Minibatch: 360, Train Loss: 0.8258456420898438, Train Evaluation Criterion: 0.28
-Minibatch: 480, Train Loss: 0.14627487182617188, Train Evaluation Criterion: 0.04
-Minibatch: 600, Train Loss: 0.15139059066772462, Train Evaluation Criterion: 0.04
-Minibatch: 720, Train Loss: 0.33113689422607423, Train Evaluation Criterion: 0.12
-Error: 0.120000
+Minibatch[   1- 128]: loss = 0.564038 * 3200
+Minibatch[ 129- 256]: loss = 0.308571 * 3200
+Minibatch[ 257- 384]: loss = 0.295577 * 3200
+Minibatch[ 385- 512]: loss = 0.270765 * 3200
+Minibatch[ 513- 640]: loss = 0.252143 * 3200
+Minibatch[ 641- 768]: loss = 0.234520 * 3200
+Minibatch[ 769- 896]: loss = 0.231275 * 3200
+Minibatch[ 897-1024]: loss = 0.215522 * 3200
+Finished Epoch [1]: loss = 0.296552 * 25600
+ error rate on an unseen minibatch 0.040000
 ```
+
 - **Run the tutorials** by executing the following commands:
 ```
 cd c:\repos\CNTK\bindings\python\tutorials
@@ -149,13 +152,16 @@ source "/home/username/cntk/activate-cntk"
 
 - **Run the examples** from inside the `[CNTK clone root]/bindings/python/examples` directory, to verify your installation. Run `python NumpyInterop/FeedForwardNet.py`. You should see the following output on the console:
 ```
-Minibatch: 0, Train Loss: 0.7915553283691407, Train Evaluation Criterion: 0.48
-
-Minibatch: 20, Train Loss: 0.6266774368286133, Train Evaluation Criterion: 0.48
-
-Minibatch: 40, Train Loss: 1.0378565979003906, Train Evaluation Criterion: 0.64
-
-Minibatch: 60, Train Loss: 0.6558118438720704, Train Evaluation Criterion: 0.56
+Minibatch[   1- 128]: loss = 0.564038 * 3200
+Minibatch[ 129- 256]: loss = 0.308571 * 3200
+Minibatch[ 257- 384]: loss = 0.295577 * 3200
+Minibatch[ 385- 512]: loss = 0.270765 * 3200
+Minibatch[ 513- 640]: loss = 0.252143 * 3200
+Minibatch[ 641- 768]: loss = 0.234520 * 3200
+Minibatch[ 769- 896]: loss = 0.231275 * 3200
+Minibatch[ 897-1024]: loss = 0.215522 * 3200
+Finished Epoch [1]: loss = 0.296552 * 25600
+ error rate on an unseen minibatch 0.040000
 ```
 
 - **Run the tutorials** by executing the following commands:
