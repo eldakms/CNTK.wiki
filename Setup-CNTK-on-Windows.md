@@ -266,7 +266,7 @@ For example, run `conda ..activate cmd.exe cntk-py34`, if you have set up the Py
 **(c)** Set python code/ build paths
 ```
 setx PYTHONPATH [CNTK repo root]\bindings\python\;%PYTHONPATH%
-setx PATH [CNTK repo root][build output directory];%PATH%
+setx PATH "[CNTK repo root][build output directory];%PATH%"
 ```
 
 > Note: in contrast to the setup shown for the Pip package installation, here we will load the CNTK module from the CNTK repository clone, not as an installed package in your Python environment.
