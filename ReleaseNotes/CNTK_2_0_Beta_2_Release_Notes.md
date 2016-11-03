@@ -1,5 +1,7 @@
 ## CNTK v.2.0 Beta 2 Release Notes
 
-This Release does not introduce any new features comparing to [CNTK v.2.0 Beta 1](https://github.com/Microsoft/CNTK/wiki/CNTK_2_0_Beta_1_Release_Notes), but delivers more stable usage experience thanks to the overwhelming feedback we have received after the release of Beta 1.
+In this Release we have further tuned different features based on the overwhelming feedback on Beta 1 and have fixed several bugs. You are not required to adopt your code or models to take an advantage of these improvements.
 
-**Please note that in this release there will be NO update of CNTK NuGet package.** We will update the NuGet package in the forthcoming releases.
+### New Tutorial on Reinforcement Learning
+
+We have added a new [Tutorial on Reinforcement Learning](https://github.com/Microsoft/CNTK/blob/master/bindings/python/tutorials/CNTK_203_Reinforcement_Learning_Basics.ipynb) implemented as a Jupyter Notebook.
