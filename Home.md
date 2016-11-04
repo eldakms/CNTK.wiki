@@ -21,6 +21,9 @@ Highlights of this Release:
 * Changes in the Examples and Tutorials based on the same feedback
 * New [Tutorial on Reinforcement Learning](https://github.com/Microsoft/CNTK/blob/master/bindings/python/tutorials/CNTK_203_Reinforcement_Learning_Basics.ipynb)
 
+See more in the [Release Notes](https://github.com/Microsoft/CNTK/wiki/CNTK_2_0_beta_2_Release_Notes)  
+Get the Release from the [CNTK Releases page](https://github.com/Microsoft/CNTK/releases)
+
 ## October 2016
 *2016-10-25.* New CNTK Name, new Web Site and V 2.0 Beta 1 Release  
 
