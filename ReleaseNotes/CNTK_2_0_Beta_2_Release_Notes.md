@@ -4,4 +4,4 @@ In this Release we have further tuned different features based on the overwhelmi
 
 ### Improvements in the Examples and Tutorials and new Tutorial on Reinforcement Learning
 
-Based on your feedback we have made some changes in the examples and tutorials. We have added a new [Tutorial on Reinforcement Learning](https://github.com/Microsoft/CNTK/blob/master/bindings/python/tutorials/CNTK_203_Reinforcement_Learning_Basics.ipynb) implemented as a Jupyter Notebook.
+Based on your feedback we have made some changes in the examples and tutorials. We have added a new [Tutorial on Reinforcement Learning](https://github.com/Microsoft/CNTK/blob/v2.0.beta2.0/bindings/python/tutorials/CNTK_203_Reinforcement_Learning_Basics.ipynb) implemented as a Jupyter Notebook.
