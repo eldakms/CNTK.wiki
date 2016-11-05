@@ -51,44 +51,37 @@ choice, although in the following text we will assume you unpacked the package i
 
 **Step 2 Prepare to run PowerShell scripts**
 
-The prepared installation script is written for the Powershell environment. If you have never 
-used Powershell before you need to allow script execution in Powershell:
+The prepared installation script is written for the Powershell environment. 
 
-- Open PowerShell with administrator privileges
-  - Click on Windows Start
-  - Search for Windows [PowerShell](https://cntk.ai/jup/v2doc/pswin-noadmin.png) (see below), Right click on the icon and select *Run as administrator*
+- Start Powershell allowing script execution
 
-<p style="text-align:center"><img src="https://cntk.ai/jup/v2doc/ps-with-admin.png", width=150></p>
-
-- Type and run: `set-executionpolicy -executionpolicy unrestricted`. Upon being prompted, *select A*
-
-<p style="text-align:center"><img src="https://cntk.ai/jup/v2doc/pswin-with-admin.png", width=600></p>
-
-- Close the PowerShell window
+  By default Powershell doesn't allow the execution of any scripts. To allow execution of the 
+  installation script start the standard Windows command shell and start Powershell by:
+  ```
+  start powershell -executionpolicy remotesigned
+  ```
 
 **Step 3 Run the Powershell installation script**
 
-Start a new Windows PowerShell application similar to the previous step, but don't start the 
-new script 'as Administrator'
+We assume you unpacked the ZIP-file containing the Microsoft Cognitive Toolkit in the folder 
+`c:\local`. If you choose a different location, you will have to adjust the input accordingly. 
 
-<p style="text-align:center"><img src="https://cntk.ai/jup/v2doc/pswin-noadmin.png", width=400></p>
-
-As stated before, we assume you unpacked the ZIP-file containing the Microsoft Cognitive 
-Toolkit in the folder `c:\local`. If you choose a different location, you will have to adjust
-the input accordingly. 
-
-In the Powershell window change your current directory into the location of the install script 
-and start the installation script:
+In the Powershell environment you started in Step 2 change your current directory into the 
+location of the install script and start the installation script:
 ```
 cd c:\local\cntk\Scripts\windows
 .\install.ps1
 ```
+>Note: If you now receive an errormessage stating that running scripts is disabled on your system, 
+please make sure you followed Step 1 and Step 2 correctly. These two steps are enabling 
+script execution in your created Powershell environment.
+
 The script will inspect your system and determine the pre-requisites which are missing. You will be 
 notified about the proposed installation steps. At this point you are running in a **demo** mode -
 NO changes to your system are being performed. 
 
 If you are satisfied with the proposed changes, you can proceed to the actual installation. 
-There are several command line options to the installation script, and `get-help .\install.ps1` will 
+The installation script supports several command line options. ``get-help .\install.ps1`` will 
 give you a list over the available option. At this point it is recommended to start the installation 
 by adding the `-Execute` parameter:
 ```
@@ -96,7 +89,7 @@ by adding the `-Execute` parameter:
 ```
 The script will download needed components from the web, therefore a connection to the Internet is required.
 It will execute these components, and according to the setting of UAC (User Account Control) on your 
-system, you will be asked to acknowledge the execution.
+system, you will be asked to acknowledge the execution and installtion of these components.
 
 Depending on the speed of your system, your Internet connection and the required components to install, the whole process 
 can take up to 20 minutes. Especially the Anaconda3 install is very time consuming without any 
