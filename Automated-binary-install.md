@@ -56,7 +56,7 @@ The prepared installation script is written for the Powershell environment.
 - Start Powershell allowing script execution
 
   By default Powershell doesn't allow the execution of any scripts. To allow execution of the 
-  installation script start the standard Windows command shell and start Powershell by:
+  installation script start Powershell from a **standard Windows command shell** by:
   ```
   start powershell -executionpolicy remotesigned
   ```
@@ -66,8 +66,8 @@ The prepared installation script is written for the Powershell environment.
 We assume you unpacked the ZIP-file containing the Microsoft Cognitive Toolkit in the folder 
 `c:\local`. If you choose a different location, you will have to adjust the input accordingly. 
 
-In the Powershell environment you started in Step 2 change your current directory into the 
-location of the install script and start the installation script:
+Change your current directory into the location of the install script and start the installation script from 
+inside the above opened **Powershell environment**:
 ```
 cd c:\local\cntk\Scripts\windows
 .\install.ps1
