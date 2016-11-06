@@ -1,6 +1,6 @@
 ## CNTK Setup
 -------------------------------
-The Microsoft Cognitive Toolkit (CNTK) supports both Windows and Linux 64bit platforms.
+The Microsoft Cognitive Toolkit (CNTK) supports both 64-bit Windows and 64-bit Linux platforms.
 
 You can install the complete source code of CNTK and build the binaries on your machine, but we also provide regular binary drops of the CNTK executables, including sample data and sample models.
 
