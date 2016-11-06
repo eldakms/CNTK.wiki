@@ -1,7 +1,10 @@
 ## CNTK Setup
 -------------------------------
+The Microsoft Cognitive Toolkit (CNTK) supports both Windows and Linux 64bit platforms.
 
-You can install the complete source code of CNTK and build the binaries on your machine, but we also provide regular binary drops of the CNTK executables, including sample data and sample models. 
+You can install the complete source code of CNTK and build the binaries on your machine, but we also provide regular binary drops of the CNTK executables, including sample data and sample models.
+
+CNTK can act as a library and provides Python and C++ APIs. Additionally, CNTK can be used as a standalone executable with BrainScript. When CNTK is used a library, the APIs enable programmatically definition of CNTK models and their training/evaluation, using either built-in data readers or user supplied data in native Python numpy/C++ arrays.
 
 #### Binary Installation of CNTK
 
