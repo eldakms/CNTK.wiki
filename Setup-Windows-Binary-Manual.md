@@ -1,4 +1,4 @@
-## Binary installation with scripts
+## Windows Binary installation with scripts
 
 This page will walk you through the process of manual installing the Microsoft Cognitive Toolkit (CNTK)
 based on a binary distribution we have prepared and you can download from our website. 
@@ -25,7 +25,7 @@ CNTK on Windows requires the following prerequisites to be installed on your sys
 
 - The Visual C++ Redistributable Package for Visual Studio 2013 can be installed from ``c:\local\cntk\prerequisites\VS2013\vcredist_x64.exe``
 
-- The Visual C++ Redistributable Package for Visual Studio 2012 can be installed from ``c:\local\cntk\prerequisites\\VS2012\vcredist_x64.exe``
+- The Visual C++ Redistributable Package for Visual Studio 2012 can be installed from ``c:\local\cntk\prerequisites\VS2012\vcredist_x64.exe``
 
 - Microsoft MPI Version 7 (7.0.12437.6) can be installed from ``c:\local\cntk\prerequisites\MsMPiSetup.exe``. At this point we suggest this 
 version of MSMPI (7.0.12437.6), as this is the version which is currently tested by us in connection with the Microsoft Cognitive Toolkit.
@@ -121,7 +121,7 @@ This script will also add your CNTK installation to your current PATH environmen
 
 Start a normal Windows command shell, and make sure the CNTK binaries are included in your PATH
 ```
-set PATH=c:\local\cntk\cntk;%PATH%`
+set PATH=c:\local\cntk\cntk;%PATH%
 ```
 Then you can test your installation by:
 ```

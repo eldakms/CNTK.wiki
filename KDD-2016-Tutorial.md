@@ -3,7 +3,8 @@ KDD 2016 Hands-On Tutorial by Frank Seide and Amit Agarwal, Microsoft
 
 [Slides used in the tutorial](https://cntk.ai/kdd/Slides.zip)
 
-**Note: You will need to make two large downloads**, the CNTK binary (~300 MB) and the CIFAR-10 data set (170 MB) and install the CNTK binaries and all required dependencies on your machine. We recommend to do this beforehand, e.g. from your hotel room. See [below](#prerequisites-download-and-setup-instructions) for instructions. 
+**Note: You will need to make two large downloads**, the CNTK binary (~300 MB) and the CIFAR-10 data set (170 MB) and install the CNTK binaries and all required dependencies on your machine. 
+We recommend to do this beforehand, e.g. from your hotel room. See [below](#prerequisites-download-and-setup-instructions) for instructions. 
 
 Train neural networks like Microsoft product groups! This tutorial will introduce the Microsoft Cognitive Toolkit, or CNTK, Microsoft’s scalable open-source deep-learning toolkit for Windows and Linux. CNTK is a powerful computation-graph based deep-learning toolkit for training and evaluating deep neural networks. Microsoft product groups use CNTK, for example to create the Cortana speech models and web ranking.
 
@@ -13,46 +14,19 @@ This tutorial is targeted at current or future deep-learning practitioners looki
 The tutorial assumes basic knowledge of deep learning. Participants will get to understand CNTK's core concepts and usage, and practice to run neural-network trainings with CNTK for image recognition and text processing. The tutorial will be a starting point for solving your own real-world deep-learning task with CNTK.
 
 ## Prerequisites, Download, and Setup Instructions
-To do the hands-on lab sessions in the tutorial, a laptop or remote computer with 64bit Windows 7+ or Linux is required, and a CUDA-capable GPU is recommended (the faster the better). If your machine is running Mac-OS, you can run Linux inside a docker container and perform the installation/setup described below inside this docker container. 
+To do the hands-on lab sessions in the tutorial, a laptop or remote computer with 64bit Windows 8.1+ or Linux is required, and a CUDA-capable GPU is recommended (the faster the better). 
+If your machine is running Mac-OS, you can run Linux inside a docker container and perform the installation/setup described below inside this docker container. 
 
 You will need to download and install the CNTK binary package, the CIFAR-10 set, and the tutorial files, in total about 500 MB. Ideally do this beforehand.
 
-* **Download and install the CNTK binaries**: This tutorial requires a latest version of CNTK, which is available for download at the links below:
+* **Download and install the CNTK binaries**: 
 
-  Windows:
+[This page](./Setup-CNTK-on-your-machine) explains you the different alternatives to install the Microsoft Cognitive Toolkit 
+onto your machine. For the scope of this tutorial an installation based of a binary CNTK installation is sufficient. You 
+will not need to build CNTK from the source code. for setup instructions. You can just follow the instructions 
+for downloading a binary install package from that page. 
 
-  | Build flavor      | Download URL                    |
-  |:--------|:--------------------------------|
-  | CPU only (if you do not have a CUDA capable GPU)   | https://cntk.ai/dlwc-1.6.5.html |
-  | GPU (requires a CUDA capable GPU and the NVidia driver installed) | https://cntk.ai/dlw1-1.6.5.html |
-
-  Then install the following dependencies:
-  *  Required: [Visual C++ Redistributable Package for Visual Studio 2013](https://www.microsoft.com/en-ie/download/details.aspx?id=40784) (Make sure you install the x64 version)
-  *  Required: [Visual C++ Redistributable Package for Visual Studio 2012](https://www.microsoft.com/en-us/download/details.aspx?id=30679) (Make sure you install the x64 version)
-  *  Optional (for distributed training): [Microsoft MPI](https://www.microsoft.com/en-us/download/details.aspx?id=49926) of version 7 (7.0.12437.6). Note, that you need run-time (file MSMpiSetup.exe) and not SDK. Also note, that CNTK is currently tested with version 7 (7.0.12437.6). Using Version 7.1 may result in different compile and run-time errors
-  *  Required for CNTK GPU binaries: For GPU systems ensure that you have the [latest NVIDIA driver](http://www.nvidia.com/drivers)
-     
-  Add the directory containing the CNTK.exe executable to you PATH environment variable.
-
-  Linux:
-
-  | Build flavor      | Download URL                    |
-  |:--------|:--------------------------------|
-  | CPU only (if you do not have a CUDA capable GPU)   | https://cntk.ai/dllc-1.6.5.html |
-  | GPU (requires a CUDA capable GPU and the NVidia driver installed) | https://cntk.ai/dll1-1.6.5.html |
-
-  Then install the following dependencies:
-  *  Required: OpenMPI; i.e. openmpi-bin package (sudo apt-get update; sudo apt-get install openmpi-bin)
-  *  Required CNTK GPU binaries: For GPU systems ensure that you have the [latest NVIDIA driver](http://www.nvidia.com/drivers)
-
-  After extracting the archive and installing prerequisites set the following environment variables (we assume that the CNTK archive is extracted to  /home/username/cntk ):
-
-  export PATH=/home/username/cntk/cntk/bin:$PATH
-  export LD_LIBRARY_PATH=/home/username/cntk/cntk/lib:/home/username/cntk/cntk/dependencies/lib:$LD_LIBRARY_PATH
-
-  The installation instructions are also available on the CNTK GitHub wiki page at   https://github.com/Microsoft/CNTK/wiki/CNTK-Binary-Download-and-Configuration
-
-  Note: DO NOT download the binary package from the CNTK GitHub binary releases page. This tutorial requires more recent binaries than those available on the GitHub release page. Download the binary package using the links provided above.
+In any case make sure that the CNTK executables are included in your environment.
 
 * **Download the CIFAR-10 set**: For the CIFAR-10 set, please download this file: http://www.cs.toronto.edu/~kriz/cifar-10-python.tar.gz
 

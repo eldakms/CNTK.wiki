@@ -23,9 +23,9 @@ We assume that you are familiar with basics of deep learning, and these specific
 ### Prerequisites
 
 We assume that you have already installed CNTK and can run the CNTK command.
-This tutorial will be given at KDD 2016 and requires a recent build,
-please [see here](./CNTK-Binary-Download-and-Configuration) for setup instructions.
-After end of August 2016, you can just download the standard CNTK binary,  [see here](./CNTK-Binary-Download-and-Configuration) for setup instructions.
+This tutorial was at KDD 2016 and requires a recent build,
+please [see here](./Setup-CNTK-on-your-machine) for setup instructions. You can just follow the instructions 
+for downloading a binary install package from that page. 
 
 Next, please download a ZIP archive (about 12 MB): Click on [this link](https://github.com/Microsoft/CNTK/blob/fseide/kdd/Tutorials/CNTK_HandsOn_KDD2016.zip),
 and then on the Download button.

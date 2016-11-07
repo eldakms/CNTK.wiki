@@ -1,5 +1,5 @@
 This page describes how to get set up with source code and building CNTK yourself.
-If you are only interested in the binary installation, [look here](./CNTK-Binary-Download-and-Configuration) instead.
+If you are only interested in the binary installation, [look here](./Setup-CNTK-on-your=machine) instead.
 
 ### CNTK Production Build and Test configuration
 CNTK may be successfully run in many Windows configurations, but in case you want to avoid possible compatibility issues you may get yourself familiar with the [CNTK Production Build and Test configuration](https://github.com/Microsoft/CNTK/wiki/Test-Configurations) where we list all dependency components and component versions that we use.

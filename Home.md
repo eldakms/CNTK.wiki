@@ -3,23 +3,23 @@
 The Microsoft Cognitive Toolkit - CNTK - is a unified deep-learning toolkit by Microsoft Research. 
 
 It can be included as a library in your Python or C++ programs, or used as a standalone machine learning tool 
-throught its own model describtion language (Brainscript).
+through its own model describtion language (BrainScript).
 
-CNTK supports 64bit Linux or 64bit Windows operating systems. To install you can either choose pre-compiled 
-binary packages, or compile the comple Toolkit from the source provided in Github.
+CNTK supports 64-bit Linux or 64-bit Windows operating systems. To install you can either choose pre-compiled 
+binary packages, or compile the Toolkit from the source provided in Github.
 
 Here are a few pages to get started:
 * [Setting up CNTK on your machine](./Setup-CNTK-on-your-machine)
 * [[Tutorials, Examples, etc..]]
 * [The CNTK Library APIs](./CNTK-Library-API)
-  * [Using CTNK from Python](https://www.cntk.ai/pythondocs)
+  * [Using CNTK from Python](https://www.cntk.ai/pythondocs)
   * [Using CNTK from C++](https://github.com/Microsoft/CNTK/wiki/CNTK-Library-API#c-api)
 * CNTK as a machine learning tool through [BrainScript](./Using CNTK with BrainScript)
 * [How to contribute to CNTK](./Contributing-to-CNTK)
 
-Note to search the pages of this wiki, in the search box, type: Language:Markdown yourSearchText 
+Note to search the pages of this Wiki, in the search box, type: Language:Markdown yourSearchText 
 
-This WIKI is the most up-to-date information about the Microsoft Cognitive Toolkit. For more background 
+This Wiki is the most up-to-date information about the Microsoft Cognitive Toolkit. For more background 
 refer to the tutorials provided. A general introduction to computational networks and the core 
 algorithms in CNTK, or to cite the work, please refer to the Microsoft Technical Report MSR-TR-2014-112:
 ["An Introduction to Computational Networks and the Computational Network Toolkit"]
