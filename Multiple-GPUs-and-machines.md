@@ -5,6 +5,7 @@ CNTK currently supports three parallel SGD algorithms:
 1.  [DataParallelSGD](#21-data-parallel-training-with-1-bit-sgd)
 2.  [BlockMomentumSGD](#22-block-momentum-sgd)
 3.  [ModelAveragingSGD](#23-model-averaging-sgd) 
+4.  [DataParallelASGD](#24-data-parallel-asgd)
 
 ##### Notes on SGD Algorithm implementations location and licensing.
 
@@ -278,6 +279,58 @@ The following is an example of `ModelAveragingSGD` configuration section:
         ]
     ]
 
+##  2.4 Data-Parallel Training with Parameter Server 
+ 
+Parameter server is a widely used framework in distributed machine learning [5][6][7]. The most important benefit it brings is the asynchronous parallel training with many workers. It introduces the parameter server as a distributed model store. Instead of directly leveraging AllReduce primitives to sync parameter updates among workers, parameter server framework provides users the interfaces like "Add" and "Get" to let local workers update and retrieve global parameters from parameter server. In this way, local workers don't need to wait for each other during the training process, and it can reduce the additional cost from synchronization especially when the worker number is large.
+ 
+Furthermore, as parameter servers is a distributed framework that store model parameters, workers can only retrieve those parameters they need during the mini-batch training process, this brings very good flexibility in design distributed training method and also enhances the efficiency when conducting training with sparse model updates. In this release, we will focus on the asynchronous parallel training first, later we will give more introduction on how to leverage parameter server framework for efficient model training with sparse updates. 
+ 
+ 
+### 2.4.1 Using Data-Parallel ASGD
+ 
+- To use parameter servers for the Asynchronous SGD (abbr. as ASGD), you should build CNTK with [Multiverso](http://github.com/microsoft/multiverso) supported, Multiverso is a general parameter server framework for distributed machine learning task developed by Microsoft Research Asia team.
+* `Linux`: please build with `--with-asgd=true` in the configure process.
+* `Windows`: please add `CNTK_ENABLE_ASGD` to your system environment and set the value to `true`
+ 
+- **warm start**. In some cases, it is better to have the asynchronous model training started from a seed model (which is trained by standard SGD algorithm). In some sense, Asynchronous SGD brings more noise for the training due to the delayed updates from asynchronism among workers. Some models are very sensitive to such noise at the beginning, which might result in diverge of model training. Under such circumstance, a **warm start** is needed.
+ 
+### 2.4.2 Configuring Data-Parallel ASGD
+- To use Data-Parallel ASGD in CNTK, it is required to have a sub-block DataParallelASGD in the SGD block with the following options
+
+- * `syncPeriodPerWorkers`.  It specifies the number of samples that each worker need to process before communicating with the parameter servers. The default value is 256. In previously published paper[], one sets the value to 1. It’s obvious that frequent sync up will lead to significant high communication cost. In our test, it’s not necessary to set the value to 1 in most cases.  
+
+- * `usePipeline`. It specifies whether turning on the pipeline of model retrieval and local computation. Turning on the pipeline will significantly increase the overall throughput of training since it will hide some or all of the communication cost. However, sometimes it might slow down the converge rate since more delay will be introduced by adding pipeline.  Overall, the clock time will be saved in most cases with pipeline. 
+
+- * `AdjustLearningRateAtBeginning`. According to recently published paper [5], training ASGD is less stable, and it required using much smaller learning rate to avoid occasional explosions of the training loss, therefore the learning process becomes less efficient. However, we found that using lower learning rate is not required for all tasks. And for those tasks sensitive in the beginning, we start the training with small learning rate, and gradually enlarge it at the beginning stage of training process until it reaches the initial learning rate used in normal SGD. In this way, the finally accuracy will match SGD while with the speed of ASGD. So we provide this option for ASGD users to leverage this trick. It’s a sub-block in DataParallelASGD with two parameters: *adjustCoefficient* and *adjustNBMiniBatch*. The logic is that the learning rate starts from *adjustCoefficient* of SGD initial learning rate, and increase by *adjustCoefficient* of SGD initial learning rate every *adjustNBMiniBatch* mini-batches. 
+ 
+The following is an example of `DataParallelASGD` configuration section:
+ 
+    learningRatesPerSample = 0.0005
+ 
+    ParallelTrain = [
+        parallelizationMethod = DataParallelASGD
+        distributedMBReading = true
+        syncPerfStats = 20
+        DataParallelASGD = [
+            syncPeriodPerWorker=256
+            usePipeline = true
+            AdjustLearningRateAtBeginning = [
+                adjustCoefficient = 0.2
+                adjustNBMiniBatch = 1024
+            ]
+        ]
+    ]
+ 
+### 2.4.2 Experiments
+
+The following figure shows the experiments to test ASGD with cifar-10 dataset. The model used in this experiment is a 20-layer ResNet. The asynchronous algorithm reduces the cost on waiting for all worker nodes.  ASGD, in this case, is clearly faster than the synchronous algorithms, like MA and SSGD. *In the experiments, all parallel modes synchronize the parameters every iteration (mini-batch update). And for SSGD, we used 32-bit parameter updates. Asynchronous algorithm gains significant advantage in terms of training throughput measured by the sample processing speed, especially when the work node number goes up to 16. Beside of the throughput of training, 
+
+
+![compare](figures/asgd-cifar-compare.png)
+Figure 2.4 the speed up for different training methods
+
+
+
 # 3. Running Parallel Training with CNTK
 
 Parallelization in CNTK is implemented with MPI. Given any of the parallel-training configurations above,
@@ -333,3 +386,9 @@ stochastic gradient descent*," in Proceedings of Advances in NIPS, 2010, pp. 259
 [4] D. Povey, X. Zhang, and S. Khudanpur, "*Parallel training
 of DNNs with natural gradient and parameter averaging*," in Proceedings of the
 International Conference on Learning Representations, 2014. 
+
+[5]Chen J, Monga R, Bengio S, et al. Revisiting Distributed Synchronous SGD. ICLR, 2016.
+
+[6]Dean Jeffrey, Greg Corrado, Rajat Monga, Kai Chen, Matthieu Devin, Mark Mao, Andrew Senior et al. Large scale distributed deep networks. In Advances in neural information processing systems, pp. 1223-1231. 2012.
+
+[7]Li Mu, Li Zhou, Zichao Yang, Aaron Li, Fei Xia, David G. Andersen, and Alexander Smola. "Parameter server for distributed machine learning." In Big Learning NIPS Workshop, vol. 6, p. 2. 2013.
