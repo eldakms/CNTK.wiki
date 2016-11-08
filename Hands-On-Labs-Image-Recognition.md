@@ -25,7 +25,7 @@ you can catch up with [this two-page introduction](./Tutorial2#going-deep-convol
 ### Prerequisites
 
 We assume that you have already installed CNTK and can run the CNTK command.
-This tutorial was at KDD 2016 and requires a recent build,
+This tutorial was held at KDD 2016 and requires a recent build,
 please [see here](./Setup-CNTK-on-your-machine) for setup instructions. You can just follow the instructions 
 for downloading a binary install package from that page. For image related taks you should do this on a machine with a capable CUDA-compatible GPU.
 

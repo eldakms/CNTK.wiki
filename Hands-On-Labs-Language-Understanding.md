@@ -23,7 +23,7 @@ We assume that you are familiar with basics of deep learning, and these specific
 ### Prerequisites
 
 We assume that you have already installed CNTK and can run the CNTK command.
-This tutorial was at KDD 2016 and requires a recent build,
+This tutorial was held at KDD 2016 and requires a recent build,
 please [see here](./Setup-CNTK-on-your-machine) for setup instructions. You can just follow the instructions 
 for downloading a binary install package from that page. 
 
