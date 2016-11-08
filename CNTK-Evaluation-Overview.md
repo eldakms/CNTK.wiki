@@ -79,7 +79,23 @@ Please refer to the [NuGet Package](./Eval-NuGet) page for details on how to get
 If you do not want to use NuGet Package, you can add EvalWrapper.dll as reference to your project. Please make sure in this case that the path to EvalWrapper.dll and its [dependencies](https://github.com/Microsoft/CNTK/wiki/CNTK-Evaluation-Overview#shipping-eval-functionality-with-your-windows-application) are included in the search path of dlls for your application. 
 
 ###Eval samples in CNTK binary download package for Windows
-The CNTK binary download package for Windows also includes samples for using the eval library in C++ and C#. Please refer to the [Binary Download](https://github.com/Microsoft/CNTK/wiki/CNTK-Binary-Download-and-Configuration) page for details.
+The CNTK binary download package for Windows also includes samples for using the eval library in C++ and C#. 
+To download this package please see the [CNTK Releases page](https://github.com/Microsoft/CNTK/releases).
+
+Under the `Examples\Evaluation` folder there are some code samples demonstrating how to use the CNTK Evaluation library in C++ and C#. You need Visual Studio 2013 update 5 for using these samples. 
+
+The solution file `EvalClients.sln` in this folder can be used to build and run samples. It contains two projects:
+- `CPPEvalClient`: this is the sample for using the C++ eval library. It needs the EvalDll.lib library located in $(SolutionDir)..\\..\cntk for building. 
+The sample should be built for the 64-bit target platform and with the release configuration. After a successful build, the executable CPPEvalClient.exe is 
+saved under the $(SolutionDir)..\\..\$(Platform)\CPPEvalClient.$(Configuration)\ folder, e.g. ..\\..\X64\CPPEvalClient.Release\. In order to run the program, 
+the directory containing EvalDll.dll and other dependent dlls, usually the $(SolutionDir)..\\..\cntk\, should be included in the PATH environment variable.
+
+- `CSEvalClient`: this is the sample for using the C# eval library. The sample uses the [CNTK Evaluation Nuget Package](https://www.nuget.org/packages/Microsoft.Research.CNTK.CpuEval-mkl/) 
+and must be built for the 64-bit target. The executable CSEvalClient.exe is saved under the folder $(SolutionDir)..\\..\$(Platform)\CSEvalClient.$(Configuration)\ folder, e.g. ..\\..\X64\CSEvalClient.Release\. 
+
+Currently, the CNTK evaluation library and the samples can only be used in CPU only mode. GPU support will be added in future.
+
+If you want to use the CNTK evaluation library in your project, please follow the project settings in `EvalClients.sln` to configure your own projects. 
 
 ###Shipping Eval functionality with your Windows application
 If you own application uses CNTK Eval you need to distribute these DLLs with your application:
@@ -89,7 +105,7 @@ If you own application uses CNTK Eval you need to distribute these DLLs with you
 * libiomp5md.dll
 * mkl_cntk_p.dll
 
-All these dlls can be found in the CNTK [Binary Download Package](https://github.com/Microsoft/CNTK/wiki/CNTK-Binary-Download-and-Configuration).
+All these dlls can be found in the CNTK binary release version, see the [CNTK Releases page](https://github.com/Microsoft/CNTK/releases).
 
 ##Evaluating a model programmatically in Linux
 The CNTK evaluation library in Linux is provided as a C++ library. 

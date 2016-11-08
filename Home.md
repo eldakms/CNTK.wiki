@@ -1,17 +1,31 @@
-# CNTK
+# The Microsoft Cognitive Toolkit
 
-CNTK - Microsoft Cognitive Toolkit - is a unified deep-learning toolkit by Microsoft Research. You can use CNTK as a library.  [**Read about the APIs here**](https://github.com/Microsoft/CNTK/wiki/CNTK-Library-API).  [Python](https://www.cntk.ai/pythondocs), [C++](https://github.com/Microsoft/CNTK/wiki/CNTK-Library-API#c-api) and [BrainScript](Using CNTK with BrainScript) are fully supported for both training and evaluation.  For Python, CNTK also supports [Layers](https://www.cntk.ai/pythondocs/layerref.html), a higher level API. This Wiki describes how to setup CNTK, how to use, configure and test it and how to define your own networks. It is our hope that the community will take advantage of CNTK to share ideas more quickly through the exchange of open
-source working code.
+The Microsoft Cognitive Toolkit - CNTK - is a unified deep-learning toolkit by Microsoft Research. 
+
+It can be included as a library in your Python or C++ programs, or used as a standalone machine learning tool 
+through its own model describtion language (BrainScript).
+
+CNTK supports 64-bit Linux or 64-bit Windows operating systems. To install you can either choose pre-compiled 
+binary packages, or compile the Toolkit from the source provided in Github.
 
 Here are a few pages to get started:
 * [Setting up CNTK on your machine](./Setup-CNTK-on-your-machine)
 * [[Tutorials, Examples, etc..]]
-* Using CNTK with [Python](https://www.cntk.ai/pythondocs), [C++](https://github.com/Microsoft/CNTK/wiki/CNTK-Library-API#c-api) and [BrainScript](Using CNTK with BrainScript)
+* [The CNTK Library APIs](./CNTK-Library-API)
+  * [Using CNTK from Python](https://www.cntk.ai/pythondocs)
+  * [Using CNTK from C++](https://github.com/Microsoft/CNTK/wiki/CNTK-Library-API#c-api)
+* CNTK as a machine learning tool through [BrainScript](./Using CNTK with BrainScript)
 * [How to contribute to CNTK](./Contributing-to-CNTK)
 
-Note to search the pages of this wiki, in the search box, type: Language:Markdown yourSearchText 
+Note to search the pages of this Wiki, in the search box, type: Language:Markdown yourSearchText 
 
-For a general introduction to computational networks and the core algorithms, or to cite the work, please refer to the Microsoft Technical Report MSR-TR-2014-112: ["An Introduction to Computational Networks and the Computational Network Toolkit"](http://research.microsoft.com/apps/pubs/?id=226641), whose source files are contained in the CNTK repository in the folder [Documentation/CNTK-TechReport/lyx](https://github.com/Microsoft/CNTK/tree/master/Documentation/CNTK-TechReport/lyx). **Please refer to the wiki for the most updated information on features and user guidelines. The book will be less frequently edited**.
+This Wiki is the most up-to-date information about the Microsoft Cognitive Toolkit. For more background 
+refer to the tutorials provided. A general introduction to computational networks and the core 
+algorithms in CNTK, or to cite the work, please refer to the Microsoft Technical Report MSR-TR-2014-112:
+["An Introduction to Computational Networks and the Computational Network Toolkit"]
+(http://research.microsoft.com/apps/pubs/?id=226641). The source of this report is in the Git repository 
+[folder](https://github.com/Microsoft/CNTK/tree/master/Documentation/CNTK-TechReport/lyx).  
+It is updated less frequently and shouldn't be used the most up-to-date source of information.
 
 # What's New
 ## November 2016

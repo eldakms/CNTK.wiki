@@ -26,7 +26,7 @@ The input files (data, scripts) can be found inside the CNTK source-code distrib
 
 ## Installing CNTK
 
-For the scope of this tutorial it is sufficient to install the CNTK binaries as it is described [here](https://github.com/Microsoft/CNTK/wiki/CNTK-Binary-Download-and-Configuration). As an alternative you can install the CNTK source code and create the binaries yourself. This more complex procedure is described [here](https://github.com/Microsoft/CNTK/wiki/Setup-CNTK-on-your-machine).
+For the scope of this tutorial it is sufficient to install the CNTK binaries as it is described [here](https://github.com/Microsoft/CNTK/wiki/Setup-CNTK-on-your-machine). 
 
 ## Logistic Regression
 

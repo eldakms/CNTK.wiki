@@ -28,9 +28,9 @@ CNTK now supports Google Protocol Buffers serialization for Model and Checkpoint
 
 ### New automated installation procedures
 
-With this release we introduce the possibility of automated environment configuration and installation of all CNTK pre-requisites for run-time. 
+With this release we introduce the possibility of automated environment configuration and installation of all CNTK pre-requisites from the script driven binary install option. 
 
-See more on the new installation options at this [Wiki page](https://github.com/Microsoft/CNTK/wiki/CNTK-Binary-Download-and-Configuration).
+See more on the new installation options at this [Wiki page](https://github.com/Microsoft/CNTK/wiki/Setup-CNTK-on-your-machine).
 
 ### Fast R-CNN algorithm
 

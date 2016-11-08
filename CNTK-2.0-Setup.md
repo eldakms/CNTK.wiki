@@ -1,1 +1,1 @@
-See [here](./CNTK-Binary-Download-and-Manual-Installation)
+See [here](./Setup-CNTK-on-your-machine)
