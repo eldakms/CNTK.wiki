@@ -135,34 +135,34 @@ The following steps assume that the protobuf sources have been unzipped to the d
 This folder can be removed after installation. The instructions below will create the Protobuf libraries and header files in the directory `c:\local\protobuf-3.1.0`. If these location differs in your case, please adapt the 
 steps below to match your directory structure.
 
- 1) Setup a 64-bit Visual Studio 2013 development environment. The most convenient was is to execute the batch file 
+1) Setup a 64-bit Visual Studio 2013 development environment. The most convenient was is to execute the batch file 
 `vcvarsall.bat` in the Visual Studio directory with the required paramaters:
-   ```"C:\Program Files (x86)\Microsoft Visual Studio 12.0\VC\vcvarsall.bat" amd64```
+```"C:\Program Files (x86)\Microsoft Visual Studio 12.0\VC\vcvarsall.bat" amd64```
 
- 2) Create a build directory:  
+2) Create a build directory:  
+```
+c:\users\users> cd C:\sources\protobuf-3.1.0\cmake
+C:\sources\protobuf-3.1.0\cmake> mkdir build && cd build
+```
+3) Create a debug build: 
+```
+C:\sources\protobuf-3.1.0\cmake\build>mkdir debug && cd debug
+C:\sources\protobuf-3.1.0\cmake\build\debug>cmake -G "NMake Makefiles" -DCMAKE_BUILD_TYPE=Debug -Dprotobuf_BUILD_TESTS=OFF -Dprotobuf_MSVC_STATIC_RUNTIME=OFF -DCMAKE_INSTALL_PREFIX="c:\local\protobuf-3.1.0" ..\..
+C:\sources\protobuf-3.1.0\cmake\build\debug>nmake && nmake install && cd ..
    ```
-   c:\users\users> cd C:\sources\protobuf-3.1.0\cmake
-   C:\sources\protobuf-3.1.0\cmake> mkdir build && cd build
-   ```
- 3) Create a debug build: 
-   ```
-   C:\sources\protobuf-3.1.0\cmake\build>mkdir debug && cd debug
-   C:\sources\protobuf-3.1.0\cmake\build\debug>cmake -G "NMake Makefiles" -DCMAKE_BUILD_TYPE=Debug -Dprotobuf_BUILD_TESTS=OFF -Dprotobuf_MSVC_STATIC_RUNTIME=OFF -DCMAKE_INSTALL_PREFIX="c:\local\protobuf-3.1.0" ..\..
-   C:\sources\protobuf-3.1.0\cmake\build\debug>nmake && nmake install && cd ..
-   ```
- 4) Create a release build:
-   ```
-   C:\sources\protobuf-3.1.0\cmake\build>mkdir release && cd release
-   C:\sources\protobuf-3.1.0\cmake\build\release>cmake -G "NMake Makefiles" -DCMAKE_BUILD_TYPE=Release -Dprotobuf_BUILD_TESTS=OFF -Dprotobuf_MSVC_STATIC_RUNTIME=OFF -DCMAKE_INSTALL_PREFIX="c:\local\protobuf-3.1.0" ..\..
-   C:\sources\protobuf-3.1.0\cmake\build\release>nmake && nmake install && cd ..
-   ```
- 5) Set the environment variable `PROTOBUF_PATH` to the protobuf location (Note: this is the install location used in the cmake command above, not the sources location!):
-   ```
-   setx PROTOBUF_PATH c:\local\protobuf-3.1.0
-   ```
+4) Create a release build:
+```
+C:\sources\protobuf-3.1.0\cmake\build>mkdir release && cd release
+C:\sources\protobuf-3.1.0\cmake\build\release>cmake -G "NMake Makefiles" -DCMAKE_BUILD_TYPE=Release -Dprotobuf_BUILD_TESTS=OFF -Dprotobuf_MSVC_STATIC_RUNTIME=OFF -DCMAKE_INSTALL_PREFIX="c:\local\protobuf-3.1.0" ..\..
+C:\sources\protobuf-3.1.0\cmake\build\release>nmake && nmake install && cd ..
+```
+5) Set the environment variable `PROTOBUF_PATH` to the protobuf location (Note: this is the install location used in the cmake command above, not the sources location!):
+```
+setx PROTOBUF_PATH c:\local\protobuf-3.1.0
+```
 
-   The directory `c:\local\protobuf` contains now all the files we will need for building the Microsoft Cognitive 
-Toolkit. You can go ahead and delete the Protobuf source directory.
+The directory `c:\local\protobuf` contains now all the files we will need for building the Microsoft Cognitive 
+Toolkit. You can go ahead and delete the Protobuf source directory (`c:\sources\protobuf-3.1.0`).
 
 ----------
 ### GPU Specific Packages
