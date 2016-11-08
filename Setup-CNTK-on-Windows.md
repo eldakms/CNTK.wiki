@@ -387,8 +387,19 @@ git clone https://github.com/Microsoft/cntk
 ```
 https://github.com/Microsoft/cntk
 ```
+**Optional** To enable [DataParallelASGD](./Multiple-GPUs-and-machines.md#24-data-parallel-asgd), you should also clone Multiverso using:
+```
+git submodule update --init Source/Multiverso
+```
+Then add the Environment Variable CNTK_ENABLE_ASGD and set its value to true. E.g. run this in an Admin (elevated) CMD prompt, and then reopen your CMD shell(s) and Visual Studio to pick up the change:
 
-**IMPORTANT!** The procedure above does not provide you with the access to 1-bit Stochastic Gradient Descent (1bit-SGD) and [BlockMomentumSGD](./Multiple-GPUs-and-machines#23-blockmomentumsgd) components. If you want to build CNTK with this functionality enabled, please read the instructions on [this page](./Enabling-1bit-SGD) and then proceed with  the installation.
+setx CNTK_ENABLE_ASGD true
+If you already built CNTK, you just need to rebuild the SGDLib Project (right-click, Project Only -> Rebuild Only SGDLib).
+
+
+Then perform the build as usual.
+
+**IMPORTANT!** The procedure above does not provide you with the access to 1-bit Stochastic Gradient Descent (1bit-SGD) and [BlockMomentumSGD](./Multiple-GPUs-and-machines#22-block-momentum-sgd) components. If you want to build CNTK with this functionality enabled, please read the instructions on [this page](./Enabling-1bit-SGD) and then proceed with  the installation.
 
 ### Building CNTK
 
