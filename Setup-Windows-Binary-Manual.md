@@ -3,8 +3,10 @@
 This page will walk you through the process of manual installing the Microsoft Cognitive Toolkit (CNTK)
 based on a binary distribution we have prepared and you can download from our website. 
 This is intended for those users who want to have a customized installation. We have tested the Microsoft
-Cognitive Toolkit on Windows 8.1, Windows 10 and Windows Server 2012 R2. A script based installation 
-is described [here](/.Setup-Windows-Binary-Script)
+Cognitive Toolkit on Windows 8.1, Windows 10 and Windows Server 2012 R2.
+
+>Note: You can find an overview about all the available installation options for CNTK on [this page]
+(./Setup-CNTK-on-your-machine).
 
 If you are a developer intending to contribute to CNTK please follow the instructions to build from sources, 
 [Windows](./Setup-CNTK-on-Windows).
