@@ -2,7 +2,10 @@
 
 This page will walk you through the process of installing the Microsoft Cognitive Toolkit (CNTK)
 based on a binary distribution we have prepared and you can download from our website. It is an easy way
-to get you up-and-running quickly. 
+to get you up-and-running quickly.
+
+>Note: You can find an overview about all the available installation options for CNTK on [this page]
+(./Setup-CNTK-on-your-machine).
 
 We will install the CNTK binaries, the CNTK prerequisites, and create a new Python 3.4 environment 
 on your computer. The changes are as much localized as possible to not impact any other installed
