@@ -11,8 +11,8 @@ If you just want to download and install the latest precompiled binaries to your
 
 |Windows                  | Linux                   |
 |:------------------------|:------------------------|
-|[Script-driven installation](./Setup-Binary-Windows-Script) | [Script-driven installation](./Setup-Binary-Linux-Script) 
-|[Manual Installation](./Setup-Binary-Windows-Manual) | [Manual Installation](./Setup-Binary-Linux-Manual)
+|[Script-driven installation](./Setup-Windows-Binary-Script) | [Script-driven installation](./Setup-Linux-Binary-Script) 
+|[Manual Installation](./Setup-Windows-Binary-Manual) | [Manual Installation](./Setup-Linux-Binary-Manual)
 
 #### Installation and building of the CNTK codebase
 
