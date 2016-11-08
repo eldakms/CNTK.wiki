@@ -128,17 +128,19 @@ setx BOOST_LIB_PATH c:\local\boost_1_60_0\lib64-msvc-12.0
 ### Protobuf
 
 We use Protocol Buffers for serialization.
-* Install CMake from [cmake.org](https://cmake.org/download/). Any version >= 2.8.2 should do.
+* Install CMake from [cmake.org](https://cmake.org/download/).
 * Download and unpack the protobuf sources from [https://github.com/google/protobuf/archive/v3.1.0.zip](https://github.com/google/protobuf/archive/v3.1.0.zip).
 
-The following steps assume that the protobuf sources have been unzipped to `c:\sources\protobuf-3.1.0'. This folder can be removed after installation. If the location differs in your case please adapt correspondingly in the steps below.
+The following steps assume that the protobuf sources have been unzipped to the directory `c:\sources\protobuf-3.1.0'. 
+This folder can be removed after installation. The instructions below will create the Protobuf libraries and header files in the directory `c:\local\protobuf-3.1.0`. If these location differs in your case, please adapt correspondingly the 
+steps below.
 
 1) Open a command line and run `"C:\Program Files (x86)\Microsoft Visual Studio 12.0\VC\vcvarsall.bat" amd64`
 
 2) Create a build directory:  
 ```
-cd C:\sources\protobuf-3.1.0\cmake
-C:\sources\protobuf-3.1.0\cmake>mkdir build && cd build
+c:\users\users> cd C:\sources\protobuf-3.1.0\cmake
+C:\sources\protobuf-3.1.0\cmake> mkdir build && cd build
 ```
 3) Create a debug build: 
 ```
@@ -152,10 +154,13 @@ C:\sources\protobuf-3.1.0\cmake\build>mkdir release && cd release
 C:\sources\protobuf-3.1.0\cmake\build\release>cmake -G "NMake Makefiles" -DCMAKE_BUILD_TYPE=Release -Dprotobuf_BUILD_TESTS=OFF -Dprotobuf_MSVC_STATIC_RUNTIME=OFF -DCMAKE_INSTALL_PREFIX="c:\local\protobuf-3.1.0" ..\..
 C:\sources\protobuf-3.1.0\cmake\build\release>nmake && nmake install && cd ..
 ```
-5) Set the environment variable `PROTOBUF_PATH` to the protobuf location (Note: this is the install location used in the cmake command above, not the sources location.):
+5) Set the environment variable `PROTOBUF_PATH` to the protobuf location (Note: this is the install location used in the cmake command above, not the sources location!):
 ```
 setx PROTOBUF_PATH c:\local\protobuf-3.1.0
 ```
+
+The directory `c:\local\protobuf` contains now all the files we will need for building the Microsoft Cognitive 
+Toolkit. You can go ahead and delete the Protobuf source directory.
 
 ----------
 ### GPU Specific Packages
