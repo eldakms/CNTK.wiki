@@ -7,7 +7,7 @@
 * [[Troubleshoot CNTK]]
 
 **Getting Started**
-* [Setting up CNTK for Use](./Setup-CNTK-on-your-machine)
+* [Setting up CNTK](./Setup-CNTK-on-your-machine)
 * [[CNTK Usage Overview]]
 * [[Tutorials]]
 
