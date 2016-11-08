@@ -6,12 +6,9 @@ This is intended for those users who want to have a customized installation. We 
 Cognitive Toolkit on Windows 8.1, Windows 10 and Windows Server 2012 R2.
 
 >Note: You can find an overview about all the available installation options for CNTK on [this page]
-(./Setup-CNTK-on-your-machine).
+(./Setup-CNTK-on-your-machine). 
 
-If you are a developer intending to contribute to CNTK please follow the instructions to build from sources, 
-[Windows](./Setup-CNTK-on-Windows).
-
->Note: If you previously installed an earlier version of the CNTK Python package, you can jump to step 3 to update existing CNTK package installation from your Python 3.4 environment
+If you previously installed an earlier version of the CNTK Python package, you can jump to step 3 to update existing CNTK package installation from your Python 3.4 environment
 
 **Step 1**: Install pre-requisites
 
