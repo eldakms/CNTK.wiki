@@ -105,7 +105,7 @@ Computes the logistic loss function.
 
 Computes the (weighted) logistic loss, defined as:
 
-    ll = -sum_i { y_i * log(p_i) + (1-y_i)*log(1-p_i)) * weight }
+    ll = -sum_i { y_i * log(p_i) + (1-y_i)*log(1-p_i))} * weight 
 
 (where for `Logistic()`, the weight is 1).
 
