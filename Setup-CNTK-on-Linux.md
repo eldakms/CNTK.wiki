@@ -316,6 +316,22 @@ export LD_LIBRARY_PATH=/usr/local/cudnn-5.1/cuda/lib64:$LD_LIBRARY_PATH
 ```
 ----------
 
+### OPTIONAL. NCCL.
+
+[NVIDIA's NCCL library](https://github.com/NVIDIA/nccl) provides optimized primitives for collective
+multi-GPU communication on Linux.
+CNTK can take advantage of these accelerated primitives for parallel jobs running on a single host
+(cf. [here](./Multiple-GPUs-and-machines) for an introduction into parallel training with CNTK).
+
+Please follow build instructions [here](https://github.com/NVIDIA/nccl) to build the NVIDIA NCCL library.
+Then, use the CNTK configure option `--with-nccl=<path>` to enable building with NVIDIA NCCL.
+For example, if NCCL builds outputs are in folder `$HOME/nccl/build`, use
+`configure --with-nccl=$HOME/nccl/build` (plus additional options) to build with NVIDIA NCCL support.
+
+> Note: Currently, CNTK's support for NVIDIA NCCL is limited to data-parallel SGD with 32/64 gradient bits, using
+the CNTK binary. Support for additional parallelization methods and CNTK v2 will be added in the future.
+
+
 This completes GPU Specific section
 
 
