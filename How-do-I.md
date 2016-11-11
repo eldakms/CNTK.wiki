@@ -5,7 +5,7 @@ How do I...
 * [Python](#Python)
 * [BrainScript](#BrainScript)
 
-# Python
+
 
 
 # BrainScript
@@ -57,4 +57,5 @@ Deal with errors
 * [Deal with "InputValue operation had its row dimension x changed by the reader to y"](Compatible-dimensions-in-reader-and-config)?
 * [[Avoid the error CURAND failure 201]]?
 
+# Python
 
