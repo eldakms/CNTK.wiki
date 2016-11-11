@@ -2,8 +2,8 @@ On this page, we are collecting specific questions on how to implement or realiz
 
 How do I...
 
-* [Python](#Python)
-* [BrainScript](#BrainScript)
+* [Python](#python)
+* [BrainScript](#brainScript)
 
 
 
