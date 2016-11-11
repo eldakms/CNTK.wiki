@@ -3,10 +3,21 @@ On this page, we are collecting specific questions on how to implement or realiz
 How do I...
 
 * [Python](#python)
-* [BrainScript](#brainScript)
+* [BrainScript](#brainscript)
 
 
+# Python
+Express things
 
+Train models
+
+Evaluate models
+
+Adapt models
+
+Read things
+
+Deal with errors
 
 # BrainScript
 
@@ -57,5 +68,4 @@ Deal with errors
 * [Deal with "InputValue operation had its row dimension x changed by the reader to y"](Compatible-dimensions-in-reader-and-config)?
 * [[Avoid the error CURAND failure 201]]?
 
-# Python
 
