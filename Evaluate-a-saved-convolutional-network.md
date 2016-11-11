@@ -7,7 +7,8 @@ save_model(z,"mycnn.dnn")
 ```
 then you can do the following
 ```python
-import PIL
+from cntk import load_model
+from PIL import Image 
 import numpy as np
 
 z = load_model("mycnn.dnn")
