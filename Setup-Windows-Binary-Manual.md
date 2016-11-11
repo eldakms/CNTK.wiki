@@ -1,4 +1,4 @@
-## Windows Binary installation with scripts
+## Windows manual installation from binary download
 
 This page will walk you through the process of manual installing the Microsoft Cognitive Toolkit (CNTK)
 based on a binary distribution we have prepared and you can download from our website. 
