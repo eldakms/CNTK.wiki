@@ -38,13 +38,11 @@ You can follow the standard configuraion given in the install program (Installat
 you installed Python into ``C:\local\Anaconda3-4.1.1-Windows-x86_64``. If you installed Python in a different directory, please adjust the commands given 
 below accordingly.
 
-- In your Anaconda installation, create a conda environment (called `cntk-py34` here), activate it, and update the pip version by running the following commands from the windows 
-command shell:
+- In your Anaconda installation, create a conda environment (called `cntk-py34` here) and activate it by running the following commands from the Windows command shell:
 ```
 cd C:\local\Anaconda3-4.1.1-Windows-x86_64\scripts
 conda env create --file c:\local\cntk\scripts\windows\conda-windows-cntk-py34-environment.yml
 activate C:\local\Anaconda3-4.1.1-Windows-x86_64\envs\cntk-py34
-python -m pip install --upgrade pip
 ```
 
 **Step 3**: Install CNTK Python Environment 
