@@ -5,7 +5,7 @@ How do I...
 * [Python](#Python)
 * [BrainScript](#BrainScript)
 
-# Python()
+# Python
 
 
 # BrainScript
