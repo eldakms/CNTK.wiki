@@ -1,4 +1,4 @@
-There are a few "gotchas" with models trained on images. At this point the transformations are not part of the model so subtracting the mean has to be done manually. Assuming that 
+There are a few "gotchas" with models trained on images. At this point the transformations are not part of the model so subtracting the mean has to be done manually. Another issue is that PIL loads images in a different order than what was used during training and a transposition is required. Assuming that 
 * during training you subtracted 128 from all channels
 * the image you want to predict on is "foo.jpg"
 * you saved your model with 
