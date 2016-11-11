@@ -1,7 +1,7 @@
 There are a few "gotchas" with models trained on images. At this point the transformations are not part of the model so subtracting the mean has to be done manually. Assuming that 
 * during training you subtracted 128 from all channels
-* you saved your model with 
 * the image you want to predict on is "foo.jpg"
+* you saved your model with 
 ```python
 save_model(z,"mycnn.dnn")
 ```
