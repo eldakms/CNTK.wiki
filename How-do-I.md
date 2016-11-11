@@ -23,7 +23,7 @@ Train models
 
 Evaluate models
 * [[Do early stopping]]?
-* [[Monitor the error on a held out set during training or do Cross Validation (CV) during training]]? 
+* [[Monitor the error on a held out set during training]]? 
 * [Set the dropout rate to 0 during evaluation/testing](Dropout-during-evaluation)?
 * [[Evaluate my newly trained model but output the activations at an intermediate layer]]?
 * [[Associate an id with a prediction]]?
