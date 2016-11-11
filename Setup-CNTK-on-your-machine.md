@@ -13,7 +13,7 @@ If you just want to download and install the latest precompiled binaries to your
 |:------------------------|:------------------------|
 |[Script-driven installation](./Setup-Windows-Binary-Script) | [Script-driven installation](./Setup-Linux-Binary-Script) 
 |[Manual Installation](./Setup-Windows-Binary-Manual) | [Manual Installation](./Setup-Linux-Binary-Manual)
-
+|                                                     | [Docker Installation](./CNTK-Docker-Containers)
 #### Installation and building of the CNTK codebase
 
 If you want to take a look at the CNTK source code, compile CNTK yourself, make changes to the CNTK codebase, and contribute these changes back to the community, these are the pages for you:
