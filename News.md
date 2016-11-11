@@ -1,4 +1,13 @@
 ## November 2016
+*2016-11-11.* V 2.0 Beta 3 Release  
+Highlights of this Release:
+* Integration with [NVIDIA NCCL](https://github.com/NVIDIA/nccl). Works Linux when building CNTK from sources. See here [how to enable](https://github.com/Microsoft/CNTK/wiki/Setup-CNTK-on-Linux#optional-nccl)
+* The first V.2.0 Prerelease Nuget Package for CNTK Evaluation library
+* Stability Improvements and bug fixes
+
+See more in the [Release Notes](https://github.com/Microsoft/CNTK/wiki/CNTK_2_0_beta_3_Release_Notes)  
+Get the Release from the [CNTK Releases page](https://github.com/Microsoft/CNTK/releases)
+
 *2016-11-03.* V 2.0 Beta 2 Release  
 Highlights of this Release:
 * Feature tuning and bug fixing based on the feedback on Beta 1
