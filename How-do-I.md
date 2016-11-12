@@ -2,6 +2,27 @@ On this page, we are collecting specific questions on how to implement or realiz
 
 How do I...
 
+* [Python](#python)
+* [BrainScript](#brainscript)
+
+
+# Python
+Express things
+
+Train models
+
+Evaluate models
+
+* [[Evaluate a saved convolutional network]]?
+
+Adapt models
+
+Read things
+
+Deal with errors
+
+# BrainScript
+
 * [[Get nice syntax highlighting for BrainScript config files]]?
 
 Express things
@@ -23,7 +44,7 @@ Train models
 
 Evaluate models
 * [[Do early stopping]]?
-* [[Monitor the error on a held out set during training or do Cross Validation (CV) during training]]? 
+* [[Monitor the error on a held out set during training]]? 
 * [Set the dropout rate to 0 during evaluation/testing](Dropout-during-evaluation)?
 * [[Evaluate my newly trained model but output the activations at an intermediate layer]]?
 * [[Associate an id with a prediction]]?

@@ -45,7 +45,7 @@ Note: Make sure that this Python version above is what you use for the remainder
 
 Python 
 
-- Run ```pip install --upgrade ./cntk/python/cntk-2.0.beta1.0-cp34-cp34m-linux_x86_64.whl```
+- Run ```pip install --upgrade ./cntk/python/cntk-2.0.beta3.0-cp34-cp34m-linux_x86_64.whl```
 
 Brainscript
 
@@ -68,7 +68,7 @@ export LD_LIBRARY_PATH=[path-to-your-openmpi-installation]/lib:$LD_LIBRARY_PATH
 cd $HOME/repos
 git clone --recursive https://github.com/Microsoft/CNTK
 cd CNTK
-git checkout v2.0.beta1.0
+git checkout v2.0.beta3.0
 export PYTHONPATH=$PWD/bindings/python/examples:$PYTHONPATH
 ```
 

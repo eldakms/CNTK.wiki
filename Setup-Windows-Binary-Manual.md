@@ -1,4 +1,4 @@
-## Windows Binary installation with scripts
+## Windows manual installation from binary distribution
 
 This page will walk you through the process of manual installing the Microsoft Cognitive Toolkit (CNTK)
 based on a binary distribution we have prepared and you can download from our website. 
@@ -38,18 +38,16 @@ You can follow the standard configuraion given in the install program (Installat
 you installed Python into ``C:\local\Anaconda3-4.1.1-Windows-x86_64``. If you installed Python in a different directory, please adjust the commands given 
 below accordingly.
 
-- In your Anaconda installation, create a conda environment (called `cntk-py34` here), activate it, and update the pip version by running the following commands from the windows 
-command shell:
+- In your Anaconda installation, create a conda environment (called `cntk-py34` here) and activate it by running the following commands from the Windows command shell:
 ```
 cd C:\local\Anaconda3-4.1.1-Windows-x86_64\scripts
 conda env create --file c:\local\cntk\scripts\windows\conda-windows-cntk-py34-environment.yml
 activate C:\local\Anaconda3-4.1.1-Windows-x86_64\envs\cntk-py34
-python -m pip install --upgrade pip
 ```
 
 **Step 3**: Install CNTK Python Environment 
  
-- From an activated conda environment (see step 3) run:  ```pip install c:\local\cntk\cntk\python\cntk-2.0.beta2.0-cp34-cp34m-win_amd64.whl```
+- From an activated conda environment (see step 3) run:  ```pip install c:\local\cntk\cntk\python\cntk-2.0.beta3.0-cp34-cp34m-win_amd64.whl```
 
 Brainscript (optional)
 
@@ -65,7 +63,7 @@ below accordingly.
 cd c:\repos
 git clone --recursive https://github.com/Microsoft/CNTK/
 cd c:\repos\cntk 
-git checkout v2.0.beta1.0
+git checkout v2.0.beta3.0
 setx PYTHONPATH=c:\repos\cntk\bindings\python\examples;%PYTHONPATH%
 ```
 This will also include the Python examples and tutorials in the environment variable `PYTHONPATH`
