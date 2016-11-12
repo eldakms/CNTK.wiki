@@ -480,7 +480,7 @@ Use [Git](./Setup-CNTK-on-Linu#git) to clone the CNTK Repository and access the 
 git clone https://github.com/Microsoft/cntk
 ```
 
-**Optional** To enable [DataParallelASGD](./Multiple-GPUs-and-machines.md#24-data-parallel-asgd), you should also clone Multiverso using:
+To enable [DataParallelASGD](./Multiple-GPUs-and-machines.md#24-data-parallel-asgd), you should also clone Multiverso using:
 ```
 git submodule update --init Source/Multiverso
 ```

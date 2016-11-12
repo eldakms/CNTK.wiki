@@ -394,12 +394,14 @@ git clone https://github.com/Microsoft/cntk
 ```
 https://github.com/Microsoft/cntk
 ```
-**Optional** To enable [DataParallelASGD](./Multiple-GPUs-and-machines.md#24-data-parallel-asgd), you should also clone Multiverso using:
+To enable [DataParallelASGD](./Multiple-GPUs-and-machines.md#24-data-parallel-asgd), you should also clone Multiverso using:
 ```
 git submodule update --init Source/Multiverso
 ```
 Then add the Environment Variable CNTK_ENABLE_ASGD and set its value to true. E.g. run this in an Admin (elevated) CMD prompt, and then reopen your CMD shell(s) and Visual Studio to pick up the change:
+```
 setx CNTK_ENABLE_ASGD true
+```
 
 If you already built CNTK, you just need to rebuild the SGDLib Project (right-click, Project Only -> Rebuild Only SGDLib).
 Then perform the build as usual.

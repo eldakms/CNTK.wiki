@@ -289,6 +289,10 @@ Furthermore, as parameter servers is a distributed framework that store model pa
 ### 2.4.1 Using Data-Parallel ASGD
  
 - To use parameter servers for the Asynchronous SGD (abbr. as ASGD), you should build CNTK with [Multiverso](http://github.com/microsoft/multiverso) supported, Multiverso is a general parameter server framework for distributed machine learning task developed by Microsoft Research Asia team.
+* `Clone Code`: please clone the code under the root folder of CNTK by using:
+```
+git submodule update --init Source/Multiverso
+```
 * `Linux`: please build with `--with-asgd=true` in the configure process.
 * `Windows`: please add `CNTK_ENABLE_ASGD` to your system environment and set the value to `true`
  
