@@ -47,7 +47,7 @@ activate C:\local\Anaconda3-4.1.1-Windows-x86_64\envs\cntk-py34
 
 **Step 3**: Install CNTK Python Environment 
  
-- From an activated conda environment (see step 3) run:  ```pip install c:\local\cntk\cntk\python\cntk-2.0.beta2.0-cp34-cp34m-win_amd64.whl```
+- From an activated conda environment (see step 3) run:  ```pip install c:\local\cntk\cntk\python\cntk-2.0.beta3.0-cp34-cp34m-win_amd64.whl```
 
 Brainscript (optional)
 
@@ -63,7 +63,7 @@ below accordingly.
 cd c:\repos
 git clone --recursive https://github.com/Microsoft/CNTK/
 cd c:\repos\cntk 
-git checkout v2.0.beta1.0
+git checkout v2.0.beta3.0
 setx PYTHONPATH=c:\repos\cntk\bindings\python\examples;%PYTHONPATH%
 ```
 This will also include the Python examples and tutorials in the environment variable `PYTHONPATH`
