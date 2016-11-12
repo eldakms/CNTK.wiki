@@ -14,3 +14,8 @@
 * The BIG CUP competition at WWW 2017
 * The HongKong-Macau Student Contest on Big Ideas
 * [Microsoft Ignite China](https://www.microsoft.com/china/ignite/2016/)
+* ODSC West 2016
+* NIPS 2016
+* CVPR 2017
+* WWW 2017
+* GTC 2017
