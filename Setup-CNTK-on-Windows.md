@@ -394,7 +394,7 @@ git clone https://github.com/Microsoft/cntk
 ```
 https://github.com/Microsoft/cntk
 ```
-To enable [DataParallelASGD](./Multiple-GPUs-and-machines.md#24-data-parallel-asgd), you should also clone Multiverso using:
+To enable [DataParallelASGD](./Multiple-GPUs-and-machines#24-data-darallel-training-with-parameter-server), you should also clone Multiverso using:
 ```
 git submodule update --init Source/Multiverso
 ```

@@ -5,7 +5,7 @@ CNTK currently supports three parallel SGD algorithms:
 1.  [DataParallelSGD](#21-data-parallel-training-with-1-bit-sgd)
 2.  [BlockMomentumSGD](#22-block-momentum-sgd)
 3.  [ModelAveragingSGD](#23-model-averaging-sgd) 
-4.  [DataParallelASGD](#24-data-parallel-asgd)
+4.  [DataParallelASGD](#24-data-darallel-training-with-parameter-server)
 
 ##### Notes on SGD Algorithm implementations location and licensing.
 
@@ -291,7 +291,7 @@ Furthermore, as parameter servers is a distributed framework that store model pa
 - To use parameter servers for the Asynchronous SGD (abbr. as ASGD), you should build CNTK with [Multiverso](http://github.com/microsoft/multiverso) supported, Multiverso is a general parameter server framework for distributed machine learning task developed by Microsoft Research Asia team.
 * `Clone Code`: please clone the code under the root folder of CNTK by using:
 ```
-git submodule update --init Source/Multiverso
+   git submodule update --init Source/Multiverso
 ```
 * `Linux`: please build with `--with-asgd=true` in the configure process.
 * `Windows`: please add `CNTK_ENABLE_ASGD` to your system environment and set the value to `true`
@@ -308,7 +308,7 @@ git submodule update --init Source/Multiverso
 - * `AdjustLearningRateAtBeginning`. According to recently published paper [5], training ASGD is less stable, and it required using much smaller learning rate to avoid occasional explosions of the training loss, therefore the learning process becomes less efficient. However, we found that using lower learning rate is not required for all tasks. And for those tasks sensitive in the beginning, we start the training with small learning rate, and gradually enlarge it at the beginning stage of training process until it reaches the initial learning rate used in normal SGD. In this way, the finally accuracy will match SGD while with the speed of ASGD. So we provide this option for ASGD users to leverage this trick. It’s a sub-block in DataParallelASGD with two parameters: *adjustCoefficient* and *adjustNBMiniBatch*. The logic is that the learning rate starts from *adjustCoefficient* of SGD initial learning rate, and increase by *adjustCoefficient* of SGD initial learning rate every *adjustNBMiniBatch* mini-batches. 
  
 The following is an example of `DataParallelASGD` configuration section:
- 
+ ```
     learningRatesPerSample = 0.0005
  
     ParallelTrain = [
@@ -324,7 +324,7 @@ The following is an example of `DataParallelASGD` configuration section:
             ]
         ]
     ]
- 
+ ```
 ### 2.4.3 Experiments
 
 The following figure shows the experiments to test ASGD with CIFAR-10 dataset. The model used in this experiment is a 20-layer ResNet. The asynchronous algorithm reduces the cost on waiting for all worker nodes.  ASGD, in this case, is clearly faster than the synchronous algorithms, like MA and SSGD. *In the experiments, all parallel modes synchronize the parameters every iteration (mini-batch update). And for SSGD, we used 32-bit parameter updates. Asynchronous algorithm gains significant advantage in terms of training throughput measured by the sample processing speed, especially when the work node number goes up to 16.  
