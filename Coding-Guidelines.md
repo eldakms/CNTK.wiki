@@ -100,7 +100,7 @@ void Inspect(Box & container)
 
 ## Naming conventions
 
-* Class and namespace names use [UpperCamelCase aka PascalCase]([https://en.wikipedia.org/wiki/CamelCase). 
+* Class and namespace names use [UpperCamelCase aka PascalCase](https://en.wikipedia.org/wiki/CamelCase). 
 * Names commonly spelled in all-caps (SQL, CNTK, ...) can stay in all upper cases. 
 * Global and public static functions, stack variables, and class members (class variables) use lowerCamelCase. 
 * Class member functions (methods) use UpperCamelCase. 

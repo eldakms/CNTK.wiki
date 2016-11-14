@@ -283,7 +283,7 @@ setx PATH "[CNTK repo root][build output directory];%PATH%"
 
 Python 
 
-- Run the examples from inside the `[CNTK clone root]\bindings\python` directory, to verify your installation. Run `python examples\NumpyInterop\FeedForwardNet.py`. You should following output on the console:
+- Change into the `[CNTK clone root]\Tutorials\NumpyInterop` directory and run the FeedForward example with `python FeedForwardNet.py`. You should following output on the console:
 ```
 Minibatch: 0, Train Loss: 0.7915553283691407, Train Evaluation Criterion: 0.48
 
@@ -421,62 +421,40 @@ Open the CNTK solution and select the desired configuration:
 
 Build the CNTK solution.
 
-TODO
-
-Brainscript (optional)
-
-- Please run the following self contained example: 
-```
-cd C:\repos\CNTK\Examples\Other\Simple2d
-
-CNTK configFile=Config/Simple.cntk currentDirectory=Data
-```
-You should be able to see the results getting printed on the console.
-
 ### Quick test of CNTK build functionality
 
-To ensure that CNTK is working properly in your system, you can quickly run [Simple2d example](../blob/master/Examples/Other/Simple2d/README.md) from [CNTK Examples set](./Examples). This example trains a simple network and can be directed to use either CPU or GPU, which helps quickly ensure that CNTK is functioning properly.
+To ensure that CNTK is working properly in your system, you can quickly run an example from the
+[Hello World - Logistic Regression](https://github.com/Microsoft/CNTK/tree/master/Tutorials/HelloWorld-LogisticRegression) tutorial.
+This example trains a simple network and can be directed to use either CPU or GPU, which helps quickly ensure that CNTK is
+functioning properly.
 
 Below we assume that the CNTK repository is cloned to `c:\Repos\cntk` and `build\x64\release` was used as a sub-directory for the build.
 
 * Open Command Prompt
-* Provide the path to the CNTK binaries (via Environment Variable or for Command Prompt session using the first command below) and switch to the Simple2d directory:
+* Provide the path to the CNTK binaries (via Environment Variable or for Command Prompt session using the first command below) and
+  change to the `Tutorials\HelloWorld-LogisticRegression` directory:
 ```
 set PATH=C:\src\cntk\x64\release;%PATH%
-cd C:\src\cntk\Examples\Other\Simple2d\Data
+cd C:\src\cntk\Tutorials\HelloWorld-LogisticRegression
 ```
-First try the example (note UNIX-style slashes in the config file path):
+First try the example:
 ```
-cntk configFile=../Config/Simple.cntk
+cntk configFile=lr_bs.cntk makeMode=false
 ```
-If the sample runs, i.e. if there are no error messages, you will get an output related first to reading the configuration, followed by the output of the actual network training. Running the command a second time will report that the model has already been trained. To perform the training again, you must first remove the existing models by using the following command:
-```
-del ..\Output\Models\*.*
-```
-#### Trying CNTK with CPU
-
-As seen previously, the Simple2d example produces an extensive output. Among this output there is the information regarding what processor was used for the Network Builder.
-If you perform the following command:
-```
-cntk configFile=../Config/Simple.cntk 1> out.txt 2>&1
-```
-and look for the string `Builder Using` in the resulting file `out.txt`  you should be able to find this line
-```
-SimpleNetworkBuilder Using CPU
-```
-It tells us that CNTK was indeed using CPU.
+If the sample runs, i.e. if there are no error messages, you will get an output related first to reading the configuration, followed
+by the output of the actual network training.
 
 #### Trying CNTK with GPU
 
 If you built CNTK for GPU usage, try using GPU by executing the following command:
 ```
-cntk configFile=../Config/Simple.cntk deviceId=auto 1> out.txt 2>&1
+cntk configFile=lr_bs.cntk makeMode=false deviceId=auto
 ```
-Look for the string `Builder Using` in the resulting file `out.txt`. In this case you should see:
+Near the beginning of the output you should see a line confirming a GPU was used:
 ```
-SimpleNetworkBuilder Using GPU 0
+Model has 9 nodes. Using GPU 0.
 ```
-Note that GPU id may be different. `deviceId` parameter defines what processor to use for Network Builder:
+Note that GPU ID may be different. The `deviceId` parameter defines what processor to use for computation.
 * `deviceId=-1` means use CPU. Default value
 * `deviceId=X` where X is an integer >=0 means use GPU X, i.e. `deviceId=0` means GPU 0, etc.
 * `deviceId=auto` means use GPU, select GPU automatically

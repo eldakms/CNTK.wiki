@@ -382,7 +382,9 @@ export LD_LIBRARY_PATH=$PWD/cntk/libs:$LD_LIBRARY_PATH
 
 Python
 
-- Run the examples from inside the `[CNTK clone root]/bindings/python` directory, to verify your installation. Run `python examples/NumpyInterop/FeedForwardNet.py`. You should following output on the console:
+- Run the Python examples from inside the `[CNTK clone root]/Tutorials` or `[CNTK clone root]/Examples` directories, to verify your
+  installation. For example, go to the folder `[CNTK clone root]/Tutorials/NumpyInterop` and run `python
+  NumpyInterop/FeedForwardNet.py`. You should see the following output on the console:
 ```
 Minibatch: 0, Train Loss: 0.7915553283691407, Train Evaluation Criterion: 0.48
 
@@ -509,56 +511,39 @@ This should produce a release build of CNTK. In case you would like to get a deb
 
 ### Quick test of CNTK build functionality
 
-To ensure that CNTK is working properly in your system, you can quickly run [Simple2d example](../blob/master/Examples/Other/Simple2d/README.md) from [CNTK Examples set](./Examples). This example trains a simple network and can be directed to use either CPU or GPU, which helps quickly ensure that CNTK is functioning properly.
+To ensure that CNTK is working properly in your system, you can quickly run an example from the
+[Hello World - Logistic Regression](https://github.com/Microsoft/CNTK/tree/master/Tutorials/HelloWorld-LogisticRegression) tutorial.
+This example trains a simple network and can be directed to use either CPU or GPU, which helps quickly ensure that CNTK is
+functioning properly.
 
-Below we assume that the CNTK repository is cloned to ```~/Repos/cntk``` and ```build/release``` was used as a sub-directory for the build.
+Below we assume that the CNTK repository is cloned to `~/Repos/cntk` and `build/release` was used as a sub-directory for the build.
 
-* Provide the path to the CNTK binaries and switch to the Simple2d directory:
+* Provide the path to the CNTK binaries and change to the `Tutorials/HelloWorld-LogisticRegression` directory:
 ```
 export PATH=$HOME/Repos/cntk/build/release/bin:$PATH
-cd ~/Repos/cntk/Examples/Other/Simple2d/Data
+cd ~/Repos/cntk/Tutorials/HelloWorld-LogisticRegression
 ```
 First try the example:
 ```
-cntk configFile=../Config/Simple.cntk
+cntk configFile=lr_bs.cntk makeMode=false
 ``` 
-If the sample runs, i.e. if there are no error messages, you will get output related first to reading the configuration, followed by the output of the actual network training. Running the command a second time will report that the model has already been trained. To perform the training again, you must first remove the existing models by using the following command:
-```
-rm ../Output/Models/*
-```
-#### Trying CNTK with CPU
-
-As seen previously, the Simple2d example produces an extensive output. Among this output is information regarding what processor was used for the Network Builder.
-If you perform the following set of commands:
-```
-cntk configFile=../Config/Simple.cntk &> out
-cat out | grep Builder
-```
-you should get the following output
-```
-    SimpleNetworkBuilder = [
-    SimpleNetworkBuilder = [
-SimpleNetworkBuilder Using CPU
-```
-The last string is the informative one for our purposes. It tells us that CNTK was indeed using CPU.
+If the sample runs, i.e., if there are no error messages, you will get output related first to reading the configuration, followed
+by the output of the actual network training.
 
 #### Trying CNTK with GPU
 
-If you build CNTK for GPU usage, try using GPU by executing the following commands:
+If you built CNTK for GPU usage, try using the GPU by executing the following commands:
 ```
-cntk configFile=../Config/Simple.cntk deviceId=auto &> out
-cat out | grep Builder
+cntk configFile=lr_bs.cntk makeMode=false deviceId=auto
 ```
-Expected output in this case is:
+Near the beginning of the output you should see a line confirming a GPU was used:
 ```
-    SimpleNetworkBuilder = [
-    SimpleNetworkBuilder = [
-SimpleNetworkBuilder Using GPU 0
+Model has 9 nodes. Using GPU 0.
 ```
-Note that GPU id may be different. ```deviceId``` parameter defines what processor to use for Network Builder:
-* ```deviceId=-1``` means use CPU. Default value
-* ```deviceId=X``` where X is an integer >=0 means use GPU X, i.e. ```deviceId=0``` means GPU 0, etc.
-* ```deviceId=auto``` means use GPU, select GPU automatically
+Note that GPU ID may be different. The `deviceId` parameter defines what processor to use for computation.
+* `deviceId=-1` means use CPU. Default value
+* `deviceId=X` where X is an integer >=0 means use GPU X, i.e. `deviceId=0` means GPU 0, etc.
+* `deviceId=auto` means use GPU, select GPU automatically
 
 ### Contributing to CNTK code
 

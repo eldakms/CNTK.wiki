@@ -1,5 +1,5 @@
 This [hands-on lab](Hands-On-Labs-Language-Understanding) describes the main ingredients for getting started on sequence processing such as the CNTK text format and how to configure the reader to use short aliases for the various input sequences.
-The [grapheme-to-phoneme (G2P) example](https://github.com/Microsoft/CNTK/blob/master/Examples/SequenceToSequence/CMUDict/Config/G2P.cntk#L437)
+The [grapheme-to-phoneme (G2P) example](https://github.com/Microsoft/CNTK/blob/master/Examples/SequenceToSequence/CMUDict/BrainScript/G2P.cntk)
 demonstrates an actual sequence-to-sequence task.
 
 An important issue for sequence-to-sequence modeling is how to decode test data with beam search.
@@ -14,4 +14,4 @@ BrainScriptNetworkBuilder = (BS.Seq2Seq.GreedySequenceDecoderFrom (
                                         BS.Network.Load (decodeModelPath)))
 ```
 Both decoders have specific requirements to the network, as shown
-in the [G2P example](https://github.com/Microsoft/CNTK/blob/master/Examples/SequenceToSequence/CMUDict/Config/G2P.cntk#L437)
+in the [G2P example](https://github.com/Microsoft/CNTK/blob/master/Examples/SequenceToSequence/CMUDict/BrainScript/G2P.cntk)

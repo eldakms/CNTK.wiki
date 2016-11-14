@@ -54,7 +54,7 @@ Finally, while it's not an "extension", we also need a way to intelligently make
 
 # Sequence-to-Sequence Networks in CNTK #
 
-To get started with sequence-to-sequence networks in CNTK, you can start with the built-in example "G2P". You can find it in **\<cntk\>/Examples/SequenceToSequence/CMUDict/Config/G2P.cntk**. This is an implementation of a general sequence-to-sequence model but it has its parameters setup, and the data is included, for the grapheme-to-phoneme problem described in [3]. There are a number of self-explanatory parameters that can be set before you start training. For example, hiddenDim is the dimension of the hidden states in your encoder and decoder. Some other important ones:
+To get started with sequence-to-sequence networks in CNTK, you can start with the built-in example "G2P". You can find it in **\<cntk\>/Examples/SequenceToSequence/CMUDict/BrainScript/G2P.cntk**. This is an implementation of a general sequence-to-sequence model but it has its parameters setup, and the data is included, for the grapheme-to-phoneme problem described in [3]. There are a number of self-explanatory parameters that can be set before you start training. For example, hiddenDim is the dimension of the hidden states in your encoder and decoder. Some other important ones:
 
 - *maxLayer* is the number (starting from 0, sorry) of the layers of encoders and decoders 
 - *isBidirectional* is a Boolean indicating if your encoder is unidirectional (runs backward by default) or bidirectional (runs forward and backward and combines the result) 
