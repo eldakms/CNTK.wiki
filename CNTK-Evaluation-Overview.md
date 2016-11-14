@@ -146,7 +146,7 @@ The following table presents an overview of which model format is created or con
 
 |               |Model Creation  | Model Evaluation |
 |:--------------|:---------------|:-----------------|
-|Legacy V1 Model| BrainScript with CNTK.exe; or V2 Library API when useLegacyModelFormat=true (by default)| [C++](./Native-evaluation-interface) or [C# Evaluation interface](./Managed-evaluation-interface), and [Nuget Package](./NuGet-Package); or [CNTK Library API](https://github.com/microsoft/cntk/wiki/CNTK-Library-API)
+|Legacy V1 Model| BrainScript with CNTK.exe; or V2 Library API when useLegacyModelFormat=true (by default)| [C++](./Native-evaluation-interface), [C# Evaluation interface](./Managed-evaluation-interface), [Nuget Package](./NuGet-Package); or [CNTK Library API](https://github.com/microsoft/cntk/wiki/CNTK-Library-API)
 |Protobuf-based V2 Model| V2 Library API when useLegacyModelFormat=false (by default) | [CNTK Library API](https://github.com/microsoft/cntk/wiki/CNTK-Library-API)
 
 ##Future 2.0 interface
