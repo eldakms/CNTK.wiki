@@ -8,7 +8,7 @@ This Release introduces the integration of CNTK and [NVIDIA NCCL](https://github
 
 NCCL library supports Linux system only. NCCL can be enabled for those who build CNTK from the source code. See how to enable NCCL in the [CNTK Wiki](https://github.com/Microsoft/CNTK/wiki/Setup-CNTK-on-Linux#optional-nccl).
 
-### CNTL Evaluation library. NuGet package
+### CNTK Evaluation library. NuGet package
 
 This Release features NuGet package for CNTK Evaluation library. **IMPORTANT!** In Visual Studio *Manage Nuget Packages* Window change the default option *Stable Only* to *Include Prerelease*. Otherwise the package will not be visible. The Package version should be ```2.0-beta3```.
 
