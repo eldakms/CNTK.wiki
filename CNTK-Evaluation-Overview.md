@@ -135,9 +135,6 @@ The current evaluation interface is described in the following pages:
 * For the C++ API refer to the [C++ Evaluation Interface](./Native-evaluation-interface) page.
 * For the C# (.Net) API refer to the [C# Evaluation Interface](./Managed-evaluation-interface) page.
 
-##Future 2.0 interface
-We are currently working on more capability exposed through the Evaluation APIs.
-
 ##Model format supported by Eval
 The [CNTK Library API](https://github.com/microsoft/cntk/wiki/CNTK-Library-API) introduces a new protobuf-based format to save a model file. This new format is refered as CNTK V2 Model Format below, while the legacy format, which is used by BrainScript or cntk.exe to save a model, is referred as CNTK V1 Model Format. It should be noted that CNTK library API can handle both the V1 and V2 model format. By default it saves a model using legacy V1 format. For saving the model with the new protobuf-based V2 format, the parameter `use_legacy_format` of [save_model](https://www.cntk.ai/pythondocs/graph.html#cntk.ops.functions.Function.save_model) in python, or `useLegacyModelFormat` of [SaveModel](https://github.com/Microsoft/CNTK/blob/master/Source/CNTKv2LibraryDll/API/CNTKLibrary.h) must be set to `false`.
 
@@ -149,9 +146,11 @@ The following table presents an overview of which model format is created or con
 
 |               |Model Creation  | Model Evaluation |
 |:--------------|:---------------|:-----------------|
-|Legacy V1 Model| BrainScript with CNTK.exe; or | [C++](./Native-evaluation-interface) or [C# Evaluation interface](./Managed-evaluation-interface), and [Nuget Package](./NuGet-Package); or
-|               | V2 Library API when useLegacyModelFormat=true (by default) | [CNTK Library API](https://github.com/microsoft/cntk/wiki/CNTK-Library-API)
+|Legacy V1 Model| BrainScript with CNTK.exe; or V2 Library API when useLegacyModelFormat=true (by default)| [C++](./Native-evaluation-interface) or [C# Evaluation interface](./Managed-evaluation-interface), and [Nuget Package](./NuGet-Package); or [CNTK Library API](https://github.com/microsoft/cntk/wiki/CNTK-Library-API)
 |Protobuf-based V2 Model| V2 Library API when useLegacyModelFormat=false (by default) | [CNTK Library API](https://github.com/microsoft/cntk/wiki/CNTK-Library-API)
+
+##Future 2.0 interface
+We are currently working on more capability exposed through the Evaluation APIs.
 
 ##Current limitations
 - Single threaded evaluation    
