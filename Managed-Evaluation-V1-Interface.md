@@ -1,4 +1,4 @@
-# C# Evaluation Interface
+# C# Evaluation V1 Interface
 
 There is a managed interface available for evaluating models without requiring a data reader or data file(s). This interface is implemented in CLI managed code inside the EvalWrapper.DLL library. This library in turn uses the EvalDLL.dll library to perform the actual network evaluations (in native C++).
 
