@@ -10,4 +10,4 @@ Any program using the evaluation library needs to link libcntklibrary-2.0.so and
 For details on the Eval V2 C++ API, please refer to the [C++ Evaluation V2 Interface](./Native-evaluation-v2-interface) page in this wiki.
 
 ### Using Python
-You can use Python to evalue a pre-trained model. Examples can be found [here](./Evaluate-a-saved-convolutional-network).
+You can use Python to evaluate a pre-trained model. Examples can be found [here](./Evaluate-a-saved-convolutional-network).

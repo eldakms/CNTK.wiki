@@ -54,7 +54,7 @@ Please refer to the [NuGet Package](./Eval-NuGet) page for details on how to get
 If you do not want to use NuGet Package, you can add EvalWrapper.dll as reference to your project. Please make sure in this case that the path to EvalWrapper.dll and its [dependencies](./CNTK-Eval-V1-on-Windows#shipping-eval-v1-library-with-your-windows-application) are included in the search path of dlls for your application. 
 
 ### Shipping Eval V1 Library with your Windows application
-If you own application uses CNTK Eval V1 you need to distribute these DLLs with your application:
+If you own application uses CNTK Eval V1 library you need to distribute these DLLs with your application:
 * EvalDll.dll
 * EvalWrapper.dll
 * Math.dll

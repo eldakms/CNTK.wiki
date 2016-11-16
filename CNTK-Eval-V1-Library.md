@@ -1,5 +1,5 @@
 ## Overview
-The Eval V1 library provides methods to evaluate pre-trained CNTK models that are saved in CNTK V1 [model format](./CNTK-Evaluation-Overview#cntk-model-file-format). It is available in C++ (on Windows and Linux) and C# (on Windows only). 
+The Eval V1 library provides methods to evaluate pre-trained CNTK models that are saved in the CNTK V1 [model format](./CNTK-Evaluation-Overview#cntk-model-file-format). It is available in C++ (on Windows and Linux) and C# (on Windows only). 
 
 * [Evaluating a model using Eval V1 API on Windows](./CNTK-Eval-V1-on-Windows)
 * [Evaluating a model using Eval V1 API on Linux](./CNTK-Eval-V1-on-Linux)
