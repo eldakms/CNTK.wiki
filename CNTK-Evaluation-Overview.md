@@ -9,6 +9,11 @@ The alternate method for evaluating a CNTK model is to use the evaluation librar
 * The [Eval V1 API](./CNTK-EvaluationV1-Overview.md) can be used to evaluate CNTK V1 [model format](./CNTK-Evaluation-Overview.md#cntk-model-file-format). The Eval V1 library is available in C++ (on Windows and Linux) and C# (on Windows only) 
 * The [Eval V2 API](./CNTK-EvaluationV2-Overview.md) can be used to evaluate both CNTK V1 and V2 [model format](./CNTK-Evaluation-Overview.md#cntk-model-file-format). The Eval V2 library is currently available in C++ and Python (both on Windows and Linux). The C# support is currently under development.
 
+  The Eval V2 libray provides new features including:
+  * Support both CPU and GPU device.
+  * Support evaluation of multiple evaluation requests in parallel by multi-threading.
+  * Share model parameter among multiple threads if the same model is loaded. This significantly reduces memory usage when running evaluation in service environment. 
+
 The following pages provide detailed information about model evaluation in different scenarios:
 * [Evaluating a model using CNTK.exe](./CNTK-Evaluation-CntkExe)
 * [Evaluating a model using Eval V1 API on Windows](./CNTK-Evaluation-V1-Windows)
@@ -17,7 +22,7 @@ The following pages provide detailed information about model evaluation in diffe
 * [Evaluating a model using Eval V2 API on Linux](./CNTK-Evaluation-V2-Linux)
 * [Evaluating a model in Azure](./CNTK-on-Azure)
 
-The CNTK source repository has several [C++/C# examples](https://github.com/Microsoft/CNTK/blob/master/Examples/Evaluation) consuming both Eval libraries, as well as [Python Eval examples](https://github.com/Microsoft/CNTK/wiki/Evaluate-a-saved-convolutional-network). 
+The CNTK source repository has several [C++/C# examples](https://github.com/Microsoft/CNTK/blob/master/Examples/Evaluation) consuming both Eval libraries, as well as [Python Eval examples](./Evaluate-a-saved-convolutional-network). 
 
 ## CNTK model file format
 CNTK allows users to save a model into a file for future use. It can be done by specifying "modelPath" in the config file when using BrainScript or cntk.exe, or by calling [save_model](https://www.cntk.ai/pythondocs/graph.html#cntk.ops.functions.Function.save_model) in python, or [SaveModel](https://github.com/Microsoft/CNTK/blob/master/Source/CNTKv2LibraryDll/API/CNTKLibrary.h) in C++ when using [CNTK Library API](https://github.com/microsoft/cntk/wiki/CNTK-Library-API).
@@ -43,11 +48,15 @@ Under the `Examples\Evaluation` folder there are some code samples demonstrating
 - `CSEvalClient`: this is the sample for using the C# Eval V1 library (only for Windows). The sample uses the [CNTK Evaluation Nuget Package](https://www.nuget.org/packages/Microsoft.Research.CNTK.CpuEval-mkl/). 
 - `CPPEvalV2Client`: this is the sample showing how to use C++ Eval V2 API to evaluate a model. The sample also shows how to evaluate multiple requests in parallel and to share model parameters among threads.
 
-Instructions for building and runnign examples can be found:
-* [Evaluating a model using Eval V1 API on Windows](./CNTK-Evaluation-V1-Windows)
-* [Evaluating a model using Eval V1 API on Linux](./CNTK-Evaluation-V1-Linux)
-* [Evaluating a model using Eval V2 API on Windows](./CNTK-Evaluation-V2-Windows)
-* [Evaluating a model using Eval V2 API on Linux](./CNTK-Evaluation-V2-Linux)
+On Windows, The solution file `[EvalClients.sln]`(https://github.com/Microsoft/CNTK/blob/master/Examples/Evaluation/EvalClients.sln) can be used to build and run samples. Please note 
+- You need Visual Studio 2013 update 5 for using these samples.
+- The samples should be built for the 64-bit target platform and with the release configuration. Otherwise some issues arise when calling the library. Please also refer to the [[Troubleshoot CNTK]] page for more information.
+- The required libs (EvalDll.lib or CNTKLibrary-2.0.lib) should be located in $(SolutionDir)..\\..\cntk for building. 
+- After a successful build, the executable is 
+saved under the $(SolutionDir)..\\..\$(Platform)\$(ProjectName).$(Configuration)\ folder, e.g. ..\\..\X64\CPPEvalClient.Release\CppEvalClient.exe. 
+- In order to run the program, the directory containing dlls (EvalDll.dll or CNTKLibrary-2.0.dll) and other dependent dlls, usually the $(SolutionDir)..\\..\cntk\, should be included in the search path of dlls for your application, e.g. as a part of the PATH environment variable.
+
+On Linux, please refer to Makefile to how to build samples. The target names EVAL_CLIENT, EVAL_EXTENDED_CLIENT, and EVALV2_SAMPLE_CLIENT are used to build these projects. 
 
 ### Python Eval Examples
 You can also use Python to evaluate a pre-trained model as described [here](https://github.com/Microsoft/CNTK/wiki/Evaluate-a-saved-convolutional-network).
