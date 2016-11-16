@@ -6,21 +6,21 @@ Aside from training a model, CNTK also provides two different ways of evaluating
 The first method is using the CNTK executable itself (similar to the training process), but instead of using the "train" command, the "eval" command is placed in the configuration file. 
 
 The alternate method for evaluating a CNTK model is to use the evaluation library. Currently both Eval V1 and Eval V2(Beta) library are supported by CNTK.
-* The [Eval V1 API](./CNTK-EvaluationV1-Overview.md) can be used to evaluate CNTK V1 [model format](./CNTK-Evaluation-Overview.md#cntk-model-file-format). The Eval V1 library is available in C++ (on Windows and Linux) and C# (on Windows only) 
-* The [Eval V2 API](./CNTK-EvaluationV2-Overview.md) can be used to evaluate both CNTK V1 and V2 [model format](./CNTK-Evaluation-Overview.md#cntk-model-file-format). The Eval V2 library is currently available in C++ and Python (both on Windows and Linux). The C# support is currently under development.
+* The [Eval V1 API](./CNTK-Eval-V1-Library) can be used to evaluate models saved in CNTK V1 [model format](./CNTK-Evaluation-Overview.md#cntk-model-file-format). The Eval V1 library is available in C++ (on Windows and Linux) and C# (on Windows only) 
+* The [Eval V2 API(Beta)](./CNTK-Eval-V2-Library) can be used to evaluate models saved in CNTK V1 and V2 [model format](./CNTK-Evaluation-Overview.md#cntk-model-file-format). The Eval V2 library is currently available in C++ and Python (both on Windows and Linux). The C# support is currently under development.
 
   The Eval V2 libray provides new features including:
   * Support both CPU and GPU device.
   * Support evaluation of multiple evaluation requests in parallel by multi-threading.
   * Share model parameter among multiple threads if the same model is loaded. This significantly reduces memory usage when running evaluation in service environment. 
 
-The following pages provide detailed information about model evaluation in different scenarios:
-* [Evaluating a model using CNTK.exe](./CNTK-Evaluation-CntkExe)
-* [Evaluating a model using Eval V1 API on Windows](./CNTK-Evaluation-V1-Windows)
-* [Evaluating a model using Eval V1 API on Linux](./CNTK-Evaluation-V1-Linux)
-* [Evaluating a model using Eval V2 API on Windows](./CNTK-Evaluation-V2-Windows)
-* [Evaluating a model using Eval V2 API on Linux](./CNTK-Evaluation-V2-Linux)
-* [Evaluating a model in Azure](./CNTK-on-Azure)
+The following links provide detailed information about model evaluation in different scenarios:
+* [Evaluating a model using CNTK.exe](./CNTK-Evaluation-using-cntk.exe)
+* [Evaluating a model using Eval V1 API on Windows](./CNTK-Eval-V1-on-Windows)
+* [Evaluating a model using Eval V1 API on Linux](./CNTK-Eval-V1-on-Linux)
+* [Evaluating a model using Eval V2 API on Windows](./CNTK-Eval-V2-on-Windows)
+* [Evaluating a model using Eval V2 API on Linux](./CNTK-Eval-V2-on-Linux)
+* [Evaluating a model in Azure](./Evaluate-a-model-in-an-Azure-WebApi)
 
 The CNTK source repository has several [C++/C# examples](https://github.com/Microsoft/CNTK/blob/master/Examples/Evaluation) consuming both Eval libraries, as well as [Python Eval examples](./Evaluate-a-saved-convolutional-network). 
 
