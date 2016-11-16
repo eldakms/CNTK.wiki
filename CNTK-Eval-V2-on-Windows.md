@@ -1,4 +1,4 @@
-The CNTK evaluation V2 library on Windows is currently available in C++. The C# library is under development.
+The CNTK evaluation V2 library on Windows is currently available in C++ and Python. The C# library is under development.
 
 ## Using the C++ library
 The usage pattern of the C++ Eval V2 library is the following:   
@@ -10,7 +10,7 @@ The usage pattern of the C++ Eval V2 library is the following:
 5. Prepare input data and call CNTK::Forward() for evaluation.    
 6. Get output data from evaluation results.
 
-The CNTK source code solution contains a C++ example (named [CPPEvalV2Client](https://github.com/Microsoft/CNTK/blob/master/Examples/Evaluation/CPPEvalV2Client) which illustrates the usage pattern above. It also shows how to leverage multi-threading and model parameter sharing during evaluation. TPlease make sure the path to CNTKLibrary-2.0.dll and its [dependencies](./CNTK-EvaluationV2-Overview#shipping-eval-v2-library-with-your-windows-application) are included in the search path of dlls for your application.
+The CNTK source code solution contains a C++ example (named [CPPEvalV2Client](https://github.com/Microsoft/CNTK/blob/master/Examples/Evaluation/CPPEvalV2Client) which illustrates the usage pattern above. It also shows how to leverage multi-threading and model parameter sharing during evaluation. TPlease make sure the path to CNTKLibrary-2.0.dll and its [dependencies](./CNTK-Eval-V2-on-Windows#shipping-eval-v2-library-with-your-windows-application) are included in the search path of dlls for your application.
 
 **Note: The Windows C++ project must be compiled with an x64 target configuration platform. The [EvalClients.sln](https://github.com/Microsoft/CNTK/blob/master/Examples/Evaluation/EvalClients.sln) illustrates required project settings. Please also refer to the [[Troubleshoot CNTK]] page for more information.**
 
