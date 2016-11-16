@@ -37,7 +37,7 @@ The following table presents an overview of which model format is created or con
 |                       |Model Creation  | Model Evaluation | Lanugage Support |
 |:----------------------|:---------------|:-----------------|:-----------------|
 |Legacy V1 model format | BrainScript/cntk.exe; or V2 Library API when useLegacyModelFormat=true (by default)| [Eval V1 API](./CNTK-Eval-V1-Library), [Eval V2 API(Beta)](./CNTK-Eval-V2-Library) | C++, C#, [Nuget Package](./NuGet-Package)
-|Protobuf-based V2 model format| V2 Library API when useLegacyModelFormat=false | [Eval V2 API(Beta)](./CNTK-Eval-V2-Library | C++, Python
+|Protobuf-based V2 model format| V2 Library API when useLegacyModelFormat=false | [Eval V2 API(Beta)](./CNTK-Eval-V2-Library) | C++, Python
    
 ## Eval samples in CNTK binary download package 
 The CNTK binary download package also includes samples for using the eval library in C++, C# and Python. To download this package please see the [CNTK Releases page](https://github.com/Microsoft/CNTK/releases).
@@ -60,5 +60,5 @@ saved under the $(SolutionDir)..\\..\$(Platform)\$(ProjectName).$(Configuration)
 On Linux, please refer to Makefile to build samples. The target names EVAL_CLIENT, EVAL_EXTENDED_CLIENT, and EVALV2_SAMPLE_CLIENT are used to build these projects. 
 
 ### Python Eval Examples
-You can also use Python to evaluate a pre-trained model as described [here](https://github.com/Microsoft/CNTK/wiki/Evaluate-a-saved-convolutional-network).
+You can also use Python to evaluate a pre-trained model as described [here](./Evaluate-a-saved-convolutional-network).
 

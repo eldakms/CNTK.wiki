@@ -4,7 +4,7 @@ The Eval V2 Library is based on [CNTK Library API](https://github.com/microsoft/
 New features of the Eval V2 libray include
 * Support both CPU and GPU device.
 * Support evaluation of multiple evaluation requests in parallel by multi-threading.
-* Share model parameter among multiple threads if the same model is loaded. This significantly reduces memory usage when running evaluation in service environment. 
+* Share model parameter among multiple threads if the same model is loaded. This could significantly reduces memory usage when running evaluation in service environment. 
 
 The CNTK evaluation V2 library is currently available in C++ and Python. The C# library is under development and will be available soon.
 * [Evaluating a model using Eval V2 API on Windows](./CNTK-Eval-V2-on-Windows)
