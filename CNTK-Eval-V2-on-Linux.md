@@ -1,7 +1,6 @@
-## Using Eval V2 API to evaluate a model programmatically on Linux
-The CNTK evaluation V2 library on Linux is provided as a C++ and Python. 
+The CNTK evaluation V2 library on Linux is provided as a C++ and Python library. 
 
-### Using C++ Library
+## Using C++ Library
 The usage pattern on Linux is the same as that on Windows.  
    
 The evaluation library, libcntklibrary-2.0.so, can be found under cntk\lib in the CNTK binary package. If you build CNTK from source code, the libcntklibrary-2.0.so is available in the lib folder of the build directory. 
@@ -11,4 +10,4 @@ Any program using the evaluation library needs to link libcntklibrary-2.0.so and
 For details on the C++ API provided by the libeval.so, please refer to the [C++ Evaluation V1 Interface](./Native-evaluation-v1-interface) page in this wiki.
 
 ### Using Python
-You can use Python to evalue a pre-trained model. Examples can be found [here](./Evaluate-a-saved-convolutional-network)
+You can use Python to evalue a pre-trained model. Examples can be found [here](./Evaluate-a-saved-convolutional-network).

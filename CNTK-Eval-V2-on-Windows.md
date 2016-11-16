@@ -1,7 +1,6 @@
-## Using Eval V2 Library on Windows
 The CNTK evaluation V2 library on Windows is currently available in C++. The C# library is under development.
 
-### Using the C++ library
+## Using the C++ library
 The usage pattern of the C++ Eval V2 library is the following:   
        
 1. Link the CNTKLibrary-2.0.lib import library into the application.
@@ -15,7 +14,7 @@ The CNTK source code solution contains a C++ example (named [CPPEvalV2Client](ht
 
 **Note: The Windows C++ project must be compiled with an x64 target configuration platform. The [EvalClients.sln](https://github.com/Microsoft/CNTK/blob/master/Examples/Evaluation/EvalClients.sln) illustrates required project settings. Please also refer to the [[Troubleshoot CNTK]] page for more information.**
 
-### Shipping Eval V2 Libray with your Windows application
+## Shipping Eval V2 Libray with your Windows application
 If you own application uses CNTK Eval V2 you need to distribute these DLLs with your application:
 * CNTKLibrary-2.0.dll
 * Math.dll
@@ -31,5 +30,5 @@ If you run Eval library on GPU, you also need the following DLLs
 
 All these dlls can be found in the CNTK binary release version, see the [CNTK Releases page](https://github.com/Microsoft/CNTK/releases).
 
-### Using Python
-You can use Python to evalue a pre-trained model. Examples can be found [here](./Evaluate-a-saved-convolutional-network)
+## Using Python
+You can use Python to evalue a pre-trained model. Examples can be found [here](./Evaluate-a-saved-convolutional-network).

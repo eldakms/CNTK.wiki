@@ -1,9 +1,9 @@
 ## Overview
 The Eval V1 library provides interfaces and functions to evaluate pre-trained CNTK models that are saved in CNTK V1 Model Format. It is available in C++ (on Windows and Linux) and C# (on Windows only). 
 
-* [Evaluating a model using Eval V1 API on Windows](./CNTK-Evaluation-V1-Windows)
-* [Evaluating a model using Eval V1 API on Linux](./CNTK-Evaluation-V1-Linux)
-* [Evaluating a model in Azure](./CNTK-on-Azure)
+* [Evaluating a model using Eval V1 API on Windows](./CNTK-Eval-V1-on-Windows)
+* [Evaluating a model using Eval V1 API on Linux](./CNTK-Eval-V1-on-Linux)
+* [Evaluating a model in Azure](./Evaluate-a-model-in-an-Azure-WebApi)
 
 ## Evaluating different data types and layers
 Currently the Eval library supports vectors for input and output. That means that the input vector must match the input nodes in the model (features). Some models are trained with images (e.g. CIFAR-10) however, these images are vectorized first then fed into the network. For example, the CIFAR-10 data set is composed of small images (32 pixels by 32 pixels) or RGB values. Although each is a 3 dimensional coordinate (width, height, color), the data is vectorized into a 1-dimensional vector. It is important thus, to convert the raw data to the vector format prior to evaluation. This conversion *should* be done in the same manner as when fed to the network for training.
