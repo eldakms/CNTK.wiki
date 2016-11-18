@@ -3,18 +3,18 @@ there are several ways to create models with CNTK, and there are two different f
 
 The original CNTK (prior to the CNTK2 version) only supports a format we call now the model-V1 format. It was originally 
 created by using CNTK.EXE with BrainScript. With CNTK2 a Protobuf based format was introduced, which is now 
-known as the model-V2 format. The following table presents an overview on creating of the different formats:
+known as the model-V2 format. The following table presents an overview on creating the different model formats:
 
 |  _model-creation_     | model-v1 | model-v2 |
 |:----------------------|:---------|:---------|
 | CNTK.EXE (Brainscript) |     YES     | NO |
 | CNTK-libaray (Pythion, C#) | YES | YES |
 
-For more details on creating the different model versions refer to [CNTK model format](./CNTK-model-format).
+For more details on creating the different model formats refer to the [CNTK model format](./CNTK-model-format) page.
 
 ## CNTK model evaluation methods
 
-Aside from training a model, CNTK provides two different ways of evaluating the model
+Aside from training a model, CNTK provides different ways of evaluating the model:
 
 - CNTK.EXE allows loading models and evaluate through BrainScript
 - [CNTK-EvalDLL](./EvalDLL-Evaluation-Overview) allows evalution of models through C++ and C#. They are distributed 
@@ -34,12 +34,14 @@ The following table gives an overview about the evaluation alternatives and the 
 
 The following pages provide detailed information about model evaluation in different scenarios:
 
-- [Evaluating a model using CNTK.EXE](./CNTK-Evaluation-using-cntk.exe)     
+- [Evaluating a model using CNTK.EXE](./CNTK-Evaluation-using-cntk.exe)    
+` `    
 - [EvalDLL evaluation on Windows](./EvalDLL-Evaluation-on-Windows)
 - [EvalDLL evaluation on Linux](./EvalDLL-Evaluation-on-Linux)
 - [EvalDLL evaluation in Azure](./Evaluate-a-model-in-an-Azure-WebApi)     
-* [CNTK-library evaluation on Windows](./CNTK-Library-Evaluation-on-Windows)
-* [CNTK-library evaluation on Linux](./CNTK-Library-Evaluation-on-Linux)
-* [CNTK-library evaluation with Python](./Evaluate-a-saved-convolutional-network)
+` `    
+- [CNTK-library evaluation on Windows](./CNTK-Library-Evaluation-on-Windows)
+- [CNTK-library evaluation on Linux](./CNTK-Library-Evaluation-on-Linux)
+- [CNTK-library evaluation with Python](./Evaluate-a-saved-convolutional-network)
 
 
