@@ -11,7 +11,7 @@ The usage pattern for this dll is the following:
 5. Evaluate some input against the model and obtain the corresponding output.    
 6. Dispose the model when done.    
 
-For details on the C++ API provided by EvalDll, please refer to the [C++ EvalDLL API](./Native-EvalDLL-interface) page in this wiki.
+For details on the C++ API provided by EvalDll, please refer to the [C++ EvalDLL API](./Native-EvalDLL-API) page in this wiki.
 
 The [CPPEvalClient](https://github.com/Microsoft/CNTK/tree/master/Examples/Evaluation/CPPEvalClient) program located in the folder [Examples/Evaluation/CPPEvalClient](https://github.com/Microsoft/CNTK/blob/master/Examples/Evaluation/CPPEvalClient) demonstrates the usage of this evaluation interface. Please see the [Eval Examples](./CNTK-Eval-Examples) page for how to build and run examples.
 
@@ -19,7 +19,7 @@ The [CPPEvalClient](https://github.com/Microsoft/CNTK/tree/master/Examples/Evalu
 CNTK provides a managed (.Net) library wrapper named EvalWrapper.dll. This library wraps the native EvalDLL library and exposes a managed interface. This interface provides the same functionality as the native interface, with the addition of some convenience methods.    
 Alike its native counterpart, this library can only perform evaluations using the CPU (no GPU used). The library is written in CLI/C++ and thus forms the bridge between .Net (e.g. C#) and the native C++ side.
 
-For details regarding the managed API provided by EvalWrapper.DLL, refer to the [Managed EvalDLL API](./Managed-EvalDLL-interface) page.
+For details regarding the managed API provided by EvalWrapper.DLL, refer to the [Managed EvalDLL API](./Managed-EvalDLL-API) page.
 
 The usage pattern for the managed wrapper is simple:        
 
