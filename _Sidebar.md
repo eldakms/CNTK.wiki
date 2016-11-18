@@ -24,12 +24,10 @@
 
 **Using CNTK Models in Your Code**
 * [Overview](./CNTK-Evaluation-Overview)
+* [EvalDLL Evaluation](./EvalDLL-Evaluation-Overview)
+* [CNTK-Library Evaluation](./CNTK-Library-Evaluation-Overview)
 * [Nuget Package for Evaluation](./NuGet-Package)
-* [C++ Evaluation Interface](./Native-Evaluation-Interface)
-* [C# Evaluation Interface](./Managed-Evaluation-Interface)
-* [Evaluating Hidden Layers](./CNTK-Evaluate-Hidden-Layers)
-* [C# Image Transforms for Evaluation](./CNTK-Evaluate-Image-Transforms)
-* [C# Multi-model Evaluation](./CNTK-Evaluate-Multiple-Models)
+* [Eval using Python](./Evaluate-a-saved-convolutional-network)
 * [Evaluate in Azure](./Evaluate-a-model-in-an-Azure-WebApi)
 
 **Advanced topics**
