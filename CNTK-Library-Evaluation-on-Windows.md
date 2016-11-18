@@ -12,7 +12,7 @@ The follow steps describe how to use the C++ CNTK Library for model evaluation.
 
 The CNTK source code solution contains a C++ example [CPPEvalV2Client](https://github.com/Microsoft/CNTK/blob/master/Examples/Evaluation/CPPEvalV2Client) which illustrates the usage pattern above. It also shows how to leverage multi-threading and model parameter sharing during evaluation. Please make sure the path to CNTKLibrary-2.0.dll and its [dependencies](./CNTK-Library-Evaluation-on-Windows#shipping-CNTK-library-with-your-windows-application) are included in the search path of dlls for your application. The [Eval Examples](./CNTK-Eval-Examples) page provides detailed steps about building and running examples.
 
-For details on the Eval V2 C++ API, please refer to the [CNTK Library Evaluation Interface](./Native-CNTK-Library-Eval-Interface) page in this wiki.
+For details on C++ CNTK Library API for evaluation, please refer to the [CNTK Library Evaluation Interface](./Native-CNTK-Library-Eval-Interface) page in this wiki.
 
 ## Shipping CNTK Library with your Windows application
 If you own application uses CNTK Eval V2 library you need to distribute these DLLs with your application:
