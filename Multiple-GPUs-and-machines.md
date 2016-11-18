@@ -5,7 +5,7 @@ CNTK currently supports three parallel SGD algorithms:
 1.  [DataParallelSGD](#21-data-parallel-training-with-1-bit-sgd)
 2.  [BlockMomentumSGD](#22-block-momentum-sgd)
 3.  [ModelAveragingSGD](#23-model-averaging-sgd) 
-4.  [DataParallelASGD](#24-data-darallel-training-with-parameter-server)
+4.  [DataParallelASGD](#24-data-parallel-training-with-parameter-server)
 
 ##### Notes on SGD Algorithm implementations location and licensing.
 
@@ -320,7 +320,9 @@ The following is an example of `DataParallelASGD` configuration section:
             usePipeline = true
             AdjustLearningRateAtBeginning = [
                 adjustCoefficient = 0.2
-                adjustNBMiniBatch = 1024
+                adjustNBMiniBatch = 1024 
+                # Learning rate will be adjust to original one after ((1 / **adjustCoefficient**) * **adjustNBMiniBatch**) samples
+                # which is 5120 in this case
             ]
         ]
     ]
