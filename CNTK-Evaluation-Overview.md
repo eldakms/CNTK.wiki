@@ -33,14 +33,11 @@ The following table gives an overview about the evaluation alternatives and the 
 | CNTK-libaray (Python, C++) | YES | YES | 
 
 The following pages provide detailed information about model evaluation in different scenarios:
-* [Evaluating a model using CNTK.EXE](./CNTK-Evaluation-using-cntk.exe)
 
-
-* [EvalDLL evaluation on Windows](./EvalDLL-Evaluation-on-Windows)
-* [EvalDLL evaluation on Linux](./EvalDLL-Evaluation-on-Linux)
-* [EvalDLL evaluation in Azure](./Evaluate-a-model-in-an-Azure-WebApi)
-
-
+- [Evaluating a model using CNTK.EXE](./CNTK-Evaluation-using-cntk.exe)     
+- [EvalDLL evaluation on Windows](./EvalDLL-Evaluation-on-Windows)
+- [EvalDLL evaluation on Linux](./EvalDLL-Evaluation-on-Linux)
+- [EvalDLL evaluation in Azure](./Evaluate-a-model-in-an-Azure-WebApi)     
 * [CNTK-library evaluation on Windows](./CNTK-Library-Evaluation-on-Windows)
 * [CNTK-library evaluation on Linux](./CNTK-Library-Evaluation-on-Linux)
 * [CNTK-library evaluation with Python](./Evaluate-a-saved-convolutional-network)
