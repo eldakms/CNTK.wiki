@@ -1,6 +1,6 @@
-The CNTK evaluation V1 library on Windows is provided both as C++ and C# library. A Nuget package is also available at Nuget.org.
+The CNTK EvalDLL library on Windows is provided both as C++ and C# library. A Nuget package is also available at Nuget.org.
 
-### Using the Eval V1 C++ library
+## Using the EvalDLL library
 The EvalDLL.dll is a Windows dll that enables programmatic model evaluation. The dll can only be used in CPU only mode (no GPU is used).  
 The usage pattern for this dll is the following:   
        
@@ -11,15 +11,15 @@ The usage pattern for this dll is the following:
 5. Evaluate some input against the model and obtain the corresponding output.    
 6. Dispose the model when done.    
 
-For details on the C++ API provided by the Eval V1 Library, please refer to the [C++ Evaluation V1 Interface](./Native-evaluation-V1-interface) page in this wiki.
+For details on the C++ API provided by the Eval V1 Library, please refer to the [C++ EvalDLL Interface](./Native-EvalDLL-interface) page in this wiki.
 
-The [examples](./CNTK-Evaluation-Overview#cc-examples) demonstrate the usage pattern described above.
+The [CPPEvalClient](https://github.com/Microsoft/CNTK/tree/master/Examples/Evaluation/CPPEvalClient) program located in the folder [Examples/Evaluation/CPPEvalClient](https://github.com/Microsoft/CNTK/blob/master/Examples/Evaluation/CPPEvalClient) demonstrates the usage of this evaluation interface. Please see the [Eval Examples](./CNTK-Eval-Examples) page for how to build and run examples.
 
-### Using the Eval V1 C# library 
+## Using the EvalDLL C# library 
 CNTK provides a managed (.Net) library wrapper named EvalWrapper.dll. This library wraps the native EvalDLL library and exposes a managed interface. This interface provides the same functionality as the native interface, with the addition of some convenience methods.    
 Alike its native counterpart, this library can only perform evaluations using the CPU (no GPU used). The library is written in CLI/C++ and thus forms the bridge between .Net (e.g. C#) and the native C++ side.
 
-For details regarding the managed API provided by EvalWrapper.DLL, refer to the [Managed Evaluation V1 Interface](./Managed-evaluation-V1-interface) page.
+For details regarding the managed API provided by EvalWrapper.DLL, refer to the [Managed EvalDLL Interface](./Managed-EvalDLL-interface) page.
 
 The usage pattern for the managed wrapper is simple:        
 
@@ -43,17 +43,15 @@ The usage pattern for the managed wrapper is simple:
     ...
     }
 
-There are several [examples](https://github.com/Microsoft/CNTK/blob/master/Examples/Evaluation/CSEvalClient) of using a programmatic CNTK model evaluation in C# inside the CSEvalClient project.
+There are several [examples](https://github.com/Microsoft/CNTK/blob/master/Examples/Evaluation/CSEvalClient) of using a programmatic CNTK model evaluation in C# inside the CSEvalClient project.Please see the [Eval Examples](./CNTK-Eval-Examples) page for how to build and run examples.
 
-**Note: The Windows .Net project must be compiled with an x64 target configuration platform, otherwise some issues arise when calling the EvalWrapper (and EvalDLL) library. Refer to the [[Troubleshoot CNTK]] page for more information.**
-
-### NuGet Package
+## NuGet Package
 There is currently a NuGet package at Nuget.org (search for CNTK) that provides both the native and managed versions for Debug and Release for the CNTK evaluation libraries (CPU only using MKL). With the NuGet it is possible to simply add the CNTK Eval NuGet to a .Net or Win32 project and call the APIs.
 Please refer to the [NuGet Package](./Eval-NuGet) page for details on how to get started with CNTK and NuGet.
 
 If you do not want to use NuGet Package, you can add EvalWrapper.dll as reference to your project. Please make sure in this case that the path to EvalWrapper.dll and its [dependencies](./CNTK-Eval-V1-on-Windows#shipping-eval-v1-library-with-your-windows-application) are included in the search path of dlls for your application. 
 
-### Shipping Eval V1 Library with your Windows application
+## Shipping Eval V1 Library with your Windows application
 If you own application uses CNTK Eval V1 library you need to distribute these DLLs with your application:
 * EvalDll.dll
 * EvalWrapper.dll
