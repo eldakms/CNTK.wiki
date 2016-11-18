@@ -11,7 +11,7 @@ The usage pattern for this dll is the following:
 5. Evaluate some input against the model and obtain the corresponding output.    
 6. Dispose the model when done.    
 
-For details on the C++ API provided by the Eval V1 Library, please refer to the [C++ EvalDLL Interface](./Native-EvalDLL-interface) page in this wiki.
+For details on the C++ API provided by EvalDll, please refer to the [C++ EvalDLL Interface](./Native-EvalDLL-interface) page in this wiki.
 
 The [CPPEvalClient](https://github.com/Microsoft/CNTK/tree/master/Examples/Evaluation/CPPEvalClient) program located in the folder [Examples/Evaluation/CPPEvalClient](https://github.com/Microsoft/CNTK/blob/master/Examples/Evaluation/CPPEvalClient) demonstrates the usage of this evaluation interface. Please see the [Eval Examples](./CNTK-Eval-Examples) page for how to build and run examples.
 
@@ -51,8 +51,8 @@ Please refer to the [NuGet Package](./Eval-NuGet) page for details on how to get
 
 If you do not want to use NuGet Package, you can add EvalWrapper.dll as reference to your project. Please make sure in this case that the path to EvalWrapper.dll and its [dependencies](./CNTK-Eval-V1-on-Windows#shipping-eval-v1-library-with-your-windows-application) are included in the search path of dlls for your application. 
 
-## Shipping Eval V1 Library with your Windows application
-If you own application uses CNTK Eval V1 library you need to distribute these DLLs with your application:
+## Shipping EvalDLLLibrary with your Windows application
+If you own application uses CNTK EvalDLL library you need to distribute these DLLs with your application:
 * EvalDll.dll
 * EvalWrapper.dll
 * Math.dll
