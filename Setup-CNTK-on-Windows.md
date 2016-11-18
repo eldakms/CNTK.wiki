@@ -389,18 +389,17 @@ Use [Git](./Setup-CNTK-on-Windows#git) to clone the CNTK Repository and access t
 * If you use a standalone client, open Git command prompt, go to your source code folder (we use `c:\src` for examples at this page) and execute the following command:
 ```
 git clone https://github.com/Microsoft/cntk
+git submodule update --init Source/Multiverso
 ```
 * Within Visual Studio use the following path for the Repository to clone:
 ```
 https://github.com/Microsoft/cntk
 ```
-To enable [DataParallelASGD](./Multiple-GPUs-and-machines#24-data-darallel-training-with-parameter-server), you should also clone Multiverso using:
+Submodule Multiverso are used for enable [DataParallelASGD](./Multiple-GPUs-and-machines#24-data-darallel-training-with-parameter-server) for training.
+
+**OPTIONAL** IF you don't need DataParallelASGD supported, then add the Environment Variable CNTK_ENABLE_ASGD and set its value to false. E.g. run this in an Admin (elevated) CMD prompt, and then reopen your CMD shell(s) and Visual Studio to pick up the change:
 ```
-git submodule update --init Source/Multiverso
-```
-Then add the Environment Variable CNTK_ENABLE_ASGD and set its value to true. E.g. run this in an Admin (elevated) CMD prompt, and then reopen your CMD shell(s) and Visual Studio to pick up the change:
-```
-setx CNTK_ENABLE_ASGD true
+setx CNTK_ENABLE_ASGD false
 ```
 
 If you already built CNTK, you just need to rebuild the SGDLib Project (right-click, Project Only -> Rebuild Only SGDLib).

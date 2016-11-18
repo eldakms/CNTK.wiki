@@ -480,13 +480,12 @@ Before proceeding further, please note, that if you plan on making modifications
 Use [Git](./Setup-CNTK-on-Linu#git) to clone the CNTK Repository and access the source code:
 ```
 git clone https://github.com/Microsoft/cntk
-```
-
-To enable [DataParallelASGD](./Multiple-GPUs-and-machines#24-data-darallel-training-with-parameter-server), you should also clone Multiverso using:
-```
 git submodule update --init Source/Multiverso
 ```
-Then pass the option --asgd=yes to the configure command.
+
+Submodule Multiverso are used for enable [DataParallelASGD](./Multiple-GPUs-and-machines#24-data-darallel-training-with-parameter-server) for training.
+
+**Optional** If you don't need DataParallelASGD support, then pass the option --asgd=yes to the configure command.
 
 
 **IMPORTANT!** The command above does not provide you with the access to 1-bit Stochastic Gradient Descent (1bit-SGD) component. If you want to build CNTK with 1bit-SGD functionality enabled, please read the instructions on [this page](./Enabling-1bit-SGD) and then proceed with installation.
