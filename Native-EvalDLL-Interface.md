@@ -1,4 +1,4 @@
-# C++ Evaluation V1 Interface
+# C++ EvalDLL API
 
 There is a native interface available for evaluating models without requiring a data reader or data file(s). This interface is implemented in C++ inside the EvalDLL.dll library in Windows and libeval.so in Linux respectively. The EvalDll.dll in turn is also used by the EvalWrapper assembly (which provides a managed layer) in Windows.
 
