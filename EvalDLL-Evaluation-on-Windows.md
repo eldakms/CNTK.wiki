@@ -19,7 +19,7 @@ The [CPPEvalClient](https://github.com/Microsoft/CNTK/tree/master/Examples/Evalu
 CNTK provides a managed (.Net) library wrapper named EvalWrapper.dll. This library wraps the native EvalDLL library and exposes a managed interface. This interface provides the same functionality as the native interface, with the addition of some convenience methods.    
 Alike its native counterpart, this library can only perform evaluations using the CPU (no GPU used). The library is written in CLI/C++ and thus forms the bridge between .Net (e.g. C#) and the native C++ side.
 
-For details regarding the managed API provided by EvalWrapper.DLL, refer to the [Managed EvalDLL Interface](./Managed-EvalDLL-interface) page.
+For details regarding the managed API provided by EvalWrapper.DLL, refer to the [Managed EvalDLL API](./Managed-EvalDLL-interface) page.
 
 The usage pattern for the managed wrapper is simple:        
 
