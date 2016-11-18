@@ -1,4 +1,4 @@
-The C++ CNTK Library for evaluation is based on [CNTK Library API](https://github.com/microsoft/cntk/wiki/CNTK-Library-API). The following methods are used to evaluate a model.
+The C++ CNTK Library for Evaluation is based on [CNTK Library API](https://github.com/microsoft/cntk/wiki/CNTK-Library-API). The following methods are used to evaluate a model.
 
 ***
 `static FunctionPtr CNTK::Function::LoadModel(const std::wstring& modelFile, const DeviceDescriptor& computeDevice)`
@@ -15,7 +15,7 @@ This method starts evaluaiton of the 'this' Function representing the model with
 
 This method clones 'this' Function. For evaluation, this method is called to create a cloned Function which can then be used by another thread to evaluate the same model. For this purpose, the `parameterCloneMethod` is set to its default value `cloned`. The parameter `replacements` specifies any variable replacements that are applied in the cloned Function instance, and is usually not needed for evaluation. 
 
-Please refer to [CNTKLibrary.h](https://github.com/Microsoft/CNTK/blob/master/Source/CNTKv2LibraryDll/API/CNTKLibrary.h) for details of data types used by the functions above. We are currently also working on convenience methods to simply usage of Eval V2 C++ API. 
+Please refer to [CNTKLibrary.h](https://github.com/Microsoft/CNTK/blob/master/Source/CNTKv2LibraryDll/API/CNTKLibrary.h) for details of data types used by the functions above. We are currently also working on convenience methods to simply usage of CNTK Library for evaluation. 
 
 ## Examples
-The [CPPEvalV2Client](https://github.com/Microsoft/CNTK/tree/master/Examples/Evaluation/CPPEvalV2Client) program demonstrates the usage of Eval V2 C++ library. This sample also shows how to do multiple evaluations in parallel using multiple threads and share model parameters among threads. 
+The [CPPEvalV2Client](https://github.com/Microsoft/CNTK/tree/master/Examples/Evaluation/CPPEvalV2Client) program demonstrates the usage of CNTK Library for evaluation. This sample also shows how to do multiple evaluations in parallel using multiple threads and share model parameters among threads. 
