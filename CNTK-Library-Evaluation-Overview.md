@@ -3,8 +3,8 @@ The [CNTK Library API](https://github.com/microsoft/cntk/wiki/CNTK-Library-API) 
 
 New features of the CNTK Library for Evaluation include
 * Support both CPU and GPU device.
-* Support evaluation of multiple evaluation requests in parallel by multi-threading.
-* Share model parameters among multiple threads if the same model is loaded. This could significantly reduce memory usage when running evaluation in a service environment. 
+* Support multiple evaluation requests in parallel by multi-threading.
+* Share model parameters among multiple threads if the same model is loaded. This will significantly reduce memory usage when running evaluation in a service environment. 
 
 The following pages provide detailed information about model evaluation using CNTK Library.
 * [CNTK-library evaluation on Windows](./CNTK-Library-Evaluation-on-Windows)
