@@ -21,8 +21,8 @@ Aside from training a model, CNTK provides different ways of evaluating the mode
 through the binary download package or the available NUGET package.
 - [CNTK-library](./CNTK-Library-Evaluation-Overview) allows evaluation throught C++ and Python. The C# support is under development.
   * Support both CPU and GPU device.
-  * Support evaluation of multiple evaluation requests in parallel by multi-threading.
-  * Share model parameters among multiple threads if the same model is loaded. This could significantly reduce memory usage when running evaluation in a service environment.
+  * Support evaluation of multiple requests in parallel by multi-threading.
+  * Share model parameters among multiple threads if the same model is loaded. This will significantly reduce memory usage when running evaluation in a service environment.
 
 The following table gives an overview about the evaluation alternatives and the supported model formats 
 
