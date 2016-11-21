@@ -48,7 +48,7 @@ Highlights of this Release:
 See more in the [Release Notes](https://github.com/Microsoft/CNTK/wiki/CNTK_2_0_beta_3_Release_Notes)  
 Get the Release from the [CNTK Releases page](https://github.com/Microsoft/CNTK/releases)
 
-*2016-11-03.* V 2.0 Beta 2 Release  
+***2016-11-03.* V 2.0 Beta 2 Release**
 Highlights of this Release:
 * Feature tuning and bug fixing based on the feedback on Beta 1
 * Changes in the Examples and Tutorials based on the same feedback
