@@ -24,7 +24,7 @@ The second license is specific for the 1-bit Stochastic Gradient Descent (1bit-S
 
 # 2. Configuring Parallel Training in CNTK
 
-To enable parallel training in CNTK, it is first necessary to turn on the following switch in
+To enable parallel training in CNTK BrainScript, it is first necessary to turn on the following switch in
 either the configuration file or in the command line:
 
     parallelTrain = true
@@ -62,7 +62,7 @@ Secondly, the `SGD` block in the config file should contain a sub-block named
 5. A sub-block which specifies details of each parallel training algorithm.
 The name of the sub-block should equal to `parallelizationMethod`. (mandatory)
 
-
+Python provides more flexibility and usages are shown below for different parallelization methods.
 
 ##  2.1 Data-Parallel Training with 1-bit SGD
 
