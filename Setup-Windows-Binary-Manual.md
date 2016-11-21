@@ -5,6 +5,8 @@ based on a binary distribution we have prepared and you can download from our we
 This is intended for those users who want to have a customized installation. We have tested the Microsoft
 Cognitive Toolkit on Windows 8.1, Windows 10 and Windows Server 2012 R2.
 
+> Note: This instructions apply to release 2.0.beta4.0.
+
 >Note: You can find an overview about all the available installation options for CNTK on [this page]
 (./Setup-CNTK-on-your-machine). 
 
