@@ -2,7 +2,7 @@ On this page, we are collecting specific questions on how to implement or realiz
 
 How do I...
 
-* [Python](#python)
+* [Python](How-do-I-in-Python)
 * [BrainScript](#brainscript)
 
 
