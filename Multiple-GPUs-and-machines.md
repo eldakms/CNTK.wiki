@@ -80,12 +80,10 @@ As a consequence, despite the aggressive quantization, each gradient value is ev
 
 For maximum effeciency, the technique should be combined with *automatic minibatch scaling*, where every now and then, the trainer tries to increase the minibatch size. Evaluating on a small subset of the upcoming epoch of data, the trainer will select the largest minibatch size that does not harm convergence. Here, it comes in handy that CNTK specifies the learning rate and momentum hyperparameters in a minibatch-size agnostic way.
 
-### 2.1.2 Using 1-bit SGD
+### 2.1.2 Using 1-bit SGD in BrainScript
 
 1-bit SGD itself has no parameter other than enabling it and after which epoch it should commence. In addition, automatic minibatch-scaling should be enabled. These are configured by adding the following parameters to the SGD block:
 
-In BrainScript:
-
     SGD = [
         ...
         ParallelTrain = [
@@ -99,27 +97,29 @@ In BrainScript:
             minibatchSizeTuningFrequency = 3 # try to enlarge after this many epochs
         ]
     ]
-
-In Python:
-
-    SGD = [
-        ...
-        ParallelTrain = [
-            DataParallelSGD = [
-                gradientBits = 1
-            ]
-            parallelizationStartEpoch = 2  # warm start: don't use 1-bit SGD for first epoch
-        ]
-        AutoAdjust = [
-            autoAdjustMinibatch = true       # enable automatic growing of minibatch size
-            minibatchSizeTuningFrequency = 3 # try to enlarge after this many epochs
-        ]
-    ]
-
 
 Note that Data-Parallel SGD can also be used without 1-bit quantization. However, in typical scenarios, especially scenarios in which each model parameter is applied only once like for a feed-forward DNN, this will not be efficient due to high communication-bandwidth needs.
 
 Section 2.2.3 below shows results of 1-bit SGD on a speech task, comparing with the Block-Momentum SGD method which is described next. Both methods have no or nearly no loss of accuracy at near-linear speed-up.
+
+### 2.1.2 Using 1-bit SGD in Python
+
+To enable 1-bit SGD in Python, user need to make following changes to create a distributed_trainer and use it in the training:
+
+    from cntk import distributed
+    ...
+    distributed_after = epoch_size              # number of samples to warm start with
+    distributed_trainer = distributed.data_parallel_distributed_trainer(
+        num_quantization_bits=1,
+        distributed_after=)                     # warm start: don't use 1-bit SGD for first epoch
+    ...
+    minibatch_source = MinibatchSource(
+        ...,
+        distributed_after = distributed_after)  # minibatch source becomes distributed after warm start
+    ...
+    trainer = Trainer(z, ce, pe, learner, distributed_trainer)
+
+Unlike BrainScript, user can adjust minibatch size in training loop so there is no AutoAdjust. Changing num_quantization_bits to 32 makes non-quantized Data-Parallel SGD, and warm start is not needed when no quantization.
 
 ## 2.2 Block-Momentum SGD
 
@@ -130,7 +130,7 @@ The following figure summarizes the procedure in the Block-Momentum algorithm.
 
 ![bm](figures/bm.jpg)
 
-### 2.2.2 Configuring Block-Momentum SGD
+### 2.2.2 Configuring Block-Momentum SGD in BrainScript
 
 To use Block-Momentum SGD, it is required to have a sub-block named
 `BlockMomentumSGD` in the `SGD` block with the following options:
@@ -184,7 +184,7 @@ Following is an example of Block-Momentum SGD configuration section:
         ]
     ]
 
-### 2.2.3 Using Block-Momentum SGD
+### 2.2.3 Using Block-Momentum SGD in BrainScript
 
 #### 1. Re-tuning learning parameters
 
@@ -236,6 +236,10 @@ equation:
 The approximation stems from the following facts: (1) Block Momentum is often set as
 `(1-1/num_of_workers)`; (2) `log(1-1/num_of_workers)~=-num_of_workers`.
 
+### 2.2.4 Using Block-Momentum SGD in Python
+
+This is work in progress.
+
 ##  2.3 Model-Averaging SGD
 
 *Model-Averaging SGD* is an implementation of the model averaging algorithm
@@ -252,7 +256,7 @@ To use Model-Averaging SGD, it is required to have a sub-block named
 * `syncPeriod` specifies the number of samples that each worker need to
 process before a model averaging is conducted. The default value is 40,000.
 
-### 2.3.1 Using Model-Averaging SGD
+### 2.3.1 Using Model-Averaging SGD in BrainScript
 
 To make Model-Averaging SGD maximally effective and efficient, users need to tune some
 hyper-parameters:
@@ -298,6 +302,10 @@ The following is an example of `ModelAveragingSGD` configuration section:
         ]
     ]
 
+### 2.3.2 Using Model-Averaging SGD in Python
+
+This is work in progress.
+
 ##  2.4 Data-Parallel Training with Parameter Server
 
 Parameter server is a widely used framework in distributed machine learning [5][6][7]. The most important benefit it brings is the asynchronous parallel training with many workers. It introduces the parameter server as a distributed model store. Instead of directly leveraging AllReduce primitives to sync parameter updates among workers, parameter server framework provides users the interfaces like "Add" and "Get" to let local workers update and retrieve global parameters from parameter server. In this way, local workers don't need to wait for each other during the training process which saves lots of time especially when the worker number is large.
@@ -317,7 +325,7 @@ Furthermore, as parameter servers is a distributed framework that store model pa
 
 - **warm start**. In some cases, it is better to have the asynchronous model training started from a seed model (which is trained by standard SGD algorithm). In some sense, Asynchronous SGD brings more noise for the training due to the delayed updates from asynchronism among workers. Some models are very sensitive to such noise at the beginning, which might result in diverge of model training. Under such circumstance, a **warm start** is needed.
 
-### 2.4.2 Configuring Data-Parallel ASGD
+### 2.4.2 Configuring Data-Parallel ASGD in BrainScript
 - To use Data-Parallel ASGD in CNTK, it is required to have a sub-block DataParallelASGD in the SGD block with the following options
 
 - * `syncPeriodPerWorkers`.  It specifies the number of samples that each worker need to process before communicating with the parameter servers. The default value is 256. It's recommended as size of minibatch. It’s obvious that frequent sync up will lead to significant high communication cost. In our test, it’s not necessary to set the value to 1 in most cases.  
@@ -346,7 +354,11 @@ The following is an example of `DataParallelASGD` configuration section:
         ]
     ]
  ```
-### 2.4.3 Experiments
+### 2.4.3 Configuring Data-Parallel ASGD in Python
+
+This is work in progress.
+
+### 2.4.4 Experiments
 
 The following figure shows the experiments to test ASGD with CIFAR-10 dataset. The model used in this experiment is a 20-layer ResNet. The asynchronous algorithm reduces the cost on waiting for all worker nodes.  ASGD, in this case, is clearly faster than the synchronous algorithms, like MA and SSGD. *In the experiments, all parallel modes synchronize the parameters every iteration (mini-batch update). And for SSGD, we used 32-bit parameter updates. Asynchronous algorithm gains significant advantage in terms of training throughput measured by the sample processing speed, especially when the work node number goes up to 16.
 
