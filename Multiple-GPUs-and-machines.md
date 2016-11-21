@@ -1,10 +1,10 @@
-# 1. Introduction 
+# 1. Introduction
 
-CNTK currently supports three parallel SGD algorithms: 
+CNTK currently supports four parallel SGD algorithms:
 
 1.  [DataParallelSGD](#21-data-parallel-training-with-1-bit-sgd)
 2.  [BlockMomentumSGD](#22-block-momentum-sgd)
-3.  [ModelAveragingSGD](#23-model-averaging-sgd) 
+3.  [ModelAveragingSGD](#23-model-averaging-sgd)
 4.  [DataParallelASGD](#24-data-parallel-training-with-parameter-server)
 
 ##### Notes on SGD Algorithm implementations location and licensing.
@@ -25,16 +25,16 @@ The second license is specific for the 1-bit Stochastic Gradient Descent (1bit-S
 # 2. Configuring Parallel Training in CNTK
 
 To enable parallel training in CNTK, it is first necessary to turn on the following switch in
-either the configuration file or in the command line: 
+either the configuration file or in the command line:
 
     parallelTrain = true
 
 Secondly, the `SGD` block in the config file should contain a sub-block named
-`ParallelTrain` with the following arguments: 
+`ParallelTrain` with the following arguments:
 
 1. `parallelizationMethod`: (mandatory) legitimate values are `DataParallelSGD`, `BlockMomentumSGD`, and `ModelAveragingSGD`.
 
-    This specifies which parallel algorithm to be used. 
+    This specifies which parallel algorithm to be used.
 
 2. `distributedMBReading` : (optional) accepts Boolean value: `true` or `false`; default is `false`
 
@@ -46,29 +46,29 @@ Secondly, the `SGD` block in the config file should contain a sub-block named
     This specifies starting from which epoch,  parallel training
     algorithms are used; before that all the workers doing the same training,
     but only one worker is allowed to save the model. This option can be
-    useful if parallel training requires some "warm-start" stage. 
+    useful if parallel training requires some "warm-start" stage.
 
-4.  `syncPerfStats`: (optional) accepts integer value; default is 0. 
+4.  `syncPerfStats`: (optional) accepts integer value; default is 0.
 
     This specifies how frequently the performance statistics will be printed
     out. Those statistics includes the time spent on communication and/or
     computation in a synchronization period, which can be useful to understand
-    the bottleneck of parallel training algorithms. 
+    the bottleneck of parallel training algorithms.
 
     0 means no statistics will be printed out. Other values specifies how
     often the statistics will be printed out. For example, `syncPerfStats=5`
-    means statistics will be printed out after every 5 synchronizations. 
+    means statistics will be printed out after every 5 synchronizations.
 
 5. A sub-block which specifies details of each parallel training algorithm.
 The name of the sub-block should equal to `parallelizationMethod`. (mandatory)
-    
+
 
 
 ##  2.1 Data-Parallel Training with 1-bit SGD
 
 CNTK implements the 1-bit SGD technique [1]. This technique allows to distribute each minibatch over `K` workers. The resulting partial gradients are then exchanged and aggregated after each minibatch. "1 bit" refers to a technique developed at Microsoft for reducing the amount of data that is exchanged for each gradient value to a single bit.
 
-### 2.1.1 The "1-bit SGD" Algorithm 
+### 2.1.1 The "1-bit SGD" Algorithm
 
 Directly exchanging partial gradients after each minibatch requires prohibitive communication bandwidth.
 To address this, 1-bit SGD aggressively quantizes each gradient value... to a single bit (!) per value. Practically, this means that large gradient values are clipped, while small values are artificially inflated.
@@ -86,7 +86,7 @@ For maximum effeciency, the technique should be combined with *automatic minibat
 
     SGD = [
         ...
-        ParallelTrain = [ 
+        ParallelTrain = [
             DataParallelSGD = [
                 gradientBits = 1
             ]
@@ -98,7 +98,7 @@ For maximum effeciency, the technique should be combined with *automatic minibat
         ]
     ]
 
-Note that Data-Parallel SGD can also be used without 1-bit quantization. However, in typical scenarios, especially scenarios in which each model parameter is applied only once like for a feed-forward DNN, this will not be efficient due to high communication-bandwidth needs. 
+Note that Data-Parallel SGD can also be used without 1-bit quantization. However, in typical scenarios, especially scenarios in which each model parameter is applied only once like for a feed-forward DNN, this will not be efficient due to high communication-bandwidth needs.
 
 Section 2.2.3 below shows results of 1-bit SGD on a speech task, comparing with the Block-Momentum SGD method which is described next. Both methods have no or nearly no loss of accuracy at near-linear speed-up.
 
@@ -114,46 +114,46 @@ The following figure summarizes the procedure in the Block-Momentum algorithm.
 ### 2.2.2 Configuring Block-Momentum SGD
 
 To use Block-Momentum SGD, it is required to have a sub-block named
-`BlockMomentumSGD` in the `SGD` block with the following options: 
+`BlockMomentumSGD` in the `SGD` block with the following options:
 
 
 1. `syncPeriod`. This is similar to the `syncPeriod` in `ModelAveragingSGD`,
     which specifies how frequent a model synchronization is performed. The
     default value for `BlockMomentumSGD` is 120,000.
 
-2.  `resetSGDMomentum`. This means after every synchronization point, 
-    the smoothed gradient used in local SGD will be set as 0. 
-    The default value of this variable is true. 
+2.  `resetSGDMomentum`. This means after every synchronization point,
+    the smoothed gradient used in local SGD will be set as 0.
+    The default value of this variable is true.
 
-3.  `useNesterovMomentum`. This means the Nesterov-style momentum update is applied on the block level. See [2] for more details. The default value of this variable is true. 
+3.  `useNesterovMomentum`. This means the Nesterov-style momentum update is applied on the block level. See [2] for more details. The default value of this variable is true.
 
 The block momentum and block learning rate are usually automatically set
-according to the number of workers used, i.e., 
-    
+according to the number of workers used, i.e.,
+
     block_momentum = 1.0 - 1.0/num_of_workers
     block_learning_rate = 1.0
 
-Our experience indicates that these settings often yield similar 
+Our experience indicates that these settings often yield similar
 convergence as the standard SGD algorithm up to 64 GPUs, which is the largest
 experiment we performed. It is also possible to manually specify the these parameters
-using the following options: 
+using the following options:
 
--   `blockMomentumAsTimeConstant` specifies the time constant of the low-pass filter 
+-   `blockMomentumAsTimeConstant` specifies the time constant of the low-pass filter
 in block-level model update. It is calculated as:
 
     ```
     blockMomentumAsTimeConstant = -syncPeriod / log(block_momentum)
-    # or inversely 
+    # or inversely
     block_momentum = exp(-syncPeriod/blockMomentumAsTimeConstant)
     ```
 
--  `blockLearningRate` specifies the block learning rate. 
+-  `blockLearningRate` specifies the block learning rate.
 
 Following is an example of Block-Momentum SGD configuration section:
 
     learningRatesPerSample=0.0005
-    # 0.0005 is the optimal learning rate for single-GPU training. 
-    # Use it for BlockMomentumSGD as well 
+    # 0.0005 is the optimal learning rate for single-GPU training.
+    # Use it for BlockMomentumSGD as well
     ParallelTrain = [
         parallelizationMethod = BlockMomentumSGD
         distributedMBReading = true
@@ -172,9 +172,9 @@ Following is an example of Block-Momentum SGD configuration section:
 - To achieve similar throughput per worker, it
 is necessary to increase the number of samples in a minibatch proportional to the
 number of workers. This can be achieved by adjusting `minibatchSize` or
-`nbruttsineachrecurrentiter`, depending on whether frame-mode randomization is used. 
+`nbruttsineachrecurrentiter`, depending on whether frame-mode randomization is used.
 
-- There is no need to adjust the learning rate (unlike Model-Averaging SGD, see below).  
+- There is no need to adjust the learning rate (unlike Model-Averaging SGD, see below).
 
 - It is recommended to using Block-Momentum SGD with a warm started model. On our speech recognition tasks, reasonable convergence is achieved when starting from seed models trained on 24 hours (8.6 million samples) to 120 hours (43.2 million samples) data using standard SGD.
 
@@ -184,12 +184,12 @@ We used the Block-Momentum SGD and the Data-Parallel (1-bit) SGD algorithms to t
 DNNs and LSTMs on a
 2600 hours speech-recognition task, and compared word recognition
 accuracies vs. speed-up factors. The following tables and figures shows
-the results (\*). 
+the results (\*).
 
 ![compare](figures/bmcompare.png)
 
 
-(\*): Peak speed-up factor: for 1-bit SGD, measured by the maximum speed-up factor (compared with SGD baseline) achieved in one minibatch; for Block Momentum, measured by the maximum speed-up achieved in one block; 
+(\*): Peak speed-up factor: for 1-bit SGD, measured by the maximum speed-up factor (compared with SGD baseline) achieved in one minibatch; for Block Momentum, measured by the maximum speed-up achieved in one block;
 Average speed-up factor: the elapsed time in SGD baseline divided by the
 observed elapsed time. These two metrics are introduced due to the latency in
 I/O can greatly affect the average speed-up factor measurement, especially
@@ -203,16 +203,16 @@ every model synchronization essentially cuts off the contribution from the last 
 is recommended not to use a large SGD momentum. For example, for a
 `syncPeriod` of 120,000, we observe a significant accuracy loss if the momentum
 used for SGD is 0.99. Reducing the SGD momentum to 0.9, 0.5 or even disabling it altogether gives
-similar accuracies as the one can achieved by the standard SGD algorithm. 
+similar accuracies as the one can achieved by the standard SGD algorithm.
 
 - Block-Momentum SGD delays and distributes model updates from one block across
 subsequent blocks. Therefore, it is necessary to make sure that
 model synchronizations is performed often enough in the training. A
 quick check is to use `blockMomentumAsTimeConstant`. It is recommended that
 the number of unique training samples, `N`, should satisfy the following
-equation: 
+equation:
 
-    N >= blockMomentumAsTimeConstant * num_of_workers ~= syncPeriod * num_of_workers^2 
+    N >= blockMomentumAsTimeConstant * num_of_workers ~= syncPeriod * num_of_workers^2
 
 The approximation stems from the following facts: (1) Block Momentum is often set as
 `(1-1/num_of_workers)`; (2) `log(1-1/num_of_workers)~=-num_of_workers`.
@@ -222,10 +222,10 @@ The approximation stems from the following facts: (1) Block Momentum is often se
 *Model-Averaging SGD* is an implementation of the model averaging algorithm
 detailed in [3,4] without the use of natural gradient. The idea here is to let
 each worker processes a subset of data, but averaging the model parameters
-from each worker after a specified period. 
+from each worker after a specified period.
 
 Model-Averaging SGD generally converges more slowly and to a worse optimum,
-compared to 1-bit SGD and Block-Momentum SGD, so it is no longer recommended. 
+compared to 1-bit SGD and Block-Momentum SGD, so it is no longer recommended.
 
 To use Model-Averaging SGD, it is required to have a sub-block named
 `ModelAveragingSGD` in the `SGD` block with the following options:
@@ -236,7 +236,7 @@ process before a model averaging is conducted. The default value is 40,000.
 ### 2.3.1 Using Model-Averaging SGD
 
 To make Model-Averaging SGD maximally effective and efficient, users need to tune some
-hyper-parameters: 
+hyper-parameters:
 
 - `minibatchSize` or `nbruttsineachrecurrentiter`. Suppose `n` workers are
 participating in the Model-Averaging SGD configuration, the current distributed reading implementation
@@ -267,7 +267,7 @@ million samples) data using standard SGD.
 The following is an example of `ModelAveragingSGD` configuration section:
 
     learningRatesPerSample = 0.002
-    # increase the learning rate by 4 times for 4-GPU training. 
+    # increase the learning rate by 4 times for 4-GPU training.
     # learningRatesPerSample = 0.0005
     # 0.0005 is the optimal learning rate for single-GPU training.
     ParallelTrain = [
@@ -279,15 +279,15 @@ The following is an example of `ModelAveragingSGD` configuration section:
         ]
     ]
 
-##  2.4 Data-Parallel Training with Parameter Server 
- 
+##  2.4 Data-Parallel Training with Parameter Server
+
 Parameter server is a widely used framework in distributed machine learning [5][6][7]. The most important benefit it brings is the asynchronous parallel training with many workers. It introduces the parameter server as a distributed model store. Instead of directly leveraging AllReduce primitives to sync parameter updates among workers, parameter server framework provides users the interfaces like "Add" and "Get" to let local workers update and retrieve global parameters from parameter server. In this way, local workers don't need to wait for each other during the training process which saves lots of time especially when the worker number is large.
- 
-Furthermore, as parameter servers is a distributed framework that store model parameters, workers can only retrieve those parameters they need during the mini-batch training process, this brings very good flexibility in design distributed training method and also enhances the efficiency when conducting training with sparse model updates. In this release, we will focus on the asynchronous parallel training first, later we will give more introduction on how to leverage parameter server framework for efficient model training with sparse updates. 
- 
- 
+
+Furthermore, as parameter servers is a distributed framework that store model parameters, workers can only retrieve those parameters they need during the mini-batch training process, this brings very good flexibility in design distributed training method and also enhances the efficiency when conducting training with sparse model updates. In this release, we will focus on the asynchronous parallel training first, later we will give more introduction on how to leverage parameter server framework for efficient model training with sparse updates.
+
+
 ### 2.4.1 Using Data-Parallel ASGD
- 
+
 - To use parameter servers for the Asynchronous SGD (abbr. as ASGD), you should build CNTK with [Multiverso](http://github.com/microsoft/multiverso) supported, Multiverso is a general parameter server framework for distributed machine learning task developed by Microsoft Research Asia team.
 * `Clone Code`: please clone the code under the root folder of CNTK by using:
 ```
@@ -295,9 +295,9 @@ Furthermore, as parameter servers is a distributed framework that store model pa
 ```
 * `Linux`: please build with `--asgd=yes` in the configure process.
 * `Windows`: please add `CNTK_ENABLE_ASGD` to your system environment and set the value to `true`
- 
+
 - **warm start**. In some cases, it is better to have the asynchronous model training started from a seed model (which is trained by standard SGD algorithm). In some sense, Asynchronous SGD brings more noise for the training due to the delayed updates from asynchronism among workers. Some models are very sensitive to such noise at the beginning, which might result in diverge of model training. Under such circumstance, a **warm start** is needed.
- 
+
 ### 2.4.2 Configuring Data-Parallel ASGD
 - To use Data-Parallel ASGD in CNTK, it is required to have a sub-block DataParallelASGD in the SGD block with the following options
 
@@ -306,11 +306,11 @@ Furthermore, as parameter servers is a distributed framework that store model pa
 - * `usePipeline`. It specifies whether turning on the pipeline of model retrieval and local computation. Turning on the pipeline will significantly increase the overall throughput of training since it will hide some or all of the communication cost. However, sometimes it might slow down the converge rate since more delay will be introduced by adding pipeline.  Overall, the clock time will be saved in most cases with pipeline. 
 
 - * `AdjustLearningRateAtBeginning`. According to recently published paper [5], training ASGD is less stable, and it required using much smaller learning rate to avoid occasional explosions of the training loss, therefore the learning process becomes less efficient. However, we found that using lower learning rate is not required for all tasks. And for those tasks sensitive in the beginning, we start the training with small learning rate, and gradually enlarge it at the beginning stage of training process until it reaches the initial learning rate used in normal SGD. In this way, the finally accuracy will match SGD while with the speed of ASGD. So we provide this option for ASGD users to leverage this trick. It’s a sub-block in DataParallelASGD with two parameters: *adjustCoefficient* and *adjustNBMiniBatch*. The logic is that the learning rate starts from *adjustCoefficient* of SGD initial learning rate, and increase by *adjustCoefficient* of SGD initial learning rate every *adjustNBMiniBatch* mini-batches. 
- 
+
 The following is an example of `DataParallelASGD` configuration section:
  ```
     learningRatesPerSample = 0.0005
- 
+
     ParallelTrain = [
         parallelizationMethod = DataParallelASGD
         distributedMBReading = true
@@ -320,7 +320,7 @@ The following is an example of `DataParallelASGD` configuration section:
             usePipeline = true
             AdjustLearningRateAtBeginning = [
                 adjustCoefficient = 0.2
-                adjustNBMiniBatch = 1024 
+                adjustNBMiniBatch = 1024
                 # Learning rate will be adjusted to original one after ((1 / adjustCoefficient) * adjustNBMiniBatch) samples
                 # which is 5120 in this case
             ]
@@ -329,7 +329,7 @@ The following is an example of `DataParallelASGD` configuration section:
  ```
 ### 2.4.3 Experiments
 
-The following figure shows the experiments to test ASGD with CIFAR-10 dataset. The model used in this experiment is a 20-layer ResNet. The asynchronous algorithm reduces the cost on waiting for all worker nodes.  ASGD, in this case, is clearly faster than the synchronous algorithms, like MA and SSGD. *In the experiments, all parallel modes synchronize the parameters every iteration (mini-batch update). And for SSGD, we used 32-bit parameter updates. Asynchronous algorithm gains significant advantage in terms of training throughput measured by the sample processing speed, especially when the work node number goes up to 16.  
+The following figure shows the experiments to test ASGD with CIFAR-10 dataset. The model used in this experiment is a 20-layer ResNet. The asynchronous algorithm reduces the cost on waiting for all worker nodes.  ASGD, in this case, is clearly faster than the synchronous algorithms, like MA and SSGD. *In the experiments, all parallel modes synchronize the parameters every iteration (mini-batch update). And for SSGD, we used 32-bit parameter updates. Asynchronous algorithm gains significant advantage in terms of training throughput measured by the sample processing speed, especially when the work node number goes up to 16.
 
 
 ![compare](figures/asgd-cifar-compare.png)
@@ -339,18 +339,21 @@ Figure 2.4 the speed up for different training methods
 
 # 3. Running Parallel Training with CNTK
 
-Parallelization in CNTK is implemented with MPI. Given any of the parallel-training configurations above,
-the following command can be used
-to start a parallel MPI job:
+Parallelization in CNTK is implemented with MPI.
 
-- Parallel training on the same machine with Linux: 
-    
+##  3.1 BrainScript
+
+Given any of the parallel-training BrainScript configurations above, the following commands
+can be used to start a parallel MPI job:
+
+- Parallel training on the same machine with Linux:
+
     ```
     mpiexec --npernode $num_workers  $cntk  configFile=$config
     ```
 
-- Parallel training on the same machine with Windows: 
-    
+- Parallel training on the same machine with Windows:
+
     ```
     mpiexec -n %num_workers%  %cntk%  configFile=%config%
     ```
@@ -366,18 +369,58 @@ to start a parallel MPI job:
 
     Step 2: Execute your workload
     ```
-    mpiexec -hostfile $hostfile  ...  $cntk  configFile=$config
+    mpiexec -hostfile $hostfile  $cntk  configFile=$config
     ```
 - Parallel training across multiple computing nodes with Windows:
- 
+
     ```
     mpiexec --hosts %num_nodes% %name_of_node1% %num_workers_on_node1%  ...  %cntk%  configFile=%config%
     ```
 
 where `$cntk` should refer to the path of the CNTK executable (`$x` is the Linux shell's way of substituting environment variables, the equivalent of `%x%` in the Windows shell).
 
+##  3.2 Python
 
-#  References 
+Examples for distributed training for CNTK v2 with Python can be found here:
+
+- [ResNet on CIFAR-10](https://github.com/Microsoft/CNTK/tree/v2.0.beta4.0/Examples/Image/Classification/ResNet/Python#trainresnet_cifar10_distributedpy)
+- [ConvNet on CIFAR-10](https://github.com/Microsoft/CNTK/tree/v2.0.beta4.0/Examples/Image/Classification/ConvNet/Python#convnet_cifar10_dataaug_distributedpy)
+
+Given a CNTK v2 Python script `training.py` the following commands can be used to start a
+parallel MPI job:
+
+- Parallel training on the same machine with Linux:
+
+    ```
+    mpiexec --npernode $num_workers python training.py
+    ```
+
+- Parallel training on the same machine with Windows:
+
+    ```
+    mpiexec -n %num_workers% python training.py
+    ```
+
+- Parallel training across multiple computing nodes with Linux:
+
+    Step 1: Create a host file $hostfile using your favorite editor
+    ```
+    # Comments are allowed after pound sign
+    name_of_node1 slots=4 # we want 4 workers on node1
+    name_of_node2 slots=2 # we want 2 workers on node2
+    ```
+
+    Step 2: Execute your workload
+    ```
+    mpiexec -hostfile $hostfile python training.py
+    ```
+- Parallel training across multiple computing nodes with Windows:
+
+    ```
+    mpiexec --hosts %num_nodes% %name_of_node1% %num_workers_on_node1%  ...  python training.py
+    ```
+
+#  References
 
 [1] F. Seide, Hao Fu, Jasha Droppo, Gang Li, and Dong Yu, "*1-bit stochastic gradient descent and its application to data-parallel distributed training of speech DNNs*," in Proceedings of Interspeech, 2014.
 
@@ -391,7 +434,7 @@ stochastic gradient descent*," in Proceedings of Advances in NIPS, 2010, pp. 259
 
 [4] D. Povey, X. Zhang, and S. Khudanpur, "*Parallel training
 of DNNs with natural gradient and parameter averaging*," in Proceedings of the
-International Conference on Learning Representations, 2014. 
+International Conference on Learning Representations, 2014.
 
 [5]Chen J, Monga R, Bengio S, et al. Revisiting Distributed Synchronous SGD. ICLR, 2016.
 
