@@ -16,10 +16,10 @@ For instructions on how to install a NuGet package, please refer to the NuGet do
 
 ##Current Release
 The current release of CNTK Eval Nuget Package supports the following interfaces
-* [C# Eval Interface](https://github.com/Microsoft/CNTK/wiki/Managed-Evaluation-Interface) 
-* [C++ Eval Interface](https://github.com/Microsoft/CNTK/wiki/Native-Evaluation-Interface)
+* [C# Eval Interface](https://github.com/Microsoft/CNTK/wiki/Managed-EvalDLL-API) 
+* [C++ Eval Interface](https://github.com/Microsoft/CNTK/wiki/Native-EvalDLL-API)
 
-It does not support CNTK V2 API yet. If you want to use CNTK V2 API to evaluate a model, you can directly use CNTK V2 libaray. Please see [samples](https://github.com/Microsoft/CNTK/tree/master/Examples/Evaluation/CPPEvalV2Client) for details. The C# Eval interface supporting CNTK V2 API is currently working-in-process and will be available soon.
+It does not support CNTK Library API yet. If you want to use CNTK2 Library API to evaluate a model, you can directly use CNTK Library binaries. Please see [samples](https://github.com/Microsoft/CNTK/tree/master/Examples/Evaluation/CPPEvalV2Client) for details. The C# Eval interface supporting CNTK Library API is currently working-in-process and will be available soon.
 
 Please note that currently the CNTK Eval NuGet package supports CPU-Only computations (no GPU) and uses the MKL library.
 
