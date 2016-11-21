@@ -30,7 +30,7 @@ It is updated less frequently and shouldn't be used the most up-to-date source o
 # What's New
 ## November 2016
 ***2016-11-21.* V 2.0 Beta 4 Release**  
-Highlights of this Release:
+
 * Enabling ASGD/Hogwild! training using Microsoft’s Parameter Server ([Project Multiverso](https://github.com/Microsoft/multiverso))
 * Enabling Distributed Scenarios support in CNTK Python API
 * CNTK Docker image with 1bit-SGD support
@@ -40,7 +40,7 @@ See more in the [Release Notes](https://github.com/Microsoft/CNTK/wiki/CNTK_2_0_
 Get the Release from the [CNTK Releases page](https://github.com/Microsoft/CNTK/releases)
 
 ***2016-11-11.* V 2.0 Beta 3 Release**
-Highlights of this Release:
+
 * Integration with [NVIDIA NCCL](https://github.com/NVIDIA/nccl). Works with Linux when building CNTK from sources. See here [how to enable](https://github.com/Microsoft/CNTK/wiki/Setup-CNTK-on-Linux#optional-nccl)
 * The first V.2.0 Prerelease Nuget Package for CNTK Evaluation library
 * Stability Improvements and bug fixes
@@ -50,7 +50,6 @@ Get the Release from the [CNTK Releases page](https://github.com/Microsoft/CNTK/
 
 ***2016-11-03.* V 2.0 Beta 2 Release**
 
-Highlights of this Release:
 * Feature tuning and bug fixing based on the feedback on Beta 1
 * Changes in the Examples and Tutorials based on the same feedback
 * New [Tutorial on Reinforcement Learning](https://github.com/Microsoft/CNTK/blob/master/Tutorials/CNTK_203_Reinforcement_Learning_Basics.ipynb)
