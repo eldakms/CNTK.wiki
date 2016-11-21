@@ -23,7 +23,7 @@
 * [[Multiple GPUs and Machines]]
 
 **Using CNTK Models in Your Code**
-* [CNTK evaluation Overview](./CNTK-Evaluation-Overview)
+* [CNTK evaluation overview](./CNTK-Evaluation-Overview)
 
 **Advanced topics**
 * [[Command Line Parsing Rules]]
