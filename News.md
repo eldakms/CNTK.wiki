@@ -3,6 +3,7 @@
 Highlights of this Release:
 * Enabling ASGD/Hogwild! training using Microsoft’s Parameter Server ([Project Multiverso](https://github.com/Microsoft/multiverso))
 * Enabling Distributed Scenarios support in CNTK Python API
+* Memory compression checked in. Now CNTK can train bigger models such as ResNet 152 with normal minibatch size. 
 * CNTK Docker image with 1bit-SGD support
 * Stability Improvements and bug fixes
 
