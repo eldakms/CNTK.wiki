@@ -1,7 +1,7 @@
 Once you have trained a model, you need the functionality to evaluate the model in your target environment. As a reminder, 
 there are several ways to create models with CNTK, and there are two different formats to store the model in.
 
-The original CNTK (prior to the CNTK2 version) only supports a format we call now the model-V1 format. It was originally 
+The original CNTK (prior to the CNTK 2.0 version) only supports a format we call now the model-V1 format. It was originally 
 created by using CNTK.EXE with BrainScript. With CNTK2 a Protobuf based format was introduced, which is now 
 known as the model-V2 format. The following table presents an overview on creating the different model formats:
 
