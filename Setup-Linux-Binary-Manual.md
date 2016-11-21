@@ -52,7 +52,7 @@ Note: Make sure that this Python version above is what you use for the remainder
 
 Python 
 
-- Run ```pip install --upgrade ./cntk/python/cntk-2.0.beta3.0-cp34-cp34m-linux_x86_64.whl```
+- Run ```pip install --upgrade ./cntk/python/cntk-2.0.beta4.0-cp34-cp34m-linux_x86_64.whl```
 
 Brainscript
 
