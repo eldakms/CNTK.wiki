@@ -111,7 +111,7 @@ To enable 1-bit SGD in Python, user need to make following changes to create a d
     distributed_after = epoch_size              # number of samples to warm start with
     distributed_trainer = distributed.data_parallel_distributed_trainer(
         num_quantization_bits=1,
-        distributed_after=)                     # warm start: don't use 1-bit SGD for first epoch
+        distributed_after=distributed_after)    # warm start: don't use 1-bit SGD for first epoch
     ...
     minibatch_source = MinibatchSource(
         ...,
@@ -119,7 +119,9 @@ To enable 1-bit SGD in Python, user need to make following changes to create a d
     ...
     trainer = Trainer(z, ce, pe, learner, distributed_trainer)
 
-Unlike BrainScript, user can adjust minibatch size in training loop so there is no AutoAdjust. Changing num_quantization_bits to 32 makes non-quantized Data-Parallel SGD, and warm start is not needed when no quantization.
+Unlike BrainScript, user can adjust minibatch size in training loop so there is no AutoAdjust.
+
+Changing num_quantization_bits to 32 when creating distributed_trainer makes non-quantized Data-Parallel SGD, and warm start is not needed when no quantization.
 
 ## 2.2 Block-Momentum SGD
 
