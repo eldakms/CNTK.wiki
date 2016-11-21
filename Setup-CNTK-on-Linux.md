@@ -485,7 +485,7 @@ git submodule update --init Source/Multiverso
 
 Submodule Multiverso is used for enable [DataParallelASGD](./Multiple-GPUs-and-machines#24-data-darallel-training-with-parameter-server) for training.
 
-**Optional** If you don't need DataParallelASGD support, then pass the option --asgd=no to the configure command.
+**Optional** If you don't need DataParallelASGD support, then pass the option `--asgd=no` to the configure command.
 
 
 **IMPORTANT!** The command above does not provide you with the access to 1-bit Stochastic Gradient Descent (1bit-SGD) component. If you want to build CNTK with 1bit-SGD functionality enabled, please read the instructions on [this page](./Enabling-1bit-SGD) and then proceed with installation.

@@ -293,7 +293,7 @@ Furthermore, as parameter servers is a distributed framework that store model pa
 ```
    git submodule update --init Source/Multiverso
 ```
-* `Linux`: please build with `--with-asgd=true` in the configure process.
+* `Linux`: please build with `--asgd=yes` in the configure process.
 * `Windows`: please add `CNTK_ENABLE_ASGD` to your system environment and set the value to `true`
  
 - **warm start**. In some cases, it is better to have the asynchronous model training started from a seed model (which is trained by standard SGD algorithm). In some sense, Asynchronous SGD brings more noise for the training due to the delayed updates from asynchronism among workers. Some models are very sensitive to such noise at the beginning, which might result in diverge of model training. Under such circumstance, a **warm start** is needed.
