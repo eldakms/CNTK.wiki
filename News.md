@@ -2,7 +2,7 @@
 *2016-11-21.* V 2.0 Beta 4 Release  
 Highlights of this Release:
 * New ASGD/Hogwild! training using Microsoft’s Parameter Server ([Project Multiverso](https://github.com/Microsoft/multiverso))
-* Enabling Distributed Scenarios support in CNTK Python API
+* Distributed Scenarios now supported in CNTK Python API
 * New Memory compression -- ability to trade off memory usage with compute. 
 * CNTK Docker image with 1bit-SGD support
 * Stability Improvements and bug fixes
