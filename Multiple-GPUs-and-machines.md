@@ -383,7 +383,7 @@ where `$cntk` should refer to the path of the CNTK executable (`$x` is the Linux
 
 Examples for distributed training for CNTK v2 with Python can be found here:
 
-- [ResNet on CIFAR-10](https://github.com/Microsoft/CNTK/tree/v2.0.beta4.0/Examples/Image/Classification/ResNet/Python#trainresnet_cifar10_distributedpy)
+- [ResNet on CIFAR-10](https://github.com/Microsoft/CNTK/tree/v2.0.beta4.0/Examples/Image/Classification/ResNet/Python#cntk-examples-imageclassificationresnet)
 - [ConvNet on CIFAR-10](https://github.com/Microsoft/CNTK/tree/v2.0.beta4.0/Examples/Image/Classification/ConvNet/Python#convnet_cifar10_dataaug_distributedpy)
 
 Given a CNTK v2 Python script `training.py` the following commands can be used to start a
