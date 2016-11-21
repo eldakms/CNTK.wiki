@@ -118,6 +118,8 @@ To enable 1-bit SGD in Python, user need to make following changes to create a d
         distributed_after = distributed_after)  # minibatch source becomes distributed after warm start
     ...
     trainer = Trainer(z, ce, pe, learner, distributed_trainer)
+    ...
+    distributed.Communicator().finalize()       # must call this to finalize MPI, otherwise process may hang at exit
 
 Unlike BrainScript, user can adjust minibatch size in training loop so there is no AutoAdjust.
 
