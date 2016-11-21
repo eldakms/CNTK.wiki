@@ -85,6 +85,7 @@ For maximum effeciency, the technique should be combined with *automatic minibat
 1-bit SGD itself has no parameter other than enabling it and after which epoch it should commence. In addition, automatic minibatch-scaling should be enabled. These are configured by adding the following parameters to the SGD block:
 
 In BrainScript:
+
     SGD = [
         ...
         ParallelTrain = [
@@ -100,6 +101,7 @@ In BrainScript:
     ]
 
 In Python:
+
     SGD = [
         ...
         ParallelTrain = [
