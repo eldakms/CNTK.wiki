@@ -23,12 +23,7 @@
 * [[Multiple GPUs and Machines]]
 
 **Using CNTK Models in Your Code**
-* [Overview](./CNTK-Evaluation-Overview)
-* [EvalDLL Evaluation](./EvalDLL-Evaluation-Overview)
-* [CNTK-Library Evaluation](./CNTK-Library-Evaluation-Overview)
-* [Nuget Package for Evaluation](./NuGet-Package)
-* [Eval using Python](./Evaluate-a-saved-convolutional-network)
-* [Evaluate in Azure](./Evaluate-a-model-in-an-Azure-WebApi)
+* [CNTK evaluation Overview](./CNTK-Evaluation-Overview)
 
 **Advanced topics**
 * [[Command Line Parsing Rules]]
