@@ -36,14 +36,21 @@ version of MSMPI (7.0.12437.6), as this is the version which is currently tested
 **Step 2**: Python setup
 
 - If you *do not* have an Anaconda installation: install Anaconda Python for [Windows](https://repo.continuum.io/archive/Anaconda3-4.1.1-Windows-x86_64.exe). 
-You can follow the standard configuraion given in the install program (InstallationType=JustMe; AddToPath=No; RegisterPython=No). In the following we assume 
+You can follow the standard configuration given in the install program (InstallationType=JustMe; AddToPath=No; RegisterPython=No). In the following we assume 
 you installed Python into ``C:\local\Anaconda3-4.1.1-Windows-x86_64``. If you installed Python in a different directory, please adjust the commands given 
 below accordingly.
+
+- If you already have a CNTK Python environment (called `cntk-py34`) you can update it with the latest required packages with the following commands:
+```
+cd C:\local\Anaconda3-4.1.1-Windows-x86_64\scripts
+conda env update --file c:\local\cntk\scripts\install\windows\conda-windows-cntk-py34-environment.yml --name cntk-py34
+activate C:\local\Anaconda3-4.1.1-Windows-x86_64\envs\cntk-py34
+```
 
 - In your Anaconda installation, create a conda environment (called `cntk-py34` here) and activate it by running the following commands from the Windows command shell:
 ```
 cd C:\local\Anaconda3-4.1.1-Windows-x86_64\scripts
-conda env create --file c:\local\cntk\scripts\windows\conda-windows-cntk-py34-environment.yml
+conda env create --file c:\local\cntk\scripts\install\windows\conda-windows-cntk-py34-environment.yml
 activate C:\local\Anaconda3-4.1.1-Windows-x86_64\envs\cntk-py34
 ```
 

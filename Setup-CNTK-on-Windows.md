@@ -237,11 +237,23 @@ This section describes how to build CNTK v2 with Python support.
 **Step 1**: Build Python 
 - Install [SWIG 3.0.10](http://www.swig.org/download.html):
 
-- Install Anaconda recommended ([Anaconda Python 3.4](https://repo.continuum.io/archive/Anaconda3-2.3.0-Windows-x86_64.exe)) **or** create a Python 3.4.3 environment within your existing Python Anaconda or miniconda installation using the following commands:
-```
-conda create --name cntk-py34 python=3.4.3 numpy scipy jupyter matplotlib pillow wheel
+- If you *do not* have an Anaconda installation: install Anaconda Python for [Windows](https://repo.continuum.io/archive/Anaconda3-4.1.1-Windows-x86_64.exe). 
+You can follow the standard configuration given in the install program (InstallationType=JustMe; AddToPath=No; RegisterPython=No). In the following we assume 
+you installed Python into ``C:\local\Anaconda3-4.1.1-Windows-x86_64``. If you installed Python in a different directory, please adjust the commands given 
+below accordingly.
 
-activate cntk-py34
+- If you already have a CNTK Python environment (called `cntk-py34`) you can update it with the latest required packages with the following commands:
+```
+cd C:\local\Anaconda3-4.1.1-Windows-x86_64\scripts
+conda env update --file [CNTK repo root]\scripts\install\windows\conda-windows-cntk-py34-environment.yml --name cntk-py34
+activate C:\local\Anaconda3-4.1.1-Windows-x86_64\envs\cntk-py34
+```
+
+- In your Anaconda installation, create a conda environment (called `cntk-py34` here) and activate it by running the following commands from the Windows command shell:
+```
+cd C:\local\Anaconda3-4.1.1-Windows-x86_64\scripts
+conda env create --file [CNTK repo root]\scripts\install\windows\conda-windows-cntk-py34-environment.yml
+activate C:\local\Anaconda3-4.1.1-Windows-x86_64\envs\cntk-py34
 ```
 
 [Note: Make sure that the python version installed above is what you use for the remainder of the instructions.]

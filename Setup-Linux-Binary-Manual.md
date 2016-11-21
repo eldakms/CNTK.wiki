@@ -33,10 +33,15 @@ Download the required binary package from [CNTK Releases page](../releases) and 
 **Step 2**: Python setup
 - If you *do not* have Anaconda environment: install Anaconda Python 3.5 for [Linux](https://repo.continuum.io/archive/Anaconda3-4.1.1-Linux-x86_64.sh)
 
-- If you *already have* existing Anaconda env or after your have installed the environment above, create a conda environment, 
-upgrade the pip package by running (if needed under elevated command prompt)
+- If you already have a CNTK Python environment (called `cntk-py34`) you can update it with the latest required packages with the following commands:
 ```
-conda create --name cntk-py34 python=3.4.3 numpy scipy jupyter matplotlib pillow
+conda env update --file ./scripts/install/linux/conda-linux-cntk-py34-environment.yml --name cntk-py34
+source activate cntk-py34
+```
+
+- In your Anaconda installation, create a conda environment (called `cntk-py34` here) and activate it by running the following commands:
+```
+conda env create --file ./scripts/install/linux/conda-linux-cntk-py34-environment.yml
 source activate cntk-py34
 python -m pip install --upgrade pip
 ```
