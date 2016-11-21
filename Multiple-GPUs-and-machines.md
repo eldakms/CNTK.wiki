@@ -110,8 +110,8 @@ To enable 1-bit SGD in Python, user need to make following changes to create a d
     ...
     distributed_after = epoch_size              # number of samples to warm start with
     distributed_trainer = distributed.data_parallel_distributed_trainer(
-        num_quantization_bits=1,
-        distributed_after=distributed_after)    # warm start: don't use 1-bit SGD for first epoch
+        num_quantization_bits = 1,
+        distributed_after = distributed_after)  # warm start: don't use 1-bit SGD for first epoch
     ...
     minibatch_source = MinibatchSource(
         ...,
