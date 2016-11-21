@@ -6,21 +6,6 @@ How do I...
 * [BrainScript](#brainscript)
 
 
-# Python
-Express things
-
-Train models
-
-Evaluate models
-
-* [[Evaluate a saved convolutional network]]?
-
-Adapt models
-
-Read things
-
-Deal with errors
-
 # BrainScript
 
 * [[Get nice syntax highlighting for BrainScript config files]]?
