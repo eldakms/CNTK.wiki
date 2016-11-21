@@ -321,7 +321,7 @@ The following is an example of `DataParallelASGD` configuration section:
             AdjustLearningRateAtBeginning = [
                 adjustCoefficient = 0.2
                 adjustNBMiniBatch = 1024 
-                # Learning rate will be adjust to original one after ((1 / **adjustCoefficient**) * **adjustNBMiniBatch**) samples
+                # Learning rate will be adjust to original one after ((1 / adjustCoefficient) * adjustNBMiniBatch) samples
                 # which is 5120 in this case
             ]
         ]

@@ -395,9 +395,9 @@ git submodule update --init Source/Multiverso
 ```
 https://github.com/Microsoft/cntk
 ```
-Submodule Multiverso are used for enable [DataParallelASGD](./Multiple-GPUs-and-machines#24-data-darallel-training-with-parameter-server) for training.
+Submodule Multiverso is used for enable [DataParallelASGD](./Multiple-GPUs-and-machines#24-data-darallel-training-with-parameter-server) for training.
 
-**OPTIONAL** IF you don't need DataParallelASGD supported, then add the Environment Variable CNTK_ENABLE_ASGD and set its value to false. E.g. run this in an Admin (elevated) CMD prompt, and then reopen your CMD shell(s) and Visual Studio to pick up the change:
+**OPTIONAL** If you don't need DataParallelASGD support, then add the environment variable CNTK_ENABLE_ASGD and set its value to false. E.g. run this in an  CMD prompt, and then reopen your CMD shell(s) and Visual Studio to pick up the change:
 ```
 setx CNTK_ENABLE_ASGD false
 ```
