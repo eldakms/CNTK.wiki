@@ -84,6 +84,7 @@ For maximum effeciency, the technique should be combined with *automatic minibat
 
 1-bit SGD itself has no parameter other than enabling it and after which epoch it should commence. In addition, automatic minibatch-scaling should be enabled. These are configured by adding the following parameters to the SGD block:
 
+In BrainScript:
     SGD = [
         ...
         ParallelTrain = [
@@ -97,6 +98,22 @@ For maximum effeciency, the technique should be combined with *automatic minibat
             minibatchSizeTuningFrequency = 3 # try to enlarge after this many epochs
         ]
     ]
+
+In Python:
+    SGD = [
+        ...
+        ParallelTrain = [
+            DataParallelSGD = [
+                gradientBits = 1
+            ]
+            parallelizationStartEpoch = 2  # warm start: don't use 1-bit SGD for first epoch
+        ]
+        AutoAdjust = [
+            autoAdjustMinibatch = true       # enable automatic growing of minibatch size
+            minibatchSizeTuningFrequency = 3 # try to enlarge after this many epochs
+        ]
+    ]
+
 
 Note that Data-Parallel SGD can also be used without 1-bit quantization. However, in typical scenarios, especially scenarios in which each model parameter is applied only once like for a feed-forward DNN, this will not be efficient due to high communication-bandwidth needs.
 
