@@ -2,7 +2,6 @@ On this page, we are collecting specific questions on how to implement or realiz
 
 How do I...
 
-* [Python](How-do-I-in-Python)
-* [BrainScript](#brainscript)
-
+* [in Python](How-do-I-in-Python)
+* [in BrainScript](How-do-I-in-BrainScript)
 
