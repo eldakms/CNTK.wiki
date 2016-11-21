@@ -58,7 +58,7 @@ See more in the [Release Notes](https://github.com/Microsoft/CNTK/wiki/CNTK_2_0_
 Get the Release from the [CNTK Releases page](https://github.com/Microsoft/CNTK/releases)
 
 ## October 2016
-*2016-10-25.* New CNTK Name, new Web Site and V 2.0 Beta 1 Release  
+***2016-10-25.* New CNTK Name, new Web Site and V 2.0 Beta 1 Release**
 
 CNTK becomes **The Microsoft Cognitive Toolkit**. See more at our [new Web Site](https://www.microsoft.com/en-us/research/product/cognitive-toolkit/).
 
@@ -66,7 +66,6 @@ With the today's Release we start delivering CNTK V2 - a major upgrade of Micros
 
 Expect a set of Beta Releases in the Coming Weeks.
 
-Highlights of this Release:
 * CNTK can now be used as a library with [brand new C++ and Python APIs](https://github.com/microsoft/cntk/wiki/CNTK-Library-API)
 * New Python Examples and Tutorials
 * Support of Protocol Buffers serialization
@@ -78,8 +77,8 @@ See more in the [Release Notes](https://github.com/Microsoft/CNTK/wiki/CNTK_2_0_
 Get the Release from the [CNTK Releases page](https://github.com/Microsoft/CNTK/releases)
 
 ## September 2016
-*2016-09-28.* V 1.7.1 Binary release  
-Highlights of this Release:
+***2016-09-28.* V 1.7.1 Binary release**
+
 * Two Breaking Changes related to Layers library default initialization and ```fsAdagrad``` gradient-normalization scheme
 * Improvements in BrainScript
 * Enabling of Deterministic Algorithm enforcement
@@ -91,8 +90,8 @@ See more in the [Release Notes](https://github.com/Microsoft/CNTK/wiki/CNTK_1_7_
 Get the Release from the [CNTK Releases page](https://github.com/Microsoft/CNTK/releases)
 
 ## August 2016
-*2016-08-31.* V 1.7 Binary release  
-Highlights of this Release:
+***2016-08-31.* V 1.7 Binary release**
+
 * Improvements in BrainScript (New library of predefined common layer types, Support of cuDNN5 RNN and Common random-initialization types, improved handling of GRUs)
 * Support of NVIDIA cuDNN 5.1
 * Improvements in Readers and Deserializers
