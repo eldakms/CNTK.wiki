@@ -61,6 +61,4 @@ In case the deterministic algorithms are not available for a particular network 
 ## `hyperCompressMemory`
 The default value of this flag is `false`
 
-When this feature is set to `true`, it works to reduce the memory cost to store the intermediate feature maps and gradients during training. Computation graph analysis is used for automatic in-place operation and memory sharing optimizations. In this way, it is possible to trade computation for memory giving a more memory efﬁcient training algorithm with a little extra computation cost.
-
-For large and deep networks, efficient utilize of memory, mostly on GPU training, is vital. Setting the flag to `true` will enable a cached memory pool to take over the memory allocation and significantly reduce the runtime GPU memory consume. 
+When this feature is set to `true`, it works to reduce the memory cost to store the intermediate feature maps and gradients during training. Computation graph analysis is used for automatic in-place operation and memory sharing optimizations. In this way, it is possible to trade computation for memory giving a more memory efﬁcient training algorithm with a little extra computation cost.  For large and deep networks, efficient utilize of memory, mostly on GPU training, is vital. 
