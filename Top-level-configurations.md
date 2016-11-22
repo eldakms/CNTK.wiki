@@ -57,3 +57,9 @@ The default value of this flag is `false`.
 Due to high level of parallelism, commands in CNTK are not always deterministic. In order to force use of deterministic algorithms, please use `forceDeterministicAlgorithms` flag in the outermost scope of your configuration. Setting this flag to `true` forces CNTK to use a single tread for MKL/OMP calculations and requires convolutions to use only deterministic algorithms. This can impact performance, so we do not recommend it for performance critical tasks.
 
 In case the deterministic algorithms are not available for a particular network setup, an exception will be thrown with the appropriate error message.
+
+## `hyperCompressMemory`
+The default value of this flag is `false`
+
+Setting the flag to `true` will take over the memory allocation and release with a cached memory pool and significantly reduce the runtime GPU memory consume.
+
