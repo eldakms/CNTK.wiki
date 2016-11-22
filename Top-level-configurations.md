@@ -61,5 +61,4 @@ In case the deterministic algorithms are not available for a particular network 
 ## `hyperCompressMemory`
 The default value of this flag is `false`
 
-Setting the flag to `true` will take over the memory allocation and release with a cached memory pool and significantly reduce the runtime GPU memory consume.
-
+For large and deep networks, efficient utilize of memory, mostly on GPU training, is vital. Setting the flag to `true` will enable a cached memory pool to take over the memory allocation and significantly reduce the runtime GPU memory consume. 
