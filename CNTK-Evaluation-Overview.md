@@ -6,8 +6,8 @@ known as the model-V2 format. In CNTK 2.0, depending on parameters, the output m
 
 |  _model-creation_     | model-v1 | model-v2 |
 |:----------------------|:---------|:---------|
-| CNTK.EXE (Brainscript) |     YES     | NO |
-| CNTK-libaray (Pythion, C++) | YES | YES |
+| CNTK.EXE (BrainScript) |     YES     | NO |
+| CNTK-library (Python, C++) | YES | YES |
 
 For more details on creating the different model formats refer to the [CNTK model format](./CNTK-model-format) page.
 
@@ -27,7 +27,7 @@ The following table gives an overview about the evaluation alternatives and the 
 
 |  _model-evaluation_     | model-v1 | model-v2 |
 |:----------------------|:----|:-----|
-| CNTK.EXE (Brainscript) |     YES     | NO |
+| CNTK.EXE (BrainScript) |     YES     | NO |
 | EvalDLL (C++, C#, ASP and Azure) | YES | NO |
 | CNTK-libaray (Python, C++) | YES | YES | 
 
