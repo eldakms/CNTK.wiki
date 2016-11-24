@@ -80,6 +80,14 @@ Internally the method, determines the required data buffer size for the output a
 
 ***
 
+`List<T> EvaluateRgbImage(Bitmap image, string outputKey)`    
+This method evaluates a bitmap image and retrieves a single output layer
+* `image`     : the bitmap image input in RGB format. It must already be re-sized to match the size expected by the network.      
+* `outputKey` : the name of the desired output layer.    
+Internally the method first extracts the feature vector that contains 3 channels, and then feed it as the input to the network. It also allocates the necessary buffer for the output.
+
+***
+
 `Dictionary<string, int> GetNodeDimensions(NodeGroup nodeGroup)`    
 This method returns a dictionary of items, with each item mapping the layer name (key) to the dimension size. The node group is defined through the `NodeGroup` enumeration:
 
