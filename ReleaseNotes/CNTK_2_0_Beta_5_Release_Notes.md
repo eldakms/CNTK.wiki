@@ -10,9 +10,11 @@ With this Beta release the Windows version of the Cognitive Toolkit supports NVI
 
 In this Beta the Microsoft Cognitive Toolkit is only supporting NVIDIA Cuda 7.5 on Linux. We expect to move the Linux version of the toolkit to Cuda 8 shortly.
 
-### CNTK Evalaluation Library / Nuget Package 
+### CNTK Evaluation library. NuGet package 
 
 A new Nuget package with the latest eval DLL (managed and native) is [available](https://github.com/Microsoft/CNTK/wiki/NuGet-Package). The `EvaluateRgbImage` function in the [managed Eval API](https://github.com/Microsoft/CNTK/wiki/Managed-EvalDLL-API) improves speed of image evaluation. 
+
+ **IMPORTANT!** In Visual Studio *Manage Nuget Packages* Window change the default option *Stable Only* to *Include Prerelease*. Otherwise the package will not be visible. The Package version should be ```2.0-beta5```.
 
 ### Performance
 
