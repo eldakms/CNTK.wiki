@@ -56,7 +56,7 @@ activate C:\local\Anaconda3-4.1.1-Windows-x86_64\envs\cntk-py34
 
 **Step 3**: Install CNTK Python Environment 
  
-- From an activated conda environment (see step 3) run:  ```pip install c:\local\cntk\cntk\python\cntk-2.0.beta4.0-cp34-cp34m-win_amd64.whl```
+- From an activated conda environment (see step 3) run:  ```pip install c:\local\cntk\cntk\python\cntk-2.0.beta5.0-cp34-cp34m-win_amd64.whl```
 
 Brainscript (optional)
 
