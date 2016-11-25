@@ -58,7 +58,7 @@ You may also run the commands above at the end of the component installation to 
 
 Install Microsoft Visual Studio 2013 (not 2015) with Update 5. You may use [this link](https://support.microsoft.com/en-us/kb/3021976) - see section *How to obtain Visual Studio 2013 Update 5*. You may use any edition.
 
-If you already have VS 2013 installed, make sure you have **Update 5**. See the `Help->About` menu to show the version number like "Version 12.0.40629.00 Update 5". Update 5 may be installed using any of the following methods:
+If you already have VS 2013 installed, make sure you have **Update 5**. See the `Help->About` menu to show the version number like "Version 12.0.40629.00 Update 5". Update 5 may be installed using any of the following methods to install a Git client:
 
 * Start Visual Studio and go the following Menu: Tools -> Extensions and Updates -> Updates -> Product Updates -> Visual Studio 2013 Update 5.
 * Download and install the [Update 5 for Visual Studio 2013](https://www.microsoft.com/en-us/download/details.aspx?id=48129).
@@ -76,7 +76,10 @@ You may also consider the following Git packages:
 
 ###  MKL
 
-The default CNTK math library is the Intel Math Kernel Library (Intel MKL) [(link)](https://software.intel.com/en-us/intel-mkl/). CNTK uses Intel MKL via a custom library version ("CNTK custom MKL"). This allows building CNTK without downloading the complete Intel MKL software distribution. The custom version of MKL for CNTK contains just the functionality used by CNTK and is therefor much smaller. If you want to build with the complete Intel MKL distrubtion, you will need to adopt the CNTK build process.
+The default CNTK math library is the Intel Math Kernel Library (Intel MKL) [(link)](https://software.intel.com/en-us/intel-mkl/). CNTK uses Intel MKL via a custom library version ("CNTK custom MKL"). This allows building CNTK without downloading the complete Intel MKL software distribution. The custom version of MKL for CNTK contains just the functionality used by CNTK and is therefor much smaller. If you want to build with the complete Intel MKL distribution, you will need to adapt the CNTK build process.
+
+**IMPORTANT**
+You can NOT directly build CNTK using a regular installed Intel MKL SDK, the build is configured to work with a custom generated CNTK custom MKL library. This way you don't need to go through the process of installing the complete Intel MKL SDK). You can obtain the CNTK custom MKL library if you follow the steps below. If you need to build your own custom version, you can find the needed information [here](https://github.com/Microsoft/CNTK/tree/master/Dependencies/CNTKCustomMKL).
 
 Installing the CNTK custom MKL library: 
 
@@ -88,7 +91,9 @@ Installing the CNTK custom MKL library:
 ```
     setx CNTK_MKL_PATH c:\local\CNTKCustomMKL
 ```
-* Download this file: [CNTKCustomMKL-Windows-2.zip](https://www.cntk.ai/mkl/CNTKCustomMKL-Windows-2.zip). Unzip it into your CNTK MKL path, creating a numbered sub directory within. For example, if you are on latest master, download  and extract its contents to `c:\local\CNTKCustomMKL\2` (the top-level folder inside the ZIP archive is called `2`). For more information, see this [CNTK web site](https://www.cntk.ai/mkl).
+* Download this file: [CNTKCustomMKL-Windows-2.zip](https://www.cntk.ai/mkl/CNTKCustomMKL-Windows-2.zip). Unzip it into your CNTK MKL path, creating a numbered sub directory within. For example, if you are on latest master, download and extract its contents to `c:\local\CNTKCustomMKL\2` (the top-level folder inside the ZIP archive is called `2`). For more information, see the [CNTK web site](https://www.cntk.ai/mkl).
+
+Note: if you want to build other CNTK source versions, you may need to install alternate CNTK custom MKL versions. Check the tag `<CNTKCustomMKLVersion>` in the CNTK build properties file `CNTK.Cpp.props` to determine which.
 
 ### MS-MPI
 
@@ -156,34 +161,29 @@ This section outlines the packages you need to setup in order for CNTK to levera
 If you do NOT intend to use any GPUs with CNTK and will rely on the CPU only, you may skip directly to the [next general section](./Setup-CNTK-on-Windows#optional-opencv). Otherwise proceed further.
 
 #### Checking your GPU compatibility
-You need a [CUDA](https://developer.nvidia.com/cuda-zone)-compatible graphic card available to use CNTK GPU capabilities. You can check whether your card is CUDA-compatible [here](https://developer.nvidia.com/cuda-gpus) and [here (for older cards)](https://developer.nvidia.com/cuda-legacy-gpus).
+You need a [CUDA](https://developer.nvidia.com/cuda-zone)-compatible graphic card available to use CNTK GPU capabilities. You can check whether your card is CUDA-compatible [here](https://developer.nvidia.com/cuda-gpus) and [here (for older cards)](https://developer.nvidia.com/cuda-legacy-gpus). Your GPU card [Compute Capability (CC)](http://docs.nvidia.com/cuda/cuda-c-programming-guide/index.html#compute-capability) should be 3.0 or more.
 
-CNTK uses cuDNN library for GPU acceleration. Because of this your GPU card [Compute Capability (CC)](http://docs.nvidia.com/cuda/cuda-c-programming-guide/index.html#compute-capability) should be 3.0 or more. Using cards with lesser CC revision might result in the incorrect results.
-
-In the following steps we will install the NVidia development tools required to build the Microsoft Cognitive Toolkit, as well as NVidia support libraries. As the last step (after tyou installed all these mentioned NVidia tools!), you should check that you have the latest graphic card driver installed. 
+In the following steps we will install the NVidia development tools required to build the Microsoft Cognitive Toolkit as well as NVidia support libraries. As the last step (after you installed all these mentioned NVidia tools!), you should check that you have the latest graphic card driver installed. 
 
 #### CUDA 8.0
-
-CNTK is set to build with CUDA 8.0
-
-Download and install the NVIDIA CUDA 8.0 Toolkit:
-* Download the required package from [this download page](https://developer.nvidia.com/cuda-downloads)
+CNTK is set to build with CUDA 8.0. Download and install the NVIDIA CUDA 8.0 Toolkit:
+* Download the required package from [this download page](https://developer.NVIDIA.com/CUDA-downloads)
 * Run the installation procedure
 
-Make sure that the following CUDA environment variables are set to the correct path (the installer will create these for you). Default installation paths are assumed:
+Make sure that the following CUDA environment variables are set to the correct path (the NVIDIA CUDA installer will create these for you). Default installation paths are assumed:
 ```
 CUDA_PATH="C:\Program Files\NVIDIA GPU Computing Toolkit\CUDA\v8.0"
 CUDA_PATH_V8_0="C:\Program Files\NVIDIA GPU Computing Toolkit\CUDA\v8.0"
 ```
 
 #### cuDNN
-Install `NVIDIA CUDA Deep Neural Network library` also known as [cuDNN](https://developer.NVIDIA.com/cuDNN) in the verion `NVIDIA:cuDNN v5.1 for CUDA 8.0` from this [link](http://developer.download.NVIDIA.com/compute/redist/cudnn/v5.1/cudnn-8.0-windows7-x64-v5.1.zip). This version is suitable for Windows 8.1, Windows 10, as well as Windows Server 2012 R2.
+Install `NVIDIA CUDA Deep Neural Network library` also known as [cuDNN](https://developer.NVIDIA.com/cuDNN) in the version **NVIDIA: cuDNN v5.1 for CUDA 8.0** from this [link](http://developer.download.NVIDIA.com/compute/redist/cudnn/v5.1/cudnn-8.0-windows10-x64-v5.1.zip). This version is suitable for Windows 8.1, Windows 10, as well as Windows Server 2012 R2.
 
 * Extract the archive to a folder on your local disk, e.g. to `C:\local\cudnn-8.0-v5.1\` and set the environment variable `CUDNN_PATH` pointing to that location, e.g.: 
 ```
-    setx CUDNN_PATH C:\NVIDIA\cudnn-5.1\cuda
+    setx CUDNN_PATH C:\local\cudnn-8.0-v5.1\CUDA
 ```
-* Quick installation check: If you followed the instruction above and used the same paths, the command `dir C:\local\cudnn-8.0-v5.1\cuda\include\cudnn.h` will succeed.
+* Quick installation check: If you followed the instruction above and used the same paths, the command `dir C:\local\cudnn-8.0-v5.1\CUDA\include\cudnn.h` will succeed.
 
 #### CUB
 Get and install [NVIDIA CUB](http://nvlabs.github.io/cub/).
@@ -385,9 +385,9 @@ https://github.com/Microsoft/cntk
 Submodule Multiverso is used for enable [DataParallelASGD](./Multiple-GPUs-and-machines#24-data-darallel-training-with-parameter-server) for training.
 
 **OPTIONAL** If you don't need DataParallelASGD support, then add the environment variable CNTK_ENABLE_ASGD and set its value to false. E.g. run this in an  CMD prompt, and then reopen your CMD shell(s) and Visual Studio to pick up the change:
-`
+```
 setx CNTK_ENABLE_ASGD false
-`
+```
 
 If you already built CNTK, you just need to rebuild the SGDLib Project (right-click, Project Only -> Rebuild Only SGDLib).
 Then perform the build as usual.
@@ -446,7 +446,7 @@ Note that GPU ID may be different. The `deviceId` parameter defines what process
 * `deviceId=auto` means use GPU, select GPU automatically
 
 #### Debugging CNTK source code in Visual Studio
-To debug the source source code in CNTK with Visual Studio, follow the steps [here](Debugging CNTK source code in Visual Studio).
+To debug the  source code in CNTK with Visual Studio, follow the steps [here](Debugging CNTK source code in Visual Studio).
 
 ### Contributing to CNTK code
 
