@@ -5,11 +5,11 @@ If you are only interested in the binary installation, [look here](./Setup-CNTK-
 CNTK may be successfully run in many Windows configurations, but in case you want to avoid possible compatibility issues you may get yourself familiar with the [CNTK Production Build and Test configuration](https://github.com/Microsoft/CNTK/wiki/Test-Configurations) where we list all dependency components and component versions that we use.
 
 #### For Your Consideration
-We have encoutered issues with the build process on some configuration. Here are some 
-recommendations to make sure you can build CNTK succesfully:
-* The system locale on the build machine should be set to a language with a 'latin' based character set
-* Avoid extremly long path names. The build procedure uses copy-operations (XCOPY) that can run into problems iwth path expression with over 256 characters in length
-* CNTK requires Visual Studion 2013 Update5 to build. If you have other versions of Visual Studio installed on your system, please make sure they are not mentioned ahead of the VS2013 tools in your path environment
+We have encountered issues with the build process on some configuration. Here are some 
+recommendations to make sure you can build CNTK successfully:
+* The system locale on the build machine should be set to a language with a 'latin' based character set.
+* Avoid extremely long path names. The build procedure uses copy-operations (XCOPY) that can run into problems with path expression with over 256 characters in length.
+* CNTK requires Visual Studio 2013 Update 5 to build. If you have other versions of Visual Studio installed on your system, please make sure they are not mentioned ahead of the VS2013 tools in your path environment variable.
 
 And now let's proceed to the setup.
 
@@ -167,7 +167,7 @@ Do NOT update your GPU card driver at this step because with the high probabilit
 
 #### CUDA 8.0
 
-CNTK is set to be built with CUDA 8.0. Building it with higher versions of CUDA may result in build errors.
+CNTK is set to be built with CUDA 8.0.
 
 Download and install the NVIDIA CUDA 8.0 Toolkit:
 * Download the required package from [this download page](https://developer.nvidia.com/cuda-downloads)
@@ -452,7 +452,7 @@ Note that GPU ID may be different. The `deviceId` parameter defines what process
 * `deviceId=auto` means use GPU, select GPU automatically
 
 #### Debugging CNTK source code in Visual Studio
-To debug the the source source code in CNTK with Visual Studio, follow the steps [here](Debugging CNTK source code in Visual Studio).
+To debug the source source code in CNTK with Visual Studio, follow the steps [here](Debugging CNTK source code in Visual Studio).
 
 ### Contributing to CNTK code
 
