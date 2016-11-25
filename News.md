@@ -1,4 +1,17 @@
 ## November 2016
+*2016-11-25.* V 2.0 Beta 5 Release  
+In this release:
+* The Windows build now supports NVidia Cuda 8, see the [release notes](https://github.com/Microsoft/CNTK/wiki/CNTK_2_0_beta_5_Release_Notes) for details. CNTK on Linux is still build with Cuda 7.5. The Linux support for Cuda8 will follow shortly
+* The CNTK Windows binary package is build with Cuda 8, the Linux package is still build with Cuda 7.5. This will change in the next Beta.
+* Support for training on one-hot and sparse arrays via NumPy
+* Performance enhancements for evaluation of bitmap images through the new `EvaluateRgbImage` function in the [managed Eval API](https://github.com/Microsoft/CNTK/wiki/Managed-EvalDLL-API)
+* A new version of the [CNTK Nuget package](https://github.com/Microsoft/CNTK/wiki/NuGet-Package) is available 
+* Stability Improvements and bug fixes, i.e. decreased memory footprint in CNTK Text Format deserializer 
+* We continue to improve documentation and tutorials an an ongoing basis, i.e. just added was a [Sequence-to-Sequence tutorial](https://github.com/Microsoft/CNTK/blob/v2.0.beta5.0/Tutorials/CNTK_204_Sequence_To_Sequence.ipynb)
+
+See more in the [Release Notes](https://github.com/Microsoft/CNTK/wiki/CNTK_2_0_beta_5_Release_Notes)  
+Get the Release from the [CNTK Releases page](https://github.com/Microsoft/CNTK/releases)
+
 *2016-11-21.* V 2.0 Beta 4 Release  
 Highlights of this Release:
 * New ASGD/Hogwild! training using Microsoft’s Parameter Server ([Project Multiverso](https://github.com/Microsoft/multiverso))

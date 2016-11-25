@@ -5,11 +5,10 @@ If you are only interested in the binary installation, [look here](./Setup-CNTK-
 CNTK may be successfully run in many Windows configurations, but in case you want to avoid possible compatibility issues you may get yourself familiar with the [CNTK Production Build and Test configuration](https://github.com/Microsoft/CNTK/wiki/Test-Configurations) where we list all dependency components and component versions that we use.
 
 #### For Your Consideration
-We have encoutered issues with the build process on some configuration. Here are some 
-recommendations to make sure you can build CNTK succesfully:
-* The system locale on the build machine should be set to a language with a 'latin' based character set
-* Avoid extremly long path names. The build procedure uses copy-operations (XCOPY) that can run into problems iwth path expression with over 256 characters in length
-* CNTK requires Visual Studion 2013 Update5 to build. If you have other versions of Visual Studio installed on your system, please make sure they are not mentioned ahead of the VS2013 tools in your path environment
+We have encountered issues with the build process on some configuration. Here are some recommendations to make sure you can build CNTK successfully:
+* The system locale on the build machine should be set to a language with a 'latin' based character set.
+* Avoid extremely long path names. The build procedure uses copy-operations (XCOPY) that can run into problems with path expression with over 256 characters in length.
+* CNTK requires Visual Studio 2013 Update 5 to build. If you have other versions of Visual Studio installed on your system, please make sure they are not mentioned ahead of the VS2013 tools in your path environment variable.
 
 And now let's proceed to the setup.
 
@@ -17,7 +16,7 @@ And now let's proceed to the setup.
 CNTK requires a 64-bit Windows installation. We tested the build process on Windows 8.1, Windows 10, and Windows Server 2012 R2. Other environments are not officially supported.
 
 ### Setting all required environment variables in batch mode
-Almost all installation procedures described below involve some manual environment variables setting. In case you accept the default/suggested paths for the required prerequisite components, you may set all required environment variables by creating a batch file with the code below and run it (you need to do this as administrator). The set of the variables imply that you install all mandatory and optional components for GPU enabled configuration. The commands below also create some basic root directories used as example paths at this page. If you do not need it at this stage, omit all `mkdir` commands.
+Almost all installation procedures described below involve some manual environment variables setting. In case you accept the default/suggested paths for the required prerequisite components, you may set all required environment variables by creating a batch file with the code below and run it (you need to do this as an administrator). The set of the variables imply that you install all mandatory and optional components for GPU enabled configuration. The commands below also create some basic root directories used as example paths at this page. If you do not need it at this stage, omit all `mkdir` commands.
 ```
 mkdir c:\src
 mkdir c:\local
@@ -35,15 +34,15 @@ setx  ZLIB_PATH C:\zip
 setx  PROTOBUF_PATH c:\local\protobuf-3.1.0
 ```
 Depending on your configuration, you may also need this: 
-
-`setx CNTK_ENABLE_1BitSGD true`
-
-Please remember that Visual Studio needs to be closed and reopened to pick up any changes in environment variables.
+```
+setx CNTK_ENABLE_1BitSGD true
+```
+Visual Studio needs to be closed and reopened to pick up any changes in environment variables!
 
 After completing the installation steps below, you may verify that the required `PATH` environment variables were set by running the following set of commands:
 ```
 dir "%CUDA_PATH%"
-dir "%CUDA_PATH_V7_5%"
+dir "%CUDA_PATH_V8_0%"
 dir "%CUB_PATH%"
 dir "%CUDNN_PATH%"
 dir "%BOOST_INCLUDE_PATH%"
@@ -59,16 +58,14 @@ You may also run the commands above at the end of the component installation to 
 
 Install Microsoft Visual Studio 2013 (not 2015) with Update 5. You may use [this link](https://support.microsoft.com/en-us/kb/3021976) - see section *How to obtain Visual Studio 2013 Update 5*. You may use any edition.
 
-If you already have VS 2013 installed, make sure you have **Update 5**. See the `Help->About` menu to show the version number like "Version 12.0.40629.00 Update 5". CNTK requires this update. Without it you will get compilation eeors. Update 5 may be installed using any of the following methods:
+If you already have VS 2013 installed, make sure you have **Update 5**. See the `Help->About` menu to show the version number like "Version 12.0.40629.00 Update 5". Update 5 may be installed using any of the following methods:
 
 * Start Visual Studio and go the following Menu: Tools -> Extensions and Updates -> Updates -> Product Updates -> Visual Studio 2013 Update 5.
-* Download the [Update 5 for Visual Studio 2013](https://www.microsoft.com/en-us/download/details.aspx?id=48129).
-
-If you want to contribute in the Examples/CNTKv2 project you will need Python Tools for Visual Studio. Download the MSI file for your Visual Studio version from the [PTVS 2.2.2 page](https://github.com/Microsoft/PTVS/releases/v2.2.2).
+* Download and install the [Update 5 for Visual Studio 2013](https://www.microsoft.com/en-us/download/details.aspx?id=48129).
 
 ### Git
 
-You need to have *Git* installed to work with the CNTK code base. You may use the following methods:
+Git is required to work with the CNTK code base. You may use the following methods:
 
 * Git client is available as a part of the Visual Studio 2013 installation. Read the blog post [Microsoft Application Lifecycle Management](https://blogs.msdn.microsoft.com/visualstudioalm/2013/02/06/create-connect-and-publish-using-visual-studio-with-git/) about using the built-in Git client.
 
@@ -161,13 +158,13 @@ If you do NOT intend to use any GPUs with CNTK and will rely on the CPU only, yo
 #### Checking your GPU compatibility
 You need a [CUDA](https://developer.nvidia.com/cuda-zone)-compatible graphic card available to use CNTK GPU capabilities. You can check whether your card is CUDA-compatible [here](https://developer.nvidia.com/cuda-gpus) and [here (for older cards)](https://developer.nvidia.com/cuda-legacy-gpus).
 
-CNTK uses cuDNN library for GPU acceleration. Because of this your GPU card [Compute Capability (CC)](http://docs.nvidia.com/cuda/cuda-c-programming-guide/index.html#compute-capability) should be 3.0 or more. Using cards with lesser CC revision will very likely result in the incorrect processing results (like described in [this issue](https://github.com/Microsoft/CNTK/issues/591) - see Question 3 in the initial post). You may check the CC revision of your cards using links to compatibility pages from the previous paragraph.
+CNTK uses cuDNN library for GPU acceleration. Because of this your GPU card [Compute Capability (CC)](http://docs.nvidia.com/cuda/cuda-c-programming-guide/index.html#compute-capability) should be 3.0 or more. Using cards with lesser CC revision might result in the incorrect results.
 
-Do NOT update your GPU card driver at this step because with the high probability it will be replaced by the CUDA installation procedure. **This will be the case even if your system contains the driver newer, than the one included in the CUDA installation.** This guide will instruct you to update the driver at a later step.
+In the following steps we will install the NVidia development tools required to build the Microsoft Cognitive Toolkit, as well as NVidia support libraries. As the last step (after tyou installed all these mentioned NVidia tools!), you should check that you have the latest graphic card driver installed. 
 
 #### CUDA 8.0
 
-CNTK is set to be built with CUDA 8.0. Building it with higher versions of CUDA may result in build errors.
+CNTK is set to be built with CUDA 8.0
 
 Download and install the NVIDIA CUDA 8.0 Toolkit:
 * Download the required package from [this download page](https://developer.nvidia.com/cuda-downloads)
@@ -179,34 +176,33 @@ CUDA_PATH="C:\Program Files\NVIDIA GPU Computing Toolkit\CUDA\v8.0"
 CUDA_PATH_V8_0="C:\Program Files\NVIDIA GPU Computing Toolkit\CUDA\v8.0"
 ```
 
-#### Latest GPU card driver
-Now install the latest driver for your GPU card:
-* Select your card and download the driver pack from [this download location](http://www.nvidia.com/Download/index.aspx?lang=en-us)
-* Run the driver installation procedure
-
-#### CUB
-
-Get and install [NVIDIA CUB](http://nvlabs.github.io/cub/).
-
-**IMPORTANT!** Install NVIDIA CUB using the exact version specified below. This is necessary because it is expected by the CNTK build configuration program.
-
-* Download NVIDIA CUB v.1.4.1 [from this download link](https://github.com/NVlabs/cub/archive/1.4.1.zip)
-* Extract the archive to a folder on your local disk and set the environment variable `CUB_PATH` pointing to that location, e.g.:
-```
-    setx CUB_PATH c:\local\cub-1.4.1\
-```
-* Quick installation check. If you followed the instruction above and used the same paths, this command `dir C:\local\cub-1.4.1\cub\cub.cuh` should succeed.
-
 #### cuDNN
 Install [NVIDIA CUDA Deep Neural Network library (cuDNN)](https://developer.nvidia.com/cuDNN).
 
-Download `NVIDIA:cuDNN v5.1 for CUDA 8.0` from this (ling)[http://developer.download.nvidia.com/compute/redist/cudnn/v5.1/cudnn-8.0-windows7-x64-v5.1.zip]. This version is suitable for Windows 8.1, Windows 10, as well as Windows Server 2012 R2.
+Download `NVIDIA:cuDNN v5.1 for CUDA 8.0` from this (link)[http://developer.download.nvidia.com/compute/redist/cudnn/v5.1/cudnn-8.0-windows7-x64-v5.1.zip]. This version is suitable for Windows 8.1, Windows 10, as well as Windows Server 2012 R2.
 
 * Extract the archive to a folder on your local disk, e.g. to `C:\local\cudnn-8.0-v5.1\` and set the environment variable `CUDNN_PATH` pointing to that location, e.g.: 
 ```
     setx CUDNN_PATH C:\NVIDIA\cudnn-5.1\cuda
 ```
 * Quick installation check: If you followed the instruction above and used the same paths, the command `dir C:\local\cudnn-8.0-v5.1\cuda\include\cudnn.h` will succeed.
+
+#### CUB
+Get and install [NVIDIA CUB](http://nvlabs.github.io/cub/).
+
+**IMPORTANT!** Install NVIDIA CUB using the exact version specified below. This is necessary because it is expected by the CNTK build configuration program.
+
+* Download NVIDIA CUB v.1.4.1 [from this download link](https://github.com/NVlabs/cub/archive/1.4.1.zip)
+* Extract the archive to a folder on your local disk (we assume `c:\local\cub-1.4.1`) and set the environment variable `CUB_PATH` pointing to that location, e.g.:
+```
+    setx CUB_PATH c:\local\cub-1.4.1\
+```
+* Quick installation check. If you followed the instruction above and used the same paths, this command `dir C:\local\cub-1.4.1\cub\cub.cuh` should succeed.
+
+#### Latest GPU card driver
+Now install the latest driver for your GPU card:
+* Select your card and download the driver pack from [this download location](http://www.nvidia.com/Download/index.aspx?lang=en-us)
+* Run the driver installation procedure
 
 ----------
 
@@ -452,7 +448,7 @@ Note that GPU ID may be different. The `deviceId` parameter defines what process
 * `deviceId=auto` means use GPU, select GPU automatically
 
 #### Debugging CNTK source code in Visual Studio
-To debug the the source source code in CNTK with Visual Studio, follow the steps [here](Debugging CNTK source code in Visual Studio).
+To debug the source source code in CNTK with Visual Studio, follow the steps [here](Debugging CNTK source code in Visual Studio).
 
 ### Contributing to CNTK code
 
