@@ -29,7 +29,7 @@ It is updated less frequently and shouldn't be used the most up-to-date source o
 
 # What's New
 ## November 2016
-**2016-11-25.* V 2.0 Beta 5 Release**  
+***2016-11-25.* V 2.0 Beta 5 Release**  
 Highlights of this Release:
 * The Windows binary packages are now created using the NVIDIA CUDA 8 toolkit, see the [release notes](https://github.com/Microsoft/CNTK/wiki/CNTK_2_0_beta_5_Release_Notes) for details. The CNTK-Linux binary packages are still built with CUDA 7.5. The Linux support for Cuda8 will follow shortly!
 * Performance enhancements for evaluation of bitmap images through the new `EvaluateRgbImage` function in the [managed Eval API](https://github.com/Microsoft/CNTK/wiki/Managed-EvalDLL-API).
