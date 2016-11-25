@@ -4,55 +4,53 @@ If you are only interested in the binary installation, [look here](./Setup-CNTK-
 ### CNTK Production Build and Test configuration
 CNTK may be successfully run in many Windows configurations, but in case you want to avoid possible compatibility issues you may get yourself familiar with the [CNTK Production Build and Test configuration](https://github.com/Microsoft/CNTK/wiki/Test-Configurations) where we list all dependency components and component versions that we use.
 
-#### Known limitations
-**IMPORTANT!** There are some limitations in the CNTK build machine configuration. We are working on fixing this, but for the time being please ensure the following:
-* System locale on Build Machine is set to English (known [bug](../issues/47))
-* Do not use very long paths to CNTK code and build directories. Build procedure uses XCOPY that sometimes has issues with the paths over 256 characters
-* We found that if you have Visual Studio 2013 and Visual Studio 2012 or Visual Studio 2010 installed simultaneously it may cause build failures. Therefore we recommend to have a "clean" installation of Visual Studio 2013.
+#### For Your Consideration
+We have encountered issues with the build process on some configurations. Here are recommendations to make sure you can build CNTK successfully:
+* The system locale on the build machine should be set to a language with a 'latin' based character set.
+* Avoid extremely long path names. The build procedure uses copy-operations (XCOPY) that can run into problems with path expression with over 256 characters in length.
+* CNTK requires Visual Studio 2013 Update 5 to build. If you have other versions of Visual Studio installed on your system, please make sure they are not mentioned ahead of the VS2013 tools in your path environment variable.
 
 And now let's proceed to the setup.
 
 ### 64-bit OS
-You need a 64-bit Windows installation to use CNTK.
+CNTK requires a 64-bit Windows installation. We tested the build process on Windows 8.1, Windows 10, and Windows Server 2012 R2. Other environments are not officially supported.
 
-### OPTIONAL. Setting all required environment variables in batch mode
-Almost all installation procedures described below involve some manual environment variables setting. In case you accept the default/suggested paths for the required prerequisite components, you may set all required environment variables by creating a batch file with the code below and running it (you need to run this procedure as Administrator). The set of the variables imply that you install all mandatory and optional components for GPU enabled configuration using MKL as Math library. The commands below also create some basic root directories used as example paths at this page. If you do not need it at this stage, omit all `mkdir` commands.
+### Setting all required environment variables in batch mode
+Almost all installation procedures described below involve some manual environment variables setting. In case you accept the default/suggested paths for the required prerequisite components, you may set all required environment variables by creating a batch file with the code below and run it (you need to do this as an administrator). The set of the variables imply that you install all mandatory and optional components for GPU enabled configuration. The commands below also create some basic root directories used as example paths at this page. If you do not need it at this stage, omit all `mkdir` commands.
 ```
 mkdir c:\src
 mkdir c:\local
-mkdir c:\NVIDIA\cudnn-5.1
+mkdir c:\local\cudnn-8.0-v5.1
+mkdir c:\local\cudnn-8.0-v5.1\cuda
 mkdir c:\zip
 mkdir c:\local\CNTKCustomMKL
-setx           CUDA_PATH "C:\Program Files\NVIDIA GPU Computing Toolkit\CUDA\v7.5"
-setx      CUDA_PATH_V7_5 "C:\Program Files\NVIDIA GPU Computing Toolkit\CUDA\v7.5"
-setx            CUB_PATH c:\src\cub-1.4.1\
-setx          CUDNN_PATH C:\NVIDIA\cudnn-5.1\cuda
+setx  CUB_PATH c:\local\cub-1.4.1\
+setx  CUDNN_PATH C:\local\cudnn-8.0-v5.1\cuda
 setx  BOOST_INCLUDE_PATH c:\local\boost_1_60_0
-setx      BOOST_LIB_PATH c:\local\boost_1_60_0\lib64-msvc-12.0
-setx       CNTK_MKL_PATH c:\local\CNTKCustomMKL
-setx     OPENCV_PATH_V31 C:\src\opencv\build
-setx           ZLIB_PATH C:\zip
-setx       PROTOBUF_PATH c:\local\protobuf-3.1.0
+setx  BOOST_LIB_PATH c:\local\boost_1_60_0\lib64-msvc-12.0
+setx  CNTK_MKL_PATH c:\local\CNTKCustomMKL
+setx  OPENCV_PATH_V31 C:\src\opencv\build
+setx  ZLIB_PATH C:\zip
+setx  PROTOBUF_PATH c:\local\protobuf-3.1.0
 ```
-Depending on your configuration, you may also need this:
+Depending on your configuration, you may also need this: 
 ```
 setx CNTK_ENABLE_1BitSGD true
 ```
-If Visual Studio is currently open, please close it and open it again so it picks up your new environment variables.
+Visual Studio needs to be closed and reopened to pick up any changes in environment variables!
 
 After completing the installation steps below, you may verify that the required `PATH` environment variables were set by running the following set of commands:
-
 ```
 dir "%CUDA_PATH%"
-dir "%CUDA_PATH_V7_5%"
-dir %CUB_PATH%
-dir %CUDNN_PATH%
-dir %BOOST_INCLUDE_PATH%
-dir %BOOST_LIB_PATH%
-dir %CNTK_MKL_PATH%\2
-dir %OPENCV_PATH_V31%
-dir %ZLIB_PATH%
-dir %PROTOBUF_PATH%
+dir "%CUDA_PATH_V8_0%"
+dir "%CUB_PATH%"
+dir "%CUDNN_PATH%"
+dir "%BOOST_INCLUDE_PATH%"
+dir "%BOOST_LIB_PATH%"
+dir "%CNTK_MKL_PATH%"
+dir "%OPENCV_PATH_V31%"
+dir "%ZLIB_PATH%"
+dir "%PROTOBUF_PATH%"
 ```
 You may also run the commands above at the end of the component installation to ensure all paths contain the required files.
 
@@ -60,18 +58,14 @@ You may also run the commands above at the end of the component installation to 
 
 Install Microsoft Visual Studio 2013 (not 2015) with Update 5. You may use [this link](https://support.microsoft.com/en-us/kb/3021976) - see section *How to obtain Visual Studio 2013 Update 5*. You may use any edition.
 
-If you already have VS 2013 installed, make sure you have **Update 5**. Help->About should show a version number like "Version 12.0.40629.00 Update 5". CNTK requires this update. Without it you will get compilation errors related to initializer lists for `std::array`. Update 5 may be installed using any of the following methods:
+If you already have VS 2013 installed, make sure you have **Update 5**. See the `Help->About` menu to show the version number like "Version 12.0.40629.00 Update 5". Update 5 may be installed using any of the following methods to install a Git client:
 
 * Start Visual Studio and go the following Menu: Tools -> Extensions and Updates -> Updates -> Product Updates -> Visual Studio 2013 Update 5.
-* Download the [Update 5 for Visual Studio 2013](https://www.microsoft.com/en-us/download/details.aspx?id=48129).
-
-**IMPORTANT** Today CNTK is designed to be compiled with Visual Studio 2013 with Update 5. Though it is possible to compile with other Visual Studio versions, it may require extra debugging and configuration work. Also in case of GPU configurations be aware that NVIDIA CUDA 7.5 does NOT support Visual Studio versions higher than 2013 as [described here](http://developer.download.nvidia.com/compute/cuda/7.5/Prod/docs/sidebar/CUDA_Installation_Guide_Windows.pdf) (Section 1.1, Table 2).
-
-**OPTIONAL** If you want to contribute in the Examples/CNTKv2 project you will need Python Tools for Visual Studio. Download the MSI file for your Visual Studio version from the [PTVS 2.2.2 page](https://github.com/Microsoft/PTVS/releases/v2.2.2).
+* Download and install the [Update 5 for Visual Studio 2013](https://www.microsoft.com/en-us/download/details.aspx?id=48129).
 
 ### Git
 
-You need to have *Git* installed to work with the CNTK code base. You may use the following methods:
+Git is required to work with the CNTK code base. You may use the following methods:
 
 * Git client is available as a part of the Visual Studio 2013 installation. Read the blog post [Microsoft Application Lifecycle Management](https://blogs.msdn.microsoft.com/visualstudioalm/2013/02/06/create-connect-and-publish-using-visual-studio-with-git/) about using the built-in Git client.
 
@@ -82,46 +76,42 @@ You may also consider the following Git packages:
 
 ###  MKL
 
-The default CNTK math library is the Intel Math Kernel Library (Intel MKL) [(link)](https://software.intel.com/en-us/intel-mkl/).
-CNTK supports using the Intel MKL via a custom library version ("CNTK custom MKL").
+The default CNTK math library is the Intel Math Kernel Library (Intel MKL) [(link)](https://software.intel.com/en-us/intel-mkl/). CNTK uses Intel MKL via a custom library version ("CNTK custom MKL"). This allows building CNTK without downloading the complete Intel MKL software distribution. The custom version of MKL for CNTK contains just the functionality used by CNTK and is therefor much smaller. If you want to build with the complete Intel MKL distribution, you will need to adapt the CNTK build process.
 
 **IMPORTANT**
-You can NOT directly build CNTK using a regular installed Intel MKL SDK, the build is configured to work with a custom generated CNTK custom MKL library (This way you don't need to go through the process of installing the complete Intel MKL SDK). You can obtain the CNTK custom MKL library if you follow the steps below. If you need to build your own custom version, you can find the needed information [here](https://github.com/Microsoft/CNTK/tree/master/Dependencies/CNTKCustomMKL).
+You can NOT directly build CNTK using a regular installed Intel MKL SDK, the build is configured to work with a custom generated CNTK custom MKL library. This way you don't need to go through the process of installing the complete Intel MKL SDK). You can obtain the CNTK custom MKL library if you follow the steps below. If you need to build your own custom version, you can find the needed information [here](https://github.com/Microsoft/CNTK/tree/master/Dependencies/CNTKCustomMKL).
 
 Installing the CNTK custom MKL library: 
 
-* Create a directory on your machine to hold CNTK custom MKL versions, e.g.:
+* Create a directory on your machine to hold CNTK custom MKL versions, e.g.: 
 ```
-mkdir c:\local\CNTKCustomMKL
+    mkdir c:\local\CNTKCustomMKL
 ```
-* Set the environment variable `CNTK_MKL_PATH` to point to this directory:
+* Set the environment variable `CNTK_MKL_PATH` to point to this directory: 
 ```
-setx CNTK_MKL_PATH c:\local\CNTKCustomMKL
+    setx CNTK_MKL_PATH c:\local\CNTKCustomMKL
 ```
-* Download this file: [CNTKCustomMKL-Windows-2.zip](https://www.cntk.ai/mkl/CNTKCustomMKL-Windows-2.zip). Unzip it into your CNTK MKL path, creating a numbered sub directory within. For example, if you are on latest master, download  and extract its contents to `c:\local\CNTKCustomMKL\2` (the top-level folder inside the ZIP archive is called `2`). For more information, see the [CNTK web site](https://www.cntk.ai/mkl).
+* Download this file: [CNTKCustomMKL-Windows-2.zip](https://www.cntk.ai/mkl/CNTKCustomMKL-Windows-2.zip). Unzip it into your CNTK MKL path, creating a numbered sub directory within. For example, if you are on latest master, download and extract its contents to `c:\local\CNTKCustomMKL\2` (the top-level folder inside the ZIP archive is called `2`). For more information, see the [CNTK web site](https://www.cntk.ai/mkl).
 
-  Note: if you want to build other CNTK source versions, you may need to install alternate CNTK custom MKL versions.
-  Check the tag `<CNTKCustomMKLVersion>` in the CNTK build properties file `CNTK.Cpp.props` to determine which.
+Note: if you want to build other CNTK source versions, you may need to install alternate CNTK custom MKL versions. Check the tag `<CNTKCustomMKLVersion>` in the CNTK build properties file `CNTK.Cpp.props` to determine which.
 
 ### MS-MPI
 
-Install version 7 (7.0) of Microsoft MPI (MS-MPI), a Microsoft implementation of the Message Passing Interface standard, from [this download page](https://www.microsoft.com/en-us/download/details.aspx?id=49926). Click on the red Download button, and then select both `msmpisdk.msi` and `MSMpiSetup.exe`.
+Install version 7 (7.0) of Microsoft MPI (MS-MPI), a Microsoft implementation of the Message Passing Interface standard, from [this download page](https://www.microsoft.com/en-us/download/details.aspx?id=49926). Click on the Download button, and then select both `msmpisdk.msi` and `MSMpiSetup.exe`.
 
-**IMPORTANT!**
-* You need to download and install **both Run-time and SDK** (files `msmpisdk.msi` and `MSMpiSetup.exe``)
-* Currently CNTK requires **version 7.0.12437.6 (marked simply as "Version 7" in the title of the [correspondent download page](https://www.microsoft.com/en-us/download/details.aspx?id=49926))**. Version 7.1 is not yet fully tested and may results in different compile and run-time errors.
+You need to download and install both Run-time and SDK (files `msmpisdk.msi` and `MSMpiSetup.exe`). CNTK requires **version 7.0.12437.6 (marked simply as "Version 7" in the title of the [correspondent download page](https://www.microsoft.com/en-us/download/details.aspx?id=49926))**. Version 7.1 is not yet fully tested. We will migrate most likely in the near future to this version.
 
 ### Boost Library
 
-We are using [Boost Library](http://www.boost.org/) for unit tests and for the CNTK Image Reader. We are probably going to incorporate the Boost library into CNTK code in the future. But today you are required to install it manually:
+We are using [Boost Library](http://www.boost.org/) for unit tests and for the CNTK Image Reader. We are going to incorporate the Boost library into CNTK code in the future. But today you are required to install it manually:
 * Download and install Boost version 1.60 (you need `msvc-12.0` binaries) from this <a href="http://sourceforge.net/projects/boost/files/boost-binaries/1.60.0/boost_1_60_0-msvc-12.0-64.exe/download" target="_blank">download location</a> on Sourceforge.
-* Set the environment variable `BOOST_INCLUDE PATH` to your Boost installation, e.g.:
+* Set the environment variable `BOOST_INCLUDE PATH` to your Boost installation, e.g.: 
 ```
-setx BOOST_INCLUDE_PATH c:\local\boost_1_60_0
+    setx BOOST_INCLUDE_PATH c:\local\boost_1_60_0
 ```
-* Set the environment variable `BOOST_LIB_PATH` to the Boost libraries, e.g.:
+* Set the environment variable `BOOST_LIB_PATH` to the Boost libraries, e.g.: 
 ```
-setx BOOST_LIB_PATH c:\local\boost_1_60_0\lib64-msvc-12.0
+    setx BOOST_LIB_PATH c:\local\boost_1_60_0\lib64-msvc-12.0
 ```
 * To integrate Boost into the Visual Studio Test Framework you can install a runner for Boost tests in Visual Studio from the <a href="https://visualstudiogallery.msdn.microsoft.com/5f4ae1bd-b769-410e-8238-fb30beda987f" target="_blank">Visual Studio Gallery</a>.
 
@@ -132,33 +122,33 @@ We use Protocol Buffers for serialization.
 * Download and unpack the protobuf sources from [https://github.com/google/protobuf/archive/v3.1.0.zip](https://github.com/google/protobuf/archive/v3.1.0.zip).
 
 The following steps assume that the protobuf sources have been unzipped to the directory `c:\sources\protobuf-3.1.0`. 
-This folder can be removed after installation. The instructions below will create the Protobuf libraries and header files in the directory `c:\local\protobuf-3.1.0`. If these location differs in your case, please adapt the 
-steps below to match your directory structure.
+This folder can be removed after installation. The instructions below will create the Protobuf libraries and header files in the directory `c:\local\protobuf-3.1.0`. If these location differs in your case, please adapt the steps below to match your directory structure.
 
-1) Setup a 64-bit Visual Studio 2013 development environment. The most convenient was is to execute the batch file 
-`vcvarsall.bat` in the Visual Studio directory with the required paramaters:
-```"C:\Program Files (x86)\Microsoft Visual Studio 12.0\VC\vcvarsall.bat" amd64```
+1) Setup a 64-bit Visual Studio 2013 development environment. The most convenient was is to execute the batch file `vcvarsall.bat` in the Visual Studio directory with the required paramaters:
+```
+    "C:\Program Files (x86)\Microsoft Visual Studio 12.0\VC\vcvarsall.bat" amd64
+```
 
 2) Create a build directory:  
 ```
-c:\users\users> cd C:\sources\protobuf-3.1.0\cmake
-C:\sources\protobuf-3.1.0\cmake> mkdir build && cd build
+    c:\users\users> cd C:\sources\protobuf-3.1.0\cmake
+    C:\sources\protobuf-3.1.0\cmake> mkdir build && cd build
 ```
 3) Create a debug build: 
 ```
-C:\sources\protobuf-3.1.0\cmake\build>mkdir debug && cd debug
-C:\sources\protobuf-3.1.0\cmake\build\debug>cmake -G "NMake Makefiles" -DCMAKE_BUILD_TYPE=Debug -Dprotobuf_BUILD_TESTS=OFF -Dprotobuf_MSVC_STATIC_RUNTIME=OFF -DCMAKE_INSTALL_PREFIX="c:\local\protobuf-3.1.0" ..\..
-C:\sources\protobuf-3.1.0\cmake\build\debug>nmake && nmake install && cd ..
-   ```
+    C:\sources\protobuf-3.1.0\cmake\build>mkdir debug && cd debug
+    C:\sources\protobuf-3.1.0\cmake\build\debug>cmake -G "NMake Makefiles" -DCMAKE_BUILD_TYPE=Debug -Dprotobuf_BUILD_TESTS=OFF -Dprotobuf_MSVC_STATIC_RUNTIME=OFF -DCMAKE_INSTALL_PREFIX="c:\local\protobuf-3.1.0" ..\..
+    C:\sources\protobuf-3.1.0\cmake\build\debug>nmake && nmake install && cd ..
+```
 4) Create a release build:
 ```
-C:\sources\protobuf-3.1.0\cmake\build>mkdir release && cd release
-C:\sources\protobuf-3.1.0\cmake\build\release>cmake -G "NMake Makefiles" -DCMAKE_BUILD_TYPE=Release -Dprotobuf_BUILD_TESTS=OFF -Dprotobuf_MSVC_STATIC_RUNTIME=OFF -DCMAKE_INSTALL_PREFIX="c:\local\protobuf-3.1.0" ..\..
-C:\sources\protobuf-3.1.0\cmake\build\release>nmake && nmake install && cd ..
+    C:\sources\protobuf-3.1.0\cmake\build>mkdir release && cd release
+    C:\sources\protobuf-3.1.0\cmake\build\release>cmake -G "NMake Makefiles" -DCMAKE_BUILD_TYPE=Release -Dprotobuf_BUILD_TESTS=OFF -Dprotobuf_MSVC_STATIC_RUNTIME=OFF -DCMAKE_INSTALL_PREFIX="c:\local\protobuf-3.1.0" ..\..
+    C:\sources\protobuf-3.1.0\cmake\build\release>nmake && nmake install && cd ..
 ```
 5) Set the environment variable `PROTOBUF_PATH` to the protobuf location (Note: this is the install location used in the cmake command above, not the sources location!):
 ```
-setx PROTOBUF_PATH c:\local\protobuf-3.1.0
+    setx PROTOBUF_PATH c:\local\protobuf-3.1.0
 ```
 
 The directory `c:\local\protobuf` contains now all the files we will need for building the Microsoft Cognitive 
@@ -171,62 +161,50 @@ This section outlines the packages you need to setup in order for CNTK to levera
 If you do NOT intend to use any GPUs with CNTK and will rely on the CPU only, you may skip directly to the [next general section](./Setup-CNTK-on-Windows#optional-opencv). Otherwise proceed further.
 
 #### Checking your GPU compatibility
-You need a [CUDA](https://developer.nvidia.com/cuda-zone)-compatible graphic card available to use CNTK GPU capabilities. You can check whether your card is CUDA-compatible [here](https://developer.nvidia.com/cuda-gpus) and [here (for older cards)](https://developer.nvidia.com/cuda-legacy-gpus).
+You need a [CUDA](https://developer.nvidia.com/cuda-zone)-compatible graphic card available to use CNTK GPU capabilities. You can check whether your card is CUDA-compatible [here](https://developer.nvidia.com/cuda-gpus) and [here (for older cards)](https://developer.nvidia.com/cuda-legacy-gpus). Your GPU card [Compute Capability (CC)](http://docs.nvidia.com/cuda/cuda-c-programming-guide/index.html#compute-capability) should be 3.0 or more.
 
-**IMPORTANT.** CNTK uses cuDNN library for GPU acceleration. Because of this your GPU card [Compute Capability (CC)](http://docs.nvidia.com/cuda/cuda-c-programming-guide/index.html#compute-capability) should be 3.0 or more. Using cards with lesser CC revision will very likely result in the incorrect processing results (like described in [this issue](https://github.com/Microsoft/CNTK/issues/591) - see Question 3 in the initial post). You may check the CC revision of your cards using links to compatibility pages from the previous paragraph.
+In the following steps we will install the NVidia development tools required to build the Microsoft Cognitive Toolkit as well as NVidia support libraries. As the last step (after you installed all these mentioned NVidia tools!), you should check that you have the latest graphic card driver installed. 
 
-**IMPORTANT!** Do NOT update your GPU card driver at this step because with the high probability it will be replaced by the CUDA installation procedure. **This will be the case even if your system contains the driver newer, than the one included in the CUDA installation.** This guide will instruct you to update the driver at a later step.
-
-#### CUDA 7.5
-
-**IMPORTANT.** Currently CNTK is set to be built with CUDA 7.5. Building it with higher versions of CUDA may result in build errors.
-
-Download and install the NVIDIA CUDA 7.5 Toolkit:
-* Download the required package from [this download page](https://developer.nvidia.com/cuda-75-downloads-archive)
+#### CUDA 8.0
+CNTK is set to build with CUDA 8.0. Download and install the NVIDIA CUDA 8.0 Toolkit:
+* Download the required package from [this download page](https://developer.NVIDIA.com/CUDA-downloads)
 * Run the installation procedure
 
-**IMPORTANT!** CUDA installation will propose to install a certain version of the Graphics Driver. Accept this selection **even if you have a newer driver installed**. Otherwise the *GPU Deployment Kit* component required by CNTK will NOT be installed. You will install the latest Graphics Driver in the next section.
+Make sure that the following CUDA environment variables are set to the correct path (the NVIDIA CUDA installer will create these for you). Default installation paths are assumed:
+```
+CUDA_PATH="C:\Program Files\NVIDIA GPU Computing Toolkit\CUDA\v8.0"
+CUDA_PATH_V8_0="C:\Program Files\NVIDIA GPU Computing Toolkit\CUDA\v8.0"
+```
 
-Make sure that the following CUDA environment variables are set to the correct path (the installer will create these for you). Default installation paths are assumed:
+#### cuDNN
+Install `NVIDIA CUDA Deep Neural Network library` also known as [cuDNN](https://developer.NVIDIA.com/cuDNN) in the version **NVIDIA: cuDNN v5.1 for CUDA 8.0** from this [link](http://developer.download.NVIDIA.com/compute/redist/cudnn/v5.1/cudnn-8.0-windows10-x64-v5.1.zip). This version is suitable for Windows 8.1, Windows 10, as well as Windows Server 2012 R2.
+
+* Extract the archive to a folder on your local disk, e.g. to `C:\local\cudnn-8.0-v5.1\` and set the environment variable `CUDNN_PATH` pointing to that location, e.g.: 
 ```
-CUDA_PATH="C:\Program Files\NVIDIA GPU Computing Toolkit\CUDA\v7.5"
-CUDA_PATH_V7_5="C:\Program Files\NVIDIA GPU Computing Toolkit\CUDA\v7.5"
+    setx CUDNN_PATH C:\local\cudnn-8.0-v5.1\CUDA
 ```
+* Quick installation check: If you followed the instruction above and used the same paths, the command `dir C:\local\cudnn-8.0-v5.1\CUDA\include\cudnn.h` will succeed.
+
+#### CUB
+Get and install [NVIDIA CUB](http://nvlabs.github.io/cub/).
+
+**IMPORTANT!** Install NVIDIA CUB using the exact version specified below. This is necessary because it is expected by the CNTK build configuration program.
+
+* Download NVIDIA CUB v.1.4.1 [from this download link](https://github.com/NVlabs/cub/archive/1.4.1.zip)
+* Extract the archive to a folder on your local disk (we assume `c:\local\cub-1.4.1`) and set the environment variable `CUB_PATH` pointing to that location, e.g.:
+```
+    setx CUB_PATH c:\local\cub-1.4.1\
+```
+* Quick installation check. If you followed the instruction above and used the same paths, this command `dir C:\local\cub-1.4.1\cub\cub.cuh` should succeed.
 
 #### Latest GPU card driver
 Now install the latest driver for your GPU card:
 * Select your card and download the driver pack from [this download location](http://www.nvidia.com/Download/index.aspx?lang=en-us)
 * Run the driver installation procedure
 
-#### CUB
-
-Get and install [NVIDIA CUB](http://nvlabs.github.io/cub/).
-
-**IMPORTANT!** Install NVIDIA CUB using the exact version specified below. This is necessary because it is expected by the CNTK build configuration program.
-
-* Download NVIDIA CUB v.1.4.1 [from this download link](https://github.com/NVlabs/cub/archive/1.4.1.zip)
-* Extract the archive to a folder on your local disk and set the environment variable `CUB_PATH` pointing to that location, e.g.:
-```
-setx CUB_PATH c:\src\cub-1.4.1\
-```
-* Quick installation check. If you followed the instruction above and used the same paths, this command `dir C:\src\cub-1.4.1\cub\cub.cuh` should succeed.
-
-#### cuDNN
-Install [NVIDIA CUDA Deep Neural Network library (cuDNN)](https://developer.nvidia.com/cuDNN).
-
-**IMPORTANT!** Install cuDNN using the exact version specified below. This is necessary because it is expected by the CNTK build configuration program.
-
-* Download the Windows version of cuDNN v5.1 for [Windows 10](http://developer.download.nvidia.com/compute/redist/cudnn/v5.1/cudnn-7.5-windows10-x64-v5.1.zip) or [Windows 7 / Windows 8.1](http://developer.download.nvidia.com/compute/redist/cudnn/v5.1/cudnn-7.5-windows7-x64-v5.1.zip).
-
-* Extract the archive to a folder on your local disk, e.g. to `c:\NVIDIA\cudnn-5.1` and set the environment variable `CUDNN_PATH` pointing to that location, e.g.:
-```
-setx CUDNN_PATH C:\NVIDIA\cudnn-5.1\cuda
-```
-* Quick installation check. If you followed the instruction above and used the same paths, the command `dir C:\NVIDIA\cudnn-5.1\cuda\include\cudnn.h` should succeed.
-
 ----------
 
-This completes GPU Specific section
+This completes the GPU specific section
 
 ----------
 
@@ -239,21 +217,21 @@ This section describes how to build CNTK v2 with Python support.
 
 - If you *do not* have an Anaconda installation: install Anaconda Python for [Windows](https://repo.continuum.io/archive/Anaconda3-4.1.1-Windows-x86_64.exe). 
 You can follow the standard configuration given in the install program (InstallationType=JustMe; AddToPath=No; RegisterPython=No). In the following we assume 
-you installed Python into ``C:\local\Anaconda3-4.1.1-Windows-x86_64``. If you installed Python in a different directory, please adjust the commands given 
+you installed Python into `C:\local\Anaconda3-4.1.1-Windows-x86_64`. If you installed Python in a different directory, please adjust the commands given 
 below accordingly.
 
 - If you already have a CNTK Python environment (called `cntk-py34`) you can update it with the latest required packages with the following commands:
 ```
-cd C:\local\Anaconda3-4.1.1-Windows-x86_64\scripts
-conda env update --file [CNTK repo root]\scripts\install\windows\conda-windows-cntk-py34-environment.yml --name cntk-py34
-activate C:\local\Anaconda3-4.1.1-Windows-x86_64\envs\cntk-py34
+    cd C:\local\Anaconda3-4.1.1-Windows-x86_64\scripts
+    conda env update --file [CNTK repo root]\scripts\install\windows\conda-windows-cntk-py34-environment.yml --name cntk-py34
+    activate C:\local\Anaconda3-4.1.1-Windows-x86_64\envs\cntk-py34
 ```
 
 - In your Anaconda installation, create a conda environment (called `cntk-py34` here) and activate it by running the following commands from the Windows command shell:
 ```
-cd C:\local\Anaconda3-4.1.1-Windows-x86_64\scripts
-conda env create --file [CNTK repo root]\scripts\install\windows\conda-windows-cntk-py34-environment.yml
-activate C:\local\Anaconda3-4.1.1-Windows-x86_64\envs\cntk-py34
+    cd C:\local\Anaconda3-4.1.1-Windows-x86_64\scripts
+    conda env create --file [CNTK repo root]\scripts\install\windows\conda-windows-cntk-py34-environment.yml
+    activate C:\local\Anaconda3-4.1.1-Windows-x86_64\envs\cntk-py34
 ```
 
 [Note: Make sure that the python version installed above is what you use for the remainder of the instructions.]
@@ -266,11 +244,12 @@ We are going to build the Python module using the CNTK Visual Studio solution, `
 
   **(a)** Set up build environment variables
 ```
-setx SWIG_PATH [path to the folder containing swig.exe]
-setx CNTK_PY34_PATH [paths for your Python 3.4 environment]
+    setx SWIG_PATH [path to the folder containing swig.exe]
+    setx CNTK_PY34_PATH [paths for your Python 3.4 environment]
 ```
 -Note: the value for the `CNTK_PY34_PATH` environment variable can be determined by running
 `conda ..activate cmd.exe [name-or-path-of-your-environment]`
+
 For example, run `conda ..activate cmd.exe cntk-py34`, if you have set up the Python environment as suggested above.
 
   **(b)** Build the binaries
@@ -284,8 +263,8 @@ For example, run `conda ..activate cmd.exe cntk-py34`, if you have set up the Py
 
 **(c)** Set python code/ build paths
 ```
-setx PYTHONPATH [CNTK repo root]\bindings\python\;%PYTHONPATH%
-setx PATH "[CNTK repo root][build output directory];%PATH%"
+    setx PYTHONPATH [CNTK repo root]\bindings\python\;%PYTHONPATH%
+    setx PATH "[CNTK repo root][build output directory];%PATH%"
 ```
 
 > Note: in contrast to the setup shown for the Pip package installation, here we will load the CNTK module from the CNTK repository clone, not as an installed package in your Python environment.
@@ -295,14 +274,11 @@ setx PATH "[CNTK repo root][build output directory];%PATH%"
 
 Python 
 
-- Change into the `[CNTK clone root]\Tutorials\NumpyInterop` directory and run the FeedForward example with `python FeedForwardNet.py`. You should following output on the console:
+- Change into the `[CNTK clone root]\Tutorials\NumpyInterop` directory and run the FeedForward example with `python FeedForwardNet.py`. You will see the following output on the console:
 ```
-Minibatch: 0, Train Loss: 0.7915553283691407, Train Evaluation Criterion: 0.48
-
+Minibatch:  0, Train Loss: 0.7915553283691407, Train Evaluation Criterion: 0.48
 Minibatch: 20, Train Loss: 0.6266774368286133, Train Evaluation Criterion: 0.48
-
 Minibatch: 40, Train Loss: 1.0378565979003906, Train Evaluation Criterion: 0.64
-
 Minibatch: 60, Train Loss: 0.6558118438720704, Train Evaluation Criterion: 0.56
 ```
 
@@ -371,7 +347,6 @@ cd build
 cmake .. -G"Visual Studio 12 2013 Win64" -DCMAKE_INSTALL_PREFIX="C:\zip"
 msbuild libzip.sln /t:zip /P:Configuration=Release
 cmake -DBUILD_TYPE=Release -P cmake_install.cmake
-
 ```
 MSBuild command above may generate some warnings. It is expected and may be ignored.
 
@@ -428,7 +403,7 @@ Open the CNTK solution and select the desired configuration:
  * Debug or Release
  * GPU or CPU-only. CPU-only configurations are explicitly named. All other configurations imply GPU usage (i.e. `Release` means *Release. GPU enabled mode*)
  * You should always select CPU-only configurations if you have NOT installed the [components required for GPU configurations](./Setup-CNTK-on-Windows#gpu-specific-packages)
- * **IMPORTANT!** When you open CNTK Solution *for the 1st time* ```Debug_CpuOnly``` build configuration is selected by default. If you do NOT perform the steps above and just build the solution, you will get a debug build, and your GPU will **not** be used
+ * **IMPORTANT!** When you open CNTK Solution *for the 1st time* `Debug_CpuOnly` build configuration is selected by default. If you do NOT perform the steps above and just build the solution, you will get a debug build, and your GPU will **not** be used
 
 Build the CNTK solution.
 
@@ -471,7 +446,7 @@ Note that GPU ID may be different. The `deviceId` parameter defines what process
 * `deviceId=auto` means use GPU, select GPU automatically
 
 #### Debugging CNTK source code in Visual Studio
-To debug the the source source code in CNTK with Visual Studio, follow the steps [here](Debugging CNTK source code in Visual Studio).
+To debug the  source code in CNTK with Visual Studio, follow the steps [here](Debugging CNTK source code in Visual Studio).
 
 ### Contributing to CNTK code
 
