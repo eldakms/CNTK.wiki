@@ -11,8 +11,8 @@ to get you up-and-running quickly.
 
 We will install the CNTK binaries, the CNTK prerequisites, and create a new Python 3.4 environment 
 on your computer. The changes are as much localized as possible to not impact any other installed
-software. If you have already installed a previous version of CNTK2 on your machine, the script 
-will update this installation. We have tested the Microsoft
+software. _**If you have already installed a previous version of CNTK2 on your machine, the script **_
+_**will update this installation.**_ We have tested the Microsoft
 Cognitive Toolkit on Windows 8.1, Windows 10 and Windows Server 2012 R2.
 
 Once you have download and unpacked the precompiled package, you can run an install script that will
