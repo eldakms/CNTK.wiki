@@ -39,8 +39,8 @@ package as secure:
 
 After you followed the step above, you can now unpack the zip file into a local folder of your 
 choice, although in the following text we will assume you unpacked the package into `c:\local`. 
-If you tried a previous version of CNKT on your system, please make sure that you unzip the 
-downloaded package into an empty folder on your machine. Between package versions we might have moved 
+_**Note: If you have a previous version of CNTK installed on your system, please make sure that you unzip the 
+downloaded package into an empty folder on your machine.**_ Between package versions we might have moved 
 files in the package or even removed files from the package. Unzipping in an empty folder will avoid a mix 
 of files from different CNTK versions.
 
