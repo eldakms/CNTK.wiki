@@ -11,7 +11,7 @@ CNTK is available as [Microsoft Azure](http://azure.microsoft.com/) Virtual Mach
 * [Data Science Virtual Machine](https://azure.microsoft.com/en-us/marketplace/partners/microsoft-ads/linux-data-science-vm/)
 * [Data Science Virtual Machine Documentation](https://azure.microsoft.com/en-us/documentation/articles/machine-learning-data-science-linux-dsvm-intro/)
 * If you would like to use Microsoft Azure GPU Capability, be sure to read the correspondent section at the end of this page
-* You may also want to get yourself familiar with [Azure Batch Shipyard Project](https://github.com/Azure/batch-shipyard) which helps provisioning and executing batch-style Docker workloads on [Azure Batch](https://azure.microsoft.com/en-us/services/batch/) compute pools
+* We recommend to get yourself familiar with the [Azure Batch Shipyard](https://github.com/Azure/batch-shipyard) which can provision Dockerized CNTK on [Azure Batch](https://azure.microsoft.com/en-us/services/batch/) compute nodes with the ability to execute on CPU, GPU, multinode CPU and multinode GPU with simple configuration files. CNTK recipes can be found [here](https://github.com/Azure/batch-shipyard/tree/master/recipes)
 
 ### Using Azure GPU
 
