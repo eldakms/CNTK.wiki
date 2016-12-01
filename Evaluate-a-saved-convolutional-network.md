@@ -23,12 +23,12 @@ top_class = np.argmax(predictions)
 
 If you are loading an old model trained by NDL or Brainscript, then you will need to find the model output node as follow:
 ```python
->>> z.outputs[0].name
-'CE_output'
->>> z.outputs[1].name
-'Err_output'
->>> z.outputs[2].name
-'OutputNodes.z_output'
+>>> for index in range(len(z.outputs)):
+...     print("Index {} for output: {}.".format(index, z.outputs[index].name))
+...
+Index 0 for output: CE_output.
+Index 1 for output: Err_output.
+Index 2 for output: OutputNodes.z_output.
 ```
 From the above, we care only about 'z_output' which has index 2. So, here our real model output:
 ```python
