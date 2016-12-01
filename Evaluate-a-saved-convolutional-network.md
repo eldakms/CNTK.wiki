@@ -14,7 +14,9 @@ from PIL import Image
 import numpy as np
 
 z = load_model("mycnn.dnn")
-pic = np.array(Image.open("foo.jpg"), dtype=np.float32).T - 128
+pic = np.array(Image.open("foo.jpg"), dtype=np.float32) - 128
+pic = np.ascontiguousarray(np.transpose(pic, (2, 0, 1)))
+
 predictions =  np.squeeze(z.eval({z.arguments[0]:pic}))
 top_class = np.argmax(predictions)
 ```
