@@ -20,3 +20,22 @@ pic = np.ascontiguousarray(np.transpose(pic, (2, 0, 1)))
 predictions =  np.squeeze(z.eval({z.arguments[0]:pic}))
 top_class = np.argmax(predictions)
 ```
+
+If you are loading an old model trained by NDL or Brainscript, then you will need to find the model output node as follow:
+```python
+>>> z.outputs[0].name
+'CE_output'
+>>> z.outputs[1].name
+'Err_output'
+>>> z.outputs[2].name
+'OutputNodes.z_output'
+```
+From the above, we care only about 'z_output' which has index 2. So, here our real model output:
+```python
+import cntk as ct
+
+z_out = ct.combine([z.outputs[2].owner])
+predictions =  np.squeeze(z_out.eval({z_out.arguments[0]:pic}))
+top_class = np.argmax(predictions)
+```
+The reason for the above, is that in old model we save the training information in addition to the actual model.
