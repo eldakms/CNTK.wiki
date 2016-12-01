@@ -42,8 +42,8 @@ Here are the current configurations that are used in CNTK team environment for a
 * Intel® Math Kernel Library 11.3 Update 3
 
 ### NVIDIA Components
-* NVIDIA CUDA 7.5
-* NVIDIA cuDNN 5.1
+* NVIDIA CUDA 8.0
+* NVIDIA cuDNN 5.1 for CUDA 8
 * NVIDIA CUB 1.4.1
 
 ### OpenCV
