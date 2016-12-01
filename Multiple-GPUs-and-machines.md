@@ -332,26 +332,26 @@ Furthermore, as parameter servers is a distributed framework that store model pa
 ### 2.4.2 Configuring Data-Parallel ASGD in BrainScript
 - To use Data-Parallel ASGD in CNTK, it is required to have a sub-block DataParallelASGD in the SGD block with the following options
 
-- * `syncPeriodPerWorkers`.  It specifies the number of samples that each worker need to process before communicating with the parameter servers. The default value is 256. It's recommended as size of minibatch. It’s obvious that frequent sync up will lead to significant high communication cost. In our test, it’s not necessary to set the value to 1 in most cases.  
+- * `syncPeriodPerWorkers`. It specifies the number of samples that each worker need to process before communicating with the parameter servers. The default value is 256. It's recommended as size of minibatch. It’s obvious that frequent sync up will lead to significant high communication cost. In our test, it’s not necessary to set the value to 1 in most cases.
 
-- * `usePipeline`. It specifies whether turning on the pipeline of model retrieval and local computation. Turning on the pipeline will significantly increase the overall throughput of training since it will hide some or all of the communication cost. However, sometimes it might slow down the converge rate since more delay will be introduced by adding pipeline.  Overall, the clock time will be saved in most cases with pipeline. 
+- * `usePipeline`. It specifies whether turning on the pipeline of model retrieval and local computation. Turning on the pipeline will significantly increase the overall throughput of training since it will hide some or all of the communication cost. However, sometimes it might slow down the converge rate since more delay will be introduced by adding pipeline. Overall, the clock time will be saved in most cases with pipeline.
 
-- * `AdjustLearningRateAtBeginning`. According to recently published paper [5], training ASGD is less stable, and it required using much smaller learning rate to avoid occasional explosions of the training loss, therefore the learning process becomes less efficient. However, we found that using lower learning rate is not required for all tasks. And for those tasks sensitive in the beginning, we start the training with small learning rate, and gradually enlarge it at the beginning stage of training process until it reaches the initial learning rate used in normal SGD. In this way, the finally accuracy will match SGD while with the speed of ASGD. So we provide this option for ASGD users to leverage this trick. It’s a sub-block in DataParallelASGD with two parameters: *adjustCoefficient* and *adjustNBMiniBatch*. The logic is that the learning rate starts from *adjustCoefficient* of SGD initial learning rate, and increase by *adjustCoefficient* of SGD initial learning rate every *adjustNBMiniBatch* mini-batches. 
+- * `AdjustLearningRateAtBeginning`. According to recently published paper [5], training ASGD is less stable, and it required using much smaller learning rate to avoid occasional explosions of the training loss, therefore the learning process becomes less efficient. However, we found that using lower learning rate is not required for all tasks. And for those tasks sensitive in the beginning, we start the training with small learning rate, and gradually enlarge it at the beginning stage of training process until it reaches the initial learning rate used in normal SGD. In this way, the finally accuracy will match SGD while with the speed of ASGD. So we provide this option for ASGD users to leverage this trick. It’s a sub-block in DataParallelASGD with two parameters: *adjustCoefficient* and *adjustNBMiniBatch*. The logic is that the learning rate starts from *adjustCoefficient* of SGD initial learning rate, and increase by *adjustCoefficient* of SGD initial learning rate every *adjustNBMiniBatch* mini-batches.
 
 The following is an example of `DataParallelASGD` configuration section:
  ```
-    learningRatesPerSample = 0.0005
+    learningRatesPerSample = 0.0005
 
-    ParallelTrain = [
-        parallelizationMethod = DataParallelASGD
-        distributedMBReading = true
-        syncPerfStats = 20
-        DataParallelASGD = [
-            syncPeriodPerWorker=256
-            usePipeline = true
-            AdjustLearningRateAtBeginning = [
-                adjustCoefficient = 0.2
-                adjustNBMiniBatch = 1024
+    ParallelTrain = [
+        parallelizationMethod = DataParallelASGD
+        distributedMBReading = true
+        syncPerfStats = 20
+        DataParallelASGD = [
+            syncPeriodPerWorker=256
+            usePipeline = true
+            AdjustLearningRateAtBeginning = [
+                adjustCoefficient = 0.2
+                adjustNBMiniBatch = 1024
                 # Learning rate will be adjusted to original one after ((1 / adjustCoefficient) * adjustNBMiniBatch) samples
                 # which is 5120 in this case
             ]
