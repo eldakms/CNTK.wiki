@@ -7,18 +7,18 @@ Before moving any further you may consider deploying CNTK as a Docker container.
 ### Current limitations and precautions
 Please, read carefully this section before you proceed with your system configuration. The information below may save you a lot of time otherwise spent on build errors debugging.
 
-#### Expected component locations in ```configure``` and ```Makefile``` scripts
-Today ```configure``` and ```Makefile``` scripts support only limited set of installation paths for all dependency components listed in this section. We know, that this is a limitation and will fix it soon (also if you feel like improving these scripts yourselves and [submit your proposed changes](.//Contributing-to-CNTK) your help is welcome and much appreciated).
+#### Expected component locations in `configure` and `Makefile` scripts
+Today `configure` and `Makefile` scripts support only limited set of installation paths for all dependency components listed in this section. We know, that this is a limitation and will fix it soon (also if you feel like improving these scripts yourselves and [submit your proposed changes](.//Contributing-to-CNTK) your help is welcome and much appreciated).
 
-```configure``` looks for all dependency components among the paths listed in ```default_path_list``` variable defined within the script. 
+`configure` looks for all dependency components among the paths listed in `default_path_list` variable defined within the script. 
 
-**IMPORTANT!** If you want to modify ```default_path_list``` variable in ```configure``` to add a custom path for a certain dependency component be sure to check the correspondent section of ```Makefile```. Otherwise you may get build errors due to inability of finding INCLUDE files, libraries, etc.
+**IMPORTANT!** If you want to modify `default_path_list` variable in `configure` to add a custom path for a certain dependency component be sure to check the correspondent section of `Makefile`. Otherwise you may get build errors due to inability of finding INCLUDE files, libraries, etc.
 
 #### Installation methods and paths of dependency components
 Below we list all dependency components required to build CNTK and explain how to install them. We understand that there are many other ways to get the same components. However, if you prefer an alternative way of installation, please ensure that **you get the same thing**, because quite often alternative installation sources, namely network distibution  packagespackages (like Debian, RPM, etc.) contain older versions of the software, miss some libraries, etc. In some sections below we specifically highlight these limitations, but please take it as a general precaution.
 
-#### Using of ```make -j```
-In most of the sections we suggest using ```make -j``` command to invoke parallel build jobs and thus increasing the speed of the build process. However please be aware that on some systems and *especially on virtual machines* using ```make -j``` may result in "Out of memory" errors. If you face this, just use "plain" ```make``` or limit the number of jobs that run simultaneously (two simultaneous jobs usually work for the most of the systems - use the command ```make -j 2```).  #### Simultaneous installation of different versions of the same development packages Be very careful in case you would like to have several installations of some of the development packages mentioned below on the same system. It may result in very hard to debug build errors as you can see in [this post](../pull/93#issuecomment-183302591).  
+#### Using of `make -j`
+In most of the sections we suggest using `make -j` command to invoke parallel build jobs and thus increasing the speed of the build process. However please be aware that on some systems and *especially on virtual machines* using `make -j` may result in "Out of memory" errors. If you face this, just use "plain" `make` or limit the number of jobs that run simultaneously (two simultaneous jobs usually work for the most of the systems - use the command `make -j 2`).  #### Simultaneous installation of different versions of the same development packages Be very careful in case you would like to have several installations of some of the development packages mentioned below on the same system. It may result in very hard to debug build errors as you can see in [this post](../pull/93#issuecomment-183302591).  
 And now let's proceed to the setup.
 
 If you would like to know what prerequisite configuration is used in the CNTK production environment, i.e. what we use internally for building and testing, see [this section](./Test-Configurations)
@@ -34,7 +34,9 @@ Example: for Ubuntu, run the following command:
 dpkg --list | grep compiler
 ```
 if in the output you do not see something like
- ```g++-4.8 4.8.4-2ubuntu1~14.04 amd64 GNU C++ compiler```
+```
+g++-4.8 4.8.4-2ubuntu1~14.04 amd64 GNU C++ compiler
+```
 then a C++ compiler is not installed. Install it with:
 ```
 sudo apt-get install g++
@@ -79,7 +81,7 @@ We recommend installing from sources as described below because a lot of distrib
 ```
 wget https://www.open-mpi.org/software/ompi/v1.10/downloads/openmpi-1.10.3.tar.gz
 ```
-* Unpack, build and install Open MPI (to ```/usr/local/mpi``` in this example):
+* Unpack, build and install Open MPI (to `/usr/local/mpi` in this example):
 ```
 tar -xzvf ./openmpi-1.10.3.tar.gz
 cd openmpi-1.10.3
@@ -87,7 +89,7 @@ cd openmpi-1.10.3
 make -j all
 sudo make install
 ```
-* Add the following environment variable to your current session and your ```.bashrc``` profile
+* Add the following environment variable to your current session and your `.bashrc` profile
 (Prepending the new path, ensures this version is used as opposed to a default version available through the OS):
 ```
 export PATH=/usr/local/mpi/bin:$PATH
@@ -129,10 +131,10 @@ You need a [CUDA](https://developer.nvidia.com/cuda-zone)-compatible graphic car
 **IMPORTANT.** CNTK uses cuDNN library for GPU acceleration. Because of this your GPU card [Compute Capability (CC)](http://docs.nvidia.com/cuda/cuda-c-programming-guide/index.html#compute-capability) should be 3.0 or more. Using cards with lesser CC revision will very likely result in the incorrect processing results (like described in [this issue](https://github.com/Microsoft/CNTK/issues/591) - see Question 3 in the initial post). You may check the CC revision of your cards using links to compatibility pages from the previous paragraph.
 
 If you have the required card, install the latest driver:
-* Select your card and download the driver pack from [here](http://www.nvidia.com/Download/index.aspx?lang=en-us) (usually available as ```.run``` file)
+* Select your card and download the driver pack from [here](http://www.nvidia.com/Download/index.aspx?lang=en-us) (usually available as `.run` file)
 * If your X Windows manager is running, the driver installation will likely fail. Open a remote terminal session to your machine and stop the X Windows manager. Refer to your platform documentation for the exact commands.
 
-Example: for Ubuntu, use the following command (in case of ```lightdm``` as your X Windows manager):
+Example: for Ubuntu, use the following command (in case of `lightdm` as your X Windows manager):
 ```
 sudo stop lightdm
 ```
@@ -148,7 +150,7 @@ Note that the driver installation program may complain about nouveau kernel driv
 
 * If stopped during the steps above, start X Windows manager. Refer to your platform documentation for the exact commands.
 
-Example: for Ubuntu, use the following command (in case of ```lightdm``` as your X Windows manager):
+Example: for Ubuntu, use the following command (in case of `lightdm` as your X Windows manager):
 ```
 sudo start lightdm
 ```
@@ -157,18 +159,18 @@ sudo start lightdm
 
 **IMPORTANT.** Currently CNTK is set to be built with CUDA 7.5. Building it with higher versions of CUDA may result in build errors.
 
-The procedure below explains how to install CUDA using ```.run``` file distribution. You can also use ```DEB``` or ```RPM``` packages installation. You will find the package for your system at [NVIDIA CUDA 7.5 Download page](https://developer.nvidia.com/cuda-75-downloads-archive) and installation instructions in [CUDA Online Documentation](http://developer.download.nvidia.com/compute/cuda/7.5/Prod/docs/sidebar/CUDA_Installation_Guide_Linux.pdf).
+The procedure below explains how to install CUDA using `.run` file distribution. You can also use `DEB` or `RPM` packages installation. You will find the package for your system at [NVIDIA CUDA 7.5 Download page](https://developer.nvidia.com/cuda-75-downloads-archive) and installation instructions in [CUDA Online Documentation](http://developer.download.nvidia.com/compute/cuda/7.5/Prod/docs/sidebar/CUDA_Installation_Guide_Linux.pdf).
 
 Download and install the NVIDIA CUDA 7.5 Toolkit:
-* Find the ```.run``` file for your platform [here](https://developer.nvidia.com/cuda-75-downloads-archive) and download it.
+* Find the `.run` file for your platform [here](https://developer.nvidia.com/cuda-75-downloads-archive) and download it.
 
 * If your X Windows manager is running, the installation will likely fail. Open a remote terminal session to your machine and stop the X Windows manager. Refer to your platform documentation for the exact commands.
 
-Example: for Ubuntu use the following command (in case of ```lightdm``` as your X Windows manager):
+Example: for Ubuntu use the following command (in case of `lightdm` as your X Windows manager):
 ```
 sudo stop lightdm
 ```
-* Install CUDA 7.5 Toolkit (note that the ```.run``` file name may be different for your system):
+* Install CUDA 7.5 Toolkit (note that the `.run` file name may be different for your system):
 ```
 sudo chmod +x ./cuda_7.5.18_linux.run
 sudo ./cuda_7.5.18_linux.run
@@ -177,7 +179,7 @@ sudo ./cuda_7.5.18_linux.run
 ```
 Install NVIDIA Accelerated Graphics Driver for Linux-x86_64 352.39? ((y)es/(n)o/(q)uit):
 ```
-select ```no``` if you have already installed the latest driver by performing the steps in the [previous section](./Setup-CNTK-on-Linu#checking-your-gpu-compatibility-and-getting-the-latest-driver). If you have not done it, select ```yes```, but we **strongly recommend** updating to the latest driver after installing CUDA toolkit.
+select `no` if you have already installed the latest driver by performing the steps in the [previous section](./Setup-CNTK-on-Linu#checking-your-gpu-compatibility-and-getting-the-latest-driver). If you have not done it, select `yes`, but we **strongly recommend** updating to the latest driver after installing CUDA toolkit.
 
 If you declined the driver installation from the CUDA 7.5 package as described in the previous section, you will get the following warning at the end of the installation:
 ```
@@ -189,11 +191,11 @@ Ignore it
 
 * If stopped during the steps above, start X Windows manager. Refer to your platform documentation for exact commands.
 
-Example: for Ubuntu use the following command (in case of ```lightdm``` as your X Windows manager):
+Example: for Ubuntu use the following command (in case of `lightdm` as your X Windows manager):
 ```
 sudo start lightdm
 ```
-* Add the following environment variable to your current session and your ```.bashrc``` profile (if you modified the default paths during the CUDA installation, change the values below accordingly):
+* Add the following environment variable to your current session and your `.bashrc` profile (if you modified the default paths during the CUDA installation, change the values below accordingly):
 ```
 export PATH=/usr/local/cuda-7.5/bin:$PATH
 export LD_LIBRARY_PATH=/usr/local/cuda-7.5/lib64:$LD_LIBRARY_PATH
@@ -208,7 +210,7 @@ cd ~/NVIDIA_CUDA-7.5_Samples/
 make
 ```
 
-After the successful build invoke ```deviceQuery``` utility:
+After the successful build invoke `deviceQuery` utility:
 ```
 ~/NVIDIA_CUDA-7.5_Samples/1_Utilities/deviceQuery/deviceQuery
 ```
@@ -259,20 +261,20 @@ Result = PASS
 ```
 #### GPU Deployment kit
 
-If you installed CUDA using ```DEB``` or ```RPM``` package (see previous section), you already have GPU Deployment kit installed, so skip to the [next section](./Setup-CNTK-on-Linux#cub). Otherwise proceed further.
+If you installed CUDA using `DEB` or `RPM` package (see previous section), you already have GPU Deployment kit installed, so skip to the [next section](./Setup-CNTK-on-Linux#cub). Otherwise proceed further.
 
 Get and install the latest version of NVIDIA GPU Deployment kit:
-* Find the ```.run``` file for your platform [here](https://developer.nvidia.com/gpu-deployment-kit). Select the latest version. Download the file either with the browser or copy the link to the required file and use ```wget`` command as shown in the example below (note that the file name may be different for your system):
-```
+* Find the `.run` file for your platform [here](https://developer.nvidia.com/gpu-deployment-kit). Select the latest version. Download the file either with the browser or copy the link to the required file and use `wget`` command as shown in the example below (note that the file name may be different for your system):
+`
 wget http://developer.download.nvidia.com/compute/cuda/7.5/Prod/gdk/gdk_linux_amd64_352_79_release.run
 ```
 * If your X Windows manager is running, the installation will likely fail. Open a remote terminal session to your machine and stop the X Windows manager. Refer to your platform documentation for the exact commands.
 
-Example: for Ubuntu use the following command (in case of ```lightdm``` as your X Windows manager):
+Example: for Ubuntu use the following command (in case of `lightdm` as your X Windows manager):
 ```
 sudo stop lightdm
 ```
-* Install the GPU Deployment kit (note that the ```.run``` file name may be different for your system):
+* Install the GPU Deployment kit (note that the `.run` file name may be different for your system):
 ```
 sudo chmod +x ./gdk_linux_amd64_352_79_release.run
 sudo ./gdk_linux_amd64_352_79_release.run
@@ -281,7 +283,7 @@ We recommend accepting the default values during installation.
 
 * If stopped during the steps above, start X Windows manager. Refer to your platform documentation for exact commands.
 
-Example: for Ubuntu use the following command (in case of ```lightdm``` as your X Windows manager):
+Example: for Ubuntu use the following command (in case of `lightdm` as your X Windows manager):
 ```
 sudo start lightdm
 ```
@@ -313,7 +315,7 @@ sudo mkdir /usr/local/cudnn-5.1
 sudo cp -r cuda /usr/local/cudnn-5.1
 ```
 
-* Add the following environment variable to your current session and your ```.bashrc``` profile:
+* Add the following environment variable to your current session and your `.bashrc` profile:
 ```
 export LD_LIBRARY_PATH=/usr/local/cudnn-5.1/cuda/lib64:$LD_LIBRARY_PATH
 ```
@@ -446,7 +448,7 @@ cmake -D CMAKE_BUILD_TYPE=RELEASE -D CMAKE_INSTALL_PREFIX=/usr/local/opencv-3.1.
 make all
 sudo make install
 ```
-Note that in the instructions above we suggest using "plain" ```make``` rather than ```make -j```. We found that using ```make -j``` with OpenCV results in unstable system behavior and may result in a build failure and system crash.
+Note that in the instructions above we suggest using "plain" `make` rather than `make -j`. We found that using `make -j` with OpenCV results in unstable system behavior and may result in a build failure and system crash.
 
 ### OPTIONAL. zlib and libzip
 
@@ -466,7 +468,7 @@ sudo apt-get install zlib1g-dev
 #### Building libzip
 libzip is available in different network distribution packages, but we found that many of them contain old versions. Using these versions will likely result in build errors. So we strongly recommend to build libzip from sources as described below.
 
-Note that the following procedure will install libzip to ```/usr/local```. This is exactly where CNTK build procedure expects it (see [the beginning of this page](https://github.com/Microsoft/CNTK/wiki/Setup-CNTK-on-Linux#expected-component-locations-in-configure-and-makefile-scripts) for details). If you want to install libzip to a different path see instructions in ```INSTALL``` file in the root of libzip distribution folder. **However beware that in this case you have to manually edit ```configure``` AND ```Makefile``` of CNTK to support this path**.
+Note that the following procedure will install libzip to `/usr/local`. This is exactly where CNTK build procedure expects it (see [the beginning of this page](https://github.com/Microsoft/CNTK/wiki/Setup-CNTK-on-Linux#expected-component-locations-in-configure-and-makefile-scripts) for details). If you want to install libzip to a different path see instructions in `INSTALL` file in the root of libzip distribution folder. **However beware that in this case you have to manually edit `configure` AND `Makefile` of CNTK to support this path**.
 
 Use the following commands:
 ```
@@ -477,7 +479,7 @@ cd libzip-1.1.2
 make -j all
 sudo make install
 ```
-Add the following environment variable to your current session and your ```.bashrc``` profile:
+Add the following environment variable to your current session and your `.bashrc` profile:
 ```
 export LD_LIBRARY_PATH=/usr/local/lib:$LD_LIBRARY_PATH
 ```
@@ -501,18 +503,18 @@ Submodule Multiverso is used for enable [DataParallelASGD](./Multiple-GPUs-and-m
 
 ### Building CNTK
 
-To build CNTK use the following commands (we assume that the CNTK repository was cloned to ```~/Repos/cntk```):
+To build CNTK use the following commands (we assume that the CNTK repository was cloned to `~/Repos/cntk`):
 ```
 cd ~/Repos/cntk
 mkdir build/release -p
 cd build/release
 ../../configure
 ```
-Ensure that the ```configure``` output corresponds to the packages you installed in the previous sections. I.e. ensure that ```configure``` finds CUDA if installed, etc.
+Ensure that the `configure` output corresponds to the packages you installed in the previous sections. I.e. ensure that `configure` finds CUDA if installed, etc.
 ```
 make -j all
 ```
-This should produce a release build of CNTK. In case you would like to get a debug build use the following parameter when invoking ```configure```:
+This should produce a release build of CNTK. In case you would like to get a debug build use the following parameter when invoking `configure`:
 ```
 ../../configure --with-buildtype=debug
 ```
