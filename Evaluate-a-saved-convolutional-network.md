@@ -17,7 +17,7 @@ z = load_model("mycnn.dnn")
 pic = np.array(Image.open("foo.jpg"), dtype=np.float32) - 128
 pic = np.ascontiguousarray(np.transpose(pic, (2, 0, 1)))
 
-predictions =  np.squeeze(z.eval({z.arguments[0]:pic}))
+predictions = np.squeeze(z.eval({z.arguments[0]:pic}))
 top_class = np.argmax(predictions)
 ```
 
@@ -30,12 +30,12 @@ Index 0 for output: CE_output.
 Index 1 for output: Err_output.
 Index 2 for output: OutputNodes.z_output.
 ```
-From the above, we care only about 'z_output' which has index 2. So, here our real model output:
+We care only about 'z_output' which has index 2. So in order to get the real model output, do the following:
 ```python
 import cntk as ct
 
 z_out = ct.combine([z.outputs[2].owner])
-predictions =  np.squeeze(z_out.eval({z_out.arguments[0]:pic}))
+predictions = np.squeeze(z_out.eval({z_out.arguments[0]:pic}))
 top_class = np.argmax(predictions)
 ```
-The reason for the above, is that in old model we save the training information in addition to the actual model.
+The reason for the above, is that in old model we save the training information in addition to the actual model parameters.
