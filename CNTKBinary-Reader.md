@@ -3,6 +3,8 @@ CNTKBinaryReader (later simply *binary reader*) is designed to be used on large 
 * Both sparse and dense inputs
 * Variable length sparse sequences
 
+The Scripts/ctf2bin.py script can be used to convert data in the CNTKTextFormat into the CNTKBinaryFormat. Alternatively, one can implement the schema defined below.
+
 ### Input Schema
 
 The 
