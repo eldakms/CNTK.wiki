@@ -53,7 +53,7 @@ deserializer is the deserializer that should be used to deserialize the binary d
 
 Each deserializer requires certain input parameters. These parameters are packed immediately after the deserializer type. Below are the specifications for the header data for the deserializers defined above.
 
-#### DenseBinaryDataDeserializer:
+#### DenseBinaryDataDeserializer Header
 
 | count | type | name |
 |-------|------|------|
@@ -64,7 +64,7 @@ elemType is 0 if the values are floats, and 1 if the values are dobules.
 
 sampleSize is the size (i.e., number of columns) in one input sample.
 
-#### SparseBinaryDataDeserializer:
+#### SparseBinaryDataDeserializer Header
 
 | count | type | name |
 |-------|------|------|
@@ -114,4 +114,81 @@ The data portion contains the data outlined in chunks as described above. It is 
 
 ### Serialized Input
 
-Input is serialized such that the deserializer can read the data from the chunk. Below are the serialization specifications for the deserialer defined in the [matHeader](#MatHeader) section.
+Input is serialized such that the deserializer can read the data from the chunk. Below are the serialization specifications for the deserialer defined in the [matHeader](#matHeader) section.
+
+#### DenseBinaryDataDeserializer Data
+
+The DenseBinaryDataDeserializer's data is serialized as each sequence concatenated consecutively in memory. Specifically:
+
+| count | type | name |
+|-------|------|------|
+| numSequences | elemType[sampleDim] | data |
+
+where:
+
+numSequences is the number of sequences in the chunk (defined in the offsets table)
+
+elemType[sampleDim] is the data encoded as an array of length sampleSize of type elemType, where sampleSize and elemType are defined in the header.
+
+#### SparseBinaryDataDeserializer Data
+
+The SparseBinaryDataDeserializer's data is serialzed as a large matrix in [CSC format](http://docs.nvidia.com/cuda/cusparse/#compressed-sparse-column-format-csc), with an added caveat of how row indices are packed (see below). Before continuing, it is recommended that one reads over the specification on the page linked above.
+
+The data is therefore serialized as:
+
+| count | type | name |
+|-------|------|------|
+| 1 | int32_t | nnz |
+| 1 | elemType[nnz] | vals |
+| 1 | int32_t[nnz] | row indices |
+| 1 | int32_t[numSequences+1] | condensed column indices |
+
+where:
+
+nnz are the number of non zero values in the chunk
+
+vals is a float array of length nnz containing the values for each element.
+
+row indices is an int32_t array of length nnz containing the row indices for each element.
+
+condensed column indices is an array of int32_t of length (numSequences+1) (where numSequences is defined in the offsets table) containing the offset that each sequence begins.
+
+In order to pack variable length sequences, we make one change to the definition of the row index. 
+In particular, each <row index[i]> is encoded as follows:
+
+`new row index[i] = <sample number> * sampleSize + <row index[i]>`
+
+Where:
+
+sample number is the (0 indexed) sample number for the value. Thus the first sample would have a sample number of 0, the second of 1, etc.
+
+sampleSize is the width of a sample as defined in the header
+
+row index[i] is the original row index for the element.
+
+Thus one can decode the sample for each element by dividing it by the sampleSize. Similarly, one can determine the actual row index by modding it with the sampleSize.
+
+#### ```reader``` section
+
+| Parameter | Mandatory | Accepted values | Default value | Description |
+|:----------|:---------:|-----------------|---------------|-------------|
+| ```readerType``` | Yes | one of the supported CNTK readers | | Specifies the reader flavor to load (e.g., ```CNTKBinaryReader```) |
+| ```file``` | Yes | File path | | Path to the file containing the input dataset (Windows or Linux style) |
+| ```randomize``` | No | ```true```, ```false``` | ```true``` | Specifies whether the input should be randomized |
+| ```randomizationWindow``` | No | Positive integer | | Specifies the randomization range (in number of samples)<sup>[1](#footnote1)</sup>. This controls how much of the dataset resides in memory.   |
+| ```traceLevel``` | No | ```0```, ```1```, ```2``` | ```1``` | Output verbosity level. ```0``` - show only errors; ```1``` - show errors and warnings; ```2``` - show all output<sup>[2](#footnote2)</sup> |
+| ```keepDataInMemory``` | No | ```true```, ```false``` | ```false``` | If ```true```, the whole dataset will be cached in memory |
+
+<a name = "footnote1"><sup>1</sup></a> If no `randomizationWindow` is specified, the randomization range is set to be equal to the size of the dataset (i.e., the input is randomized across the whole dataset). `randomizationWindow` is ignored when `randomize` is set to ```false```.
+
+<a name = "footnote2"><sup>2</sup></a> In order to force the reader to show a warning for each input error it ignores (in the sense of not raising an exception), non-default `maxErrors` value should be used in combination with the  `traceLevel` set to `1` or above.
+
+#### ```input``` sub-section
+
+```input``` combines a number of individual inputs, each with an appropriately labeled configuration sub-section. All parameters described below are specific to an *Input name* sub-section associated with a particular input.
+
+| Parameter | Mandatory | Accepted values | Description |
+|:----------|:---------:|-----------------|-------------|
+| ```alias``` | No | String | A way of renaming an input in a converted binary file into a new stream for use in the network. |
+
+The ```alias``` parameter is mainly used in case one has an already created binary file that one wants to use with an already created network. In such a case if the input names do not match, one would have to regenerate the binary file (or at least rewrite the header) in order to use the two pieces together. Instead, the binary reader offers the ability to rename streams in the input into new output streams via the use of the ```alias``` parameter. In such a case the input stream named by the ```alias``` parameter is renamed, and will be mapped to a new output stream.
