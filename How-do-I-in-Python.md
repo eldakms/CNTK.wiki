@@ -1,6 +1,6 @@
  Python
 Express things
-* [[Map Python projection a 1D input of dim inputDim to a 1D output of dim outputDim to C++ API]]
+* [[Port projection of 1D input to 1D output from Python API to C++ API]]
 
 Train models
 
