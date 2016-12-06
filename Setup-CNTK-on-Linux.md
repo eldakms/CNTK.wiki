@@ -378,8 +378,9 @@ source activate cntk-py34
 
 - Afterwards, run make as you normally would, which will build the CNTK Python module inside `bindings/python/cntk` and also produce a package (.whl) in a subfolder python of your build output folder (e.g., `build/gpu/release/python`).
 ```
-cd bindings/python
+cd [CNTK clone root]
 export PYTHONPATH=$PWD/bindings/python:$PYTHONPATH
+cd [CNTK clone root]/bindings/python
 export LD_LIBRARY_PATH=$PWD/cntk/libs:$LD_LIBRARY_PATH
 ```
 
