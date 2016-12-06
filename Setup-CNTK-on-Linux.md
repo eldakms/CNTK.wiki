@@ -393,7 +393,7 @@ Python
 
 - Run the Python examples from inside the `[CNTK clone root]/Tutorials` or `[CNTK clone root]/Examples` directories, to verify your
   installation. For example, go to the folder `[CNTK clone root]/Tutorials/NumpyInterop` and run `python
-  NumpyInterop/FeedForwardNet.py`. You should see the following output on the console:
+  FeedForwardNet.py`. You should see the following output on the console:
 ```
 Minibatch: 0, Train Loss: 0.7915553283691407, Train Evaluation Criterion: 0.48
 
