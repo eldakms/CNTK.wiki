@@ -126,9 +126,7 @@ This section outlines the packages you need to setup in order for CNTK to levera
 If you do NOT intend to use any GPUs with CNTK and will rely on the CPU only, you may skip directly to the [next general section](./Setup-CNTK-on-Linux#optional-boost-library). Otherwise proceed further.
 
 #### Checking your GPU compatibility and getting the latest driver
-You need a [CUDA](https://developer.nvidia.com/cuda-zone)-compatible graphic card available to use CNTK GPU capabilities. You can check whether your card is CUDA-compatible [here](https://developer.nvidia.com/cuda-gpus) and [here (for older cards)](https://developer.nvidia.com/cuda-legacy-gpus).
-
-**IMPORTANT.** CNTK uses cuDNN library for GPU acceleration. Because of this your GPU card [Compute Capability (CC)](http://docs.nvidia.com/cuda/cuda-c-programming-guide/index.html#compute-capability) should be 3.0 or more. Using cards with a lesser CC revision is not supported. You may check the CC revision of your cards using links to compatibility pages from the previous paragraph.
+You need a [CUDA](https://developer.nvidia.com/cuda-zone)-compatible graphic card available to use CNTK GPU capabilities. You can check whether your card is CUDA-compatible [here](https://developer.nvidia.com/cuda-gpus) and [here (for older cards)](https://developer.nvidia.com/cuda-legacy-gpus). Your GPU card [Compute Capability (CC)](http://docs.nvidia.com/cuda/cuda-c-programming-guide/index.html#compute-capability) must be 3.0 or more.
 
 If you have the required card, install the latest driver:
 * Select your card and download the driver pack from [here](http://www.nvidia.com/Download/index.aspx?lang=en-us) (usually available as `.run` file)
@@ -141,8 +139,8 @@ sudo stop lightdm
 
 * Install the driver as in the example below (note that the file name may be different for your system):
 ```
-sudo chmod +x ./NVIDIA-Linux-x86_64-352.63.run
-sudo ./NVIDIA-Linux-x86_64-352.63.run
+sudo chmod +x ./NVIDIA-Linux-x86_64-367.55.run
+sudo ./NVIDIA-Linux-x86_64-367.55.run
 ```
 We recommend accepting the default installation options
 
@@ -175,13 +173,14 @@ sudo cuda_8.0.44_linux.run
 ```
 **IMPORTANT!** When prompted by the installer:
 ```
-Install NVIDIA Accelerated Graphics Driver for Linux-x86_64 352.39? ((y)es/(n)o/(q)uit):
+Install NVIDIA Accelerated Graphics Driver for Linux-x86_64 367.48?
+(y)es/(n)o/(q)uit:
 ```
 select `no` if you have already installed the latest driver by performing the steps in the [previous section](./Setup-CNTK-on-Linu#checking-your-gpu-compatibility-and-getting-the-latest-driver). If you have not done it, select `yes`, but we **strongly recommend** updating to the latest driver after installing CUDA toolkit.
 
 If you declined the driver installation from the CUDA 8.0 package as described in the previous section, you will get the following warning at the end of the installation:
 ```
-***WARNING: Incomplete installation! This installation did not install the CUDA Driver. A driver of version at least 352.00 is required for CUDA 8.0 functionality to work.
+***WARNING: Incomplete installation! This installation did not install the CUDA Driver. A driver of version at least 361.00 is required for CUDA 8.0 functionality to work.
 To install the driver using this installer, run the following command, replacing <CudaInstaller> with the name of this run file:
     sudo <CudaInstaller>.run -silent -driver
 ```
@@ -222,9 +221,9 @@ If everything works well, you should get an output similar to the one below:
 Detected 1 CUDA Capable device(s)
 
 Device 0: "GeForce GTX 960"
-  CUDA Driver Version / Runtime Version          8.0 / 7.5
+  CUDA Driver Version / Runtime Version          8.0 / 8.0
   CUDA Capability Major/Minor version number:    5.2
-  Total amount of global memory:                 1993 MBytes (2089680896 bytes)
+  Total amount of global memory:                 2025 MBytes (2123235328 bytes)
   ( 8) Multiprocessors, (128) CUDA Cores/MP:     1024 CUDA Cores
   GPU Max Clock rate:                            1253 MHz (1.25 GHz)
   Memory Clock rate:                             3505 Mhz
@@ -244,7 +243,7 @@ Device 0: "GeForce GTX 960"
   Maximum memory pitch:                          2147483647 bytes
   Texture alignment:                             512 bytes
   Concurrent copy and kernel execution:          Yes with 2 copy engine(s)
-  Run time limit on kernels:                     Yes
+  Run time limit on kernels:                     No
   Integrated GPU sharing Host Memory:            No
   Support host page-locked memory mapping:       Yes
   Alignment requirement for Surfaces:            Yes
@@ -254,9 +253,12 @@ Device 0: "GeForce GTX 960"
   Compute Mode:
      < Default (multiple host threads can use ::cudaSetDevice() with device simultaneously) >
 
-deviceQuery, CUDA Driver = CUDART, CUDA Driver Version = 8.0, CUDA Runtime Version = 7.5, NumDevs = 1, Device0 = GeForce GTX 960
+deviceQuery, CUDA Driver = CUDART, CUDA Driver Version = 8.0, CUDA Runtime Version = 8.0, NumDevs = 1, Device0 = GeForce GTX 960
 Result = PASS
 ```
+#### GPU Deployment Kit
+Starting from CUDA version 8, the GPU Deployment Kit is a part of the CUDA package and is no longer required to be installed separately.
+
 #### CUB
 
 Get and install [NVIDIA CUB](https://github.com/NVlabs/cub).
@@ -415,7 +417,7 @@ unzip 3.1.0.zip
 cd opencv-3.1.0
 mkdir release
 cd release
-cmake -D CMAKE_BUILD_TYPE=RELEASE -D CMAKE_INSTALL_PREFIX=/usr/local/opencv-3.1.0 ..
+cmake -D WITH_CUDA=OFF -D CMAKE_BUILD_TYPE=RELEASE -D CMAKE_INSTALL_PREFIX=/usr/local/opencv-3.1.0 ..
 make all
 sudo make install
 ```
