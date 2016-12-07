@@ -29,7 +29,7 @@ The following table gives an overview about the evaluation alternatives and the 
 |:----------------------|:----|:-----|
 | CNTK.EXE (BrainScript) |     YES     | NO |
 | EvalDLL (C++, C#, ASP and Azure) | YES | NO |
-| CNTK-libaray (Python, C++) | YES | YES | 
+| CNTK-library (Python, C++) | YES | YES | 
 
 The following pages provide detailed information about model evaluation in different scenarios:
 
