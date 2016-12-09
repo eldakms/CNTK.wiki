@@ -53,7 +53,7 @@ Typically a different set of hidden units are set to 0 for different samples in 
 Convolution layer is also a hidden layer if it’s not the last output layer.
 
 #### Is there a way to specify different dropout rate to different layers?
-In CNTK, you need to explicitly indicate to use dropout. For example, if your original model has `h2=W1*h1` and you want to apply dropout to `h1` you need to change it to `h2=W1*Dropout(h1)`. Currently CNTK only allows to specify one dropout rate for all dropout nodes used in the same model. However, it allows you to select different dropout rate across epochs. 
+In CNTK, you need to explicitly indicate to use dropout. For example, if your original model has `h2=W1*h1` and you want to apply dropout to `h1` you need to change it to `h2=W1*Dropout(h1)`. Currently in BrainScript CNTK only allows to specify one dropout rate for all dropout nodes used in the same model. However, it allows you to select different dropout rate across epochs. In the Python API you can specify a different dropout rate for each layer.
 
 BTW, we are not big fans of using different values for different dropout or model initial values. This would significantly increase the number of hyper parameters to be determined. If this is used in product, this means the model is lack of engineering stability.
 
