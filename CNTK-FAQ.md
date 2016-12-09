@@ -32,8 +32,7 @@ No. CNTK is used in production for the Speech Recognition as well as for Image a
 #### How can I use CNTK?
 Using CNTK is easy and straightforward.  Here are some ways to get started.
 * [Setting up CNTK on your machine](./Setup-CNTK-on-your-machine)
-* [Tutorial](./Tutorial)
-* [Tutorial II](./Tutorial2)
+* [Tutorials](https://github.com/Microsoft/CNTK/wiki/Tutorials)
 * [[Examples]]
 * [[CNTK usage overview]]
 * [How to contribute to CNTK](./Contributing-to-CNTK)
