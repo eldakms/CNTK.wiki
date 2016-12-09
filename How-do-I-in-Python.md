@@ -1,6 +1,7 @@
  Python
 Express things
 * [[Port projection of 1D input to 1D output from Python API to C++ API]]
+* [[Read and modify the training weights from Python]]
 
 Train models
 
