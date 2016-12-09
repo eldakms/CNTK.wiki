@@ -76,7 +76,7 @@ The script will inspect your system and determine the pre-requisites which are m
 notified about the proposed installation steps. At this point you are running in a **demo** mode -
 NO changes to your system are being performed. 
 
-If you are satisfied with the proposed changes, you can proceed to the actual installation. 
+**If you are satisfied with the proposed changes, you can proceed to the actual installation.** 
 The installation script supports several command line options. ``get-help .\install.ps1`` will 
 give you a list over the available option. At this point it is recommended to start the installation 
 by adding the `-Execute` parameter:
