@@ -61,3 +61,5 @@ BTW, we are not big fans of using different values for different dropout or mode
 #### Can we apply weight constraints instead of a L2 regularization term?
 Yes, you can compute anything based on weight and add it to your core criterion and use the combined criterion as your training objective.
 
+#### Can Python API could read models of BrainScript style trained?
+Yes, you are able to read models trained by BrainScript.
