@@ -61,7 +61,7 @@ The prepared installation script is written for the Powershell environment.
 We assume you unpacked the ZIP-file containing the Microsoft Cognitive Toolkit in the folder 
 `c:\local`. If you choose a different location, you will have to adjust the input accordingly. 
 
-Change your current directory into the location of the install script and start the installation script from 
+Change your current directory into the location of the install script and start the installation script *in demo mode* from 
 inside the above opened **Powershell environment**:
 ```
 cd c:\local\cntk\Scripts\install\windows
