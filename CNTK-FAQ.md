@@ -46,3 +46,18 @@ Doing so prevents the same samples from always appearing in a mini-batch togethe
 
 #### Can the built-in readers be used train a network model using multiple input files?
 Yes.  See the description at [[Understanding and Extending Readers]] and look for the section describing how to "compose several data deserializers" 
+
+#### When looking at dropout, does chosen hidden unit omitted for the entire minibatch as updates takes place only after minibatchSize?
+Typically a different set of hidden units are set to 0 for different samples in the same minibatch. For recurrent neural networks, some people constrain to drop same set of hidden units across time for the same sequence.
+
+#### Dropout documentation mentions about hidden units, does dropout apply to units in Convolutional Layer if there are multiple of them?
+Convolution layer is also a hidden layer if it’s not the last output layer.
+
+#### Is there a way to specify different dropout rate to different layers?
+In CNTK, you need to explicitly indicate to use dropout. For example, if your original model has h2=W1*h1 and you want to apply dropout to h1 you need to change it to h2=W1*Dropout(h1). Currently CNTK only allows to specify one dropout rate for all dropout nodes used in the same model. However, it allows you to select different dropout rate across epochs. 
+
+BTW, we are not big fans of using different values for different dropout or model initial values. This would significantly increase the number of hyper parameters to be determined. If this is used in product, this means the model is lack of engineering stability.
+
+#### Can we apply weight constraints instead of a L2 regularization term?
+Yes, you can compute anything based on weight and add it to your core criterion and use the combined criterion as your training objective.
+
