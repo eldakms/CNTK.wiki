@@ -9,7 +9,7 @@ to get you up-and-running quickly.
 >Note: You can find an overview about all the available installation options for CNTK on [this page]
 (./Setup-CNTK-on-your-machine).
 
-We will install the CNTK binaries, the CNTK prerequisites, and create a new Python 3.4 environment 
+We will install the CNTK binaries, the CNTK prerequisites, and create a new Python 3.4 or 3.5 environment 
 on your computer. The changes are as much localized as possible to not impact any other installed
 software. _**If you have already installed a previous version of CNTK2 on your machine, the script will 
 update this installation.**_
@@ -37,6 +37,13 @@ Below we assume that you have unpacked the CNTK Binary package to `/home/usernam
 The script will download some installation packages from remote locations. Expect that running it will take some time (expect at least 20 minutes on Ubuntu 16.04 and even more on Ubuntu 14.04 if none of the required pre-requisites are detected on your system).
 
 By the end of the successful setup the script will inform you about the location of the CNTK Python environment script and of the location of CNTK Tutorials and Examples.
+
+> Note: you have the option to create a Python 3.5 based environment for CNTK on Linux, too.
+> If you prefer that Python version, please start the installation as follows:
+```
+  cd /home/username/cntk/Scripts/install/linux
+  ./install-cntk.sh
+```
 
 - For **GPU Systems**: Please ensure that you have the [latest NVIDIA driver](http://www.nvidia.com/drivers)
 
@@ -66,7 +73,7 @@ By the end of the successful setup the script will inform you about the location
   cd /home/username/cntk/Tutorials
   jupyter notebook
   ```
-> This will spawn a browser with all available notebooks ready to be run. Should the notebooks fail to execute, run `conda install jupyter` from the activated CNTK environment `cntk-py34`.
+> This will spawn a browser with all available notebooks ready to be run. Should the notebooks fail to execute, run `conda install jupyter` from the activated CNTK Python environment.
 
 **Step 4 (Optional)**: Verify the setup (BrainScript)
 
