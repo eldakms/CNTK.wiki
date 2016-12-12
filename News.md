@@ -7,7 +7,7 @@ Highlights of this Release:
 * New Examples and Tutorials.
 * Stability Improvements and bug fixes.
 
-See more in the [Release Notes](https://github.com/Microsoft/CNTK/wiki/CNTK_2_0_beta_5_Release_Notes)  
+See more in the [Release Notes](https://github.com/Microsoft/CNTK/wiki/CNTK_2_0_beta_6_Release_Notes)  
 Get the Release from the [CNTK Releases page](https://github.com/Microsoft/CNTK/releases)
 
 ## November 2016
