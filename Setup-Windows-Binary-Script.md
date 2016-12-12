@@ -106,7 +106,7 @@ package supporting GPU or GPU with 1bit-SGD.
 
 **Step 5 Verify the setup from Python**
 
-During this step we describe the basic steps to verify a succesful installation by using the Cognitive 
+During this step we describe the basic steps to verify a successful installation by using the Cognitive 
 Toolkit Python API.
 
 First you need to **activate** the CNTK environment by opening a standard Windows command prompt 
@@ -150,6 +150,9 @@ This script will also add your CNTK installation to your current PATH environmen
   jupyter notebook
   ```
   This will start a browser with the available notebooks. 
+  
+ - If you want to use Python Tools for Visual Studio, open Visual Studio go to Tools -> Python Tools -> Python Environments and create a new environment. Select Configure from the dropdown menu and set the prefix path to 
+`C:\local\Anaconda3-4.1.1-Windows-x86_64\envs\cntk-py34\`  
   
 **Step 6**: Verify the setup for BrainScript
 
