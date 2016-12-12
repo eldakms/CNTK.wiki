@@ -28,6 +28,7 @@
 **Advanced topics**
 * [[Command Line Parsing Rules]]
 * [[Top-level Commands]]
+* [Working with Sequences](https://github.com/Microsoft/CNTK/blob/master/bindings/python/doc/sequence.rst)
 * [[Plot Command]]
 * [[ConvertDBN Command]]
 * [[Baseline Metrics]]
