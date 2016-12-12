@@ -1,5 +1,5 @@
 ## November 2016
-*2016-11-25.* V 2.0 Beta 5 Release  
+***2016-11-25.*** V 2.0 Beta 5 Release  
 Highlights of this Release:
 * The Windows binary packages are now created using the NVIDIA CUDA 8 toolkit, see the [release notes](https://github.com/Microsoft/CNTK/wiki/CNTK_2_0_beta_5_Release_Notes) for details. The CNTK-Linux binary packages are still built with CUDA 7.5. The Linux support for Cuda8 will follow shortly!
 * Performance enhancements for evaluation of bitmap images through the new `EvaluateRgbImage` function in the [managed Eval API](https://github.com/Microsoft/CNTK/wiki/Managed-EvalDLL-API).
@@ -10,7 +10,7 @@ Highlights of this Release:
 See more in the [Release Notes](https://github.com/Microsoft/CNTK/wiki/CNTK_2_0_beta_5_Release_Notes)  
 Get the Release from the [CNTK Releases page](https://github.com/Microsoft/CNTK/releases)
 
-*2016-11-21.* V 2.0 Beta 4 Release  
+***2016-11-21.*** V 2.0 Beta 4 Release  
 Highlights of this Release:
 * New ASGD/Hogwild! training using Microsoft’s Parameter Server ([Project Multiverso](https://github.com/Microsoft/multiverso))
 * Distributed Scenarios now supported in CNTK Python API
@@ -21,7 +21,7 @@ Highlights of this Release:
 See more in the [Release Notes](https://github.com/Microsoft/CNTK/wiki/CNTK_2_0_beta_4_Release_Notes)  
 Get the Release from the [CNTK Releases page](https://github.com/Microsoft/CNTK/releases)
 
-*2016-11-11.* V 2.0 Beta 3 Release  
+***2016-11-11.*** V 2.0 Beta 3 Release  
 Highlights of this Release:
 * Integration with [NVIDIA NCCL](https://github.com/NVIDIA/nccl). Works with Linux when building CNTK from sources. See here [how to enable](https://github.com/Microsoft/CNTK/wiki/Setup-CNTK-on-Linux#optional-nccl)
 * The first V.2.0 Prerelease Nuget Package for CNTK Evaluation library
@@ -30,7 +30,7 @@ Highlights of this Release:
 See more in the [Release Notes](https://github.com/Microsoft/CNTK/wiki/CNTK_2_0_beta_3_Release_Notes)  
 Get the Release from the [CNTK Releases page](https://github.com/Microsoft/CNTK/releases)
 
-*2016-11-03.* V 2.0 Beta 2 Release  
+***2016-11-03.*** V 2.0 Beta 2 Release  
 Highlights of this Release:
 * Feature tuning and bug fixing based on the feedback on Beta 1
 * Changes in the Examples and Tutorials based on the same feedback
@@ -40,7 +40,7 @@ See more in the [Release Notes](https://github.com/Microsoft/CNTK/wiki/CNTK_2_0_
 Get the Release from the [CNTK Releases page](https://github.com/Microsoft/CNTK/releases)
 
 ## October 2016
-*2016-10-25.* New CNTK Name, new Web Site and V 2.0 Beta 1 Release  
+***2016-10-25.*** New CNTK Name, new Web Site and V 2.0 Beta 1 Release  
 
 CNTK becomes **The Microsoft Cognitive Toolkit**. See more at our [new Web Site](https://www.microsoft.com/en-us/research/product/cognitive-toolkit/).
 
@@ -59,7 +59,7 @@ Highlights of this Release:
 See more in the [Release Notes](https://github.com/Microsoft/CNTK/wiki/CNTK_2_0_beta_1_Release_Notes). You will find there links to the materials about the new features.  
 Get the Release from the [CNTK Releases page](https://github.com/Microsoft/CNTK/releases)
 
-*2016-10-03.* V 1.7.2 Binary release  
+***2016-10-03.*** V 1.7.2 Binary release  
 **This is a Hot Fix Release. It affects all users of Model Evaluation Library**
 
 If you are NOT using Model Evaluation Library you may skip this release.  
@@ -68,7 +68,7 @@ If you ARE using Model Evaluation Library we **strongly recommend** installing v
 See [Release Notes](https://github.com/Microsoft/CNTk/wiki/CNTK_1_7_2_Release_Notes) for details.
 
 ## September 2016
-*2016-09-28.* V 1.7.1 Binary release  
+***2016-09-28.*** V 1.7.1 Binary release  
 Highlights of this Release:
 * Two Breaking Changes related to Layers library default initialization and ```fsAdagrad``` gradient-normalization scheme
 * Improvements in BrainScript
@@ -81,7 +81,7 @@ See more in the [Release Notes](https://github.com/Microsoft/CNTK/wiki/CNTK_1_7_
 Get the Release from the [CNTK Releases page](https://github.com/Microsoft/CNTK/releases)
 
 ## August 2016
-*2016-08-31.* V 1.7 Binary release  
+***2016-08-31.*** V 1.7 Binary release  
 Highlights of this Release:
 * Improvements in BrainScript (new library of predefined common layer types; common random-initialization types; GRUs)
 * Support of NVIDIA cuDNN 5.1 and cuDNN RNN
@@ -94,13 +94,13 @@ Highlights of this Release:
 See more in the [Release Notes](https://github.com/Microsoft/CNTK/wiki/CNTK_1_7_Release_Notes)  
 Get the Release from the [CNTK Releases page](https://github.com/Microsoft/CNTK/releases)
 
-*2016-08-29.* Two new Tutorials are available:  
+***2016-08-29.*** Two new Tutorials are available:  
 [Image recognition](https://github.com/Microsoft/CNTK/wiki/Hands-On-Labs-Image-Recognition) (CIFAR-10) and [Language understanding](https://github.com/Microsoft/CNTK/wiki/Hands-On-Labs-Language-Understanding) (ATIS).
 
-*2016-08-10.* We have significantly simplified handling of **Gated Recurrent Units (GRU)**. Read more in the [corresponding article](https://github.com/Microsoft/CNTK/wiki/GRUs-on-CNTK-with-BrainScript).
+***2016-08-10.*** We have significantly simplified handling of **Gated Recurrent Units (GRU)**. Read more in the [corresponding article](https://github.com/Microsoft/CNTK/wiki/GRUs-on-CNTK-with-BrainScript).
 
 ## July 2016
-*2016-07-15.* V 1.6 Binary release  
+***2016-07-15.*** V 1.6 Binary release  
 Highlights of this Release:
 * Deconvolution and Unpooling operations
 * MKL Support (improved CPU performance)
@@ -112,77 +112,77 @@ Highlights of this Release:
 See more in the [Release Notes](https://github.com/Microsoft/CNTK/wiki/CNTK_1_6_Release_Notes)  
 Get the Release from the [CNTK Releases page](https://github.com/Microsoft/CNTK/releases)
 
-*2016-07-12.* We have further expanded Licensing options for CNTK 1bit-SGD and related components. See the details at the [Wiki page](https://github.com/microsoft/cntk/wiki/CNTK-1bit-SGD-License). These new options are an extension of the new CNTK 1bit-SGD License that we have announced on Jun 23, 2016.
+***2016-07-12.*** We have further expanded Licensing options for CNTK 1bit-SGD and related components. See the details at the [Wiki page](https://github.com/microsoft/cntk/wiki/CNTK-1bit-SGD-License). These new options are an extension of the new CNTK 1bit-SGD License that we have announced on Jun 23, 2016.
 
-*2016-07-05.* CNTK now supports *Deconvolution* and *Unpooling*.
+***2016-07-05.*** CNTK now supports *Deconvolution* and *Unpooling*.
 
 ## June 2016
-*2016-06-23.* New License Terms for CNTK 1bit-SGD and related components.  
+***2016-06-23.*** New License Terms for CNTK 1bit-SGD and related components.  
 Effective immediately the License Terms for CNTK 1bit-SGD and related components have changed. The new Terms provide more flexibility and enable new usage scenarios, especially in commercial environments. Read the new Terms at the [standard location](https://cntk1bitsgd.codeplex.com/license). Please note, that while the new Terms are significantly more flexible comparing to the previous ones, they are still **more restrictive** than the main CNTK License. Consequently everything described in [Enabling 1bit-SGD](https://github.com/Microsoft/CNTK/wiki/Enabling-1bit-SGD) section of the Wiki remains valid.
 
-*2016-06-20.* A [post](http://itpeernetwork.intel.com/accelerating-the-computational-network-tool-kit-with-intel-mkl/) on Intel MKL and CNTK is published in the [Intel IT Peer Network](http://itpeernetwork.intel.com/accelerating-the-computational-network-tool-kit-with-intel-mkl/)
+***2016-06-20.*** A [post](http://itpeernetwork.intel.com/accelerating-the-computational-network-tool-kit-with-intel-mkl/) on Intel MKL and CNTK is published in the [Intel IT Peer Network](http://itpeernetwork.intel.com/accelerating-the-computational-network-tool-kit-with-intel-mkl/)
 
-*2016-06-16.* V 1.5 Binary release. NuGet Package with CNTK Model Evaluation Libraries.  
+***2016-06-16.*** V 1.5 Binary release. NuGet Package with CNTK Model Evaluation Libraries.  
 NuGet Package is added to CNTK v.1.5 binaries. See [CNTK Releases page](https://github.com/Microsoft/CNTK/releases) and [NuGet Package description](https://github.com/Microsoft/CNTK/wiki/Nuget-Package-for-Evaluation).
 
-*2016-06-15.*  CNTK now supports building against a custom Intel® Math Kernel Library (MKL).
+***2016-06-15.***  CNTK now supports building against a custom Intel® Math Kernel Library (MKL).
 See [setup instructions](https://github.com/Microsoft/CNTK/wiki/Setup-CNTK-on-your-machine) on how to set this up for your platform.
 
-*2016-06-10.* See CNTK v.1.5 binary release announcement in the official [Microsoft Research Blog](https://blogs.msdn.microsoft.com/msr_er/2016/06/10/microsoft-improves-programming-flexibility-of-its-ai-toolkit/)
+***2016-06-10.*** See CNTK v.1.5 binary release announcement in the official [Microsoft Research Blog](https://blogs.msdn.microsoft.com/msr_er/2016/06/10/microsoft-improves-programming-flexibility-of-its-ai-toolkit/)
 
-*2016-06-08.* V 1.5 Binary release  
+***2016-06-08.*** V 1.5 Binary release  
 CNTK v.1.5 binaries are on the [CNTK Releases page](https://github.com/Microsoft/CNTK/releases)
 
-*2016-06-01.* An updated version of the network-description language has been made available under the new [BrainScript Network Builder](https://github.com/Microsoft/CNTK/wiki/BrainScript-Network-Builder), which features full expression parsing, recursive functions, and more.
+***2016-06-01.*** An updated version of the network-description language has been made available under the new [BrainScript Network Builder](https://github.com/Microsoft/CNTK/wiki/BrainScript-Network-Builder), which features full expression parsing, recursive functions, and more.
 
 ## May 2016
-*2016-05-19.* A 1-hour talk describing CNTK, how to use it, and how it works, has been posted at [Presentations](https://github.com/Microsoft/CNTK/wiki/Presentations).
+***2016-05-19.*** A 1-hour talk describing CNTK, how to use it, and how it works, has been posted at [Presentations](https://github.com/Microsoft/CNTK/wiki/Presentations).
 
-*2016-05-16.* An example illustrating [Using CNTK with ResNet](https://github.com/Microsoft/CNTK/tree/master/Examples/Image/Classification/ResNet) is added to the codebase. The example contains some pre-trained models that can be used in various applications.
+***2016-05-16.*** An example illustrating [Using CNTK with ResNet](https://github.com/Microsoft/CNTK/tree/master/Examples/Image/Classification/ResNet) is added to the codebase. The example contains some pre-trained models that can be used in various applications.
 
-*2016-05-16.* CNTK Wiki now has [FAQ Page](https://github.com/Microsoft/CNTK/wiki/CNTK-FAQ)
+***2016-05-16.*** CNTK Wiki now has [FAQ Page](https://github.com/Microsoft/CNTK/wiki/CNTK-FAQ)
 
-*2016-05-05.* CNTK now supports *BlockMomentum* Stochastic Gradient Descent (SGD) algorithm.  
+***2016-05-05.*** CNTK now supports *BlockMomentum* Stochastic Gradient Descent (SGD) algorithm.  
 See the details in the [Multiple GPUs and machines Wiki section](https://github.com/Microsoft/CNTK/wiki/Multiple-GPUs-and-machines)
 
-*2016-05-03.* New transformations are implemented for **Image Reader**.  
+***2016-05-03.*** New transformations are implemented for **Image Reader**.  
 See the description in the [Image Reader Wiki section](https://github.com/Microsoft/CNTK/wiki/Image-reader)
 
 
 ## April 2016
-*2016-04-25.* V 1.1 Binary release  
+***2016-04-25.*** V 1.1 Binary release  
 CNTK v.1.1 binaries are on the [CNTK Releases page](../releases)
 
-*2016-04-12.* CNTK is available as [Azure Virtual Machines](https://github.com/Microsoft/CNTK/wiki/CNTK-on-Azure) and [Docker Containers](https://github.com/Microsoft/CNTK/wiki/CNTK-Docker-Containers)
+***2016-04-12.*** CNTK is available as [Azure Virtual Machines](https://github.com/Microsoft/CNTK/wiki/CNTK-on-Azure) and [Docker Containers](https://github.com/Microsoft/CNTK/wiki/CNTK-Docker-Containers)
 
 
-*2016-04-12.* Added support for ND convolution and ND pooling and CPU support for `cudnn` layout in convolution, pooling and batch normalization nodes.  
+***2016-04-12.*** Added support for ND convolution and ND pooling and CPU support for `cudnn` layout in convolution, pooling and batch normalization nodes.  
 Read [documentation](https://github.com/Microsoft/CNTK/wiki/Full-NDL-Function-Reference) on convolution, pooling and batch normalization nodes.
 
-*2016-04-05.* CUDA7.5 support for Windows Build: Windows project files have been updated to automatically utilize CUDA 7.5 if present
+***2016-04-05.*** CUDA7.5 support for Windows Build: Windows project files have been updated to automatically utilize CUDA 7.5 if present
 
 ## March 2016
-*2016-03-24.* New Text Reader (CNTKTextFormatReader) is available  
+***2016-03-24.*** New Text Reader (CNTKTextFormatReader) is available  
 Read description here https://github.com/Microsoft/CNTK/wiki/CNTKTextFormat-Reader
 
 ## February 2016
-*2016-02-29.* Added ZIP files support to the ImageReader  
+***2016-02-29.*** Added ZIP files support to the ImageReader  
 Examples: https://github.com/Microsoft/CNTK/wiki/Image-reader  
 Updated build steps at https://github.com/Microsoft/CNTK/wiki/Setup-CNTK-on-your-machine
      
-*2016-02-29.* Added documentation for the ImageReader
+***2016-02-29.*** Added documentation for the ImageReader
 https://github.com/Microsoft/CNTK/wiki/Image-reader
 
-*2016-02-17.* CNTK Contribution Guidelines are published  
+***2016-02-17.*** CNTK Contribution Guidelines are published  
 Check it out here: https://github.com/Microsoft/CNTK/wiki/Contributing-to-CNTK
 
-*2016-02-15.* The first part of CNTK tutorial is published.  
+***2016-02-15.*** The first part of CNTK tutorial is published.  
 You can find it here: https://github.com/Microsoft/CNTK/wiki/Tutorial
 
-*2016-02-10.* Binary release  
+***2016-02-10.*** Binary release  
 Most up-to-date binaries are on the [CNTK Releases page](../releases)
 
 ## January 2016
-*2016-01-26.* First binary release after the move to GitHub is published (GPU only).
+***2016-01-26.*** First binary release after the move to GitHub is published (GPU only).
 
-*2016-01-25 13:00 GMT.* CNTK new repository in GitHub went public! Together with GitHub repository a new CNTK web site http://www.cntk.ai/ also became available.
+***2016-01-25 13:00 GMT.*** CNTK new repository in GitHub went public! Together with GitHub repository a new CNTK web site http://www.cntk.ai/ also became available.
