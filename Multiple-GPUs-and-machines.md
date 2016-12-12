@@ -104,12 +104,15 @@ Section 2.2.3 below shows results of 1-bit SGD on a speech task, comparing with 
 
 ### 2.1.2 Using 1-bit SGD in Python
 
-To enable 1-bit SGD in Python, user need to make following changes to create a distributed_trainer and use it in the training:
+To enable 1-bit SGD in Python the user needs to create and pass a distributed learner to the trainer:
 
     from cntk import distributed
     ...
+    
+    learner = cntk.learner.momentum_sgd(...)    # create local learner
     distributed_after = epoch_size              # number of samples to warm start with
-    distributed_trainer = distributed.data_parallel_distributed_trainer(
+    distributed_learner = distributed.data_parallel_distributed_learner(
+        learner = learner,
         num_quantization_bits = 1,
         distributed_after = distributed_after)  # warm start: don't use 1-bit SGD for first epoch
     ...
@@ -117,13 +120,11 @@ To enable 1-bit SGD in Python, user need to make following changes to create a d
         ...,
         distributed_after = distributed_after)  # minibatch source becomes distributed after warm start
     ...
-    trainer = Trainer(z, ce, pe, learner, distributed_trainer)
+    trainer = Trainer(z, ce, pe, learner, distributed_learner)
     ...
     distributed.Communicator.finalize()       # must call this to finalize MPI, otherwise process may hang at exit
 
-Unlike BrainScript, user can adjust minibatch size in training loop so there is no AutoAdjust.
-
-Changing num_quantization_bits to 32 when creating distributed_trainer makes non-quantized Data-Parallel SGD, and warm start is not needed when no quantization.
+Changing num_quantization_bits to 32 during the creation of distributed_learner makes it use non-quantized Data-Parallel SGD. There is no need for warm start in this case.
 
 ## 2.2 Block-Momentum SGD
 
