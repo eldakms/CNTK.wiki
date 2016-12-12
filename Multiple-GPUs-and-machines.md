@@ -446,6 +446,7 @@ parallel MPI job:
     name_of_node1 slots=4 # we want 4 workers on node1
     name_of_node2 slots=2 # we want 2 workers on node2
     ```
+Where name_of_node(n) is simply a DNS name or IP address of the worker node.
 
     Step 2: Execute your workload
     ```
