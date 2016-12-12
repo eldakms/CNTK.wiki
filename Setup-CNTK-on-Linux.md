@@ -320,33 +320,51 @@ This section describes how to build CNTK v2 with Python support.
 **Step 1**: Build Python APIs
 - Install SWIG by running the script: `[CNTK clone root]/bindings/python/swig_install.sh`. This creates the installed version in a `$HOME/swig-3.0.10/root` folder
 
-- Install [Anaconda python 3.5](https://repo.continuum.io/archive/Anaconda3-4.2.0-Linux-x86_64.sh)
+- Install [Anaconda Python 3.5](https://repo.continuum.io/archive/Anaconda3-4.2.0-Linux-x86_64.sh)
 
-- If you already have a CNTK Python environment (called `cntk-py34`) you can update it with the latest required packages with the following commands:
+- If you already have a CNTK Python 3.4 environment (called `cntk-py34`) you can update it with the latest required packages with the following commands:
 ```
 conda env update --file [CNTK clone root]/Scripts/install/linux/conda-linux-cntk-py34-environment.yml --name cntk-py34
-source activate cntk-py34
 ```
 
-- Create a Python 3.4.3 environment in your existing Python 3.5 Anaconda or Miniconda installation using the following commands:
+- If you already have a CNTK Python 3.5 environment (called `cntk-py35`) you can update it with the latest required packages with the following commands:
+```
+conda env update --file [CNTK clone root]/Scripts/install/linux/conda-linux-cntk-py35-environment.yml --name cntk-py35
+```
+
+- If you do not have a CNTK Python environment yet, you may choose between a Python 3.4 or Python 3.5 based CNTK Python environment.
+
+- Create your Python environment of choice in your existing Python 3.5 Anaconda or Miniconda installation using the commands (for a Python 3.4 based version):
 ```
 conda env create --file [CNTK clone root]/Scripts/install/linux/conda-linux-cntk-py34-environment.yml
+```
+or these commands (for a Python 3.5 based version):
+```
+conda env create --file [CNTK clone root]/Scripts/install/linux/conda-linux-cntk-py35-environment.yml
+```
+Note: Make sure that the Python environment updated or created above is activated for the remainder of the instructions.
+For example, if you have Python 3.4 based environment called `cntk-py34` run this command:
+```
 source activate cntk-py34
 ```
-[Note: Make sure that the python version installed above is what you use for the remainder of the instructions.]
+Similarly, for a Python 3.5 based environment.
 
 **Step 2**: Uninstall previous CNTK 2.0 package
-- If you previously installed any version of the CNTK 2.0 pip-package on your machine, uninstall it by running: `pip uninstall cntk-py34`
+- If you previously installed any version of the CNTK 2.0 pip-package on your machine, uninstall it by running: `pip uninstall cntk`
 
 **Step 3**: Build Python Package
 
-- To configure a build with Python, include these two option when running `configure`:
+- To configure a build with Python, include this two option when running `configure`:
 ```
 --with-swig[=directory]
+```
+and *one* of the following (whatever applies to your environment):
+```
 --with-py34-path[=directory]
+--with-py35-path[=directory]
 ```
 
-- Only Release builds are supported at this stage. For example, if you installed SWIG to `$HOME/swig-3.0.10` and your Python 3.4 environment is located at `$HOME/anaconda3/envs/cntk-py34` provide these additional parameters to configure:
+- Only Release builds are supported at this stage. For example, if you installed SWIG to `$HOME/swig-3.0.10` and your Python environment is located at `$HOME/anaconda3/envs/cntk-py34` provide these additional parameters to configure:
 ```
 --with-swig=$HOME/swig-3.0.10/root --with-py34-path=$HOME/anaconda3/envs/cntk-py34
 ```
