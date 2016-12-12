@@ -152,7 +152,7 @@ This script will also add your CNTK installation to your current PATH environmen
   This will start a browser with the available notebooks. 
   
  - If you want to use Python Tools for Visual Studio, open Visual Studio go to Tools -> Python Tools -> Python Environments and create a new environment. Select Configure from the dropdown menu and set the prefix path to 
-`C:\local\Anaconda3-4.1.1-Windows-x86_64\envs\cntk-py34\`  
+`C:\local\Anaconda3-4.1.1-Windows-x86_64\envs\cntk-py34\`. Afterwards, click Auto Detect and the rest of the entries will be filled out automatically. 
   
 **Step 6**: Verify the setup for BrainScript
 
