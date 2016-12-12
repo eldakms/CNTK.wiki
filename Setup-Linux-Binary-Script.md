@@ -26,20 +26,24 @@ Note: Choose a GPU binary download *only* if your machine has an NVidia GPU.
 
 **Step 2**: Run bash Installation script
 
-Below we assume that you have unpacked the CNTK Binary package to `/home/username`. 
+Below we assume that you have unpacked the CNTK Binary package to `/home/username`.
+Please use the following commands, depending on your preferred CNTK Python version:
 
-- Run:
+- Run these commands to install a CNTK Python 3.4 based environment:
   ```
   cd /home/username/cntk/Scripts/install/linux
   ./install-cntk.sh
+  ```
+- Run these commands to install a CNTK Python 3.5 based environment:
+  ```
+  cd /home/username/cntk/Scripts/install/linux
+  ./install-cntk.sh --py-version 35
   ```
  
 The script will download some installation packages from remote locations. Expect that running it will take some time (expect at least 20 minutes on Ubuntu 16.04 and even more on Ubuntu 14.04 if none of the required pre-requisites are detected on your system).
 
 By the end of the successful setup the script will inform you about the location of the CNTK Python environment script and of the location of CNTK Tutorials and Examples.
 
-> Note: you have the option to create a Python 3.5 based environment for CNTK on Linux, too.
-> If you prefer that Python version, please start the installation as follows:
 ```
   cd /home/username/cntk/Scripts/install/linux
   ./install-cntk.sh
