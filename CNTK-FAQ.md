@@ -46,6 +46,9 @@ Doing so prevents the same samples from always appearing in a mini-batch togethe
 #### Can the built-in readers be used train a network model using multiple input files?
 Yes.  See the description at [[Understanding and Extending Readers]] and look for the section describing how to "compose several data deserializers" 
 
+#### How are sequences handled in CNTK?
+See this article [Working with Sequences](https://github.com/Microsoft/CNTK/blob/master/bindings/python/doc/sequence.rst).
+
 #### When looking at dropout, does chosen hidden unit omitted for the entire minibatch as updates takes place only after minibatchSize?
 Typically a different set of hidden units are set to 0 for different samples in the same minibatch. For recurrent neural networks, some people constrain to drop same set of hidden units across time for the same sequence.
 
