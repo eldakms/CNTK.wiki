@@ -1,3 +1,15 @@
+## December 2016
+***2016-11-25.*** V 2.0 Beta 5 Release  
+Highlights of this Release:
+* Both Windows and Linux packages are now created using the NVIDIA CUDA 8.0 toolkit.
+* Linux version now supports Python 3.5 (Windows support is coming soon).
+* Support for training on one-hot and sparse arrays via NumPy.
+* New Examples and Tutorials.
+* Stability Improvements and bug fixes.
+
+See more in the [Release Notes](https://github.com/Microsoft/CNTK/wiki/CNTK_2_0_beta_5_Release_Notes)  
+Get the Release from the [CNTK Releases page](https://github.com/Microsoft/CNTK/releases)
+
 ## November 2016
 ***2016-11-25.*** V 2.0 Beta 5 Release  
 Highlights of this Release:
