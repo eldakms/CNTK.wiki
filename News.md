@@ -1,7 +1,7 @@
 ## December 2016
-***2016-11-25.*** V 2.0 Beta 5 Release  
+***2016-12-13.*** V 2.0 Beta 6 Release  
 Highlights of this Release:
-* Both Windows and Linux packages are now created using the NVIDIA CUDA 8.0 toolkit.
+* Both Windows and Linux packages are now created using NVIDIA CUDA 8.0 toolkit.
 * Linux version now supports Python 3.5 (Windows support is coming soon).
 * Support for training on one-hot and sparse arrays via NumPy.
 * New Examples and Tutorials.
