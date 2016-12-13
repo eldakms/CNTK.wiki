@@ -3,18 +3,18 @@
 This page will walk you through the process of installing the Microsoft Cognitive Toolkit (CNTK)
 based on a binary distribution we have prepared and you can download from our website. 
 
-> These instructions apply to release 2.0.beta5.0.
+> These instructions apply to release 2.0.beta6.0.
 
 >Note: You can find an overview about all the available installation options for CNTK on [this page]
 (./Setup-CNTK-on-your-machine).
 
-We will install the CNTK binaries, the CNTK prerequisites, and create a new Python 3.4 environment 
+We will install the CNTK binaries, the CNTK prerequisites, and create a new Python 3.4 or 3.5 environment 
 on your computer. The changes are as much localized as possible to not impact any other installed
 software.
 
 >Note: If you previously installed an earlier version of the CNTK Python package, you can skip steps 1 
 through 3 below and directly jump to step 4 to update your existing CNTK package installation from your 
-Python 3.4 environment
+Python 3.4 or 3.5 environment
 
 **Step 1**: Download and install pre-requisites
 
@@ -35,8 +35,12 @@ Download the required binary package from [CNTK Releases page](../releases) and 
 
 - If you already have a CNTK Python environment (called `cntk-py34`) you can update it with the latest required packages with the following commands:
 ```
-conda env update --file ./scripts/install/linux/conda-linux-cntk-py34-environment.yml --name cntk-py34
-source activate cntk-py34
+conda env update --file ./Scripts/install/linux/conda-linux-cntk-py34-environment.yml --name cntk-py34
+```
+
+- If you already have a CNTK Python 3.5 environment (called `cntk-py35`) you can update it with the latest required packages with the following commands:
+```
+conda env update --file ./Scripts/install/linux/conda-linux-cntk-py35-environment.yml --name cntk-py35
 ```
 
 - In your Anaconda installation, create a conda environment (called `cntk-py34` here) and activate it by running the following commands:
@@ -46,13 +50,19 @@ source activate cntk-py34
 python -m pip install --upgrade pip
 ```
 
-Note: Make sure that this Python version above is what you use for the remainder of the instructions.
+Note: Make sure that the Python environment updated or created above is activated for the remainder of the instructions.
+For example, if you have Python 3.4 based environment called `cntk-py34` run this command:
+```
+source activate cntk-py34
+```
+Similarly, for a Python 3.5 based environment.
 
 **Step 3**: Install CNTK
 
 Python 
 
-- Run ```pip install --upgrade ./cntk/python/cntk-2.0.beta4.0-cp34-cp34m-linux_x86_64.whl```
+- Run `pip install --upgrade ./cntk/python/cntk-2.0.beta6.0-cp34-cp34m-linux_x86_64.whl` or
+  `pip install --upgrade ./cntk/python/cntk-2.0.beta6.0-cp35-cp35m-linux_x86_64.whl`, depending on your Python version.
 
 Brainscript
 
@@ -67,11 +77,6 @@ export LD_LIBRARY_PATH=[path-to-your-openmpi-installation]/lib:$LD_LIBRARY_PATH
 ```
 
 **Step 4**: Verify the setup (Python)
-
-- **Activate CNTK environment** by executing the command specified by the Installation script (see previous step). In our example it will be:
-  ```
-  source "/home/username/cntk/activate-cntk"
-  ```
 
 - **Run an example** from `Tutorials` directory to verify your installation. Run `python NumpyInterop/FeedForwardNet.py`. You should see the following output on the console:
   ```
