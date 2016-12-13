@@ -45,7 +45,7 @@ We have prepared the following Examples and Tutorials:
 * [Video action recognition](https://github.com/Microsoft/CNTK/tree/v2.0.beta6.0/Examples/Video/GettingStarted)
 * [Sequence-to-Sequence (new tutorial)](https://github.com/Microsoft/CNTK/blob/v2.0.beta6.0/Tutorials/CNTK_204_Sequence_To_Sequence.ipynb)
 * [Finance Timeseries Basic with Pandas / Numpy](https://github.com/Microsoft/CNTK/blob/v2.0.beta6.0/Tutorials/CNTK_104_Finance_Timeseries_Basic_with_Pandas_Numpy.ipynb)
-* [Build Neural Character Language Models with CNTK](https://github.com/Microsoft/CNTK/v2.0.beta6.0/master/Examples/Text/CharacterLM/README.md)
+* [Build Neural Character Language Models with CNTK](https://github.com/Microsoft/CNTK/tree/v2.0.beta6.0/Examples/Text/CharacterLM/README.md)
 
 
 ### Backwards compatibility change and Stability Improvements
