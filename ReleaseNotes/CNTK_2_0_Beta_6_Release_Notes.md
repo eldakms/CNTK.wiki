@@ -50,11 +50,23 @@ We have prepared the following Examples and Tutorials:
 
 ### Backwards compatibility change and Stability Improvements
 
-We have introduce the following change to maintain backwards compatibility:
+We have introduced the following changes to maintain backwards compatibility:
 
+#### Renaming of cntk.graph.find_nodes_by_name() to find_all_with_name()
 ```cntk.graph.find_nodes_by_name()``` was renamed to ```find_all_with_name()```. In addition, there is now ```find_by_name(name)``` method, which returns a single function or throws an error if there was not found exactly one match of that name. Both methods are also available directly from the function object, e.g.
 ```
 input1 = z.find_by_name('input1')
 ```
+
+#### Enabling save_model() as a method of every CNTK function
+```save_model()``` is now a method of every CNTK function. So instead of calling
+```
+save_model(z, filename)
+```
+you now need to execute
+```
+z.save_model(filename)
+```
+```load_model()``` works the same way as before but you import it from ```cntk.ops.functions```. See more in the [Wiki article](https://github.com/Microsoft/CNTK/wiki/Evaluate-a-saved-convolutional-network).
 
 We also continue fine tuning new features and fixing different bugs - thank you once again for the constant feedback. You are not required to adopt your code or models to take an advantage of these improvements.
