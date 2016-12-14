@@ -5,7 +5,7 @@ Assuming that:
 * the image you want to predict on is "foo.jpg"
 * you saved your model with 
 ```python
-save_model(z,"mycnn.dnn")
+z.save_model("mycnn.dnn")
 ```
 then you can do the following:
 ```python
