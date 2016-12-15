@@ -1,8 +1,6 @@
 In C++ API a rank-1 tensor denotes a column and tensors are stored in column major format (i.e. axis 0 is the faster changing dimension, followed by axis 1 and so on). 
 
 ```python
-hidden_layers = 2
-hidden_layers_dim = 50
 input = input_variable((input_dim), np.float32)
 times_param = parameter(shape=(input.shape[0], output_dim))
 t = times(input, times_param)
