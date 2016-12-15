@@ -9,7 +9,7 @@ t = times(input, times_param)
 ```
 So to project a 1D input of dim “inputDim” to a 1D output of dim “outputDim”, you need to setup things as follows in C++:
 
-```c++
+```cpp
 input = InputVariable({ inputDim }, DataType::Float);
 timesParam = CNTK::Parameter({ outputDim, input.Shape()[0] });
 t = Times(timesParam, input);
