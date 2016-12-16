@@ -26,7 +26,7 @@ attn_q = C.exp(zq - C.sequence.broadcast_as(log_sum_exp , zq))
 The hardest part to understand is the call to `replace_placeholders`. 
 Before this call this part of the computation graph did not contain a loop: we were
 either looking at `zq` or the past value of `p`. Once we call replace_placeholders we close the loop and make
-p point to the output of the expression it was used to define!
+`p` point to the output of the expression it was used to define!
 
 The attention weights attn_a can be obtained in the same fashion. Finally, we can compute the cosine distance between 
 the attended embeddings as:
