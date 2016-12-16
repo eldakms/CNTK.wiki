@@ -9,10 +9,10 @@ where `BiRecurrence` is a convenience function that you can find in the solution
 
 To implement an attention mechanism we need to compute scalar values for each position and exponentiate them with an appropriate correction so that the sum of their exponentials equals 1.
 ```python
-w_q = C.parameter((200), init=glorot_normal)
-w_a = C.parameter((200), init=glorot_normal)
-zq = C.times(q_embed,w_q)
-za = C.times(a_embed,w_a)
+w_q = C.parameter((1,200), init=C.glorot_normal())
+w_a = C.parameter((1,200), init=C.glorot_normal())
+zq = C.times_transpose(q_embed, w_q)
+za = C.times_transpose(a_embed, w_a)
 ```
 Now we need to compute the appropriate correction which is the log of the sum of the exponentials. This can be done with another recurrence. 
 ```python
