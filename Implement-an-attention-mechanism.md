@@ -2,8 +2,8 @@ Implementing an attention mechanism requires computing a softmax over a dynamic 
 ```python
 q_lstm = Sequential([ Embedding(500), BiRecurrence(LSTM(300), LSTM(300)), Dense(200)])
 a_lstm = Sequential([ Embedding(500), BiRecurrence(LSTM(300), LSTM(300)), Dense(200)])
-q_embed = question_lstm(question)
-a_embed = answer_lstm(answer) 
+q_embed = q_lstm(question)
+a_embed = a_lstm(answer) 
 ```
 where `BiRecurrence` is a convenience function that you can find in the solution of the third task of [this tutorial](https://github.com/Microsoft/CNTK/blob/v2.0.beta6.0/Tutorials/CNTK_202_Language_Understanding.ipynb). It runs one LSTM forward, another LSTM backward and concatenates the results. After this preprocessing we have a variable-length sequence for 200 dimensional vectors for the query and another variable length sequence of 200 dimensional vectors for the answer.
 
