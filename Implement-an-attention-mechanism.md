@@ -31,8 +31,8 @@ p point to the output of the expression it was used to define!
 The attention weights attn_a can be obtained in the same fashion. Finally, we can compute the cosine distance between 
 the attended embeddings as:
 ```python
-attended_q = C.sequence.reduce_sum(attn_q * zq)
-attended_a = C.sequence.reduce_sum(attn_a * za)
+attended_q = C.sequence.reduce_sum(attn_q * q_embed)
+attended_a = C.sequence.reduce_sum(attn_a * a_embed)
 cosine_dst = C.cosine_distance(attended_q, attended_a)
 ```
  
