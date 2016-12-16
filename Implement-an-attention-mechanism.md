@@ -9,20 +9,31 @@ where `BiRecurrence` is a convenience function that you can find in the solution
 
 To implement an attention mechanism we need to compute scalar values for each position and exponentiate them with an appropriate correction so that the sum of their exponentials equals 1.
 ```python
-w_q = C.parameter((200,1), init=glorot_normal)
-w_a = C.parameter((200,1), init=glorot_normal)
+w_q = C.parameter((200), init=glorot_normal)
+w_a = C.parameter((200), init=glorot_normal)
 zq = C.times(q_embed,w_q)
 za = C.times(a_embed,w_a)
 ```
 Now we need to compute the appropriate correction which is the log of the sum of the exponentials. This can be done with another recurrence. 
 ```python
-p = C.placeholder_variable(shape=(1,))
+p = C.placeholder_variable((1))
 prev_zq_or_tiny = C.element_select(C.sequence.is_first(zq), -1e+30, C.past_value(p))
 log_cumsum_exp = C.log_add_exp(zq, prev_zq_or_tiny)
 actual_log_cumsum_exp = log_cumsum_exp.replace_placeholders({p:log_cumsum_exp.output})
 log_sum_exp = C.sequence.last(actual_log_cumsum_exp)
 attn_q = C.exp(zq - C.sequence.broadcast_as(log_sum_exp , zq))
 ```
-and similarly for obtaining attention weights for the answer. 
+The hardest part to understand is the call to `replace_placeholders`. 
+Before this call this part of the computation graph did not contain a loop: we were
+either looking at `zq` or the past value of `p`. Once we call replace_placeholders we close the loop and make
+p point to the output of the expression it was used to define!
 
+The attention weights attn_a can be obtained in the same fashion. Finally, we can compute the cosine distance between 
+the attended embeddings as:
+```python
+attended_q = C.sequence.reduce_sum(attn_q * zq)
+attended_a = C.sequence.reduce_sum(attn_a * za)
+cosine_dst = C.cosine_distance(attended_q, attended_a)
+```
+ 
 
