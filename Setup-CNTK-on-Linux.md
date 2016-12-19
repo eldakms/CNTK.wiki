@@ -263,8 +263,7 @@ Starting from CUDA version 8, the GPU Deployment Kit is a part of the CUDA packa
 
 #### CUB
 
-Get and install [NVIDIA CUB](https://github.com/NVlabs/cub).
-
+Get and install NVIDIA CUB using the commands below.
 **IMPORTANT!** Install NVIDIA CUB using the exact version and target path as specified below. This is necessary because it is expected by the CNTK build configuration program.
 
 Use the following commands:
