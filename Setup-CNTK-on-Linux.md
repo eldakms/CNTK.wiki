@@ -37,10 +37,12 @@ if in the output you do not see something like
 ```
 g++-4.8 4.8.4-2ubuntu1~14.04 amd64 GNU C++ compiler
 ```
-then a C++ compiler is not installed. Install it with:
+then a C++ compiler is not installed. If you have Ubuntu 1404, install gcc 4.8  with:
 ```
 sudo apt-get install g++
 ```
+
+If you have Ubuntu 1604 or something else, install gcc 4.8 by following: [[http://askubuntu.com/questions/26498/choose-gcc-and-g-version]] 
 
 ### Git
 
