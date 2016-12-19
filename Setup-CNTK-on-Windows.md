@@ -186,7 +186,7 @@ Install `NVIDIA CUDA Deep Neural Network library` also known as [cuDNN](https://
 * Quick installation check: If you followed the instruction above and used the same paths, the command `dir C:\local\cudnn-8.0-v5.1\CUDA\include\cudnn.h` will succeed.
 
 #### CUB
-Get and install [NVIDIA CUB](http://nvlabs.github.io/cub/).
+Get and install NVIDIA CUB 1.4.1 using the link below.
 
 **IMPORTANT!** Install NVIDIA CUB using the exact version specified below. This is necessary because it is expected by the CNTK build configuration program.
 
