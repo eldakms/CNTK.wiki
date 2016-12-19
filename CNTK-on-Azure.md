@@ -16,3 +16,7 @@ CNTK is available as [Microsoft Azure](http://azure.microsoft.com/) Virtual Mach
 ### Using Azure GPU
 
 If you would like using Azure GPU capability for your Virtual Machines, you need to use [Azure Deep Learning Extension](http://aka.ms/dsvm/deeplearning). 
+
+Also you need to ensure that you have NVIDIA drivers installed on your Virtual Machine. See OS specific details in the following articles:   
+* [Windows](https://docs.microsoft.com/en-us/azure/virtual-machines/virtual-machines-windows-n-series-driver-setup?toc=%2fazure%2fvirtual-machines%2fwindows%2ftoc.json)
+* [Linux](https://docs.microsoft.com/en-us/azure/virtual-machines/virtual-machines-linux-n-series-driver-setup?toc=%2fazure%2fvirtual-machines%2flinux%2ftoc.json)
