@@ -101,7 +101,7 @@ Install version 7 (7.0) of Microsoft MPI (MS-MPI), a Microsoft implementation of
 
 You need to download and install both Run-time and SDK (files `msmpisdk.msi` and `MSMpiSetup.exe`). CNTK requires **version 7.0.12437.6 (marked simply as "Version 7" in the title of the [correspondent download page](https://www.microsoft.com/en-us/download/details.aspx?id=49926))**. Version 7.1 is not yet fully tested. We will migrate most likely in the near future to this version.
 
-### Boost Library
+### Boost
 
 The [Boost Library](http://www.boost.org/) is a prerequisit for building CNTK. Follow these steps to install the Boost Library on your system:
 * Download and install Boost version 1.60 (you need `msvc-12.0` binaries) from this <a href="http://sourceforge.net/projects/boost/files/boost-binaries/1.60.0/boost_1_60_0-msvc-12.0-64.exe/download" target="_blank">download location</a> on Sourceforge.
