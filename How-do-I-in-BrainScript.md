@@ -24,6 +24,7 @@ Train models
 
 Evaluate models 
 
+* [[Interpret the training loss]]?
 * [[Do early stopping]]? 
 * [[Monitor the error on a held out set during training]]?  
 * [Set the dropout rate to 0 during evaluation/testing](Dropout-during-evaluation)? 
