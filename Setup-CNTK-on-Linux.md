@@ -123,7 +123,7 @@ sudo make install
 
 ### Boost Library
 
-The [Boost Library](http://www.boost.org/) is a prerequisit for building the Microsoft Cognitive Toolkit. Follow these steps to install the Boost Library on your system:
+The [Boost Library](http://www.boost.org/) is a prerequisite for building the Microsoft Cognitive Toolkit. Follow these steps to install the Boost Library on your system:
 ```
 wget -q -O - https://sourceforge.net/projects/boost/files/boost/1.60.0/boost_1_60_0.tar.gz/download | tar -xzf - 
 cd boost_1_60_0 
