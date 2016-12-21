@@ -11,6 +11,7 @@ Express things
 * [Zoneout](Implement-Zoneout) (http://arxiv.org/abs/1606.01305)? 
 * [[Build a constant 3D tensor]]? 
 * [Combine or concatenate vectors in BrainScript](Build-a-constant-3D-tensor)? 
+* [[Interpret the training loss]]?
 
 Train models 
 
