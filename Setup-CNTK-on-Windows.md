@@ -103,7 +103,7 @@ You need to download and install both Run-time and SDK (files `msmpisdk.msi` and
 
 ### Boost Library
 
-We are using [Boost Library](http://www.boost.org/) for unit tests and for the CNTK Image Reader. We are going to incorporate the Boost library into CNTK code in the future. But today you are required to install it manually:
+The [Boost Library](http://www.boost.org/) is a prerequisit for building CNTK. Follow these steps to install the Boost Library on your system:
 * Download and install Boost version 1.60 (you need `msvc-12.0` binaries) from this <a href="http://sourceforge.net/projects/boost/files/boost-binaries/1.60.0/boost_1_60_0-msvc-12.0-64.exe/download" target="_blank">download location</a> on Sourceforge.
 * Set the environment variable `BOOST_INCLUDE PATH` to your Boost installation, e.g.: 
 ```
