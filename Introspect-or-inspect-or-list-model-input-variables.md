@@ -13,12 +13,12 @@ SetupTrainer():
 
     trainer = Trainer(model, criterion.outputs[0], criterion.outputs[1], learner)
 
-    return trainer
+    return trainer, criterion
 ```
 
 Then later, you needed to introspect to get back the names input and label by using “[arguments](https://www.cntk.ai/pythondocs/graph.html#cntk.ops.functions.Function)”:
 ```python
 # train the model
-trainer = SetupTrainer()
+trainer, criterion = SetupTrainer()
 trainer.train_minibatch({criterion.arguments[0]: features, criterion.arguments[1]: labels})  
 ```
