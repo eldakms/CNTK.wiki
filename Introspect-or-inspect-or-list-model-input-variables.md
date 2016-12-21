@@ -1,6 +1,6 @@
 If I create a model with some input_variable and then later from the trainer, I need the input_variable name, but I only have the model around, how can I introspect to get at the input_variables?
 
-Say for example, you setup my trainer like this:
+Say for example, you setup your trainer like this:
 ```python
 SetupTrainer():
     input = cntk.input_variable((input_dim),np.float32)
