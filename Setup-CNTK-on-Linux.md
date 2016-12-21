@@ -313,6 +313,16 @@ the CNTK binary. Support for additional parallelization methods and CNTK v2 will
 
 This completes GPU Specific section
 
+----------
+### Boost Library
+
+The [Boost Library](http://www.boost.org/) is a prerequisit for building the Microsoft Cognitive Toolkit. Follow these steps to install the Boost Library on your system:
+```
+wget -q -O - https://sourceforge.net/projects/boost/files/boost/1.60.0/boost_1_60_0.tar.gz/download | tar -xzf - 
+cd boost_1_60_0 
+./bootstrap.sh --prefix=/usr/local/boost-1.60.0
+sudo ./b2 -d0 -j"$(nproc)" install  
+```
 
 ### OPTIONAL. CNTK v2 Python support.
 
@@ -396,16 +406,6 @@ Minibatch: 20, Train Loss: 0.6266774368286133, Train Evaluation Criterion: 0.48
 Minibatch: 40, Train Loss: 1.0378565979003906, Train Evaluation Criterion: 0.64
 
 Minibatch: 60, Train Loss: 0.6558118438720704, Train Evaluation Criterion: 0.56
-```
-----------
-### OPTIONAL. Boost Library
-
-We are using [Boost Library](http://www.boost.org/) for unit tests and for the CNTK Image Reader. We are probably going to incorporate the Boost library into CNTK code in the future. But today you are required to install it manually by the following commands:
-```
-wget -q -O - https://sourceforge.net/projects/boost/files/boost/1.60.0/boost_1_60_0.tar.gz/download | tar -xzf - 
-cd boost_1_60_0 
-./bootstrap.sh --prefix=/usr/local/boost-1.60.0
-sudo ./b2 -d0 -j"$(nproc)" install  
 ```
 
 ### OPTIONAL. OpenCV
