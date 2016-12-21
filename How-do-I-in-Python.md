@@ -6,7 +6,7 @@ Express things
 * [[Restrict a prediction to a bounded interval]]?
 
 Train models
-* [[relate alpha, beta1, beta2 and epsilon to learning rate and momentum in adam_sgd optimizer]]
+* [[Relate alpha, beta1, beta2 and epsilon to learning rate and momentum in adam_sgd optimizer]]
 
 Evaluate models
 
