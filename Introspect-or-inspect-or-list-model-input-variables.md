@@ -6,7 +6,13 @@ SetupTrainer():
     input = cntk.input_variable((input_dim),np.float32)
     label = cntk.input_variable((num_output_classes),np.float32)
 
-    # Elided code to set up neural network model and trainer
+    z = model(input)   # (features) -> (prediction as unnormalized log prob)
+    ce   = cross_entropy_with_softmax(z, label)
+    errs = classification_error      (z, label)
+    criterion = combine ([ce, errs]) # (features, labels) -> (loss, metric)
+
+    trainer = Trainer(model, criterion.outputs[0], criterion.outputs[1], learner)
+
     return trainer
 ```
 
@@ -14,5 +20,5 @@ Then later, you needed to introspect to get back the names input and label by us
 ```python
 # train the model
 trainer = SetupTrainer()
-trainer.train_minibatch({model.arguments[0]: features, model.arguments[1]: labels})  
+trainer.train_minibatch({criterion.arguments[0]: features, criterion.arguments[1]: labels})  
 ```
