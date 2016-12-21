@@ -1,12 +1,13 @@
 Express things
 * [[Implement an attention mechanism]]?
+* [[Introspect or inspect or list model input variables]]?
 * [[Interrogate the dimensions of internal layers of a network from within the Python API]]?
 * [[Port projection of 1D input to 1D output from Python API to C++ API]]?
 * [[Set the verbosity or traceLevel from Python]]?
 * [[Restrict a prediction to a bounded interval]]?
 
 Train models
-* [[Relate alpha, beta1, beta2 and epsilon to learning rate and momentum in adam_sgd optimizer]]
+* [[Relate alpha, beta1, beta2 and epsilon to learning rate and momentum in adam_sgd optimizer]]?
 
 Evaluate models
 
