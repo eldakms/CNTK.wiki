@@ -8,6 +8,7 @@ Express things
 
 Train models
 * [[Relate alpha, beta1, beta2 and epsilon to learning rate and momentum in adam_sgd]]?
+* [[Interpret the use of MinibatchSource.next_minibatch]]?
 
 Evaluate models
 
