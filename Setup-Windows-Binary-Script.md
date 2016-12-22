@@ -38,7 +38,11 @@ package as secure:
  the checkbox "Unblock" and press "OK".
 
 After you followed the step above, you can now unpack the zip file into a local folder of your 
-choice.  We recommend you name the folder according to the version.  For example, if you are installing version 2.0Beta5 GPU version, then create a folder, say in c:\local, called c:\local\CNTK-2-0-beta5-0-Windows-64bit-GPU and then unpack into that folder. In the following text we will assume you unpacked the package into `c:\local\CNTK-2-0-beta5-0-Windows-64bit-GPU`. 
+choice.  We recommend you name the folder according to the version.  For example, if you are installing version 2.0Beta5 GPU version, then create a folder, say in c:\local, called c:\local\CNTK-2-0-beta5-0-Windows-64bit-GPU and then unpack into that folder. 
+
+Get the path to your CNTK installation (for example: c:\local\CNTK-2-0-beta5-0-Windows-64bit-GPU ) and create an environment variable named MYCNTKPATH.  `set MYCNTKPATH=thePathToCNTKDescribedAbove`.  
+
+In the following text we will assume you unpacked the package into %MYCNTKPATH%. 
 
 _**Note: If you have a previous version of CNTK installed on your system, please make sure that you unzip the 
 downloaded package into an empty folder on your machine.**_ Between package versions we might have moved 
@@ -59,14 +63,11 @@ The prepared installation script is written for the Powershell environment.
 
 **Step 3 Run the Powershell installation script**
 
-We assume you unpacked the ZIP-file containing the Microsoft Cognitive Toolkit in the folder 
-`c:\local`. If you choose a different location, you will have to adjust the input accordingly. 
-
 Change your current directory into the location of the install script and **test** the installation script from 
 inside the above opened **Powershell environment**:
 ```
 # This will launch the install script in test/demo mode:
-cd c:\local\CNTK-2-0-beta5-0-Windows-64bit-GPU\cntk\Scripts\install\windows
+cd %MYCNTKPATH%\cntk\Scripts\install\windows
 .\install.ps1
 ```
 >Note: If you now receive an errormessage stating that running scripts is disabled on your system, 
@@ -117,7 +118,7 @@ First you need to **activate** the CNTK environment by opening a standard Window
 
 In our example it will be:
 ```
-c:\local\CNTK-2-0-beta5-0-Windows-64bit-GPU\cntk\scripts\cntkpy34.bat
+%MYCNTKPATH%\cntk\scripts\cntkpy34.bat
 ```
 
 This script will also add your CNTK installation to your current PATH environment
@@ -126,7 +127,7 @@ This script will also add your CNTK installation to your current PATH environmen
  
    Change into the `Tutorials\NumpyInterop` directory and run the FeedForward example:
   ```
-  cd c:\local\cntk\Tutorials\NumpyInterop
+  cd %MYCNTKPATH%\cntk\Tutorials\NumpyInterop
   python FeedForwardNet.py
   ```
   You will see the following output on the console:
@@ -154,7 +155,6 @@ This script will also add your CNTK installation to your current PATH environmen
   
  - If you want to use Python Tools for Visual Studio:   
 * First determine your path to Visual studio. For VS2013 it would be something like: "c:\Program Files (x86)\Microsoft Visual Studio 12.0".  For VS2105, it would be something like: "c:\Program Files (x86)\Microsoft Visual Studio 14.0".  Take that path and create an environment variable named MYVSPATH.  `set MYVSPATH=thePathToVSDescribedAbove`.  
-* Next get the path to your CNTK installation (take a look in c:\local). For example if you installed CNTK2.0Beta5, you would have a path like: c:\local\CNTK-2-0-beta5-0-Windows-64bit-GPU.  Take that path and create an environment variable named MYCNTKPATH.  `set MYCNTKPATH=thePathToCNTKDescribedAbove`.  
 * Next Setup your environment with `%MYVSPATH%\vc\vcvarsall.bat" amd64`.  
 * Next update your PATH environment with `set PATH=%MYCNTKPATH%\cntk\cntk;%PATH%`.  
 * Then open Visual Studio with `%MYVSPATH%\Common7\IDE\devenv.exe` 
@@ -168,7 +168,7 @@ This script will also add your CNTK installation to your current PATH environmen
 Perform the following command in the CNTK environment command prompt (see previous step):
 
 ```
-cd c:\local\CNTK\Tutorials\HelloWorld-LogisticRegression
+cd %MYCNTKPATH%\cntk\Tutorials\HelloWorld-LogisticRegression
 cntk configFile=lr_bs.cntk makeMode=false command=Train
 ```
 The last lines of the CNTK output on the console should look similar to this:
