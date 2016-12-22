@@ -1,4 +1,14 @@
 ## December 2016
+***2016-12-22.*** V 2.0 Beta 7 Release  
+Highlights of this Release:
+* Python API behaviour is changed to be more strict.
+* New Examples and Tutorials.
+* New version of CNTK Evaluation library NuGet Package.
+* CNTK Background Improvements.
+
+See more in the [Release Notes](https://github.com/Microsoft/CNTK/wiki/CNTK_2_0_beta_7_Release_Notes)  
+Get the Release from the [CNTK Releases page](https://github.com/Microsoft/CNTK/releases)
+
 ***2016-12-13.*** V 2.0 Beta 6 Release  
 Highlights of this Release:
 * Both Windows and Linux packages are now created using NVIDIA CUDA 8.0 toolkit.
