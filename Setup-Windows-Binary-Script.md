@@ -4,7 +4,7 @@ This page will walk you through the process of installing the Microsoft Cognitiv
 based on a binary distribution we have prepared and you can download from our website. It is an easy way
 to get you up-and-running quickly.
 
-> These instructions apply to release 2.0.beta6.0.
+> These instructions apply to release 2.0.beta7.0.
 
 >Note: You can find an overview about all the available installation options for CNTK on [this page]
 (./Setup-CNTK-on-your-machine).
