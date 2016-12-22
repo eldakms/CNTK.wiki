@@ -284,8 +284,16 @@ Minibatch: 60, Train Loss: 0.6558118438720704, Train Evaluation Criterion: 0.56
 
 **Note**: If you see an error saying "RuntimeError: module compiled against API version 0xa but this version of numpy is 0x9", your numpy version is outdated and needs to be updated, run: `pip install --upgrade numpy`
 
-If you want to use Python Tools for Visual Studio setup your environment with `c:\Program Files (x86)\Microsoft Visual Studio 12.0\vc\vcvarsall.bat" amd64`.  Update your PATH again with `set PATH=c:\local\CNTK-2-0-beta5-0-Windows-64bit-GPU\cntk\cntk;%PATH%`.  Please use the CNTK Path appropriate to you, you may be installing something different than CNTK-2-0-beta5-0. Then open Visual Studio with `c:\Program Files (x86)\Microsoft Visual Studio 12.0\Common7\IDE\devenv.exe` and go to Tools -> Python Tools -> Python Environments and create a new environment. Select Configure from the dropdown menu and set the prefix path to 
-`C:\local\Anaconda3-4.1.1-Windows-x86_64\envs\cntk-py34\`. Afterwards, click Auto Detect and the rest of the entries will be filled out automatically. 
+ - If you want to use Python Tools for Visual Studio:   
+* First determine your path to Visual studio. For VS2013 it would be something like: "c:\Program Files (x86)\Microsoft Visual Studio 12.0".  For VS2105, it would be something like: "c:\Program Files (x86)\Microsoft Visual Studio 14.0".  Take that path and create an environment variable named MYVSPATH.  `set MYVSPATH=thePathToVSDescribedAbove`.  
+* Next get the path to your CNTK installation (take a look in c:\local). For example if you installed CNTK2.0Beta5, you would have a path like: c:\local\CNTK-2-0-beta5-0-Windows-64bit-GPU.  Take that path and create an environment variable named MYCNTKPATH.  `set MYCNTKPATH=thePathToCNTKDescribedAbove`.  
+* Next Setup your environment with `%MYVSPATH%\vc\vcvarsall.bat" amd64`.  
+* Next update your PATH environment with `set PATH=c:\local\%MYCNTKPATH%\cntk\cntk;%PATH%`.  
+* Then open Visual Studio with ``%MYVSPATH%\Common7\IDE\devenv.exe` 
+* In VS, go to Tools -> Python Tools -> Python Environments and create a new environment. 
+* Select Configure from the dropdown menu and set the prefix path to 
+`C:\local\Anaconda3-4.1.1-Windows-x86_64\envs\cntk-py34\`. 
+* Afterwards, click Auto Detect and the rest of the entries will be filled out automatically. 
 
 
 ### OPTIONAL. OpenCV
