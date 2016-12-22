@@ -5,7 +5,7 @@ The Microsoft Cognitive Toolkit (CNTK) supports both 64-bit Windows and 64-bit L
 You can install the complete source code of CNTK and build the binaries on your machine, but we 
 also provide regular binary drops of the CNTK executables, including sample data and sample models.
 
-#### Binary Installation of CNTK
+#### Binary Installation (or Update) of CNTK
 
 If you just want to download and install the latest precompiled binaries to your machine, follow the instructions here:
 
