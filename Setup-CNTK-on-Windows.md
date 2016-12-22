@@ -289,7 +289,7 @@ Minibatch: 60, Train Loss: 0.6558118438720704, Train Evaluation Criterion: 0.56
 * Next get the path to your CNTK installation (take a look in c:\local). For example if you installed CNTK2.0Beta5, you would have a path like: c:\local\CNTK-2-0-beta5-0-Windows-64bit-GPU.  Take that path and create an environment variable named MYCNTKPATH.  `set MYCNTKPATH=thePathToCNTKDescribedAbove`.  
 * Next Setup your environment with `%MYVSPATH%\vc\vcvarsall.bat" amd64`.  
 * Next update your PATH environment with `set PATH=%MYCNTKPATH%\cntk\cntk;%PATH%`.  
-* Then open Visual Studio with ``%MYVSPATH%\Common7\IDE\devenv.exe` 
+* Then open Visual Studio with `%MYVSPATH%\Common7\IDE\devenv.exe` 
 * In VS, go to Tools -> Python Tools -> Python Environments and create a new environment. 
 * Select Configure from the dropdown menu and set the prefix path to 
 `C:\local\Anaconda3-4.1.1-Windows-x86_64\envs\cntk-py34\`. 
