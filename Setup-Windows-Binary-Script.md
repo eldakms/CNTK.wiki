@@ -38,7 +38,8 @@ package as secure:
  the checkbox "Unblock" and press "OK".
 
 After you followed the step above, you can now unpack the zip file into a local folder of your 
-choice, although in the following text we will assume you unpacked the package into `c:\local`. 
+choice.  We recommend you name the folder according to the version.  For example, if you are installing version 2.0Beta5 GPU version, then create a folder, say in c:\local, called c:\local\CNTK-2-0-beta5-0-Windows-64bit-GPU and then unpack into that folder. In the following text we will assume you unpacked the package into `c:\local\CNTK-2-0-beta5-0-Windows-64bit-GPU`. 
+
 _**Note: If you have a previous version of CNTK installed on your system, please make sure that you unzip the 
 downloaded package into an empty folder on your machine.**_ Between package versions we might have moved 
 files in the package or even removed files from the package. Unzipping in an empty folder will avoid a mix 
@@ -65,7 +66,7 @@ Change your current directory into the location of the install script and **test
 inside the above opened **Powershell environment**:
 ```
 # This will launch the install script in test/demo mode:
-cd c:\local\cntk\Scripts\install\windows
+cd c:\local\CNTK-2-0-beta5-0-Windows-64bit-GPU\cntk\Scripts\install\windows
 .\install.ps1
 ```
 >Note: If you now receive an errormessage stating that running scripts is disabled on your system, 
@@ -116,7 +117,7 @@ First you need to **activate** the CNTK environment by opening a standard Window
 
 In our example it will be:
 ```
-c:\local\cntk\scripts\cntkpy34.bat
+c:\local\CNTK-2-0-beta5-0-Windows-64bit-GPU\cntk\scripts\cntkpy34.bat
 ```
 
 This script will also add your CNTK installation to your current PATH environment
@@ -146,7 +147,7 @@ This script will also add your CNTK installation to your current PATH environmen
  
   The Toolkit contains several tutorials based on Jupyter notebooks. To use them, execute the following commands:
   ```
-  cd c:\local\cntk\Tutorials
+  cd c:\local\CNTK-2-0-beta5-0-Windows-64bit-GPU\cntk\Tutorials
   jupyter notebook
   ```
   This will start a browser with the available notebooks. 
