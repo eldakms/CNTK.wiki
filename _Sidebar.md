@@ -1,6 +1,7 @@
 * [[Home]]
 * [What's new](./News)
-* Binary Install: [Windows](./Setup-Windows-Binary-Script) / [Linux](./Setup-Linux-Binary-Script)
+* Binary Install or Update: 
+  * [Windows](./Setup-Windows-Binary-Script) / [Linux](./Setup-Linux-Binary-Script)
 * Python [API](https://github.com/Microsoft/CNTK/wiki/CNTK-Library-API) / [Docs](https://www.cntk.ai/pythondocs)
 * [FAQ](./CNTK-FAQ)
 * [How do I...](https://github.com/Microsoft/CNTK/wiki/How-do-I)
