@@ -1,12 +1,12 @@
 My current understanding is that when I call MinibatchSource.next_minibatch(minibatch_size, input_map) during training it will pick a random subset of minibatch_size samples from my training data set?
 
-Yes
+**Yes**
 
 Does the implementation ensure that when I call next_minibatch N times (N = number_of_training_samples / minibatch_size) my whole data set gets covered at the end of the N calls of next_minibatch? Also, when I call next_minibatch 2*N times does it means that my whole training set gets covered twice?
 
-Yes.
+**Yes**.
 
-
+**Additional info:**
 * Each cycle through the data will have a different random order.
 * If you double your minibatch size, one minibatch will now contain exactly the samples that, before, the corresponding two consecutive minibatches would have contained (this may be approximate if you have variable-length sequences). I.e. two runs that only differ in MB size process the data in the same order.
 * If you interrupt and restart from checkpoint, you will get the same random order as if you had not interrupted.
