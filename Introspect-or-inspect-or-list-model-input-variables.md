@@ -3,8 +3,8 @@ If I create a model with some input_variable and then later from the trainer, I 
 Say for example, you setup your trainer like this:
 ```python
 SetupTrainer():
-    input = cntk.input_variable((input_dim),np.float32)
-    label = cntk.input_variable((num_output_classes),np.float32)
+    input = cntk.input_variable((input_dim), np.float32)
+    label = cntk.input_variable((num_output_classes), np.float32)
 
     z = model(input)   # (features) -> (prediction as unnormalized log prob)
     ce   = cross_entropy_with_softmax(z, label)
