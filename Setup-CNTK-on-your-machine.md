@@ -1,4 +1,4 @@
-## CNTK Setup
+## CNTK Setup (Install CNTK for the first time, or update to a new version)
 -------------------------------
 The Microsoft Cognitive Toolkit (CNTK) supports both 64-bit Windows and 64-bit Linux platforms.
 
