@@ -9,7 +9,7 @@ In the past, the Python API was very permissive in what it accepted as data inpu
 * Sequences now have to be provided as single NumPy or Scipy sparse arrays. I.e., it is not any more allowed to provide a sequence as a list of NumPy arrays or Scipy sparse arrays.
 * The helper function ```cntk_device``` has been hidden in the testing modules. For device selection use the module ```cntk.device```
 * Python default initialization is set to *normal* (```std=1```) and *uniform* (```[-1,1]```).
-* ```gaussian_initializer``` is renamed to ```normal_initializer```.
+* ```gaussian``` is renamed to ```normal```.
 
 ### New Examples and Tutorials
 
