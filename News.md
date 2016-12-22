@@ -2,7 +2,9 @@
 ***2016-12-22.*** V 2.0 Beta 7 Release  
 Highlights of this Release:
 * Python API behaviour is changed to be more strict.
-* New Examples and Tutorials.
+* New Examples and Tutorials ([Artistic Style Transfer](https://github.com/Microsoft/CNTK/blob/v2.0.beta7.0/Tutorials/CNTK_205_Artistic_Style_Transfer.ipynb)
+and [GoogLeNet (Inception V3)](https://github.com/Microsoft/CNTK/tree/v2.0.beta7.0/Examples/Image/Classification/GoogLeNet)
+).
 * New version of CNTK Evaluation library NuGet Package.
 * CNTK Background Improvements.
 
