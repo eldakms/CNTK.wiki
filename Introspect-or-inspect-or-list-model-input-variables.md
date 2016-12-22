@@ -7,8 +7,8 @@ SetupTrainer():
     label = cntk.input_variable((num_output_classes), np.float32)
 
     z = model(input)   # (features) -> (prediction as unnormalized log prob)
-    ce   = cross_entropy_with_softmax(z, label)
-    errs = classification_error      (z, label)
+    ce = cross_entropy_with_softmax(z, label)
+    errs = classification_error(z, label)
     criterion = combine ([ce, errs]) # (features, labels) -> (loss, metric)
 
     trainer = Trainer(model, criterion.outputs[0], criterion.outputs[1], learner)
