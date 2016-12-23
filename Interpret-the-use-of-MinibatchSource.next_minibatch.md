@@ -1,3 +1,5 @@
+**TODO** This material applies to all of CNTK and should move to a common location
+
 My current understanding is that when I call MinibatchSource.next_minibatch(minibatch_size, input_map) during training it will pick a random subset of minibatch_size samples from my training data set?
 
 **Yes**
