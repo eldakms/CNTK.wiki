@@ -23,4 +23,5 @@ Adapt models
 Read things
 
 Deal with errors
+* [[Get things to work correctly when I take the last element of a sequence]]?
 
