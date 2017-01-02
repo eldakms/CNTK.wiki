@@ -5,7 +5,7 @@ Below we describe how to predict one or more floating point value for an input i
 3. Define a loss function that compares the predicted values with the ground truth
 4. Adapt the reader section in your .cntk config file to read both image and regression labels
 
-Here is how you could do it. The full config file is included in the Examples folder at [Examples/Image/Miscellaneous/CIFAR-10/06_RegressionSimple.cntk](https://github.com/Microsoft/CNTK/blob/master/Examples/Image/Miscellaneous/CIFAR-10/06_RegressionSimple.cntk). That folder also contains the scripts to download the image data and generate the regression ground truth for training and testing.
+Here is how you could do it. The full config file is included in the Examples folder at [Examples/Image/Regression/RegrSimple_CIFAR10.cntk](https://github.com/Microsoft/CNTK/blob/master/Examples/Image/Regression/RegrSimple_CIFAR10.cntk). That folder also contains the scripts to download the image data and generate the regression ground truth for training and testing.
 
 1-3) Defining inputs, network and loss function:
 
