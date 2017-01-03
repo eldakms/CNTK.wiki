@@ -11,6 +11,7 @@ Train models
 * [[Interpret the use of MinibatchSource.next_minibatch]]?
 * [[Train two or more models jointly]]?
 * [[Train with a weighted loss]]?
+* [[Train a multilabel classifier in Python]]? 
 
 Evaluate models
 
