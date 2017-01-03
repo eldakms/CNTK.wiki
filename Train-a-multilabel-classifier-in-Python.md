@@ -1,12 +1,5 @@
-For multilabel classification you should avoid using CrossEntropy as it can only handle input vectors that sum to 1. A sensible alternative is to use a sum of logistic loss functions, one for each output
-```
-...
-probabilities = DenseLayer {outputSize, activation=Sigmoid} (hidden)
-logisticLoss = Logistic (multiLabels, probabilities)
-trainingCriterion = (logisticLoss)
-...
-```
-Apart from the loss itself you might want to monitor other metrics such as the number of incorrect predictions. There is no builtin expression for this but it can be expressed as
+For multilabel classification you should avoid using CrossEntropy as it can only handle input vectors that sum to 1. A sensible alternative is to use hamming loss.
+
 ```python
 def my_hamming_loss:
     y = placeholder_variable()
@@ -14,4 +7,4 @@ def my_hamming_loss:
     hammingLoss = reduce_sum (not_equal (y, (greater (p, 0.5))))
     return hammingLoss 
 ```
-This counts the number of times y[i] disagrees with p[i]>0.5. 
+which you then can call as hammingLoss(labels, prob) and pass as the error metric to the Trainer.
