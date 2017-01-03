@@ -154,7 +154,8 @@ This script will also add your CNTK installation to your current PATH environmen
   ```
   This will start a browser with the available notebooks. 
   
- - If you want to use Python Tools for Visual Studio:   
+ - If you want to use Python Tools, CNTK, and Visual Studio Code, see this [blog](http://dacrook.com/cntk-vs-code-awesome/). 
+ - If you want to use Python Tools, CNTK, and Visual Studio:   
 * First determine your path to Visual studio. For VS2013 it would be something like: "c:\Program Files (x86)\Microsoft Visual Studio 12.0".  For VS2105, it would be something like: "c:\Program Files (x86)\Microsoft Visual Studio 14.0".  Take that path and create an environment variable named MYVSPATH.  `set MYVSPATH=thePathToVSDescribedAbove`.  
 * Next Setup your environment with `%MYVSPATH%\vc\vcvarsall.bat" amd64`.  
 * Next update your PATH environment with `set PATH=%MYCNTKPATH%\cntk\cntk;%PATH%`.  
