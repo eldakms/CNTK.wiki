@@ -41,7 +41,7 @@ You have selected *Perform a clean installation* option in NVIDIA Driver Install
 * Select *Custom (Advanced)* Installation
 * Ensure that *Perform a clean installation* is **NOT** selected and proceed with the installation
 
-#### I'm getting one of the following exceptions: "OS call failed or operation not supported on this OS" or "EXCEPTION occurred: CUSPARSE failure 1".
+#### I'm getting one of the following exceptions: "OS call failed or operation not supported on this OS" or "EXCEPTION occurred: CUSPARSE failure 1" or a Segfault with AllocationFailureHandler in the stack.
 
 One possible reason here is the excessive memory pressure caused by loading the whole data set in memory with the default (i.e., unlimited) randomization window. Please try running your workload with an explicit `randomizationWindow` value, which will limit the amount of input data cached in memory. To do that, add the following parameters to your `reader` configuration section (using `10000` as an example, you may choose any value that fits in memory and ensures good randomization): 
 ```
