@@ -4,6 +4,7 @@
   * [[Train, Test, Eval]]
   * [[Top-level Configurations]]
   * [SimpleNetworkBuilder](./Simple-Network-Builder)
+  * [Performance Profiler](https://github.com/Microsoft/CNTK/wiki/Performance-Profiler)
 
 ## Network Definition with BrainScript
 
