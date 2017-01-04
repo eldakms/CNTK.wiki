@@ -45,7 +45,7 @@ conda env update --file ./Scripts/install/linux/conda-linux-cntk-py35-environmen
 
 - In your Anaconda installation, create a conda environment (called `cntk-py34` here) and activate it by running the following commands:
 ```
-conda env create --file ./scripts/install/linux/conda-linux-cntk-py34-environment.yml
+conda env create --file ./Scripts/install/linux/conda-linux-cntk-py34-environment.yml
 source activate cntk-py34
 python -m pip install --upgrade pip
 ```
