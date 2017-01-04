@@ -180,7 +180,7 @@ sudo stop lightdm
 * Install the CUDA 8.0 Toolkit (note that the `.run` file name may be different for your system):
 ```
 chmod +x ./cuda_8.0.44_linux.run
-sudo cuda_8.0.44_linux.run
+sudo ./cuda_8.0.44_linux.run
 ```
 **IMPORTANT!** When prompted by the installer:
 ```
