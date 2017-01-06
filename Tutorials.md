@@ -4,6 +4,8 @@ There are tutorials for Python users and for BrainScript users.
 
 The Python Jupyter notebooks in the [Tutorials folder](https://github.com/Microsoft/CNTK/tree/master/Tutorials) cover a range of different application including image classification, language understanding, reinforcement learning and others. Additionally, the folder [Tutorials/NumpyInterop](https://github.com/Microsoft/CNTK/tree/master/Tutorials/NumpyInterop) contains a simple example of how to use numpy arrays as input for CNTK training and evaluation.
 
+You can also try out the tutorials live with [Azure Notebooks](https://notebooks.azure.com/library/cntkbeta2).
+
 ### Getting Started (BrainScript)
 * [Tutorial](./Tutorial/Tutorial): Simple Logistic Regression and Multi-class Classification
 * [Tutorial II](./Tutorial2/Tutorial2): Convolutional Networks with Batch Normalization for MNIST
