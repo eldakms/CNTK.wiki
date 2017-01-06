@@ -503,9 +503,22 @@ cd build/release
 ../../configure
 ```
 Ensure that the `configure` output corresponds to the packages you installed in the previous sections. I.e. ensure that `configure` finds CUDA if installed, etc.
+
+Do the following to build cntk using all cores to minimize build time.  Note that on some computer, this can overwhelm your system leading to hangs or breaks during the build.
 ```
 make -j all
 ```
+
+If the above overwhelms your computer, try specicing fewer cores.  For example if you have more than 2 cores, and would like to keep 2 cores free, you can try:
+```
+make -j"$(($(nproc)  - 2))" all
+```
+
+If you want to be absolutely safe, just use 1 core:
+```
+make  all
+```
+
 This should produce a release build of CNTK. In case you would like to get a debug build use the following parameter when invoking `configure`:
 ```
 ../../configure --with-buildtype=debug
