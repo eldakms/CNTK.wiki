@@ -125,7 +125,7 @@ make -j $(nproc)
 sudo make install
 ```
 
-#### Getting zlib
+### ZLIB
 zlib today is a part of many popular Linux distributions so with the high probability you have it preinstalled. However note, that libzip requires **zlib  version 1.1.2 or later** and this usually is NOT preinstalled.
 
  See your platform documentation on how to get the required zlib package or get it directly from [zlib website](http://zlib.net/). 
@@ -134,7 +134,8 @@ Example: for Ubuntu use the following command:
 ```
 sudo apt-get install zlib1g-dev
 ```
-#### Building libzip
+
+### LIBZIP
 libzip is available in different network distribution packages, but we found that many of them contain old versions. Using these versions will likely result in build errors. So we strongly recommend to build libzip from sources as described below.
 
 Note that the following procedure will install libzip to `/usr/local`. This is exactly where CNTK build procedure expects it (see [the beginning of this page](https://github.com/Microsoft/CNTK/wiki/Setup-CNTK-on-Linux#expected-component-locations-in-configure-and-makefile-scripts) for details). If you want to install libzip to a different path see instructions in `INSTALL` file in the root of libzip distribution folder. **However beware that in this case you have to manually edit `configure` AND `Makefile` of CNTK to support this path**.
