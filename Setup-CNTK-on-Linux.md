@@ -18,7 +18,11 @@ Today `configure` and `Makefile` scripts support only limited set of installatio
 Below we list all dependency components required to build CNTK and explain how to install them. We understand that there are many other ways to get the same components. However, if you prefer an alternative way of installation, please ensure that **you get the same thing**, because quite often alternative installation sources, namely network distibution  packagespackages (like Debian, RPM, etc.) contain older versions of the software, miss some libraries, etc. In some sections below we specifically highlight these limitations, but please take it as a general precaution.
 
 #### Using of `make -j`
-In most of the sections we suggest using `make -j` command to invoke parallel build jobs and thus increasing the speed of the build process. However please be aware that on some systems and *especially on virtual machines* using `make -j` may result in "Out of memory" errors. If you face this, just use "plain" `make` or limit the number of jobs that run simultaneously (two simultaneous jobs usually work for the most of the systems - use the command `make -j 2`).  #### Simultaneous installation of different versions of the same development packages Be very careful in case you would like to have several installations of some of the development packages mentioned below on the same system. It may result in very hard to debug build errors as you can see in [this post](../pull/93#issuecomment-183302591).  
+In most of the sections we suggest using `make -j` command to invoke parallel build jobs and thus increasing the speed of the build process. However please be aware that on some systems and *especially on virtual machines* using `make -j` may result in "Out of memory" errors. If you face this, just use "plain" `make` or limit the number of jobs that run simultaneously (two simultaneous jobs usually work for the most of the systems - use the command `make -j 2`).  
+
+#### Simultaneous installation of different versions of the same development packages
+Be very careful in case you would like to have several installations of some of the development packages mentioned below on the same system. It may result in very hard to debug build errors as you can see in [this post](../pull/93#issuecomment-183302591). 
+
 And now let's proceed to the setup.
 
 If you would like to know what prerequisite configuration is used in the CNTK production environment, i.e. what we use internally for building and testing, see [this section](./Test-Configurations)
@@ -119,6 +123,34 @@ cd protobuf-3.1.0
 ./configure CFLAGS=-fPIC CXXFLAGS=-fPIC --disable-shared --prefix=/usr/local/protobuf-3.1.0
 make -j $(nproc)
 sudo make install
+```
+
+#### Getting zlib
+zlib today is a part of many popular Linux distributions so with the high probability you have it preinstalled. However note, that libzip requires **zlib  version 1.1.2 or later** and this usually is NOT preinstalled.
+
+ See your platform documentation on how to get the required zlib package or get it directly from [zlib website](http://zlib.net/). 
+
+Example: for Ubuntu use the following command:
+```
+sudo apt-get install zlib1g-dev
+```
+#### Building libzip
+libzip is available in different network distribution packages, but we found that many of them contain old versions. Using these versions will likely result in build errors. So we strongly recommend to build libzip from sources as described below.
+
+Note that the following procedure will install libzip to `/usr/local`. This is exactly where CNTK build procedure expects it (see [the beginning of this page](https://github.com/Microsoft/CNTK/wiki/Setup-CNTK-on-Linux#expected-component-locations-in-configure-and-makefile-scripts) for details). If you want to install libzip to a different path see instructions in `INSTALL` file in the root of libzip distribution folder. **However beware that in this case you have to manually edit `configure` AND `Makefile` of CNTK to support this path**.
+
+Use the following commands:
+```
+wget http://nih.at/libzip/libzip-1.1.2.tar.gz
+tar -xzvf ./libzip-1.1.2.tar.gz
+cd libzip-1.1.2
+./configure
+make -j all
+sudo make install
+```
+Add the following environment variable to your current session and your `.bashrc` profile:
+```
+export LD_LIBRARY_PATH=/usr/local/lib:$LD_LIBRARY_PATH
 ```
 
 ### Boost Library
@@ -441,40 +473,6 @@ make all
 sudo make install
 ```
 Note that in the instructions above we suggest using "plain" `make` rather than `make -j`. We found that using `make -j` with OpenCV results in unstable system behavior and may result in a build failure and system crash.
-
-### OPTIONAL. zlib and libzip
-
-If you want to build the **CNTK Image Reader**, that supports **ZIP File format**, you need to install [zlib](http://zlib.net/) and [libzip](http://nih.at/libzip/) libraries.
-
-Please note, that you also need to install **OpenCV** and **Boost Library** to build CNTK Image Reader. See previous section.
-
-#### Getting zlib
-zlib today is a part of many popular Linux distributions so with the high probability you have it preinstalled. However note, that libzip requires **zlib  version 1.1.2 or later** and this usually is NOT preinstalled.
-
- See your platform documentation on how to get the required zlib package or get it directly from [zlib website](http://zlib.net/). 
-
-Example: for Ubuntu use the following command:
-```
-sudo apt-get install zlib1g-dev
-```
-#### Building libzip
-libzip is available in different network distribution packages, but we found that many of them contain old versions. Using these versions will likely result in build errors. So we strongly recommend to build libzip from sources as described below.
-
-Note that the following procedure will install libzip to `/usr/local`. This is exactly where CNTK build procedure expects it (see [the beginning of this page](https://github.com/Microsoft/CNTK/wiki/Setup-CNTK-on-Linux#expected-component-locations-in-configure-and-makefile-scripts) for details). If you want to install libzip to a different path see instructions in `INSTALL` file in the root of libzip distribution folder. **However beware that in this case you have to manually edit `configure` AND `Makefile` of CNTK to support this path**.
-
-Use the following commands:
-```
-wget http://nih.at/libzip/libzip-1.1.2.tar.gz
-tar -xzvf ./libzip-1.1.2.tar.gz
-cd libzip-1.1.2
-./configure
-make -j all
-sudo make install
-```
-Add the following environment variable to your current session and your `.bashrc` profile:
-```
-export LD_LIBRARY_PATH=/usr/local/lib:$LD_LIBRARY_PATH
-```
 
 ### Getting CNTK Source code
 
