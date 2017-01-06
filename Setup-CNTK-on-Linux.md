@@ -509,14 +509,14 @@ Do the following to build cntk using all cores to minimize build time.  Note tha
 make -j all
 ```
 
-If the above overwhelms your computer, try specicing fewer cores.  For example if you have more than 2 cores, and would like to keep 2 cores free, you can try:
+If the above overwhelms your computer, try specifying fewer cores.  For example if you have more than 2 cores, and would like to keep 2 cores free from the build, you can try:
 ```
 make -j"$(($(nproc)  - 2))" all
 ```
 
 If you want to be absolutely safe, just use 1 core:
 ```
-make  all
+make all
 ```
 
 This should produce a release build of CNTK. In case you would like to get a debug build use the following parameter when invoking `configure`:
