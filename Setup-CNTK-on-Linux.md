@@ -126,7 +126,7 @@ sudo make install
 ```
 
 ### ZLIB
-zlib today is a part of many popular Linux distributions so with the high probability you have it preinstalled. However note, that libzip requires **zlib  version 1.1.2 or later** and this usually is NOT preinstalled.
+zlib today is a part of many popular Linux distributions so with the high probability you have it preinstalled. However note, that libzip requires **zlib  version 1.1.2 or later** and this usually is NOT preinstalled. zlib must be installed before building Boost below.
 
  See your platform documentation on how to get the required zlib package or get it directly from [zlib website](http://zlib.net/). 
 
