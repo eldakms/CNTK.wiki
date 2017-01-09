@@ -77,7 +77,7 @@ script execution in your created Powershell environment.
 
 The script will inspect your system and determine the pre-requisites which are missing. You will be 
 notified about the proposed installation steps. At this point you are running in a **demo** mode -
-NO changes to your system are being performed. 
+`NO changes to your system are being performed`. 
 
 **If you are satisfied with the proposed changes, you can proceed to the actual installation.** 
 The installation script supports several command line options. ``get-help .\install.ps1`` will 
