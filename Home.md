@@ -30,7 +30,7 @@ It is updated less frequently and shouldn't be used the most up-to-date source o
 
 # What's New
 ## January 2017
-*** 2017-01-10. CNTK for Windows supports Visual 2015
+***2017-01-10. CNTK for Windows supports Visual 2015
 
 There are two ways to move your development environment to Visual Studio 2015
 
