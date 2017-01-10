@@ -33,7 +33,7 @@ It is updated less frequently and shouldn't be used the most up-to-date source o
 ## January 2017
 ***2017-01-10.* CNTK for Windows supports Visual 2015**
 
-There are two ways to move your development environment to Visual Studio 2015
+If you pull or merge the master branch, CNTK will now require Visual Studio 2015 to build on Windows. There are two ways to move your development environment to Visual Studio 2015:
 
 [Migrate VS2013 to VS2015](https://github.com/Microsoft/CNTK/wiki/Setup-Migrate-VS13-to-VS15):
 This gives you a fine grained control over where components are installed 
