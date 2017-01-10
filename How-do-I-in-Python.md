@@ -23,6 +23,8 @@ Adapt models
 
 Read things
 
+* [[Load and Print Model Parameters]]?
+
 Deal with errors
 * [[Get things to work correctly when I take the last element of a sequence]]?
 
