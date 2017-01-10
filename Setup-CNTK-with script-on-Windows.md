@@ -79,12 +79,12 @@ start powershell -executionpolicy remotesigned
 ```
 Assuming that you cloned the CNTK source code into the `c:\repos\cntk` directory, change inside the Powershell session into the directory with the install script inside the cloned CNTK repository and start the installer in that directory:
 ```
-cd C:\repos\cntk\Scripts\devInstall\Windows
+cd C:\repos\cntk\Tools\devInstall\Windows
 .\DevInstall.ps1
 ```
 The script will inspect your system and determine the pre-requisites which are missing. You will be notified about the proposed installation steps. At this point you are running in a demo mode - NO changes to your system are being performed. 
 
-If you are satisfied with the proposed changes, you can proceed to the actual installation. The installation script supports several command line options.  `get-help .\install.ps1` will give you a list over the available option. At this point it is recommended to start the installation by adding the  -Execute  parameter:
+If you are satisfied with the proposed changes, you can proceed to the actual installation. The installation script supports several command line options. `get-help .\install.ps1` will give you a list over the available option. At this point it is recommended to start the installation by adding the  -Execute  parameter:
 ```
 .\install.ps1 -execute
 ```
