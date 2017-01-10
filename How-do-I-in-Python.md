@@ -23,7 +23,6 @@ Adapt models
 
 Read things
 
-* [[Load and Print Model Parameters]]?
 * [[Load model and access network weights / parameters]]?
 
 Deal with errors
