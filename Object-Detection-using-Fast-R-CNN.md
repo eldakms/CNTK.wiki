@@ -61,7 +61,7 @@ Once you download the respective wheel binaries, install them with:
 This tutorial code assumes you are using 64bit version of Python 3.4, as the Fast R-CNN DLL files under [utils_win64](https://github.com/Microsoft/CNTK/tree/master/Examples/Image/Detection/FastRCNN/fastRCNN/utils3_win64) 
 are prebuilt for this version. If your task requires the use of a different Python version, please recompile these DLL files yourself in the correct environment. 
 
-The tutarial further assumes that the folder where cntk.exe resides is in your PATH environment variable.
+The tutorial further assumes that the folder where cntk.exe resides is in your PATH environment variable. (To add the folder to your PATH you can run the following command from a command line (assuming the folder where cntk.exe is on your machine is C:\src\CNTK\x64\Release): `set PATH=C:\src\CNTK\x64\Release;%PATH%`.)
 
 ## Example data and baseline model
 
