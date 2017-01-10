@@ -23,7 +23,7 @@ Adapt models
 
 Read things
 
-* [[Load model and access network weights / parameters]]?
+* [Load model and access network weights / parameters](https://github.com/Microsoft/CNTK/wiki/Load-model-and-access-network-weights-(parameters))?
 
 Deal with errors
 * [[Get things to work correctly when I take the last element of a sequence]]?
