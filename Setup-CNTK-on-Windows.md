@@ -140,7 +140,6 @@ If you can't find this batch file on your system, please revisit the installatio
     C:\local\src\protobuf-3.1.0\cmake\build>mkdir release && cd release
     C:\local\src\protobuf-3.1.0\cmake\build\release>cmake -G "NMake Makefiles" -DCMAKE_BUILD_TYPE=Release -Dprotobuf_BUILD_TESTS=OFF -Dprotobuf_MSVC_STATIC_RUNTIME=OFF -DCMAKE_INSTALL_PREFIX="c:\local\protobuf-3.1.0-vs15" ..\..
     C:\local\src\protobuf-3.1.0\cmake\build\release>nmake && nmake install
-    C:\local\src\protobuf-3.1.0\cmake\build\debug>cd ..
 ```
 5) Set the environment variable `PROTOBUF_PATH` to the Protobuf location (Note: this is the install location used in the cmake command above, not the sources location!):
 ```
