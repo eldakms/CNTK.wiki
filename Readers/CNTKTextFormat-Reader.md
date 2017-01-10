@@ -113,6 +113,28 @@ reader = [
 ]
 # the rest of the cntk config ...
 ```
+With a composite reader, it would like the following:
+```
+reader = {
+        verbosity = 0 ; 
+        randomize = true;
+        randomizationWindow=30
+        deserializers = ({
+            type = "CNTKTextFormatDeserializer" ; module = "CNTKTextFormatReader"
+            file = "/home/mydata/SampleInput.txt" # See the first example for Windows style path example
+            maxErrors = 100
+            skipSequenceIds = false
+            traceLevel = 2
+            input = {
+                qu1fea = {alias = "qui"; dim = 95589; format = "sparse"}
+                qu2fea = {alias = "quj"; dim = 95589; format = "sparse"}
+                pairweight = {alias = "wij"; dim = 1; format = "dense"}
+            }
+        })
+    }
+
+```
+
 
 The corresponding input file can then look approximately as follows:
 
