@@ -90,13 +90,14 @@ If you are satisfied with the proposed changes, you can proceed to the actual in
 
 The script will download needed components from the web, therefore a connection to the Internet is required. It will execute these components, and according to the setting of UAC (User Account Control) on your system, you will be asked to acknowledge the execution and installation of these components.
 
-Depending on the speed of your system and your Internet connection, the whole process can take between 20 and 30 minutes. Especially the Anaconda3 install is very time consuming without any progress indication, please be patient. The downloaded files from the internet are being cache in the directory [c:\installCacheCntk] and allows you to rerun the installer without going throught the component download again. In case of any problems you can restart the installer again, it will not reinstall already successfully installed components.
+Depending on the speed of your system and your Internet connection, the whole process can take between 20 and 30 minutes. Especially the Anaconda3 install is very time consuming without any progress indication, please be patient. The downloaded files from the internet are being cache in the directory [c:\installCacheCntk] and allows you to rerun the installer without going through the component download again. In case of any problems you can restart the installer again, it will not reinstall already successfully installed components. **Note:** If the installer is interrupted you might need to restart PowerShell in order to propagate the new environment variables.
 
-### Build and tesst
+### Build and test
 
 At this point all the required components to build CNTK on you system are installed. You can follow the steps found [here](https://github.com/Microsoft/CNTK/wiki/Setup-CNTK-on-Windows#building-cntk) to build and test CNTK.
 
 **Next steps**
+* [Build and test CNTK](https://github.com/Microsoft/CNTK/wiki/Setup-CNTK-on-Windows#building-cntk)
 * [[Enabling 1bit SGD]]
 * [[Developing and Testing]]
 * [[CNTK usage overview]]
