@@ -22,11 +22,11 @@ If you own application uses CNTK Eval V2 library you need to distribute these DL
 * mkl_cntk_p.dll
 
 If you run Eval V2 library on GPU, you also need the following DLLs
-* cublas64_75.dll
-* cudart64_75.dll
-* cudnn64_75.dll
-* curand64_75.dll
-* cusparse64_75.dll
+* cublas64_80.dll
+* cudart64_80.dll
+* cudnn64_5.dll
+* curand64_80.dll
+* cusparse64_80.dll
 
 All these dlls can be found in the CNTK binary release version, see the [CNTK Releases page](https://github.com/Microsoft/CNTK/releases).
 
