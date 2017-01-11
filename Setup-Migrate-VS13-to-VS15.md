@@ -7,6 +7,8 @@ Next to the obvious switch to a new developement environment, the new developmen
 
 The required changes performed here are additive, that means that we will install versions of libraries and tools specific to building CNTK with Visual Studio 2015. Next to installation of these tools, we need to adjust the system environment variables to refer to the new location.
 
+For an overview of the environment variables used by the Windows build of CNTK please see this [page](./Windows-Environment-Variables).
+
 ### Environment Variables
 Below is the list of environment variables and the destination location for these files. This is not a requirement and you can choos your own destinations, but using these locations you are mirroring the setup of our internal build and test system, and so eliminating possible problems. Please also note that we added runtime or compiler information to the name of some directories, this allows us to have different versions of tools installed side-by-side on the system. We also try to keep all the installed tools in the `c:\local` directory, that way localizing CNTK specific tools.
 
