@@ -3,7 +3,7 @@ If you are building the Microsoft Cognitive Toolkit on your own machine, it requ
 This page lists the environment variables which are used by the CNTK build process. It also lists the *preferred* location for these components. The preferred location is mirroring the configuration of our internal automated build and test machines. The preferred location is also the location used in the Wiki to describe the installation process. In the script in the script driven installation. But as was said before, this is the -preferred- location, you can adjust it to your liking.
 
 |Environment Variable | Preferred Location |   |
-|:-|:-|:-|
+|:--------|:------------|:--------------|
 |BOOST_INCLUDE_PATH | c:\local\boost_1_60_0-msvc-14.0 | [BOOST](./Setup-CNTK-on-Windows#boost) (required)
 |BOOST_LIB_PATH | c:\local\boost_1_60_0-msvc-14.0\lib64-msvc-14.0 | [BOOST](./Setup-CNTK-on-Windows#boost) (required)
 |CNTK_MKL_PATH | c:\local\CNTKCustomMKL | [Custom MKL for CNTK](.//Setup-CNTK-on-Windows#mkl) (required)
@@ -33,7 +33,7 @@ The ```CUDA_PATH``` and ```CUDA_PATH_V8_0``` environment variables shouldn't be 
 There are two additional environment variables which can be used to define the CNTK features you build on your system. If you don't have these environment variables set on your system, the default value is assumed. With the default values DataParallel ASGD *is* being built on your machine, while 1bit SGD *is not* being built.
 
 |Environment Variable | Default value | |
-|:-|:-|:-|
+|:------------|:------------|:-------------|
 |CNTK_ENABLE_ASGD  | true | [Data Parallel ASGD](./Setup-CNTK-on-Windows#dataparallelasgd)
 |CNTK_ENABLE_1BITSGD | false | [1bit SGD](./Enabling-1bit-SGD)
 
