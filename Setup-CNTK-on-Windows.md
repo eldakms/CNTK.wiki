@@ -445,6 +445,17 @@ Note that GPU ID may be different. The `deviceId` parameter defines what process
 * `deviceId=X` where X is an integer >=0 means use GPU X, i.e. `deviceId=0` means GPU 0, etc.
 * `deviceId=auto` means use GPU, select GPU automatically
 
+#### Trying the CNTK Python API
+
+We assume that you created a CNTK Python environment (either through the [install script](https://github.com/Microsoft/CNTK/wiki/Setup-Windows-Binary-Script) or [manually](https://github.com/Microsoft/CNTK/wiki/Setup-CNTK-on-Windows#optional-cntk-v2-python-support)). 
+Open a command prompt and activate your CNTK python environment by executing `activate cntk-py34`. 
+As a quick test go to the `Tutorials\NumpyInterop` folder and run `python FeedForwardNet.py`. After training you should see an output similar to this:
+
+```
+Finished Epoch [1]: loss = 0.297748 * 25600 2.383s (10742.8 samples per second)
+ error rate on an unseen minibatch 0.040000
+```
+
 #### Debugging CNTK source code in Visual Studio
 To debug the  source code in CNTK with Visual Studio, follow the steps [here](Debugging CNTK source code in Visual Studio).
 
