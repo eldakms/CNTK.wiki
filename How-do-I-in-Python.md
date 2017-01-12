@@ -7,8 +7,9 @@ Express things
 * [[Restrict a prediction to a bounded interval]]?
 
 Train models
-* [[Relate alpha, beta1, beta2 and epsilon to learning rate and momentum in adam_sgd]]?
 * [[Interpret the use of MinibatchSource.next_minibatch]]?
+* [[Load pre-trained checkpointed model and continue retraining]]?
+* [[Relate alpha, beta1, beta2 and epsilon to learning rate and momentum in adam_sgd]]?
 * [[Train two or more models jointly]]?
 * [[Train with a weighted loss]]?
 * [[Train a multilabel classifier in Python]]? 
