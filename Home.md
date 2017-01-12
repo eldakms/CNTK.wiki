@@ -17,6 +17,7 @@ Here are a few pages to get started:
   * [Using CNTK from C++](https://github.com/Microsoft/CNTK/wiki/CNTK-Library-API#c-api)
 * CNTK as a machine learning tool through [BrainScript](./Using CNTK with BrainScript)
 * [How to contribute to CNTK](./Contributing-to-CNTK)
+* Give us feedback through these [channels](https://github.com/Microsoft/CNTK/wiki/Feedback-Channels).
 
 Note to search the pages of this Wiki, in the search box, type: Language:Markdown yourSearchText 
 
