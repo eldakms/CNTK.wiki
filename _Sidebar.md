@@ -40,6 +40,7 @@
 
 **Source Code & Development**
   * [Setup for Windows](./Setup-CNTK-on-Windows)
+    * [Migration from VS13 to VS15](./Setup-Migrate-VS13-to-VS15)
   * [Setup for Linux](./Setup-CNTK-on-Linux)
   * [[Developing and Testing]]
   * [[Enabling 1bit SGD]]
