@@ -20,6 +20,7 @@ Evaluate models
 Adapt models
 
 * [[Read and modify the training weights from Python]]?
+* [Extract features from a specific layer using a trained model](https://github.com/Microsoft/CNTK/tree/master/Examples/Image/FeatureExtraction)?
 
 Read things
 
