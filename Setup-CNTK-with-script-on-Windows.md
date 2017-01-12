@@ -14,7 +14,7 @@ CNTK requires a 64-bit Windows installation. We tested the build process on Wind
 There are steps required to create a CNTK development environment on your machine:
 
   - Installation of required tools
-    - Visual Studion 2015 Update 3
+    - Visual Studio 2015 Update 3
     - NVIDIA CUDA 8
     - Git 
     - Clone the CNTK Source code
@@ -27,7 +27,7 @@ This page will walk you through all these steps. The script driven installation 
 
 #### Visual Studio 2015 Update 3
 
-Install Microsoft Visual Studio 2015.3 for Windows. A link to the download can be found [here](https://www.visualstudio.com/vs/). Please install Visual Studio 2015, not a previous version or the 2017-Preview! The Community Version of Visual Studion 2015 is sufficient to build CNTK.
+Install Microsoft Visual Studio 2015.3 for Windows. A link to the download can be found [here](https://www.visualstudio.com/vs/). Please install Visual Studio 2015, not a previous version or the 2017-Preview! The Community Version of Visual Studio 2015 is sufficient to build CNTK.
 
 During the installation process please select custom installation:
 

@@ -64,7 +64,7 @@ Install `NVIDIA CUDA Deep Neural Network library` also known as [cuDNN](https://
 
 ***Required***
 
-The version of our custom MKL library for CNTK changed for Visual Studion 2015. We recommend you install the custom CNTK-MKL into `c:\local\CNTKCustomMKL`
+The version of our custom MKL library for CNTK changed for Visual Studio 2015. We recommend you install the custom CNTK-MKL into `c:\local\CNTKCustomMKL`
 
 Installing the CNTK custom MKL library: 
 
