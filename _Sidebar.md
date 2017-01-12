@@ -9,7 +9,7 @@
 
 **Getting Started**
 * [Setting up CNTK](./Setup-CNTK-on-your-machine)
-* [[./CNTK-on-Azure]]
+* [[CNTK on Azure]]
 * [[CNTK Usage Overview]]
 * [[Tutorials]]
 
