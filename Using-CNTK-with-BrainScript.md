@@ -23,6 +23,7 @@
   * [[LM Sequence Reader]]
   * [[LU Sequence Reader]]
   * [[Image Reader]]
+  * [CNTK Binary Reader](./CNTKBinary-Reader)
   * [Understanding and Extending Readers](./Understanding-and-Extending-Readers)
   * [UCI Fast Reader (deprecated)](./UCI-Fast-Reader)
 
