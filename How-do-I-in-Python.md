@@ -27,5 +27,6 @@ Read things
 * [Load model and access network weights / parameters](https://github.com/Microsoft/CNTK/wiki/Load-model-and-access-network-weights-(parameters))?
 
 Deal with errors
+* [[Debug a Python notebook]]?
 * [[Get things to work correctly when I take the last element of a sequence]]?
 
