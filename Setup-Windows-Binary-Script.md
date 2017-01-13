@@ -38,12 +38,12 @@ package as secure:
 
 After you followed the step above, you can now unpack the zip file into a local folder of your choice.  We recommend you name the folder according to the version.  For example, if you are installing version 2.0Beta8 GPU version, then create a folder, say in c:\local, called c:\local\CNTK-2-0-beta8-0-Windows-64bit-GPU and then unpack into that folder. If you are upgrading, create a new folder with the new name (based on the new version) right along side the folder you created for the older version.
 
-Get the path to your CNTK installation (for example: c:\local\CNTK-2-0-beta8-0-Windows-64bit-GPU ) and create an environment variable named MYCNTKPATH.
+Get the path to your CNTK installation (for example: `c:\local\CNTK-2-0-beta8-0-Windows-64bit-GPU`) and create an environment variable named `MYCNTKPATH`.
 ```
 setx MYCNTKPATH <thePathToCNTKDescribedAbove>
 ```  
 
-In the following text we will assume you unpacked the package into %MYCNTKPATH%. 
+In the following text we will assume you unpacked the package into `%MYCNTKPATH%`. 
 
 _**Note: If you have a previous version of CNTK installed on your system, please make sure that you unzip the 
 downloaded package into an empty folder on your machine.**_ Between package versions we might have moved 

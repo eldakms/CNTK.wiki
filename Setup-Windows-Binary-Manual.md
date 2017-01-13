@@ -24,11 +24,11 @@ zip into a different directory, please adjust the commands given below according
 
 CNTK on Windows requires the following prerequisites to be installed on your system. Please install them from the links below: 
 
-- The Visual C++ Redistributable Package for Visual Studio 2013 can be installed from ``c:\local\cntk\prerequisites\VS2013\vcredist_x64.exe``
+- The Visual C++ Redistributable Package for Visual Studio 2013 can be installed from `c:\local\cntk\prerequisites\VS2013\vcredist_x64.exe`
 
-- The Visual C++ Redistributable Package for Visual Studio 2012 can be installed from ``c:\local\cntk\prerequisites\VS2012\vcredist_x64.exe``
+- The Visual C++ Redistributable Package for Visual Studio 2012 can be installed from `c:\local\cntk\prerequisites\VS2012\vcredist_x64.exe`
 
-- Microsoft MPI Version 7 (7.0.12437.6) can be installed from ``c:\local\cntk\prerequisites\MsMPiSetup.exe``. At this point we suggest this 
+- Microsoft MPI Version 7 (7.0.12437.6) can be installed from `c:\local\cntk\prerequisites\MsMPiSetup.exe`. At this point we suggest this 
 version of MSMPI (7.0.12437.6), as this is the version which is currently tested by us in connection with the Microsoft Cognitive Toolkit.
 
 - For GPU systems ensure that you have the [latest NVIDIA driver](http://www.nvidia.com/drivers)
@@ -37,7 +37,7 @@ version of MSMPI (7.0.12437.6), as this is the version which is currently tested
 
 - If you *do not* have an Anaconda installation: install Anaconda Python for [Windows](https://repo.continuum.io/archive/Anaconda3-4.1.1-Windows-x86_64.exe). 
 You can follow the standard configuration given in the install program (InstallationType=JustMe; AddToPath=No; RegisterPython=No). In the following we assume 
-you installed Python into ``C:\local\Anaconda3-4.1.1-Windows-x86_64``. If you installed Python in a different directory, please adjust the commands given 
+you installed Python into `C:\local\Anaconda3-4.1.1-Windows-x86_64`. If you installed Python in a different directory, please adjust the commands given 
 below accordingly.
 
 - If you already have a CNTK Python environment (called `cntk-py34`) you can update it with the latest required packages with the following commands:
@@ -56,7 +56,7 @@ activate C:\local\Anaconda3-4.1.1-Windows-x86_64\envs\cntk-py34
 
 **Step 3**: Install CNTK Python Environment 
  
-- From an activated conda environment (see step 3) run:  ```pip install c:\local\cntk\cntk\python\cntk-2.0.beta6.0-cp34-cp34m-win_amd64.whl```
+- From an activated conda environment (see step 3) run:  `pip install c:\local\cntk\cntk\python\cntk-2.0.beta6.0-cp34-cp34m-win_amd64.whl`
 
 Brainscript (optional)
 

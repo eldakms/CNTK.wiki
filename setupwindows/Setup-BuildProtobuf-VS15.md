@@ -11,7 +11,7 @@ There are two ways to build the CNTK Protobuf library, either through ***a batch
 
 #### Building through a batch file
 
-In the directory ```Tools\devInstall\Windows``` you find the batch file ```buildProtoVS15.bat```. This batch file takes two parameters to build the CNTK Protobuf library. The first parameter is the directory of the Protobuf source files you unpacked above, the second parameter is the destination directory for the created Protobuf library. In our case follow these steps from a standard Windows command prompt:
+In the directory `Tools\devInstall\Windows` you find the batch file `buildProtoVS15.bat`. This batch file takes two parameters to build the CNTK Protobuf library. The first parameter is the directory of the Protobuf source files you unpacked above, the second parameter is the destination directory for the created Protobuf library. In our case follow these steps from a standard Windows command prompt:
 ```
 c:
 cd \repos\cntk\Tools\devInstall\Windows

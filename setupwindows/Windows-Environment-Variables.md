@@ -28,7 +28,7 @@ setx  PROTOBUF_PATH c:\local\protobuf-3.1.0-vs15
 setx  SWIG_PATH c:\local\swigwin-3.0.10
 setx  ZLIB_PATH c:\local\zlib-vs15
 ```
-The ```CUDA_PATH``` and ```CUDA_PATH_V8_0``` environment variables shouldn't be changed by you directly. The NVIDIA CUDA installer is defining these variables directly. 
+The `CUDA_PATH` and `CUDA_PATH_V8_0` environment variables shouldn't be changed by you directly. The NVIDIA CUDA installer is defining these variables directly. 
 
 There are two additional environment variables which can be used to define the CNTK features you build on your system. If you don't have these environment variables set on your system, the default value is assumed. With the default values DataParallel ASGD *is* being built on your machine, while 1bit SGD *is not* being built.
 
