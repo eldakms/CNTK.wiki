@@ -231,7 +231,7 @@ below accordingly.
 
 **Step 2**: **IMPORTANT!** Uninstall previous CNTK Python package -- follow both steps carefully
 - If you previously installed any version of the CNTK Python package on your machine, uninstall it by first removing any CNTK related paths in the PYTHONPATH environment variable. Do: `echo %PYTHONPATH%` to see its current value, and then use the `setx` command to set PYTHONPATH such that the CNTK related paths are gone.  If that makes PYTHONPATH empty, so be it.
-- Do the uninstall: `pip uninstall cntk-py34`
+- Do the uninstall: `pip uninstall cntk`
 
 **Step 3**: Building python package
 We are going to build the Python module using the CNTK Visual Studio solution, `CNTK.sln`. 
