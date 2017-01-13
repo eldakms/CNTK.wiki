@@ -1,11 +1,11 @@
 ## CNTK binary installation script options
 
-The Windows binary installations script can be run with several options to adopt the installation to your specific needs. Standard usage of the script is explained [here](./Setup-Windows-Binary-Script). On this page we will list the additional installation options. You can also get an overview about all the available options by executing get-help -full .\install.ps1 from inside a Powershell command window in the directory containing the installation script.
+The Windows binary installations script can be run with several options to adopt the installation to your specific needs. Standard usage of the script is explained [here](./Setup-Windows-Binary-Script). On this page we will list the additional installation options. You can also get an overview about all the available options by executing `get-help -full .\install.ps1` from inside a Powershell command window in the directory containing the installation script.
 
 By default the script will:
 
  - Create or reuse Anaconda3 in the folder `C:\local\Anaconda3-4.1.1-Windows-x86_64`
- - Created or updated a CNTK Python 3.4 environment in `C:\local\Anaconda3-4.1.1-Windows-x86_64\envs\cntk-py34`
+ - Create or update a CNTK Python 3.4 environment in `C:\local\Anaconda3-4.1.1-Windows-x86_64\envs\cntk-py34`
 
 Overview:
 ```
