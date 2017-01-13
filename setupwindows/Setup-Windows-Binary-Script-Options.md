@@ -1,0 +1,67 @@
+## CNTK binary installation script options
+
+The Windows binary installations script can be run with several options to adopt the installation to your specific needs. Standard usage of the script is explained [here](./Setup-Windows-Binary-Script). On this page we will list the addition installation options. You can also get an overview about all the available options by executing ```get-help -full .\install.ps1``` from inside a Powershell comannd window in the directory containing the installation script.
+
+By default the script will:
+
+ - Create or reuse Anaconda3 in the folder `C:\local\Anaconda3-4.1.1-Windows-x86_64`
+ - A CNTK Python 3.4 environment will be created or updated in `C:\local\Anaconda3-4.1.1-Windows-x86_64\envs\cntk-py34`
+
+Overview:
+```
+./install.ps1 
+  [-Execute]
+  [-AnacondaBasePath <LOCAL_DIRECTORY>]
+  [-PyVersion (27|34|35)]
+```
+
+#### Parameter ```Execute```
+
+```./install.ps1 -Execute```
+
+You need to supply this optional parameter to have the install script perform any changes to your machine. Without this parameter NO CHANGES will be done to your machine.
+
+Example:
+```
+./install.ps1 -Execute
+```
+
+#### Parameter ```AnacondaBasePath```
+
+```./install.ps1 -AnacondaBasePath <LOCAL_DIRECTORY>```
+
+This optional parameter allows you to specify the location of an Anaconda installation to be used or created on your machine. If the directory exists on your machine, the script will continue under the assumption that this is a legal Anaconda 3 (4.1.1) (or compatible) installation, and will create the CNTK Python environment in that location. If the directory doesn't exist, a new Anaconda installation will be creaated in the specified location.
+
+Example:
+```
+./install.ps1 -AnacondaBasePath c:\Python\Anaconda3 -Execute
+```
+
+#### Parameter ```PyVersion```
+
+This is an optional parameter and can be used to specify the Python used in the CNTK Python environment. Supported values for this parameter are 27, 34, or 35. The default values is 34 (for a CNTK Python 34 environment).
+
+```PyVersion``` influences the result of the installation by
+
+- The Python CNTK environment matching the selected ```PyVersion``` is created in the directory ```<AnacondaBasePath>\envs\cntk-py<PyVersion>```. The matching YML and WHL files are being used for this.
+- The ```cntkpy<PyVersion>.bat``` file is created in the scripts directory to activate the Python environment
+
+Example:
+```
+./install.ps1 -PyVersion 35 -Execute
+```
+
+#### Powershell standard parameter
+
+Powershell supports several standard parameter for script files. In case of problems with the installation and to report problems it could be helpful to run the script with the ```Verbose``` option. This can make it easier to analyze installation issues.
+
+Example:
+```
+./install.ps1 -Execute -Verbose
+```
+
+Next:
+
+- [CNTK binary installation with scripts on Windows](./Setup-Windows-Binary-Script)
+- [Setup CNTK on your machine](./Setup-CNTK-on-your-machine)
+- [[Home]]
