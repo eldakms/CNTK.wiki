@@ -148,7 +148,7 @@ deserializers = ([
                         # Crop scale side ratio.
                         sideRatio = 0.875
                         # Crop scale ratio jitter type
-                        jitterType = "uniRatio"
+                        jitterType = "UniRatio"
                     ]:[
                         type = "Scale"
                         width = 224
