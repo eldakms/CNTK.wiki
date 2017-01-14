@@ -89,7 +89,7 @@ There are very few mandatory parameters, like `width`, `height` and `channels` a
 
 #### Scale transforms
 `sideRatio` specifies the ratio of final image dimension, e.g. `width` or `height`, to the size of the random crop taken from the image. For example, the ratio 224 / 256 = 0.875 means crop of size 224 will be taken from the image rescaled to 256 (implementation detail: `ImageReader` takes the crop and then rescales instead of doing the other way around).
-To enable scale jitter (another popular data augmentation technique), use colon-delimited values like `cropRatio=0.875:0.466` which means 224 crop will be taken from images randomly scaled to have size in [256, 480] range.
+To enable scale jitter (another popular data augmentation technique), use colon-delimited values like `sideRatio=0.875:0.466` which means 224 crop will be taken from images randomly scaled to have size in [256, 480] range.
 
 `areaRatio` specifies the ratio of final image area to the original image. For example, an ratio of 0.5 means the crop window area is about half of the original image. The cropped window will then be scaled to 224x224. `sideRatio` (specified together with `cropType=RandomSide`) and `areaRatio` (specified together with `cropType=RandomArea`) are mutually exclusive. 
 
