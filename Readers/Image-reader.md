@@ -43,30 +43,29 @@ The following example demonstrates usage of `ImageReader`:
             height=224
             channels=3
             # Below are the optional parameters.
-            # Possible values: Center, Random, MultiView10. Default: Center
-            cropType=Random
+            # Possible values: Center, RandomSide, RandomArea, MultiView10. Default: Center
+            cropType=RandomSide
             # Horizontal random flip, will be enabled by default if cropType=Random
             #hflip=0
-            # Crop scale ratio. Examples: cropRatio=0.9, cropRatio=0.7:0.9. Default: 1.
-            cropRatio=0.875
+            # Crop scale side ratio. Examples: sideRatio=0.9, sideRatio=0.7:0.9.
+            sideRatio=0.875
             # Crop scale ratio jitter type.
-            # Possible values: None, UniRatio, UniLength, UniArea. Default: UniRatio
+            # Possible values: None, UniRatio. Default: None
             jitterType=UniRatio
             # Interpolation to use when scaling image to width x height size.
             # Possible values: nearest, linear, cubic, lanczos. Default: linear.
             interpolations=Linear
-            # Aspect ratio jitter radius. Default is 0 (disabled).
-            aspectRatioRadius=0:0.2
-            # Brightness, contrast and color jittering. Default is 0 (disabled).
-            # Using 0 in the first epoch so the network can process original images.
-            brightnessRadius=0:0.2
-            contrastRadius=0:0.2
-            saturationRadius=0:0.4
+            # Aspect ratio jitter radius. Default is 1.0 (crop square).
+            aspectRatio=0.75:1.0
+            # Brightness, contrast and color jittering. Default is 0.0 (no effect).
+            brightnessRadius=0.2
+            contrastRadius=0.2
+            saturationRadius=0.4
             # Intensity jittering: enabled if file is specified and intensityStdDev > 0. 
             # The file stores 1x3 vector (eigenvalues) and 3x3 matrix (eigenvectors) in OpenCV XML format.
             intensityFile="$ConfigDir$/ImageNet1K_intensity.xml"
-            # StdDev for intensity jittering. Start from the second epoch.
-            intensityStdDev=0:0.1
+            # StdDev for intensity jittering. Default is 0.0. 
+            intensityStdDev=0.1
             # Mean subtraction: enabled if file is specified.
             # The file stores mean values for each pixel in OpenCV matrix XML format.
             meanFile=$ConfigDir$/ImageNet1K_mean.xml
@@ -80,16 +79,18 @@ The following example demonstrates usage of `ImageReader`:
 There are very few mandatory parameters, like `width`, `height` and `channels` and several optional parameters which configure image transformations. 
 
 #### Crop transform
-`cropType` specifies which part of the image is cropped and currently can be either `Center` or `Random`. `Random` is usually used during training while `Center` - during testing. Random cropping is a popular data augmentation technique used to improve generalization of the DNN. `MultiView10` is usually used during testing/evaluation phase and enables 10-view image evaluation: (4(corners) + 1(center)) * 2(original + horizontal flip) = 10.
+`cropType` specifies which part of the image is cropped and currently can be `Center`, `RandomSide`, `RandomArea` or `Multiview10`. `RandomSide` and `RandomArea` is usually used during training while `Center` is usually used during testing. Random cropping is a popular data augmentation technique used to improve generalization of the DNN. `MultiView10` is usually used during testing/evaluation phase and enables 10-view image evaluation: (4(corners) + 1(center)) * 2(original + horizontal flip) = 10.
 
 #### Horizontal flip transform
 `hflip` parameter specifies whether the image will be randomly flipped in horizontal direction. Horizontal flipping is another popular data augmentation technique and should be used if images exhibit vertical symmetry, for example, like many real-world objects.
 
 #### Scale transforms
-`cropRatio` specifies the ratio of final image dimension, e.g. `width`, to the size of the random crop taken from the image. For example, the ratio 224 / 256 = 0.875 means crop of size 224 will be taken from the image rescaled to 256 (implementation detail: `ImageReader` takes the crop and then rescales instead of doing the other way around).
+`sideRatio` specifies the ratio of final image dimension, e.g. `width` or `height`, to the size of the random crop taken from the image. For example, the ratio 224 / 256 = 0.875 means crop of size 224 will be taken from the image rescaled to 256 (implementation detail: `ImageReader` takes the crop and then rescales instead of doing the other way around).
 To enable scale jitter (another popular data augmentation technique), use colon-delimited values like `cropRatio=0.875:0.466` which means 224 crop will be taken from images randomly scaled to have size in [256, 480] range.
 
-`aspectRatioRadius` allows to apply aspect ratio random jitter. For example, a value of 0.2 means aspect ratio of the image can be randomly changed (uniform distribution) to be 80% to 120% of the original.
+`areaRatio` specifies the ratio of final image area to the original image. For example, an ratio of 0.5 means the crop window area is about half of the original image. The cropped window will then be scaled to 224x224. `sideRatio` (specified together with `cropType=RandomSide`) and `areaRatio` (specified together with `cropType=RandomArea`) are mutually exclusive. 
+
+`aspectRatio` allows one to apply aspect ratio random jitter. For example, a value of 0.2 means aspect ratio of the image can be randomly changed (uniform distribution) to be 80% to 120% of the original.
 
 #### Color jitter transforms
 `brightnessRadius` and `contrastRadius` allow to apply brightness and contrast jitter. These transforms apply the following formula to every pixel of an image: `Yij = alpha * Xij + beta` where `alpha` is a contrast adjustment and `beta` - brightness. For example, if `contrastRadius` is `0.2` then alpha will be randomly chosen (uniform distribution) from `0.8` to `1.2`. `brightnessRadius` randomly selects values as a proportion of the image mean, for example, `brightnessRadius` equals `0.2` randomly selects values from `-0.2 * mean` to `0.2 * mean`.
