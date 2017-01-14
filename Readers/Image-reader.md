@@ -1,5 +1,6 @@
 ```
-NOTE: we still support this reader format, but it is being deprecated. Please use the new reader format: 
+NOTE: we still support this reader format, but it is being deprecated. Please use 
+the new reader format: 
 https://github.com/Microsoft/CNTK/wiki/Understanding-and-Extending-Readers. 
 ```
 
