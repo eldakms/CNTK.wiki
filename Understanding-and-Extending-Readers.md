@@ -143,10 +143,10 @@ deserializers = ([
                 transforms = (
                     [
                         type = "Crop"
-                        # Possible values: Center, Random. Default: Center
-                        cropType = "Random"
-                        # Crop scale ratio.
-                        cropRatio = 0.875
+                        # Possible values: Center, RandomSide, RandomArea, Multiview10. Default: Center
+                        cropType = "RandomSide"
+                        # Crop scale side ratio.
+                        sideRatio = 0.875
                         # Crop scale ratio jitter type
                         jitterType = "uniRatio"
                     ]:[
@@ -306,7 +306,7 @@ Same options that can be used with [CNTKTextFormatReader](./CNTKTextFormat-Reade
 
 * `file`: a simple text file where each line contains a tab-separated mapping between logical sequence key, image file (e.g. JPEG, PNG etc) and 0-based label.
 
-For more information please see [ImageReader](./Image-reader)
+For more information please see [ImageReader](./Image-reader#crop-transform).
 
 # Examples of Configurations and Tests
 
