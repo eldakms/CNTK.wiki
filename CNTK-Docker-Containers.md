@@ -1,4 +1,33 @@
-You can set up CNTK as a [Docker Container](https://en.wikipedia.org/wiki/Docker_(software)) on your Linux system. You can build and run CNTK using the same container and this is a recommended approach to reproduce our reference configuration.
+You can set up CNTK as a [Docker Container](https://en.wikipedia.org/wiki/Docker_(software)) on your Linux system.
+
+There are two ways of using CNTK Docker Containers:
+
+* Using CNTK Images published at Docker Hub
+* Building your own Images
+
+### Using CNTK Images published at Docker Hub
+
+We host public CNTK Images at Docker Hub. See complete list of Images available at [CNTK Repository page at Docker Hub](https://hub.docker.com/r/microsoft/cntk/). We currently host only **runtime** configurations. We will add developer configurations later. If you need a developer configuration see next sections at this page on how to build it.
+
+Note, that you need [NVIDIA Docker](https://github.com/nvidia/nvidia-docker) to use CNTK GPU-enabled images.
+
+Standard Docker commands are used to get the image:
+```
+docker pull docker pull microsoft/cntk
+```
+This will get the latest image, which today means latest available GPU runtime configuration.
+
+To get a specific configuration you need to add a tag. E.g.
+```
+docker pull docker pull microsoft/cntk:2.0.beta7.0-runtime-cpu-python3.4
+```
+will get you CNTK 2.0 Beta 7 CPU runtime configuration.
+
+If you are unfamiliar with Docker, read next sections at this page.
+
+### Building CNTK Docker Images
+
+You can build and run CNTK using the same container and this is a recommended approach to reproduce our reference configuration.
 
 First you need to install docker. It is highly recommended to follow the [installation process in the official docker documentation](https://docs.docker.com/engine/installation/linux/ubuntulinux/). Versions that come with your Linux distribution might be outdated and will not work with `nvidia-docker` (which you may need to install in addition to docker if you plan to build and run the GPU image from within the same container). You should also follow the instructions in the optional section titled [creating a docker group](https://docs.docker.com/engine/installation/linux/ubuntulinux/#/create-a-docker-group).
 
