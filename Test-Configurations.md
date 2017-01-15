@@ -3,10 +3,11 @@ Here are the current configurations that are used in CNTK team environment for a
 ## Windows
 ### Operating System
 * Windows 8.1 Pro (64 bit)
-* Windows Server 2012 R2 Standard
+* Windows 10 (64 bit)
+* Windows Server 2012 R2 Standard and later
 
 ### Compiler
-* Visual Studio Ultimate 2013 Update 5
+* Visual Studio Ultimate 2015 Update 3
 
 ### MPI
 * Microsoft MPI v. 7.0
@@ -26,7 +27,7 @@ Here are the current configurations that are used in CNTK team environment for a
 * zlib v.1.2.8
 
 ### libzip Library
-* libzip v.1.1.2
+* libzip v.1.1.3
 
 ## Linux
 ### Operating System
