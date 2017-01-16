@@ -5,7 +5,7 @@ Highlights of this Release:
 * New Python API features.
 * New Python example [Feature extraction using a trained model in Python API](https://github.com/Microsoft/CNTK/tree/v2.0.beta8.0/Examples/Image/FeatureExtraction).
 * Support of [Visual Studio 2015](https://github.com/Microsoft/CNTK/wiki/Setup-Migrate-VS13-to-VS15) for Windows version.
-* Introduction of [C# API in CNTK Evaluation Library](https://github.com/Microsoft/CNTK/wiki/CNTK-Library-Managed-API) and a new set of [CNTK NuGet Packages](https://github.com/Microsoft/CNTK/wiki/NuGet-Package).
+* Introduction of [C# API in CNTK Evaluation Library](https://github.com/Microsoft/CNTK/wiki//CNTK-Library-Evaluation-on-Windows#using-the-cntk-library-managed-api) and a new set of [CNTK NuGet Packages](https://github.com/Microsoft/CNTK/wiki/NuGet-Package).
 * CNTK Runtime packages are now available as [Public Images at Docker Hub](https://github.com/Microsoft/CNTK/wiki/CNTK-Docker-Containers). (**Beta 7** is currently available; Beta 8 Images availability will be announced separately in a few days)
 * Version 3 of [CNTK Custom MKL Library](https://cntk.ai/mkl/) is available.
 
