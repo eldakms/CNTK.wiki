@@ -27,7 +27,7 @@ If you maintain a developer environment, please read the article [Migrate VS 201
 
 ### CNTK Evaluation library. NuGet package
 
-The first version of [CNTK Library Managed Eval API](https://github.com/Microsoft/CNTK/wiki/CNTK-Library-Managed-API) is available. It provides a new C# API supporting evaluation of CNTK models using .NET. The new API also supports evaluation on GPU devices, as well as running multiple evaluation requests in parallel. Please see the [Wiki page](https://github.com/Microsoft/CNTK/wiki/CNTK-Library-Evaluation-on-Windows) for details. 
+The first version of [CNTK Library Managed Eval API](https://github.com/Microsoft/CNTK/wiki//CNTK-Library-Evaluation-on-Windows#using-the-cntk-library-managed-api) is available. It provides a new C# API supporting evaluation of CNTK models using .NET. The new API also supports evaluation on GPU devices, as well as running multiple evaluation requests in parallel. Please see the [Wiki page](https://github.com/Microsoft/CNTK/wiki/CNTK-Library-Evaluation-on-Windows) for details. 
 
 Examples on usage of the new CNTK C# API are available in `CNTKLibraryEvalExamples.sln` located in [Examples/Evaluation](https://github.com/Microsoft/CNTK/tree/v2.0.beta8.0/Examples/Evaluation) (available also in CNTK Binary Packages). 
 
