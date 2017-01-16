@@ -185,8 +185,8 @@ Parameters:
  Copies the data stored in the Value into the buffer provided by _sequences_. The _sequences_ is a list of sequences with variable length. The number of items contained in the outer list of _sequences_ is the number of sequences in the Value. Each element of the outer list represents a sequence. Each sequence,represented by `List<T>`, contains a variable number of samples. Each sample consits of a fixed number of elements with type of _T_. The number of elements of a sample is determined by the shape of _sampleVariable_. The shape of the variable should match the shape of the Value.
 
  Parameters:
-*  sampleVariable: denotes the shape and dynamic axes when copying data from this Value to the _sequences_. 
-*  sequences: the output buffer used to store the data copied from the Value.
+*  _sampleVariable_: denotes the shape and dynamic axes when copying data from this Value to the _sequences_. 
+*  _sequences_: the output buffer used to store the data copied from the Value.
 
 ***
 `public static void CopyVariableValueTo(this Value value, Variable sampleVariable, List<List<uint>> sequences`
@@ -194,8 +194,8 @@ Parameters:
  Copies the data stored in the Value object into the buffer provided by _sequences_. The _sequences_ is a list of sequences with variable length. The number of items contained in the outer list of _sequences_ is the number of sequences in the Value. Each element of the outer list represents a sequence. Each sequence, represented by List<uint>, contains a variable number of samples. Each sample is represented by an index pointing to the non-zero value in the one-hot vector. The dimension size of the one-hot vector should match that defined in the _sampleVariable_. 
 
  Parameters:
-* sampleVariable: denotes the shape and dynamic axes when copying data from this Value to the _sequences_. 
-* sequences: the output buffer used to store the data copied from the Value.
+* _sampleVariable_: denotes the shape and dynamic axes when copying data from this Value to the _sequences_. 
+* _sequences_: the output buffer used to store the data copied from the Value.
 
 ## `class Variable`
 Denotes a symbolic entity corresponding to the inputs and outputs of a [`Function`](./CNTK-Library-Managed-API#class-function).
@@ -305,7 +305,7 @@ The class `DeviceDescriptor` contains the following properties and methods:
  Gets the DeviceDescriptor of the GPU device on the local system with the specified CUDA device ID.
  
  Parameter:
-*  deviceId: the CUDA device ID.
+*  _deviceId_: the CUDA device ID.
 
 ## `public enum DeviceKind`
 Enumeration type denoting the type of a computation device.
