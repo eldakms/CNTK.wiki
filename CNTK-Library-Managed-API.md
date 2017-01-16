@@ -69,7 +69,8 @@ Properties:
  Copies the contents of `source` to this Value. The shapes of the _source_'s data and mask must be identical to this Value's data and mask.
  
  Parameter:
-*  _Source_: The source object from which this 'Value' is copied. 
+*  _Source_: The source object from which this 'Value' is copied.
+
 ***
 `public static Value CreateBatch<T>(NDShape shape, List<T> batch, DeviceDescriptor device, bool readOnly = false)`  
  Creates a new Value object containing a batch of samples. The number of samples in the batch is the number of elements in _batch_ divided by the size of _shape_(A runtime error occurs if the remainder is not zero). The created Value object contains a copy of the specified data in _batch_.
@@ -169,6 +170,8 @@ Parameters:
 ***
 `public static void CopyVariableValueTo(this Value value, Variable sampleVariable, List<List<uint>> sequences` 
  Copies the data stored in the Value object into the buffer provided by _sequences_. The _sequences_ is a list of sequences with variable length. The number of items contained in the outer list of _sequences_ is the number of sequences in the Value. Each element of the outer list represents a sequence. Each sequence, represented by List<uint>, contains a variable number of samples. Each sample is represented by an index pointing to the non-zero value in the one-hot vector. The dimension size of the one-hot vector should match that defined in the _sampleVariable_. 
+
+ Parameters:
 * sampleVariable: denotes the shape and dynamic axes when copying data from this Value to the _sequences_. 
 * sequences: the output buffer used to store the data copied from the Value.
 
@@ -265,6 +268,7 @@ The class `DeviceDescriptor` contains the following properties and methods:
 ***
 `public static DeviceDescriptor GPUDevice(uint deviceId)`   
  Gets the DeviceDescriptor of the GPU device on the local system with the specified CUDA device ID.
+ 
  Parameter:
 *  deviceId: the CUDA device ID.
 
