@@ -34,13 +34,14 @@ The following pages provide detailed information about model evaluation in diffe
 - [CNTK-library evaluation on Windows](./CNTK-Library-Evaluation-on-Windows)
 - [CNTK-library evaluation on Linux](./CNTK-Library-Evaluation-on-Linux)
 - [CNTK-library evaluation with Python](./Evaluate-a-saved-convolutional-network)
+
+***
+
 - [Evaluation using NuGet-Packages](./NuGet-Package)
-` `          
+- [Evaluation in Azure](./Evaluate-a-model-in-an-Azure-WebApi)
+
+***
+
 - [EvalDLL evaluation on Windows](./EvalDLL-Evaluation-on-Windows)
-- [EvalDLL evaluation on Linux](./EvalDLL-Evaluation-on-Linux)
-- [EvalDLL evaluation in Azure](./Evaluate-a-model-in-an-Azure-WebApi)
-` `    
+- [EvalDLL evaluation on Linux](./EvalDLL-Evaluation-on-Linux)    
 - [Evaluating a model using CNTK.EXE](./CNTK-Evaluation-using-cntk.exe)    
-
-
-
