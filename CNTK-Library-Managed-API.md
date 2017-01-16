@@ -109,7 +109,7 @@ Parameters:
 * readOnly: the `Value` object is read-only if this flag is true.
 ***
 `public static Value CreateSequence<T>(uint dimension, List<uint> sequence, bool seqStartFlag, DeviceDescriptor device, bool readOnly = false)`
-Creates a new `Value` object containing a sequence of samples. Each sample is represented by an index value that points to the non-zero value in the one-hot vector of `dimension` elements. The sequence length is `sequence.Count`. 
+Creates a new `Value` object containing a sequence of samples. Each sample is represented by an index value that points to the non-zero value in the one-hot vector of `dimension` elements. The seqStartFlag specifies wehther this sequence is a new sequence or continuation of a previous sequence at the same index in the sequences list from a previous call to this method. The sequence length is `sequence.Count`. 
 Parameters:  
 * T: the data type of the create `Value` object. Currently, `float` and `double` are supported.
 * dimension: the size of dimension of the one-hot vector. 
