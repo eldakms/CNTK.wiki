@@ -13,34 +13,29 @@ For more details on creating the different model formats refer to the [CNTK mode
 
 ## CNTK model evaluation methods
 
-Aside from training a model, CNTK provides different ways of evaluating the model:
+Aside from training a model, Microsoft Cognitve Toolkit provides different ways of evaluating the model:
 
-- [CNTK-library](./CNTK-Library-Evaluation-Overview) allows evaluation throught C++, C# and Python. 
-  * Support both the model-v1 and the model-v2 format. 
-  * Support both CPU and GPU device.
-  * Support evaluation of multiple requests in parallel by multi-threading.
-  * Share model parameters among multiple threads if the same model is loaded. This will significantly reduce memory usage when running evaluation in a service environment.
-
-- [CNTK-EvalDLL](./EvalDLL-Evaluation-Overview) allows evalution of models through C++ and C#. They are distributed 
-through the binary download package or the available NUGET package. It supports the model-v1 format only. 
-
-- CNTK.EXE allows loading models and evaluate through BrainScript. It supports the model-v1 format only.
-
-The following table gives an overview about the evaluation alternatives and the supported model formats 
-
-|  _model-evaluation_     | model-v1 | model-v2 |
-|:----------------------|:----|:-----|
-| CNTK.EXE (BrainScript) |     YES     | NO |
-| EvalDLL (C++, C#, ASP and Azure) | YES | NO |
-| CNTK-library (Python, C++, C#, ASP and AZure) | YES | YES | 
+|  _model-evaluation_     | features | model-v1 | model-v2 |
+|:----------------------|:----|:----|:-----|
+| [CNTK.EXE](./CNTK-Evaluation-using-cntk.exe) | BrainScript |    YES     | NO |
+| | GPU and CPU support |||
+| [CNTK-EvalDLL](./EvalDLL-Evaluation-Overview) |  C++, C# | YES | NO |
+| | ASP and Azure support |||
+| | Nuget Package for CPU-Only support |||
+|[CNTK-library](./CNTK-Library-Evaluation-Overview) | C++, C# and Python | YES | YES | 
+| | ASP and Azure support |||
+| | GPU and CPU |||
+| | Nuget Packages |||
+| | Support multiple parallel requests |||
+| | Optimized memory usage by parameter sharing ||| 
 
 The following pages provide detailed information about model evaluation in different scenarios:
 
 - [CNTK-library evaluation on Windows](./CNTK-Library-Evaluation-on-Windows)
 - [CNTK-library evaluation on Linux](./CNTK-Library-Evaluation-on-Linux)
 - [CNTK-library evaluation with Python](./Evaluate-a-saved-convolutional-network)
-- [Evaluation using the NuGet-Package](./NuGet-Package)
-` `    
+- [Evaluation using NuGet-Packages](./NuGet-Package)
+` `          
 - [EvalDLL evaluation on Windows](./EvalDLL-Evaluation-on-Windows)
 - [EvalDLL evaluation on Linux](./EvalDLL-Evaluation-on-Linux)
 - [EvalDLL evaluation in Azure](./Evaluate-a-model-in-an-Azure-WebApi)
