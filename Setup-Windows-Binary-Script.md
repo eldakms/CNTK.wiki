@@ -1,28 +1,25 @@
-## Windows binary installation with scripts
+## CNTK binary installation with scripts on Windows
 
 This page will walk you through the process of installing the Microsoft Cognitive Toolkit (CNTK)
 based on a binary distribution we have prepared and you can download from our website. It is an easy way
 to get you up-and-running quickly.
 
-> These instructions apply to release 2.0.beta7.0.
+If you are looking for any other kind of support in setting up a CNTK build environment or installing CNTK on your system, you should go [here](./Setup-CNTK-on-your-machine) instead. 
 
->Note: You can find an overview about all the available installation options for CNTK on [this page]
-(./Setup-CNTK-on-your-machine).
+> These instructions apply to release 2.0.beta8.0.
 
-We will install the CNTK binaries, the CNTK prerequisites, and create a new Python 3.4 environment 
-on your computer. The changes are as much localized as possible to not impact any other installed
-software. _**If you have already installed a previous version of CNTK2 on your machine, the script will update this installation.**_ We have tested the Microsoft
-Cognitive Toolkit on Windows 8.1, Windows 10 and Windows Server 2012 R2.
+We will install the CNTK binaries, the CNTK prerequisites, and by default create a new Python 3.4 environment on your computer. The here described script also supports options to create a Python 2.7 or Python 3.5 environment as well as various other additional options. A detailed overview of the supported options is [here](./Setup-Windows-Binary-Script-Options).
 
-Once you have download and unpacked the precompiled package, you can run an install script that will
-perform the following steps:
- - If required VS2012 Runtime and VS2013 Runtime will be installed
+The changes are as much localized as possible to not impact any other installed software. We have tested the Microsoft Cognitive Toolkit on Windows 8.1, Windows 10 and Windows Server 2012 R2 (and later).
+
+Once you have download and unpacked the precompiled package, you can run an install script that will perform the following steps:
+ - If required the VS2015 Runtime will be installed
  - If required MSMPI will be installed
  - Anaconda3 will be installed into the folder `C:\local\Anaconda3-4.1.1-Windows-x86_64`
  - A CNTK-PY34 environment will be created or updated in `C:\local\Anaconda3-4.1.1-Windows-x86_64\envs`
  - The CNTK Python module will be installed or updated in the created CNTK-PY34 environment
 
-Please follow these steps:
+In the following we assume you are running the script using the default options. If you changed the options as described [here](./Setup-Windows-Binary-Script-Options), please adjust the following instructions accordingly.
 
 **Step 1: Download and prepare the Microsoft Cognitive Toolkit**
 
@@ -37,13 +34,16 @@ package as secure:
  message "This file came from another computer and might be blocked to help protect this computer", click 
  the checkbox "Unblock" and press "OK".
 
-After you followed the step above, you can now unpack the zip file into a local folder of your 
-choice.  We recommend you name the folder according to the version.  For example, if you are installing version 2.0Beta5 GPU version, then create a folder, say in c:\local, called c:\local\CNTK-2-0-beta5-0-Windows-64bit-GPU and then unpack into that folder. If you are upgrading, create a new folder with the new name (based on the new version) right along side the folder you created for the older version.
+ ![im1](./pictures/setup/UnblockZip70.jpg)
 
-Get the path to your CNTK installation (for example: c:\local\CNTK-2-0-beta5-0-Windows-64bit-GPU ) and create an environment variable named MYCNTKPATH.  
-`set MYCNTKPATH=thePathToCNTKDescribedAbove`.  
+After you followed the step above, you can now unpack the zip file into a local folder of your choice.  We recommend you name the folder according to the version.  For example, if you are installing version 2.0Beta8 GPU version, then create a folder, say in c:\local, called c:\local\CNTK-2-0-beta8-0-Windows-64bit-GPU and then unpack into that folder. If you are upgrading, create a new folder with the new name (based on the new version) right along side the folder you created for the older version.
 
-In the following text we will assume you unpacked the package into %MYCNTKPATH%. 
+Get the path to your CNTK installation (for example: `c:\local\CNTK-2-0-beta8-0-Windows-64bit-GPU`) and create an environment variable named `MYCNTKPATH`.
+```
+setx MYCNTKPATH <thePathToCNTKDescribedAbove>
+```  
+
+In the following text we will assume you unpacked the package into `%MYCNTKPATH%`. 
 
 _**Note: If you have a previous version of CNTK installed on your system, please make sure that you unzip the 
 downloaded package into an empty folder on your machine.**_ Between package versions we might have moved 
@@ -82,7 +82,7 @@ notified about the proposed installation steps. At this point you are running in
 **If you are satisfied with the proposed changes, you can proceed to the actual installation.** 
 The installation script supports several command line options. ``get-help .\install.ps1`` will 
 give you a list over the available option. At this point it is recommended to start the installation 
-by adding the `-Execute` parameter:
+by adding the `-Execute` parameter (and any additional parameters you might require):
 ```
 .\install.ps1 -execute
 ```
@@ -115,9 +115,9 @@ Toolkit Python API.
 First you need to **activate** the CNTK environment by opening a standard Windows command prompt 
 (not a Powershell prompt) and running the batch file created by the installation script (see Step 3).
 
-> Note: you will need to do this every time you plan to run CNTK.
+> Note: you will need to do this every time you plan to use the CNTK Python environment
 
-In our example it will be:
+In the default cas:
 ```
 %MYCNTKPATH%\cntk\scripts\cntkpy34.bat
 ```
@@ -195,3 +195,8 @@ To validate that the GPU was being used, look for the following line in your out
 ```
 Model has 9 nodes. Using GPU 0.
 ```
+
+Next:
+- [CNTK binary installation scripts options](./Setup-Windows-Binary-Script-Options)
+- [Setup CNTK on your machine](.Setup-CNTK-on-your-machine)
+- [[Home]]

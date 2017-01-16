@@ -1,13 +1,12 @@
-## Linux binary installation with scripts
+## CNTK binary installation with scripts on Linux
 
 This page will walk you through the process of installing the Microsoft Cognitive Toolkit (CNTK)
 based on a binary distribution we have prepared and you can download from our website. It is an easy way
 to get you up-and-running quickly. 
 
-> Note: This instructions apply to release 2.0.beta6.0.
+> Note: This instructions apply to release 2.0.beta8.0.
 
->Note: You can find an overview about all the available installation options for CNTK on [this page]
-(./Setup-CNTK-on-your-machine).
+>Note: You can find an overview about all the available installation options for CNTK on [this page](./Setup-CNTK-on-your-machine).
 
 We will install the CNTK binaries, the CNTK prerequisites, and create a new Python 3.4 or 3.5 environment 
 on your computer. The changes are as much localized as possible to not impact any other installed
@@ -34,7 +33,7 @@ Please use the following commands, depending on your preferred CNTK Python versi
   cd /home/username/cntk/Scripts/install/linux
   ./install-cntk.sh
   ```
-- Run these commands to install a CNTK Python 3.5 based environment:
+- The script also supports installing a Python 2.7 or Python 3.5 based CNTK environment. You can do this by adding the value `27` or `35` to the optional parameter `--py-version` to the command, e.g., to run these commands to install a CNTK Python 3.5 based environment:
   ```
   cd /home/username/cntk/Scripts/install/linux
   ./install-cntk.sh --py-version 35
@@ -43,11 +42,6 @@ Please use the following commands, depending on your preferred CNTK Python versi
 The script will download some installation packages from remote locations. Expect that running it will take some time (expect at least 20 minutes on Ubuntu 16.04 and even more on Ubuntu 14.04 if none of the required pre-requisites are detected on your system).
 
 By the end of the successful setup the script will inform you about the location of the CNTK Python environment script and of the location of CNTK Tutorials and Examples.
-
-```
-  cd /home/username/cntk/Scripts/install/linux
-  ./install-cntk.sh
-```
 
 - For **GPU Systems**: Please ensure that you have the [latest NVIDIA driver](http://www.nvidia.com/drivers)
 
