@@ -1,5 +1,5 @@
 ## Overview
-The [CNTK Library API](https://github.com/microsoft/cntk/wiki/CNTK-Library-API) allows to evaluate both the CNTK model-v1 and model-V2 [format](./CNTK-model-format). The CNTK Library is currently available in C++ and Python (on Windows and Linux). The C# library for evaluation is currently being developed and will be available soon. 
+The [CNTK Library API](./CNTK-Library-API) allows to evaluate both the CNTK model-v1 and model-V2 [format](./CNTK-model-format). The CNTK Library is currently available in C++, C# and Python (on Windows and Linux). 
 
 New features of the CNTK Library for Evaluation include
 * Support both CPU and GPU device.
@@ -10,4 +10,5 @@ The following pages provide detailed information about model evaluation using CN
 * [CNTK-library evaluation on Windows](./CNTK-Library-Evaluation-on-Windows)
 * [CNTK-library evaluation on Linux](./CNTK-Library-Evaluation-on-Linux)
 * [CNTK-library evaluation with Python](./Evaluate-a-saved-convolutional-network)
+* [Evaluation using the NuGet-Package](./NuGet-Package)
 
