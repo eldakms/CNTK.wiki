@@ -67,8 +67,9 @@ The prepared installation script is written for the Powershell environment.
 Change your current directory into the location of the install script and **test** the installation script from 
 inside the above opened **Powershell environment**:
 ```
+# $env:MYCNTKPATH is your install location
+cd $env:MYCNTKPATH\cntk\Scripts\install\windows
 # This will launch the install script in test/demo mode:
-cd %MYCNTKPATH%\cntk\Scripts\install\windows
 .\install.ps1
 ```
 >Note: If you now receive an errormessage stating that running scripts is disabled on your system, 
@@ -80,7 +81,7 @@ notified about the proposed installation steps. At this point you are running in
 `NO changes to your system are being performed`. 
 
 **If you are satisfied with the proposed changes, you can proceed to the actual installation.** 
-The installation script supports several command line options. ``get-help .\install.ps1`` will 
+The installation script supports several command line options. `get-help .\install.ps1` will 
 give you a list over the available option. At this point it is recommended to start the installation 
 by adding the `-Execute` parameter (and any additional parameters you might require):
 ```
@@ -117,7 +118,7 @@ First you need to **activate** the CNTK environment by opening a standard Window
 
 > Note: you will need to do this every time you plan to use the CNTK Python environment
 
-In the default cas:
+In the default case:
 ```
 %MYCNTKPATH%\cntk\scripts\cntkpy34.bat
 ```
