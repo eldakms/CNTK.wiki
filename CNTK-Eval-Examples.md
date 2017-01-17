@@ -5,8 +5,8 @@ The CNTK binary download package also includes samples for using the eval librar
 
 ### CNTK Library Eval C++/C# Examples
 The [CNTKLibraryEvalExamples](https://github.com/Microsoft/CNTK/blob/master/Examples/Evaluation/CNTKLibraryEvalExamples.sln) contains code samples demonstrating how to use the CNTK Library Eval API in C++ and C#. 
-- [`CNTKLibraryCSEvalCPUOnlyExamples`](https://github.com/Microsoft/CNTK/blob/master/Examples/Evaluation/CNTKLibraryCSEvalCPUOnlyExamples/CNTKLibraryCSEvalCPUOnlyExamples.csproj) uses the [CNTK Library C# CPU Nuget package]((https://www.nuget.org/packages/CNTK.CPU/)) to evaluate models on CPU-only devices. 
-- [`CNTKLibraryCSEvalGPUExamples`](https://github.com/Microsoft/CNTK/blob/master/Examples/Evaluation/CNTKLibraryCSEvalGPUExamples/CNTKLibraryCSEvalGPUExamples.csproj) uses the [CNTK Library C# Nuget GPU package]((https://www.nuget.org/packages/CNTK.GPU/)) to evaluate models on GPU devices. 
+- [`CNTKLibraryCSEvalCPUOnlyExamples`](https://github.com/Microsoft/CNTK/blob/master/Examples/Evaluation/CNTKLibraryCSEvalCPUOnlyExamples/CNTKLibraryCSEvalCPUOnlyExamples.csproj) uses the [CNTK Library CPU-Only Nuget package]((https://www.nuget.org/packages/CNTK.CPU/)) to evaluate models on CPU-only devices in C#. 
+- [`CNTKLibraryCSEvalGPUExamples`](https://github.com/Microsoft/CNTK/blob/master/Examples/Evaluation/CNTKLibraryCSEvalGPUExamples/CNTKLibraryCSEvalGPUExamples.csproj) uses the [CNTK Library GPU Nuget package]((https://www.nuget.org/packages/CNTK.GPU/)) to evaluate models on GPU devices in C#. 
 - [`CNTKLibraryCPPEvalExamples`](https://github.com/Microsoft/CNTK/blob/master/Examples/Evaluation/CNTKLibraryCPPEvalExamples/CNTKLibraryCPPEvalExamples.vcxproj) uses the CNTK Library C++ API to evaluate models on both CPU and GPU devices. 
 
 On Windows, 
