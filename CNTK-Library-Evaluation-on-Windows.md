@@ -33,7 +33,7 @@ The following steps describe how to use the C++ CNTK Library for model evaluatio
 5. Prepare input data and call CNTK::Forward() for evaluation.    
 6. Get output data from evaluation results.
 
-The CNTK source code solution contains a C++ example [`CNTKLibraryCPPEvalExamples`](https://github.com/Microsoft/CNTK/blob/v2.0.beta8.0/Examples/Evaluation/CNTKLibraryCPPEvalExamples) which illustrates the usage pattern above. It also shows how to leverage multi-threading and model parameter sharing during evaluation. Please make sure the path to CNTKLibrary-2.0.dll and its [dependencies](./CNTK-Library-Evaluation-on-Windows#shipping-CNTK-library-with-your-windows-application) are included in the search path of dlls for your application. The [Eval Examples](./CNTK-Eval-Examples) page provides detailed steps about building and running examples.
+The CNTK source code solution contains a C++ example [`CNTKLibraryCPPEvalExamples`](https://github.com/Microsoft/CNTK/blob/master/Examples/Evaluation/CNTKLibraryCPPEvalExamples) which illustrates the usage pattern above. It also shows how to leverage multi-threading and model parameter sharing during evaluation. Please make sure the path to CNTKLibrary-2.0.dll and its [dependencies](./CNTK-Library-Evaluation-on-Windows#shipping-CNTK-library-with-your-windows-application) are included in the search path of dlls for your application. The [Eval Examples](./CNTK-Eval-Examples) page provides detailed steps about building and running examples.
 
 For details on C++ CNTK Library API for evaluation, please refer to the [CNTK Library Evaluation Interface](./Native-CNTK-Library-Eval-Interface) page in this wiki.
 
