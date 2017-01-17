@@ -5,9 +5,9 @@ The CNTK binary download package also includes samples for using the eval librar
 
 ### CNTK Library Eval C++/C# Examples
 The [CNTKLibraryEvalExamples](https://github.com/Microsoft/CNTK/blob/master/Examples/Evaluation/CNTKLibraryEvalExamples.sln) contains code samples demonstrating how to use the CNTK Library Eval API in C++ and C#. 
-- [`CNTKLibraryCSEvalCPUOnlyExamples`](https://github.com/Microsoft/CNTK/blob/master/Examples/Evaluation/CNTKLibraryCSEvalCPUOnlyExamples/CNTKLibraryCSEvalCPUOnlyExamples.csproj) uses the [CNTK Library CPU-Only Nuget package]((https://www.nuget.org/packages/CNTK.CPU/)) to evaluate models on CPU-only devices in C#. 
-- [`CNTKLibraryCSEvalGPUExamples`](https://github.com/Microsoft/CNTK/blob/master/Examples/Evaluation/CNTKLibraryCSEvalGPUExamples/CNTKLibraryCSEvalGPUExamples.csproj) uses the [CNTK Library GPU Nuget package]((https://www.nuget.org/packages/CNTK.GPU/)) to evaluate models on GPU devices in C#. 
-- [`CNTKLibraryCPPEvalExamples`](https://github.com/Microsoft/CNTK/blob/master/Examples/Evaluation/CNTKLibraryCPPEvalExamples/CNTKLibraryCPPEvalExamples.vcxproj) uses the CNTK Library C++ API to evaluate models on both CPU and GPU devices. 
+- [`CNTKLibraryCSEvalCPUOnlyExamples`](https://github.com/Microsoft/CNTK/blob/master/Examples/Evaluation/CNTKLibraryCSEvalCPUOnlyExamples) uses the [CNTK Library CPU-Only Nuget package]((https://www.nuget.org/packages/CNTK.CPU/)) to evaluate models on CPU-only devices in C#. 
+- [`CNTKLibraryCSEvalGPUExamples`](https://github.com/Microsoft/CNTK/blob/master/Examples/Evaluation/CNTKLibraryCSEvalGPUExamples) uses the [CNTK Library GPU Nuget package]((https://www.nuget.org/packages/CNTK.GPU/)) to evaluate models on GPU devices in C#. 
+- [`CNTKLibraryCPPEvalExamples`](https://github.com/Microsoft/CNTK/blob/master/Examples/Evaluation/CNTKLibraryCPPEvalExamples) uses the CNTK Library C++ API to evaluate models on both CPU and GPU devices. 
 
 On Windows, 
 - You need Visual Studio 2015 update 3 for using these samples.
@@ -18,10 +18,10 @@ On Windows,
 On Linux, only C++ is supported. Please refer to Makefile for building samples. The target name EVALV2_SAMPLE_CLIENT is used to build CNTKLibraryCPPEvalExamples. 
  
 ### EvalDll Eval C++/C# Examples
-Under the [Examples\Evaluation](https://github.com/Microsoft/CNTK/blob/master/Examples/Evaluation/) folder there are some code samples demonstrating how to use the CNTK EvalDLL in C++ and C#. 
-- `CPPEvalClient`: this sample uses the C++ EvalDLL.
-- `CPPEvalExtendedClient`: this sample uses the C++ extended Eval interface in EvalDLL to evalute a RNN model. 
-- `CSEvalClient`: this sample uses the C# EvalDLL (only for Windows). It uses the [CNTK Evaluation Nuget Package](https://www.nuget.org/packages/Microsoft.Research.CNTK.CpuEval-mkl/). 
+The [EvalClients.sln](https://github.com/Microsoft/CNTK/blob/master/Examples/Evaluation/EvalClients.sln) contains the following projects demonstrating how to use the CNTK EvalDLL in C++ and C#. 
+- [`CPPEvalClient`](https://github.com/Microsoft/CNTK/tree/master/Examples/Evaluation/CPPEvalClient): this sample uses the C++ EvalDLL.
+- [`CPPEvalExtendedClient`](https://github.com/Microsoft/CNTK/tree/master/Examples/Evaluation/CPPEvalExtendedClient): this sample uses the C++ extended Eval interface in EvalDLL to evalute a RNN model. 
+- [`CSEvalClient`](https://github.com/Microsoft/CNTK/tree/master/Examples/Evaluation/CSEvalClient): this sample uses the C# EvalDLL (only for Windows). It uses the [CNTK EvalDll Nuget Package](https://www.nuget.org/packages/Microsoft.Research.CNTK.CpuEval-mkl/). 
  
 On Windows, The solution file [EvalClients.sln](https://github.com/Microsoft/CNTK/blob/master/Examples/Evaluation/EvalClients.sln) is used to build and run samples. Please note 
 - You need Visual Studio 2015 update 3 for using these samples.
