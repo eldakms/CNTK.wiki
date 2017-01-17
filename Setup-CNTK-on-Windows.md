@@ -81,41 +81,16 @@ Follow these steps to install the [Boost Library](http://www.boost.org/) on your
 * To integrate the Boost test framework into Visual Studio you can install a runner for Boost tests in Visual Studio from the <a href="https://visualstudiogallery.msdn.microsoft.com/5f4ae1bd-b769-410e-8238-fb30beda987f" target="_blank">Visual Studio Gallery</a>.
 
 ### Protobuf
-We use Protocol Buffers for serialization.
-* Install CMake from [cmake.org](https://cmake.org/download/).
-* Download and unpack the protobuf sources from [https://github.com/google/protobuf/archive/v3.1.0.zip](https://github.com/google/protobuf/archive/v3.1.0.zip).
 
-The following steps assume that the Protobuf sources have been unzipped to the directory `c:\local\src\protobuf-3.1.0`. The instructions below will create the Protobuf libraries and header files in the directory `c:\local\protobuf-3.1.0-vs15`. If these location differs in your case, please adapt the steps below to match your directory structure.
+You need a version of Protobuf 3.1.0 compiled for CNTK. You can compile this version by yourself, or use an already (precompiled) prepared version of Protobuf 3.1.0 (described on this page). If you want to build the Protobuf library for CNTK on your system, you can find the details [here](./Setup-BuildProtobuf-VS15)
 
-1) Setup a 64-bit Visual Studio 2015 development environment. The most convenient was is to execute the batch file `vcvarsall.bat` in the Visual Studio directory with the required parameters from a standard windows command shell:
-```
-    "C:\Program Files (x86)\Microsoft Visual Studio 14.0\VC\vcvarsall.bat" amd64
-```
-If you can't find this batch file on your system, please revisit the installation of VS2015 and make sure you have the 'Common Tools for Visual C++ 2015' option selected.
-2) Create a build directory:  
-```
-    c:\users\users> cd C:\local\src\protobuf-3.1.0\cmake
-    C:\local\src\protobuf-3.1.0\cmake> mkdir build && cd build
-```
-3) Create a debug build: 
-```
-    C:\local\src\protobuf-3.1.0\cmake\build>mkdir debug && cd debug
-    C:\local\src\protobuf-3.1.0\cmake\build\debug>cmake -G "NMake Makefiles" -DCMAKE_BUILD_TYPE=Debug -Dprotobuf_BUILD_TESTS=OFF -Dprotobuf_MSVC_STATIC_RUNTIME=OFF -DCMAKE_INSTALL_PREFIX="c:\local\protobuf-3.1.0-vs15" ..\..
-    C:\local\src\protobuf-3.1.0\cmake\build\debug>nmake && nmake install
-    C:\local\src\protobuf-3.1.0\cmake\build\debug>cd ..
-```
-4) Create a release build:
-```
-    C:\local\src\protobuf-3.1.0\cmake\build>mkdir release && cd release
-    C:\local\src\protobuf-3.1.0\cmake\build\release>cmake -G "NMake Makefiles" -DCMAKE_BUILD_TYPE=Release -Dprotobuf_BUILD_TESTS=OFF -Dprotobuf_MSVC_STATIC_RUNTIME=OFF -DCMAKE_INSTALL_PREFIX="c:\local\protobuf-3.1.0-vs15" ..\..
-    C:\local\src\protobuf-3.1.0\cmake\build\release>nmake && nmake install
-```
-5) Set the environment variable `PROTOBUF_PATH` to the Protobuf location (Note: this is the install location used in the cmake command above, not the sources location!):
+Download the ZIP file containing the precompiled version of Protobuf for CNTK from [this location](https://cntk.ai/binarydrop/prerequisites/protobuf/protobuf-3.1.0-vs15.zip)
+
+Extract the archive to a folder on your local disk, e.g. to `C:\local\protobuf-3.1.0-vs15` and set the environment variable `PROTOBUF_PATH` pointing to that location, e.g.: 
 ```
     setx PROTOBUF_PATH c:\local\protobuf-3.1.0-vs15
 ```
-
-The directory `c:\local\protobuf-3.1.0-vs15` contains now all the files needed for building the Microsoft Cognitive Toolkit. You may go ahead and delete the Protobuf source directory (`C:\local\src\protobuf-3.1.0`).
+Quick installation check: If you followed the instruction above and used the same paths, the command `dir C:\local\protobuf-3.1.0-vs15\bin` will succeed.
 
 ### GPU Specific Packages
 This section outlines the packages you need to setup in order for CNTK to leverage NVIDIA GPUs.
@@ -272,70 +247,18 @@ setx OPENCV_PATH_V31 c:\local\Opencv3.1.0\build
 
 ### OPTIONAL. zlib and libzip
 
-If you want to build the **CNTK Image Reader**, that supports **ZIP File format**, you need to install [zlib](http://zlib.net/) and [libzip](http://nih.at/libzip/) libraries.
+If you want to build the **CNTK Image Reader**, that supports **ZIP File format**, you need to install [zlib](http://zlib.net/) and [libzip](http://nih.at/libzip/) libraries. Please note, that you also need to install **OpenCV** to build CNTK Image Reader. See the previous section.
+### zlib and libzip
 
-Please note, that you also need to install **OpenCV** to build CNTK Image Reader. See the previous section.
+If you are building CNTK with ZLib and LibZip, you will need to recompile these packages. You can compile this version by yourself, or use an already (precompiled) prepared version (described on this page). If you want to build the  libzip/zlib compression library for CNTK on your system, you can find the details [here](./Setup-Buildzlib-VS15)
 
-*(The process described below is somewhat tedious and cumbersome. We currently are working on providing an easier option of enabling zlib and libzip and will publish it soon)*<sup>[*](#zlibfootnote1)</sup>
+Download the ZIP file containing the precompiled version of libzip/zlib compression library for CNTK from [this location](https://cntk.ai/binarydrop/prerequisites/zip/zlib-vs15.zip)
 
-We use the following installation paths in our instructions:
-* zlib sources: `c:\local\src\zlib\zlib-1.2.8`
-* libzip sources: `c:\local\src\libzip-1.1.3`
-* Build directory for zlib and libzip binaries: `c:\local\zlib-vs15`
-
-You can use any paths you like, but note the remark on target folder for binaries below
-
-* Install [CMake](https://cmake.org/download/). Include CMake binaries folder to your `PATH`
-* Download [zlib source code](http://zlib.net/) and unpack it to `c:\local\src\zlib\zlib-1.2.8`
-* Download [libzip source code](http://nih.at/libzip/) and unpack to `c:\local\src\libzip-1.1.3`
-
-**IMPORTANT!** The following aspects are important:
-* Build commands for zlib and libzip should use *the same* target folder for binaries (specified via `-DCMAKE_INSTALL_PREFIX` parameter in `cmake` command below)
-* Build order is important. You should *build zlib first* because libzip is dependent on it
-
-#### Command prompt environment for build
-Setup a 64-bit Visual Studio 2015 development environment. The most convenient was is to execute the batch file `vcvarsall.bat` in the Visual Studio directory with the required paramaters from a standard windows command shell:
+* Extract the archive to a folder on your local disk, e.g. to `C:\local\zlib-vs15` and set the environment variable `ZLIB_PATH` pointing to that location, e.g.: 
 ```
-    "C:\Program Files (x86)\Microsoft Visual Studio 14.0\VC\vcvarsall.bat" amd64
+    setx ZLIB_PATH c:\local\zlib-vs15
 ```
-If you can't find this batchfile on your system, please revisit the installation of VS2015, and make sure you have the 'Common Tools for Visual C++ 2015' option selected.
-
-#### Building zlib
-
-Execute the following commands from *VS2015 x64 Native Tools Command Prompt*:
-```
-cd c:\local\src\zlib\zlib-1.2.8
-mkdir build
-cd build
-cmake .. -G"Visual Studio 14 2015 Win64" -DCMAKE_INSTALL_PREFIX="c:\local\zlib-vs15"
-msbuild /P:Configuration=Release INSTALL.vcxproj
-```
-
-#### Building libzib
-
-Execute the following commands from *VS2015 x64 Native Tools Command Prompt*:
-```
-cd c:\local\src\libzip-1.1.3
-mkdir build
-cd build
-cmake .. -G"Visual Studio 14 2015 Win64" -DCMAKE_INSTALL_PREFIX="c:\local\zlib-vs15"
-msbuild libzip.sln /t:zip /P:Configuration=Release
-cmake -DBUILD_TYPE=Release -P cmake_install.cmake
-```
-MSBuild command above may generate some warnings. It is expected and may be ignored.
-
-The last `cmake` command from the list above will generate the following error:
-```
-CMake Error at src/cmake_install.cmake:34 (file):
-  file INSTALL cannot find "C:/libzip/build/src/Release/zipcmp.exe".
-```
-It is expected and may be ignored - all required binaries (`zip.dll` and `zlib.dll`) should be already in `c:\local\zlib-vs15`
-
-#### Preparing the environment
-* Set the following environment variable:
-```
-setx ZLIB_PATH c:\local\zlib-vs15
-```
+* Quick installation check: If you followed the instruction above and used the same paths, the command `dir C:\local\zlib-vs13\bin` will succeed and show a couple of DLLs.
 
 ### Getting CNTK Source code
 
