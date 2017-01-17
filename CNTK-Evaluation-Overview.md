@@ -19,10 +19,10 @@ Aside from training a model, Microsoft Cognitve Toolkit provides different ways 
 |:----------------------|:----|:----|:-----|
 | [CNTK.EXE](./CNTK-Evaluation-using-cntk.exe) | BrainScript |    YES     | NO |
 | | GPU and CPU support |||
-| [CNTK-EvalDLL](./EvalDLL-Evaluation-Overview) |  C++, C# | YES | NO |
+| [CNTK-EvalDLL](./EvalDLL-Evaluation-Overview) |  C++, C#/.NET | YES | NO |
 | | ASP and Azure support |||
 | | Nuget Package for CPU-Only support |||
-|[CNTK-library](./CNTK-Library-Evaluation-Overview) | C++, C# and Python | YES | YES | 
+|[CNTK-library](./CNTK-Library-Evaluation-Overview) | C++, C#/.NET and Python | YES | YES | 
 | | ASP and Azure support |||
 | | GPU and CPU |||
 | | Nuget Packages |||
