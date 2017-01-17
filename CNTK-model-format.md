@@ -15,5 +15,5 @@ The following table gives an overview about which model format is created and co
  
 |                       |Model Creation  | Model Evaluation | Lanugage Support |
 |:----------------------|:---------------|:-----------------|:-----------------|
-| model-v1 format | cntk.exe| [EvalDll](./EvalDLL-Evaluation-Overview), [CNTK Library](./CNTK-Library-Evaluation-Overview) | BrainScript, C++, C#
-| model-v2 format | CNTK Library | [CNTK Library](./CNTK-Library-Evaluation-Overview)  | C++, C#, Python
+| model-v1 format | cntk.exe| [EvalDll](./EvalDLL-Evaluation-Overview), [CNTK Library](./CNTK-Library-Evaluation-Overview) | BrainScript, C++, C#/.NET
+| model-v2 format | CNTK Library | [CNTK Library](./CNTK-Library-Evaluation-Overview)  | C++, C#/.NET, Python
