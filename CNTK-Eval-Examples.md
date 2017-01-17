@@ -1,7 +1,7 @@
   
   
 ## Eval samples in CNTK binary download package 
-The CNTK binary download package also includes samples for using the eval library in C++, C# and Python. To download this package please see the [CNTK Releases page](https://github.com/Microsoft/CNTK/releases).
+The CNTK binary download package also includes samples for using the eval library in C++, C#/.NET and Python. To download this package please see the [CNTK Releases page](https://github.com/Microsoft/CNTK/releases).
 
 ### CNTK Library Eval C++/C# Examples
 The [CNTKLibraryEvalExamples](https://github.com/Microsoft/CNTK/blob/master/Examples/Evaluation/CNTKLibraryEvalExamples.sln) contains code samples demonstrating how to use the CNTK Library Eval API in C++ and C#. 
