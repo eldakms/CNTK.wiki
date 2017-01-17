@@ -37,4 +37,5 @@ There are two additional environment variables which can be used to define the C
 |CNTK_ENABLE_ASGD  | true | [Data Parallel ASGD](./Setup-CNTK-on-Windows#dataparallelasgd)
 |CNTK_ENABLE_1BITSGD | false | [1bit SGD](./Enabling-1bit-SGD)
 
-
+**More information**
+* [Setup CNTK on your machine](./Setup-CNTK-on-your-machine)
