@@ -97,6 +97,7 @@ Depending on the speed of your system and your Internet connection, the whole pr
 At this point all the required components to build CNTK on you system are installed. You can follow the steps found [here](https://github.com/Microsoft/CNTK/wiki/Setup-CNTK-on-Windows#building-cntk) to build and test CNTK.
 
 **More information**
+* [Windows build specific environment variables](./Windows-Environment-Variables)
 * [Build and test CNTK](https://github.com/Microsoft/CNTK/wiki/Setup-CNTK-on-Windows#building-cntk)
 * [[Enabling 1bit SGD]]
 * [[Developing and Testing]]
