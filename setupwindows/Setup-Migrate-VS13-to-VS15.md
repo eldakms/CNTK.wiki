@@ -121,7 +121,7 @@ Download the ZIP file containing the precompiled version of libzip/zlib compress
 ```
     setx ZLIB_PATH c:\local\zlib-vs15
 ```
-* Quick installation check: If you followed the instruction above and used the same paths, the command `dir C:\local\zlib-vs13\bin` will succeed and show a couple of DLLs.
+* Quick installation check: If you followed the instruction above and used the same paths, the command `dir C:\local\zlib-vs15\bin` will succeed and show a couple of DLLs.
 
 ### Building CNTK
 

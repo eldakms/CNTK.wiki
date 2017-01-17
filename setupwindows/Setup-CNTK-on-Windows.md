@@ -35,14 +35,37 @@ If you already have VS 2015 installed, make sure you are on **Update 3**. See th
 You are also required to have the 'Common Tools for Visual C++ 2015' installed on your system. To check open the Windows "Control Panel -> Programs -> Programs and Features' and select 'Microsoft Visual Studio Enterprise 2015 with Updates' from the list of installed programs. This will start the Visual Studio setup again and allows you to make sure the 'Common Tools for Visual C++ 2015' feature is installed on your system (see picture above).
 
 ### Git
-Git is required to work with the CNTK code base. You may use the following methods:
 
-* Git client is available as a part of the Visual Studio 2015 installation. Read the blog post [Microsoft Application Lifecycle Management](https://blogs.msdn.microsoft.com/visualstudioalm/2013/02/06/create-connect-and-publish-using-visual-studio-with-git/) about using the built-in Git client.
+Git is required to work with the CNTK code base. You may use the following tools:
 
-You may also consider the following Git packages:
+* [Git for Windows](https://git-scm.com/download/win]). This is the standard command line client for Git, which we will use on this page to describe the enlisting in the CNTK repository. 
 
-* [Git for Windows](https://git-scm.com/download/win]). During the installation make sure you set the option "Checkout Windows-style, commit UNIX-style line endings" at the "Configuring line endings" prompt. 
+* A Git client is available as a part of the Visual Studio 2015 installation. Read the blog post [Microsoft Application Lifecycle Management](https://blogs.msdn.microsoft.com/visualstudioalm/2013/02/06/create-connect-and-publish-using-visual-studio-with-git/) about using the built-in Git client.
+
 * [GitHub Desktop client](https://desktop.github.com/)
+
+#### Enlisting in the CNTK Github repository
+
+Here we assume you installed [Git for Windows](https://git-scm.com/download/win). We assume you installed Git using the default options in the Git installer (Especially 'Use Git from the Windows Command Prompt' and with the option "Checkout Windows-style, commit UNIX-style line endings" at the "Configuring line endings" prompt enabled.
+
+We will create a clone of the CNTK source code in `c:\repos\CNTK` directory. If you prefer a different location you will need to adjust the commands accordingly. 
+
+Open a standard windows command shell, and execute these command
+```
+c: && md \repos && cd \repos
+git clone https://github.com/Microsoft/cntk
+cd cntk
+git submodule update --init Source/Multiverso
+```
+
+This puts all the required source code for a standard build onto your system. If you plan on making modifications to the CNTK code you should read the information on [[Developing and Testing]] in this Wiki.
+
+The submodule Multiverso is used to enable [DataParallelASGD](./Multiple-GPUs-and-machines#24-data-darallel-training-with-parameter-server) for training. If you don't need DataParallelASGD support, then add the environment variable CNTK_ENABLE_ASGD and set its value to false. E.g. run this in an  CMD prompt, and then reopen your CMD shell(s) and Visual Studio to pick up the change:
+```
+setx CNTK_ENABLE_ASGD false
+```
+
+**IMPORTANT!** The procedure above does not provide you with the access to 1-bit Stochastic Gradient Descent (1bit-SGD) and [BlockMomentumSGD](./Multiple-GPUs-and-machines#22-block-momentum-sgd) components. If you want to build CNTK with this functionality enabled, please read the instructions on [this page](./Enabling-1bit-SGD) and then proceed with the installation.
 
 ###  MKL
 The default CNTK math library is the [Intel Math Kernel Library (MKL)](https://software.intel.com/en-us/intel-mkl/). CNTK uses Intel MKL through a custom library version ("CNTK custom MKL"), allowing you to build CNTK without downloading the complete Intel MKL software distribution. The custom version of MKL for CNTK contains just the functionality used by CNTK and is therefore much smaller. If you want to build with the complete Intel MKL distribution, you will need to adapt the CNTK build process. If you need to build your own custom version, you can find the needed information [here](https://github.com/Microsoft/CNTK/tree/master/Dependencies/CNTKCustomMKL).
@@ -258,34 +281,7 @@ Download the ZIP file containing the precompiled version of libzip/zlib compress
 ```
     setx ZLIB_PATH c:\local\zlib-vs15
 ```
-* Quick installation check: If you followed the instruction above and used the same paths, the command `dir C:\local\zlib-vs13\bin` will succeed and show a couple of DLLs.
-
-### Getting CNTK Source code
-
-Before proceeding further, please note, that if you plan on making modifications to the CNTK code you should read the information on [[Developing and Testing]] in this Wiki.
-
-Use [Git](./Setup-CNTK-on-Windows#git) to clone the CNTK Repository and access the source code.
-
-* If you use a standalone client, open Git command prompt, go to your repository folder (we use `c:\repos` for examples at this page) and execute the following command:
-```
-git clone https://github.com/Microsoft/cntk
-git submodule update --init Source/Multiverso
-```
-* Within Visual Studio use the following path for the repository to clone:
-```
-https://github.com/Microsoft/cntk
-```
-Submodule Multiverso is used for enable [DataParallelASGD](./Multiple-GPUs-and-machines#24-data-darallel-training-with-parameter-server) for training.
-
-**OPTIONAL** If you don't need DataParallelASGD support, then add the environment variable CNTK_ENABLE_ASGD and set its value to false. E.g. run this in an  CMD prompt, and then reopen your CMD shell(s) and Visual Studio to pick up the change:
-```
-setx CNTK_ENABLE_ASGD false
-```
-
-If you already built CNTK, you just need to rebuild the SGDLib Project (right-click, Project Only -> Rebuild Only SGDLib).
-Then perform the build as usual.
-
-**IMPORTANT!** The procedure above does not provide you with the access to 1-bit Stochastic Gradient Descent (1bit-SGD) and [BlockMomentumSGD](./Multiple-GPUs-and-machines#22-block-momentum-sgd) components. If you want to build CNTK with this functionality enabled, please read the instructions on [this page](./Enabling-1bit-SGD) and then proceed with  the installation.
+* Quick installation check: If you followed the instruction above and used the same paths, the command `dir C:\local\zlib-vs15\bin` will succeed and show a couple of DLLs.
 
 ### Building CNTK
 
@@ -356,7 +352,7 @@ To debug the  source code in CNTK with Visual Studio, follow the steps [here](De
 
 If you plan modifications to the code you should read the information on [[Developing and Testing]] in this Wiki.
 
-**Next steps**
+**Links**
 * [[Enabling 1bit SGD]]
 * [[Developing and Testing]]
 * [[CNTK usage overview]]
