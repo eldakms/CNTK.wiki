@@ -15,6 +15,7 @@ Train models
 * [[Train two or more models jointly]]?
 * [[Train with a weighted loss]]?
 * [[Train a multilabel classifier in Python]]? 
+* Train an [[Image auto encoder using Deconvolution and Unpooling]]?
 
 Evaluate models
 

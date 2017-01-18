@@ -257,6 +257,94 @@ as described above, but instead [ numOutputChannels x ((product over filter shap
 
     c = ConvolutionalLayer {64, (3:3), pad = true, stride = (1:1), bias=false} (x)
 
+# DeconvLayer{}
+
+Creates a deconvolution layer.
+
+    DeconvLayer {numOutputChannels,
+                 filterShape, numInputChannels,
+                 init = 'uniform', initValueScale = 0.1,
+                 stride = 1, sharing = true, autoPadding = false,
+                 lowerPad = 0, upperPad = 0,
+                 maxTempMemSizeInSamples = 0}
+
+### Parameters
+
+* `numOutputChannels`: number of output channels (number of filters)
+* `filterShape`: *spatial* extent of the filter, e.g. `(5:5)` for a 2D filter. The input-channel dimension
+is *not* to be included here.
+* `numInputChannels`: number of input channels (number of filters of the input volume)
+* `init` (`'uniform'`|`'heNormal'`|...): type of random initialization for the weights. [See here](./Parameters-And-Constants#random-initialization) for a full list of random-initialization options.
+* `initValueScale`: the variance random initialization is multiplied with this
+* `stride`: increment when sliding the filter over the input. E.g. `(2:2)` to reduce the dimensions by 2
+* `autoPadding`: if not set (default), then the filter will be shifted over the "valid" area of input, that is, no value outside
+the area is used. If `pad` is set on the other hand, the filter will be applied to all input positions,
+and values outside the valid region will be considered zero.
+* `lowerPad`, `upperPad`: explicitly specify different margins for padding __for the output volume, i.e. the ones that were used for the input in the corresponding convolutional layer__. It is important to set them in correspondence with the convolutional layer to achieve the same tensor dimensions. 
+
+### Return Value
+
+A function that implements the desired fully-connected layer. See description.
+
+### Description
+
+Use these factory functions to create a deconvolution layer.
+
+The resulting layer applies a deconvolution operation on an N-dimensional tensor.
+This layer is a wrapper around the [`Convolution()`](./Convolution) primitive with `deconv=true`. 
+
+One popular usecase for deconvolution is reconstructing an image ([see here for example](https://arxiv.org/abs/1505.04366)). Where convolution takes an input 2D receptive-field region and computes the correlation with a 2D filter, deconvolution takes a pixel and spreads it over a 2D region.
+
+Consider an image p(.,.), a pixel location (x,y) and a centered [3 x 3] filter with the following content (no feature-map depth dimension for now, i.e. one single channel):
+
+    [ . . c
+      a b .
+      . . . ]
+
+Here, a b and c are weights of the filter, ‘.’ Corresponds to a zero weight. Convolution() computes the output pixel q(x, y) at location (x, y) as:
+
+    q(x,y) = b * p(x,y) + a * p(x-1,y) + c * p(x+1,y-1)
+
+Deconvolution takes pixels q(x,y) and spreads them over a region around (x,y). If we used the same filter, it would make the following contributions to the output r(x,y):
+
+    r(x,y)     += b * q(x,y)
+    r(x-1,y)   += a * q(x,y)
+    r(x+1,y-1) += c * q(x,y) 
+
+Knowing that the same applies for all x and y across the plane, we can express this for r(x,y):
+
+    r(x,y)     += b * q(x,y)
+    r(x,y)     += a * q(x+1,y)
+    r(x,y)     += c * q(x-1,y+1) 
+
+or in total, 
+
+    r(x,y) = b * q(x,y) + a * q(x+1,y) + c * q(x-1,y+1) 
+
+This has the same form as the Convolution above, except that the filter is mirrored along both axes.
+
+Now we introduce feature maps into the mix. That is easy: Instead of going from input depth to output depth, we go the other direction.
+
+In summary, Convolution (W, x) == Deconvolution (W’, x), where
+
+    W : [W x H x C x K]
+
+and
+
+`W’ = W` with its values rearranged as: `[(W mirrored) x (H mirrored) x K x C]`
+
+I.e. what Deconvolution() does implicitly is:
+
+* exchange the two depth dimensions (transpose)
+* the spatial dimensions (reverse the order of the data)
+* Convolution() with these
+
+### Example:
+
+    deconv_A = DeconvLayer {inputDim, (5:5), cMap1, lowerPad=(2:2:0), upperPad=(2:2:0)}(unpool_A)
+
+See [[Image auto encoder using Deconvolution and Unpooling]] for a detailed example and walk through.
+
 # MaxPoolingLayer{}, AveragePoolingLayer{}
 
 Factory functions to create a max- or average-pooling layer.
@@ -297,6 +385,38 @@ see [`ConvolutionalLayer{}`](#convolutionallayer) for more detail.
 ### Example:
 
     p = MaxPoolingLayer {(3:3), stride=(2:2)} (c)
+
+# MaxUnoolingLayer{}
+
+Creates a max-unooling layer.
+
+    MaxUnpoolingLayer {poolShape,
+                       stride = 1, pad = false,
+                       lowerPad = 0, upperPad = 0} 
+
+### Parameters
+
+* `poolShape`: the shape of the region to unpool (the __output__ region size), e.g. `(2:2)`
+* `stride`: increment when sliding the pool over the __output__. E.g. `(2:2)` to increase the dimensions by 2
+* `pad`: if not set (default), then the pool will be shifted over the "valid" area of output, that is, no value outside the area is used.
+* `lowerPad`, `upperPad`: explicitly specify different margins for padding. Filters will
+assume a valid output region that is (virtually) augmented.
+
+### Return Value
+
+A function that implements the desired unpooling layer. See description.
+
+### Description
+
+Use this factory function to create an unpooling operation.
+
+The unpooling operation is the inverse of a pooling operation. It requires two inputs: the output of its corresponding pooling layer, say `p1` and the input of its corresponding pooling layer, say `r1`, too. It slides an "inverse pool window" over locations of its input `p1`, and projects the value to that position of the output region that had the maximum value in the corresponding pooling operation, i.e. in `r1`. The second input `r1` is required in CNTK to determine the target of the Unpooling operation, since CNTK does not store so called _switch variables_ ([see here for details](https://arxiv.org/abs/1505.04366)). 
+
+### Example:
+
+    unpool_A = MaxUnpoolingLayer {(2:2), stride=(2:2)}(deconv_B, relu_A)
+
+See [[Image auto encoder using Deconvolution and Unpooling]] for a detailed example and walk through.
 
 # EmbeddingLayer{}
 
