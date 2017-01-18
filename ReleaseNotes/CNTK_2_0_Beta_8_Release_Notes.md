@@ -8,7 +8,9 @@ The are **two breaking changes** in this release. Please, read this section care
 
 * The naming of output variables of Function in CNTK Library API has been changed: if the function has single output, the name of output variable is the same as the function name. In case of multiple outputs, they are named as function name plus the output order as suffix, e.g.  `Foo.1`, `Foo.2`, etc. 
 
-* Batch normalization. If cuDNN batch normalization engine is not available, the CNTK batch normalization engine is used as a fall back.
+* Batch normalization.
+  * If cuDNN batch normalization engine is not available, the CNTK batch normalization engine is used as a fall back.
+  * A model trained with cuDNN batch normalization can now be inferred on CPU.
 
 ### Python API
 
