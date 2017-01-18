@@ -1,3 +1,6 @@
+### CNTK as a Docker container
+Before moving any further you may consider deploying CNTK as a Docker container. Read the [corresponding section](./CNTK-Docker-Containers).
+
 ## CNTK binary installation with scripts on Linux
 
 This page will walk you through the process of installing the Microsoft Cognitive Toolkit (CNTK)
