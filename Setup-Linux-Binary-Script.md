@@ -1,4 +1,4 @@
-### CNTK as a Docker container
+## CNTK as a Docker container
 Before moving any further you may consider deploying CNTK as a Docker container. Read the [corresponding section](./CNTK-Docker-Containers).
 
 ## CNTK binary installation with scripts on Linux
