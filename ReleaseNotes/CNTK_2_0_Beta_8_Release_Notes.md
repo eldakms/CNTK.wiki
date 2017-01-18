@@ -15,7 +15,7 @@ The are **two breaking changes** in this release. Please, read this section care
 The following updates are introduced to Python API:
 
 * CNTK now supports Python versions 2.7, 3.4, and 3.5, for both Windows and Linux. Please see [binary and source setup](https://github.com/Microsoft/CNTK/wiki/Setup-CNTK-on-your-machine) instructions to find out about how to select Python version.
-* Max unpooling, Lambda rank, and NDCG at 1 operations are now accessible from Python
+* Max unpooling is now accessible from Python
 * New feature: ```as_block``` function enables hierarchical function graph. See detailed description in [CNTK Python API Documentation](https://www.cntk.ai/pythondocs/cntk.ops.html?highlight=as_block#cntk.ops.as_block).
 * New Example: [Feature extraction using a trained model in Python API](https://github.com/Microsoft/CNTK/tree/v2.0.beta8.0/Examples/Image/FeatureExtraction).
 
