@@ -1,10 +1,12 @@
 Express things
 * [[Implement an attention mechanism]]?
-* [[Introspect or inspect or list model input variables]]?
 * [[Interrogate the dimensions of internal layers of a network from within the Python API]]?
+* [[Introspect or inspect or list model input variables]]?
 * [[Port projection of 1D input to 1D output from Python API to C++ API]]?
-* [[Set the verbosity or traceLevel from Python]]?
+* [[Port LSTM NDL primitives to Python]]?
 * [[Restrict a prediction to a bounded interval]]?
+* [[Set the verbosity or traceLevel from Python]]?
+
 
 Train models
 * [[Interpret the use of MinibatchSource.next_minibatch]]?
