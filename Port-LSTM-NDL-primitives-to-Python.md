@@ -11,7 +11,7 @@ How do I find the support for following NDL LSTM primitives to Python:
 
 * Are there any substitutes for these primitives? If not how to implement them in python? Can we operate on variables as if they are numpy arrays?
 
-* Ans: Use splice
+* Ans: Use [splice](https://cntk.ai/pythondocs/cntk.ops.html?highlight=splice#cntk.ops.splice)
   
 
 **DiagTime** vs **ElementTimes** 
@@ -24,4 +24,4 @@ How do I find the support for following NDL LSTM primitives to Python:
 
 * How to Initialize parameters from file in python and set `computeGradient` as false.        
 
-* Use constants. You can specify the initial value via a NumPy array. There are many ways to load a text (or other) file into a NumPy array.
+* Use [constants](https://cntk.ai/pythondocs/cntk.ops.html?highlight=splice#cntk.ops.splice). You can specify the initial value via a NumPy array. There are many ways to load a text (or other) file into a NumPy array.
