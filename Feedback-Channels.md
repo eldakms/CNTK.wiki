@@ -2,7 +2,7 @@ As a development team we want to be present on many channels ([GitHub issues](ht
 
 # Github issues 
 [Github issues](https://github.com/Microsoft/CNTK/issues) should be used for bugs and feature requests. How to submit bugs and feature requests is described in How to Contribute and how we track issues is described in Issue Tracking.
-Notice, we don't want to use Github Issues for general 'how-to' questions about Code. We will therefore redirect general 'how-to' questions to [Stack Overflow](http://stackoverflow.com/questions/tagged/cntk). 
+Notice, we don't want to use Github Issues for general 'how-to' questions. We will therefore redirect general 'how-to' questions to [Stack Overflow](http://stackoverflow.com/questions/tagged/cntk). 
 
 # Stack overflow 
 [Stack Overflow](http://stackoverflow.com/questions/tagged/cntk) is the best place for getting high quality answers. Many Code community members are already on Stack Overflow and provide great answers to 'how-to' questions. A development team member tracks stack overflow for questions without an answer and jumps in as needed. 
