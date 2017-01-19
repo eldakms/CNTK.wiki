@@ -84,35 +84,7 @@ The `MNISTtest` block uses `action = "test"`. For the `test` action you need to 
 
 ## Using a trained model in your own code
 
-Below we provide a very brief overview of how to use a trained model from C#. The section [Evaluating CNTK Models](https://github.com/Microsoft/CNTK/wiki/CNTK-Evaluation-Overview) (see sidebar) has many details including evaluation using C++/C#/nugget, evaluating hidden layers and evaluating multiple models.
-
-A trained CNTK model can be used in your own code from C++ and C#. From C++, use the [EvalDll](https://github.com/Microsoft/CNTK/tree/master/Source/EvalDll) (it has the same name under Windows and Linux), which is demonstrated in the example [CPPEvalClient](https://github.com/Microsoft/CNTK/tree/master/Examples/Evaluation/CPPEvalClient). From C#, use the [EvalWrapper](https://github.com/Microsoft/CNTK/tree/master/Source/Extensibility/EvalWrapper), cf. [CSEvalClient](https://github.com/Microsoft/CNTK/tree/master/Examples/Evaluation/CSEvalClient). You can also wrap the EvalDll to call it from other languages.
-
-The following example shows how to use the trained MNIST `01_OneHidden` model to classify an image in C#. The following code snippet is taken from `Program.cs` in [Source/Examples/Evaluation/CSEvalClient](https://github.com/Microsoft/CNTK/tree/master/Examples/Evaluation/CSEvalClient).
-
-    ...
-    Dictionary<string, List<float>> outputs;
-
-    using (var model = new IEvaluateModelManagedF())
-    {
-        // Create network based on a trained model (for CPU evaluation)
-        string modelFilePath = Path.Combine(Environment.CurrentDirectory, @"..\Output\Models\01_OneHidden");
-        string config = string.Format(modelPath=\"{0}\"", modelFilePath);
-        model.CreateNetwork(config, deviceId: -1);
-
-        // Generate random input values in the appropriate structure and size
-        var inputs = GetDictionary("features", 28*28, 255);
-                    
-        // We can call the evaluate method and get back the results (single layer)...
-        // List<float> outputList = model.Evaluate(inputs, "ol.z");
-
-        // ... or we can preallocate the structure and pass it in (multiple output layers)
-        outputs = GetDictionary("ol.z", 10, 1);
-        model.Evaluate(inputs, outputs);                    
-    }
-    ...
-
-(Note: If this example fails with an exception `Cannot move externally owned matrices to the preferred device.` then please specify `deviceId=-1` in the config file, which restricts evaluation to the CPU.)
+Once you have trained a model, you need the functionality to evaluate the model in your target environment. CNTK provides multiple ways to serve your models in different scenarios. You can use a trained model from C++, Python, C# or other .NET languages. You can run evaluation on your machine or in Azure. The section [Evaluating CNTK Models](https://github.com/Microsoft/CNTK/wiki/CNTK-Evaluation-Overview) (see sidebar) has many details including evaluation using C++/Python/C#/Azure.
 
 **Next steps**
 * [Model Evaluation Detailed](https://github.com/Microsoft/CNTK/wiki/CNTK-Evaluation-Overview)
