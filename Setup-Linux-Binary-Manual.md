@@ -8,13 +8,13 @@ based on a binary distribution we have prepared and you can download from our we
 >Note: You can find an overview about all the available installation options for CNTK on [this page]
 (./Setup-CNTK-on-your-machine).
 
-We will install the CNTK binaries, the CNTK prerequisites, and create a new Python 3.4 or 3.5 environment 
+We will install the CNTK binaries, the CNTK prerequisites, and create (or update) a Python 2.7, 3.4, or 3.5 environment 
 on your computer. The changes are as much localized as possible to not impact any other installed
 software.
 
 >Note: If you previously installed an earlier version of the CNTK Python package, you can skip steps 1 
 through 3 below and directly jump to step 4 to update your existing CNTK package installation from your 
-Python 3.4 or 3.5 environment
+Python 2.7, 3.4, 3.5 environment
 
 **Step 1**: Download and install pre-requisites
 
@@ -33,36 +33,43 @@ Download the required binary package from [CNTK Releases page](../releases) and 
 **Step 2**: Python setup
 - If you *do not* have Anaconda environment: install Anaconda Python 3.5 for [Linux](https://repo.continuum.io/archive/Anaconda3-4.1.1-Linux-x86_64.sh)
 
-- If you already have a CNTK Python environment (called `cntk-py34`) you can update it with the latest required packages with the following commands:
+- If you already have a CNTK Python environment (called `cntk-py35`, `cntk-py34`, or `cntk-py27`) you can update it with the latest required packages with the following commands:
 ```
-conda env update --file ./Scripts/install/linux/conda-linux-cntk-py34-environment.yml --name cntk-py34
-```
-
-- If you already have a CNTK Python 3.5 environment (called `cntk-py35`) you can update it with the latest required packages with the following commands:
-```
+# For cntk-py35:
 conda env update --file ./Scripts/install/linux/conda-linux-cntk-py35-environment.yml --name cntk-py35
+# For cntk-py34:
+conda env update --file ./Scripts/install/linux/conda-linux-cntk-py34-environment.yml --name cntk-py34
+# For cntk-py27:
+conda env update --file ./Scripts/install/linux/conda-linux-cntk-py27-environment.yml --name cntk-py27
 ```
 
-- In your Anaconda installation, create a conda environment (called `cntk-py34` here) and activate it by running the following commands:
+- In your Anaconda installation, create a conda environment (called `cntk-py35` here) and activate it by running the following commands:
 ```
-conda env create --file ./Scripts/install/linux/conda-linux-cntk-py34-environment.yml
-source activate cntk-py34
+conda env create --file ./Scripts/install/linux/conda-linux-cntk-py35-environment.yml
+source activate cntk-py35
 python -m pip install --upgrade pip
 ```
 
 Note: Make sure that the Python environment updated or created above is activated for the remainder of the instructions.
-For example, if you have Python 3.4 based environment called `cntk-py34` run this command:
+For example, if you have Python 3.5 based environment called `cntk-py35` run this command:
 ```
-source activate cntk-py34
+source activate cntk-py35
 ```
-Similarly, for a Python 3.5 based environment.
+Similarly, for a Python 3.4 or 2.7 based environment.
 
 **Step 3**: Install CNTK
 
 Python 
 
-- Run `pip install --upgrade ./cntk/python/cntk-2.0.beta8.0-cp34-cp34m-linux_x86_64.whl` or
-  `pip install --upgrade ./cntk/python/cntk-2.0.beta8.0-cp35-cp35m-linux_x86_64.whl`, depending on your Python version.
+- Run *one* of the following commands, depending on your Python version:
+```
+# For a Python 3.5 based version:
+pip install --upgrade ./cntk/python/cntk-2.0.beta8.0-cp35-cp35m-linux_x86_64.whl
+# For a Python 3.4 based version:
+pip install --upgrade ./cntk/python/cntk-2.0.beta8.0-cp34-cp34m-linux_x86_64.whl
+# For a Python 2.7 based version:
+pip install --upgrade ./cntk/python/cntk-2.0.beta8.0-cp27-cp27mu-linux_x86_64.whl
+```
 
 Brainscript
 
@@ -97,7 +104,7 @@ export LD_LIBRARY_PATH=[path-to-your-openmpi-installation]/lib:$LD_LIBRARY_PATH
   cd /home/username/cntk/Tutorials
   jupyter notebook
   ```
-> This will spawn a browser with all available notebooks ready to be run. Should the notebooks fail to execute, run `conda install jupyter` from the activated CNTK environment `cntk-py34`.
+> This will spawn a browser with all available notebooks ready to be run. Should the notebooks fail to execute, run `conda install jupyter` from your activated CNTK environment (e.g., `cntk-py35`).
 
 **Step 5 (Optional)**: Verify the setup (BrainScript)
 

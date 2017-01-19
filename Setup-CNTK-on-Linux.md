@@ -366,32 +366,38 @@ This section describes how to build CNTK v2 with Python support.
 
 - Install [Anaconda Python 3.5](https://repo.continuum.io/archive/Anaconda3-4.2.0-Linux-x86_64.sh)
 
-- If you already have a CNTK Python 3.4 environment (called `cntk-py34`) you can update it with the latest required packages with the following commands:
-```
-conda env update --file [CNTK clone root]/Scripts/install/linux/conda-linux-cntk-py34-environment.yml --name cntk-py34
-```
-
 - If you already have a CNTK Python 3.5 environment (called `cntk-py35`) you can update it with the latest required packages with the following commands:
 ```
 conda env update --file [CNTK clone root]/Scripts/install/linux/conda-linux-cntk-py35-environment.yml --name cntk-py35
 ```
 
-- If you do not have a CNTK Python environment yet, you may choose between a Python 3.4 or Python 3.5 based CNTK Python environment.
+- If you already have a CNTK Python environment (called `cntk-py35`, `cntk-py34`, or `cntk-py27`) you can update it with the latest required packages with the following commands:
+```
+# For cntk-py35:
+conda env update --file [CNTK clone root]/Scripts/install/linux/conda-linux-cntk-py35-environment.yml --name cntk-py35
+# For cntk-py34:
+conda env update --file [CNTK clone root]/Scripts/install/linux/conda-linux-cntk-py34-environment.yml --name cntk-py34
+# For cntk-py27:
+conda env update --file [CNTK clone root]/Scripts/install/linux/conda-linux-cntk-py27-environment.yml --name cntk-py27
+```
 
-- Create your Python environment of choice in your existing Python 3.5 Anaconda or Miniconda installation using the commands (for a Python 3.4 based version):
+- If you do not have a CNTK Python environment yet, you may choose between a Python 2.7, 3.4, or 3.5 based CNTK Python environment.
+
+- Create your Python environment of choice in your existing Python 3.5 Anaconda or Miniconda installation using *one* of the following commands, depending on your desired Python version:
 ```
-conda env create --file [CNTK clone root]/Scripts/install/linux/conda-linux-cntk-py34-environment.yml
-```
-or these commands (for a Python 3.5 based version):
-```
+# For a Python 3.5 based version:
 conda env create --file [CNTK clone root]/Scripts/install/linux/conda-linux-cntk-py35-environment.yml
+# For a Python 3.4 based version:
+conda env create --file [CNTK clone root]/Scripts/install/linux/conda-linux-cntk-py34-environment.yml
+# For a Python 2.7 based version:
+conda env create --file [CNTK clone root]/Scripts/install/linux/conda-linux-cntk-py27-environment.yml
 ```
 Note: Make sure that the Python environment updated or created above is activated for the remainder of the instructions.
-For example, if you have Python 3.4 based environment called `cntk-py34` run this command:
+For example, if you have Python 3.5 based environment called `cntk-py35` run this command:
 ```
-source activate cntk-py34
+source activate cntk-py35
 ```
-Similarly, for a Python 3.5 based environment.
+Similarly, for a Python 3.4 or 2.7 based environment.
 
 **Step 2**: Uninstall previous CNTK 2.0 package
 - If you previously installed any version of the CNTK 2.0 pip-package on your machine, uninstall it by running: `pip uninstall cntk`
@@ -404,13 +410,14 @@ Similarly, for a Python 3.5 based environment.
 ```
 and *one* of the following (whatever applies to your environment):
 ```
---with-py34-path[=directory]
 --with-py35-path[=directory]
+--with-py34-path[=directory]
+--with-py27-path[=directory]
 ```
 
-- Only Release builds are supported at this stage. For example, if you installed SWIG to `$HOME/swig-3.0.10` and your Python environment is located at `$HOME/anaconda3/envs/cntk-py34` provide these additional parameters to configure:
+- Only Release builds are supported at this stage. For example, if you installed SWIG to `$HOME/swig-3.0.10` and your Python environment is located at `$HOME/anaconda3/envs/cntk-py35` provide these additional parameters to configure:
 ```
---with-swig=$HOME/swig-3.0.10/root --with-py34-path=$HOME/anaconda3/envs/cntk-py34
+--with-swig=$HOME/swig-3.0.10/root --with-py35-path=$HOME/anaconda3/envs/cntk-py35
 ```
 
 - Afterwards, run make as you normally would, which will build the CNTK Python module inside `bindings/python/cntk` and also produce a package (.whl) in a subfolder python of your build output folder (e.g., `build/gpu/release/python`).

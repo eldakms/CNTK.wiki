@@ -10,7 +10,7 @@ Cognitive Toolkit on Windows 8.1, Windows 10 and Windows Server 2012 R2.
 >Note: You can find an overview about all the available installation options for CNTK on [this page]
 (./Setup-CNTK-on-your-machine). 
 
-If you previously installed an earlier version of the CNTK Python package, you can jump to step 3 to update existing CNTK package installation from your Python 3.4 environment
+If you previously installed an earlier version of the CNTK Python package, you can jump to step 3 to update existing CNTK package installation from your Python environment
 
 **Step 1**: Install pre-requisites
 
@@ -36,25 +36,28 @@ version of MSMPI (7.0.12437.6), as this is the version which is currently tested
 - If you *do not* have an Anaconda installation: install Anaconda Python for [Windows](https://repo.continuum.io/archive/Anaconda3-4.1.1-Windows-x86_64.exe). 
 You can follow the standard configuration given in the install program (InstallationType=JustMe; AddToPath=No; RegisterPython=No). In the following we assume 
 you installed Python into `C:\local\Anaconda3-4.1.1-Windows-x86_64`. If you installed Python in a different directory, please adjust the commands given 
-below accordingly.
+below accordingly. Likewise, if you have been using or want to use a Python 2.7 or 3.4 based environment (called `cntk-py34` or `cntk-py27`), also adjust accordingly.
 
-- If you already have a CNTK Python environment (called `cntk-py34`) you can update it with the latest required packages with the following commands:
+- If you already have a CNTK Python environment (called `cntk-py35`) you can update it with the latest required packages with the following commands:
 ```
-cd C:\local\Anaconda3-4.1.1-Windows-x86_64\scripts
-conda env update --file c:\local\cntk\scripts\install\windows\conda-windows-cntk-py34-environment.yml --name cntk-py34
-activate C:\local\Anaconda3-4.1.1-Windows-x86_64\envs\cntk-py34
+    cd C:\local\Anaconda3-4.1.1-Windows-x86_64\scripts
+    conda env update --file [CNTK repo root]\scripts\install\windows\conda-windows-cntk-py35-environment.yml --name cntk-py35
+    activate C:\local\Anaconda3-4.1.1-Windows-x86_64\envs\cntk-py35
 ```
 
-- In your Anaconda installation, create a conda environment (called `cntk-py34` here) and activate it by running the following commands from the Windows command shell:
+- If you do not have a CNTK Python environment, create a conda environment (called `cntk-py35` here) and activate it by running the following commands from the Windows command shell:
 ```
-cd C:\local\Anaconda3-4.1.1-Windows-x86_64\scripts
-conda env create --file c:\local\cntk\scripts\install\windows\conda-windows-cntk-py34-environment.yml
-activate C:\local\Anaconda3-4.1.1-Windows-x86_64\envs\cntk-py34
+    cd C:\local\Anaconda3-4.1.1-Windows-x86_64\scripts
+    conda env create --file [CNTK repo root]\scripts\install\windows\conda-windows-cntk-py35-environment.yml
+    activate C:\local\Anaconda3-4.1.1-Windows-x86_64\envs\cntk-py35
 ```
 
 **Step 3**: Install CNTK Python Environment 
  
-- From an activated conda environment (see step 3) run: `pip install c:\local\cntk\cntk\python\cntk-2.0.beta8.0-cp34-cp34m-win_amd64.whl`
+- From your activated conda Python 3.5 environment (see step 3) run the following command, matching your Python version:
+```
+pip install c:\local\cntk\cntk\python\cntk-2.0.beta8.0-cp35-cp35m-win_amd64.whl
+```
 
 Brainscript (optional)
 
