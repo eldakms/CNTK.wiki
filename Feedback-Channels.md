@@ -5,6 +5,6 @@ As a development team we want to be present on many channels ([GitHub issues](ht
 Notice, we don't want to use Github Issues for general 'how-to' questions. We will therefore redirect general 'how-to' questions to [Stack Overflow](http://stackoverflow.com/questions/tagged/cntk). 
 
 # Stack overflow 
-[Stack Overflow](http://stackoverflow.com/questions/tagged/cntk) is the best place for getting high quality answers. Many Code community members are already on Stack Overflow and provide great answers to 'how-to' questions. A development team member tracks stack overflow for questions without an answer and jumps in as needed. 
+[Stack Overflow](http://stackoverflow.com/questions/tagged/cntk) is the best place for getting high quality answers. Many community members are already on Stack Overflow and provide great answers to 'how-to' questions. A development team member tracks stack overflow for questions without an answer and jumps in as needed. 
 Therefore please do not be upset when we close an issue with the comment to ask a question on Stack Overflow.
 Finally, ensure to use [`cntk` tag](http://stackoverflow.com/questions/tagged/cntk) when posting your CNTK related question.  
