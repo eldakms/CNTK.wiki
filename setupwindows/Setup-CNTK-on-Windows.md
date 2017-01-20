@@ -178,23 +178,23 @@ This section describes how to build CNTK v2 with Python support.
 
 - If you *do not* have an Anaconda installation: install Anaconda Python for [Windows](https://repo.continuum.io/archive/Anaconda3-4.1.1-Windows-x86_64.exe). 
 You can follow the standard configuration given in the install program (InstallationType=JustMe; AddToPath=No; RegisterPython=No). In the following we assume you installed Python into `C:\local\Anaconda3-4.1.1-Windows-x86_64`. If you installed Python in a different directory, please adjust the commands given 
-below accordingly.
+below accordingly. Likewise, if you have been using or want to use a Python 2.7 or 3.4 based environment (called `cntk-py34` or `cntk-py27`), also adjust accordingly.
 
-- If you already have a CNTK Python environment (called `cntk-py34`) you can update it with the latest required packages with the following commands:
+- If you already have a CNTK Python environment (called `cntk-py35`) you can update it with the latest required packages with the following commands:
 ```
     cd C:\local\Anaconda3-4.1.1-Windows-x86_64\scripts
-    conda env update --file [CNTK repo root]\scripts\install\windows\conda-windows-cntk-py34-environment.yml --name cntk-py34
-    activate C:\local\Anaconda3-4.1.1-Windows-x86_64\envs\cntk-py34
+    conda env update --file [CNTK repo root]\scripts\install\windows\conda-windows-cntk-py35-environment.yml --name cntk-py35
+    activate C:\local\Anaconda3-4.1.1-Windows-x86_64\envs\cntk-py35
 ```
 
-- In your Anaconda installation, create a conda environment (called `cntk-py34` here) and activate it by running the following commands from the Windows command shell:
+- If you do not have a CNTK Python environment, create a conda environment (called `cntk-py35` here) and activate it by running the following commands from the Windows command shell:
 ```
     cd C:\local\Anaconda3-4.1.1-Windows-x86_64\scripts
-    conda env create --file [CNTK repo root]\scripts\install\windows\conda-windows-cntk-py34-environment.yml
-    activate C:\local\Anaconda3-4.1.1-Windows-x86_64\envs\cntk-py34
+    conda env create --file [CNTK repo root]\scripts\install\windows\conda-windows-cntk-py35-environment.yml
+    activate C:\local\Anaconda3-4.1.1-Windows-x86_64\envs\cntk-py35
 ```
 
-[Note: Make sure that the python version installed above is what you use for the remainder of the instructions.]
+[Note: Make sure that the Python environment above is what you use for the remainder of the instructions.]
 
 **Step 2**: **IMPORTANT!** Uninstall previous CNTK Python package -- follow both steps carefully
 - If you previously installed any version of the CNTK Python package on your machine, uninstall it by first removing any CNTK related paths in the PYTHONPATH environment variable. Do: `echo %PYTHONPATH%` to see its current value, and then use the `setx` command to set PYTHONPATH such that the CNTK related paths are gone.  If that makes PYTHONPATH empty, so be it.
@@ -203,15 +203,21 @@ below accordingly.
 **Step 3**: Building python package
 We are going to build the Python module using the CNTK Visual Studio solution, `CNTK.sln`. 
 
-  **(a)** Set up build environment variables
+  **(a)** Set up build environment variables for SWIG:
 ```
     setx SWIG_PATH [path to the folder containing swig.exe]
-    setx CNTK_PY34_PATH [paths for your Python 3.4 environment]
 ```
--Note: the value for the `CNTK_PY34_PATH` environment variable can be determined by running
+Set up build environment variables for your Python environment (choose at least one that applies):
+```
+    setx CNTK_PY35_PATH [paths for your Python 3.5 environment]
+    setx CNTK_PY34_PATH [paths for your Python 3.4 environment]
+    setx CNTK_PY27_PATH [paths for your Python 2.7 environment]
+```
+
+-Note: the value for the `CNTK_PY35_PATH`, `CNTK_PY34_PATH`, or `CNTK_PY27_PATH` environment variables can be determined by running
 `conda ..activate cmd.exe [name-or-path-of-your-environment]`
 
-For example, run `conda ..activate cmd.exe cntk-py34`, if you have set up the Python environment as suggested above.
+For example, run `conda ..activate cmd.exe cntk-py35`, if you have set up the Python environment as suggested above.
 
   **(b)** Build the binaries
 
@@ -253,7 +259,7 @@ Minibatch: 60, Train Loss: 0.6558118438720704, Train Evaluation Criterion: 0.56
 * Then open Visual Studio with `%MYVSPATH%\Common7\IDE\devenv.exe` 
 * In VS, go to Tools -> Python Tools -> Python Environments and create a new environment. 
 * Select Configure from the dropdown menu and set the prefix path to 
-`C:\local\Anaconda3-4.1.1-Windows-x86_64\envs\cntk-py34\`. 
+`C:\local\Anaconda3-4.1.1-Windows-x86_64\envs\cntk-py35\`. 
 * Afterwards, click Auto Detect and the rest of the entries will be filled out automatically. 
 
 ### OPTIONAL. OpenCV
@@ -337,7 +343,7 @@ Note that GPU ID may be different. The `deviceId` parameter defines what process
 #### Trying the CNTK Python API
 
 We assume that you created a CNTK Python environment (either through the [install script](https://github.com/Microsoft/CNTK/wiki/Setup-Windows-Binary-Script) or [manually](https://github.com/Microsoft/CNTK/wiki/Setup-CNTK-on-Windows#optional-cntk-v2-python-support)). 
-Open a command prompt and activate your CNTK python environment by executing `activate cntk-py34`. 
+Open a command prompt and activate your CNTK Python environment, e.g., by executing `activate cntk-py35`. 
 As a quick test go to the `Tutorials\NumpyInterop` folder and run `python FeedForwardNet.py`. After training you should see an output similar to this:
 
 ```

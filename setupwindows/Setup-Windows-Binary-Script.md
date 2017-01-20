@@ -8,7 +8,7 @@ If you are looking for any other kind of support in setting up a CNTK build envi
 
 > These instructions apply to release 2.0.beta8.0.
 
-We will install the CNTK binaries, the CNTK prerequisites, and by default create a new Python 3.4 environment on your computer. The here described script also supports options to create a Python 2.7 or Python 3.5 environment as well as various other additional options. A detailed overview of the supported options is [here](./Setup-Windows-Binary-Script-Options).
+We will install the CNTK binaries, the CNTK prerequisites, and by default create a new Python 3.5 environment on your computer. The here described script also supports options to create a Python 2.7 or Python 3.4 environment as well as various other additional options. A detailed overview of the supported options is [here](./Setup-Windows-Binary-Script-Options).
 
 The changes are as much localized as possible to not impact any other installed software. We have tested the Microsoft Cognitive Toolkit on Windows 8.1, Windows 10 and Windows Server 2012 R2 (and later).
 
@@ -17,7 +17,7 @@ Once you have download and unpacked the precompiled package, you can run an inst
  - If required MSMPI will be installed
  - Anaconda3 will be installed into the folder `C:\local\Anaconda3-4.1.1-Windows-x86_64`
  - A CNTK-PY34 environment will be created or updated in `C:\local\Anaconda3-4.1.1-Windows-x86_64\envs`
- - The CNTK Python module will be installed or updated in the created CNTK-PY34 environment
+ - The CNTK Python module will be installed or updated in the created CNTK-PY35 environment
 
 In the following we assume you are running the script using the default options. If you changed the options as described [here](./Setup-Windows-Binary-Script-Options), please adjust the following instructions accordingly.
 
@@ -120,7 +120,7 @@ First you need to **activate** the CNTK environment by opening a standard Window
 
 In the default case:
 ```
-%MYCNTKPATH%\cntk\scripts\cntkpy34.bat
+%MYCNTKPATH%\cntk\scripts\cntkpy35.bat
 ```
 
 This script will also add your CNTK installation to your current PATH environment
@@ -163,7 +163,7 @@ This script will also add your CNTK installation to your current PATH environmen
 * Then open Visual Studio with `%MYVSPATH%\Common7\IDE\devenv.exe` 
 * In VS, go to Tools -> Python Tools -> Python Environments and create a new environment. 
 * Select Configure from the dropdown menu and set the prefix path to 
-`C:\local\Anaconda3-4.1.1-Windows-x86_64\envs\cntk-py34\`. 
+`C:\local\Anaconda3-4.1.1-Windows-x86_64\envs\cntk-py35\`. 
 * Afterwards, click Auto Detect and the rest of the entries will be filled out automatically. 
   
 **Step 6**: Verify the setup for BrainScript
