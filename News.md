@@ -1,5 +1,5 @@
 ## January 2017
-***2016-01-16.* V 2.0 Beta 9 Release**  
+***2016-01-20.* V 2.0 Beta 9 Release**  
 Highlights of this Release:
 * Default Python version is now 3.5 (relates to default parameters in client installations as well as [Runtime Images at Docker Hub](https://github.com/Microsoft/CNTK/wiki/CNTK-Docker-Containers)).
 * New and updated core and Python API features.
