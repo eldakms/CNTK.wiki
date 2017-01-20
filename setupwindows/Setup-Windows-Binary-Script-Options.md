@@ -2,6 +2,8 @@
 
 The Windows binary installations script can be run with several options to adopt the installation to your specific needs. Standard usage of the script is explained [here](./Setup-Windows-Binary-Script). On this page we will list the additional installation options. You can also get an overview about all the available options by executing `get-help -full .\install.ps1` from inside a Powershell command window in the directory containing the installation script.
 
+**Note:** If you have an existing Anaconda environment that you want to install CNTK to, take a look at the AnacondaBasePath option below.
+
 By default the script will:
 
  - Create or reuse Anaconda3 in the folder `C:\local\Anaconda3-4.1.1-Windows-x86_64`
