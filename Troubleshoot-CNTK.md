@@ -72,3 +72,6 @@ Possible reasons are:
 * Different GCC compiler versions on Linux: The EvalDll library on Linux is built with GCC 4.8. If you use a different GCC version for your application, you might see the above error
 * The modelPath is incorrect.  Currently, the modelPath has to be specified as a full path. In the CSEvalClient example, the relative path is combined with the current working directory to build the full path. And the CreateNetwork() must be passed a string containing the "modelPath=" attribute specifying the model's file path. Currently, mapped drive is not supported for modelpath.
 
+#### I get the following result with CNTKTextFormat-Reader -- WARNING: Exhausted all input expected for the current sequence while reading a floating point value at offset
+
+[CTF reader](https://github.com/Microsoft/CNTK/wiki/CNTKTextFormat-Reader) requires that Each well-formed line must end with either a "Line Feed" \n or "Carriage Return, Line Feed" \r\n symbols (including the last line of the file).
