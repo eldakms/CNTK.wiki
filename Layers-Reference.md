@@ -263,8 +263,12 @@ Creates a deconvolution layer.
 
     DeconvLayer {numOutputChannels,
                  filterShape, numInputChannels,
-                 init = 'uniform', initValueScale = 0.1,
-                 stride = 1, sharing = true, autoPadding = false,
+                 bias = true,
+                 activation = (x=>x),
+                 init = 'glorotUniform',
+                 initValueScale = 0.001,
+                 initBias = 0,
+                 stride = 1, autoPadding = false,
                  lowerPad = 0, upperPad = 0,
                  maxTempMemSizeInSamples = 0}
 
@@ -274,11 +278,13 @@ Creates a deconvolution layer.
 * `filterShape`: *spatial* extent of the filter, e.g. `(5:5)` for a 2D filter. The input-channel dimension
 is *not* to be included here.
 * `numInputChannels`: number of input channels (number of filters of the input volume)
-* `init` (`'uniform'`|`'heNormal'`|...): type of random initialization for the weights. [See here](./Parameters-And-Constants#random-initialization) for a full list of random-initialization options.
+* `bias`: if false, do not include a bias parameter
+* `activation`: optional non-linearity, e.g. `activation=ReLU`
+* `init` (`'heNormal'`|`'glorotUniform'`|...): type of random initialization for the weights. [See here](./Parameters-And-Constants#random-initialization) for a full list of random-initialization options.
 * `initValueScale`: the variance random initialization is multiplied with this
+* `initBias`: the initial value for the bias
 * `stride`: increment when sliding the filter over the input. E.g. `(2:2)` to reduce the dimensions by 2
-* `autoPadding`: if not set (default), then the filter will be shifted over the "valid" area of input, that is, no value outside
-the area is used. If `pad` is set on the other hand, the filter will be applied to all input positions,
+* `autoPadding`: if not set (default), then the filter will be shifted over the "valid" area of input, that is, no value outside the area is used. If `autoPadding` is set on the other hand, the filter will be applied to all input positions,
 and values outside the valid region will be considered zero.
 * `lowerPad`, `upperPad`: explicitly specify different margins for padding __for the output volume, i.e. the ones that were used for the input in the corresponding convolutional layer__. It is important to set them in correspondence with the convolutional layer to achieve the same tensor dimensions. 
 
