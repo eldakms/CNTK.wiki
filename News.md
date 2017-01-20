@@ -1,4 +1,8 @@
 ## January 2017
+***2016-01-19.* V 2.0 Beta 8 Release available at Docker Hub**  
+CNTK V 2.0 Beta 8 Runtime packages are now available as [Public Images at Docker Hub](https://hub.docker.com/r/microsoft/cntk/).  
+See more on CNTK as Docker Images in this [Wiki article](https://github.com/Microsoft/CNTK/wiki/CNTK-Docker-Containers).
+
 ***2016-01-16.* V 2.0 Beta 8 Release**  
 Highlights of this Release:
 * Support of Python v. 2.7, 3.4, and 3.5. See [binary and source setup](https://github.com/Microsoft/CNTK/wiki/Setup-CNTK-on-your-machine) instructions to find out about how to select Python version.

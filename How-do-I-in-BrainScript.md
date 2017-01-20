@@ -21,6 +21,7 @@ Train models
 * [[Train a multilabel classifier]]? 
 * [[Get started in sequence to sequence modelling]]? 
 * [[Train a DSSM (or a convolutional-DSSM) model]]? 
+* Train an [[Image auto encoder using Deconvolution and Unpooling]]?
 
 Evaluate models 
 
