@@ -27,6 +27,31 @@ The `Function` class contains the following peroperties and methods that are rel
  List of all output Variables of this Function.
 
 ***
+`public Function RootFunction { get; }`
+
+ Returns the primitive Function at the root of the graph of Functions underlying this Function. If this Function itself is a primitive Function, then (this->RootFunction() == this).
+
+***
+`public string OpName { get; }`
+
+ The name of the operation that this Function denotes.
+
+***
+`pulic bool IsComposite { get; }`
+
+ A boolean value indicating whether this Function is a composite Function.
+
+***
+`public bool IsPrimitive { get; }`
+
+ A boolean value indicating whether this Function is a primitive Function.
+
+***
+`public bool IsBlock { get; }`
+
+ A boolean value indicating whether this Function is a block Function.
+
+***
 `public static Function LoadModel(string modelFile, DeviceDescriptor computeDevice)`
 
  Load a Function from a model file.
@@ -118,13 +143,24 @@ Properties:
 *  _readOnly_: the Value is read-only if this flag is `true`. 
 
 ***
+`public static Value CreateBatchOfSequences<T>(NDShape shape, List<List<T>> batchOfSequences, DeviceDescriptor device, bool readOnly = false)`
+
+ Creates a new Value object containing a batch of variable length sequences. The created Value object contains a copy of the specified data in _batchOfSequences_. The number of sequences in the batch is the size of _batchOfSequences_. The length of each sequence is the number of elements in the corresponding sequence of _batchOfSequences_ divided by the size of _shape_ (A runtime error occurs if the remainder is not zero). Each sequence in _batchOfSequences_ is a new sequence.
+
+ Parameters:
+*  _shape_: the tensor shape of the Value.
+*  _batchOfSequences_: the data to be stored in the Value. The outer `List` represents a collection of sequences with variable length, and the inner `List` represents each individual sequence.
+*  _device_: on which device the Value should be created.
+*  _readOnly_: the Value is read-only if this flag is `true`.
+
+***
 `public static Value CreateBatchOfSequences<T>(NDShape shape, List<List<T>> batchOfSequences, List<bool> seqStartFlags, DeviceDescriptor device, bool readOnly = false)`
 
  Creates a new Value object containing a batch of variable length sequences. The created Value object contains a copy of the specified data in _batchOfSequences_. The number of sequences in the batch is the size of _batchOfSequences_. The length of each sequence is the number of elements in the corresponding sequence of _batchOfSequences_ divided by the size of _shape_ (A runtime error occurs if the remainder is not zero).
 
- Parameters: 
-*  _shape_: the tensor shape of the Value. 
-*  _batchOfSequences_: the data to be stored in the Value. The outer `List` represents a collection of sequences with variable length, and the inner `List` represents each individual sequence.   
+ Parameters:
+*  _shape_: the tensor shape of the Value.
+*  _batchOfSequences_: the data to be stored in the Value. The outer `List` represents a collection of sequences with variable length, and the inner `List` represents each individual sequence.
 *  _seqStartFlags_: A collection of boolean value. Each element represent whether the correspoinding sequence in _batchOfSequences_ is a new sequence (in case of `true`) or a continuation of a previous sequence (in case of `false`).
 *  _device_: on which device the Value should be created.
 *  _readOnly_: the Value is read-only if this flag is `true`.
@@ -167,14 +203,26 @@ Parameters:
 *  _readOnly_: the Value is read-only if this flag is `true`.
 
 ***
+`public static Value CreateBatchOfSequences<T>(uint dimension, List<List<uint>> batchOfSequences, DeviceDescriptor device, bool readOnly = false)`
+
+ Creates a new Value object containing a batch of variable length sequences. Each sample is represented by an index value that points to the non-zero value in the one-hot vector of _dimension_ elements. The number of sequences is the number of elements in the outer list of _batchOfSequences_. The length of each sequence is the number of elements of the corresponding sequence in the inner list of _batchOfSequences_. Each sequence in _batchOfSequences_ is a new sequence.
+
+ Parameters:
+*  _T_: data type of the created Value object. Currently, `float` and `double` are supported.
+*  _dimension_: the size of dimension of the one-hot vector.
+*  _batchOfSequences_: the collection of indexes representing sequences of samples. The outer `List` represents a collection of sequences with variable length, and the inner `List` represents each individual sequence.
+*  _device_: on which device the Value object should be created.
+*  _readOnly_: the Value is read-only if this flag is `true`.
+
+***
 `public static Value CreateBatchOfSequences<T>(uint dimension, List<List<uint>> batchOfSequences, List<bool> seqStartFlags, DeviceDescriptor device, bool readOnly = false)`
 
  Creates a new Value object containing a batch of variable length sequences. Each sample is represented by an index value that points to the non-zero value in the one-hot vector of _dimension_ elements. The number of sequences is the number of elements in the outer list of _batchOfSequences_. The length of each sequence is the number of elements of the corresponding sequence in the inner list of _batchOfSequences_.
 
- Parameters:  
+ Parameters:
 *  _T_: data type of the created Value object. Currently, `float` and `double` are supported.
-*  _dimension_: the size of dimension of the one-hot vector. 
-*  _batchOfSequences_: the collection of indexes representing sequences of samples. The outer `List` represents a collection of sequences with variable length, and the inner `List` represents each individual sequence.    
+*  _dimension_: the size of dimension of the one-hot vector.
+*  _batchOfSequences_: the collection of indexes representing sequences of samples. The outer `List` represents a collection of sequences with variable length, and the inner `List` represents each individual sequence.
 *  _seqStartFlags_: A collection of boolean value. Each element represent whether the correspoinding sequence in _batchOfSequences_ is a new sequence (in case of `true`) or a continuation of a previous sequence (in case of `false`).
 *  _device_: on which device the Value object should be created.
 *  _readOnly_: the Value is read-only if this flag is `true`.
@@ -211,6 +259,56 @@ The properties of `Variable` that are often used in evaluation include:
 `public NDShape Shape { get; }`
 
  Shape of this Variable.
+
+***
+`public DataType DataTye { get; }`
+
+ The DataType of the data that this Variable represents.
+
+***
+`public VariableKind Kind { get; }`
+
+ The VariableKind of this Varaiable.
+
+***
+`public bool IsSparse { get; }`
+
+ A boolean value indicating whether this Variable denotes sparse data.
+
+***
+`public bool IsInput { get; }`
+
+ A boolean value indicating whether this Variable is an Input.
+
+***
+`public bool IsOutput { get; }`
+
+ A boolean value indicating whether this Variable is an Output.
+
+***
+`public bool IsParameter { get; }`
+
+ A boolean value indicating whether this Variable is a Parameter.
+
+***
+`public bool IsConstant { get; }`
+
+ A boolean value indicating whether this Variable is a Constant.
+
+***
+`public bool IsPlaceholder { get; }`
+
+ A boolean value indicating whether this Variable is a Placeholder.
+
+***
+`public List<Axis> DynamicAxes { get; }`
+
+ Returns the dynamic axes of this Variable.
+
+***
+`public Function Owner { get; }`
+
+ Returns the Function which this Variable is an output of. Returns `null` when this Variable is not of VariableKind Output.
 
 ## `class NDShape`
 Denotes a multi-dimensional rectangualar shape.
