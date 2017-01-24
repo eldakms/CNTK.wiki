@@ -37,7 +37,7 @@ First create and start a CNTK container in detached mode with IP port exposed (w
 Now start Jupyter Notebook server in your Docker container:  
 `docker exec -it cntk-jupyter-notebooks bash -c "source /cntk/activate-cntk && jupyter-notebook --no-browser --port=8888 --ip=0.0.0.0 --notebook-dir=/cntk/Tutorials"`
 
-In your terminal you will see the console output of Jupyter Notebooks server. This output would contain a line like this:
+In your terminal you will see the console output of Jupyter Notebooks server. This output would contain a line like this:  
 `http://0.0.0.0:8888/?token=082684fbe2b43eebd72583c301c05072084173d0ac06a4d7`
 
 Copy the token displayed (in our example `082684fbe2b43eebd72583c301c05072084173d0ac06a4d7`).
