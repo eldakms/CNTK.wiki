@@ -15,7 +15,7 @@ On Windows,
 - After a successful build, the executable is saved under the $(SolutionDir)..\\..\$(Platform)\$(ProjectName).$(Configuration)\ folder, e.g. ..\\..\X64\CNTKLibraryCSEvalCPUOnlyExamples.Release\CNTKLibraryCSEvalCPUOnlyExamples.exe.
 - For C++ examples, the required lib, CNTKLibrary-2.0.lib, should be located in $(SolutionDir)..\\..\cntk for building. In order to run the program, the directory containing CNTKLibrary-2.0.dll and other dependent dlls, usually the $(SolutionDir)..\\..\cntk\, should be included in the search path of dlls for your application, e.g. as a part of the PATH environment variable.
  
-On Linux, only C++ is supported. Please refer to Makefile for building samples. The target name EVALV2_SAMPLE_CLIENT is used to build CNTKLibraryCPPEvalExamples. 
+On Linux, only C++ is supported. Please refer to Makefile for building samples. The target name CNTKLIBRARY_CPP_EVAL_EXAMPLES is used to build CNTKLibraryCPPEvalExamples. 
  
 ### EvalDll Eval C++/C# Examples
 The [EvalClients.sln](https://github.com/Microsoft/CNTK/blob/master/Examples/Evaluation/EvalClients.sln) contains the following projects demonstrating how to use the CNTK EvalDLL in C++ and C#. 
