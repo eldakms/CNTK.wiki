@@ -23,7 +23,34 @@ docker pull docker pull microsoft/cntk:2.0.beta7.0-runtime-cpu-python3.4
 ```
 will get you CNTK 2.0 Beta 7 CPU runtime configuration.
 
-If you are unfamiliar with Docker, read next sections at this page.
+If you are unfamiliar with Docker, read [sections below](https://github.com/Microsoft/CNTk/wiki/CNTK-Docker-Containers#building-cntk-docker-images) at this page.
+
+#### Using Docker container to run CNTK Jupyter Notebook tutorials
+
+You can use CNTK Docker containers to run CNTK Jupyter Notebooks in your local environment.
+
+We assume that you have already pulled the required images from Docker Hub. In the example below we will use GPU configuration. If you are using CPU configuration, then in the commands below replace all occurrences of `nvidia-docker` with `docker`.
+
+First create and start a CNTK container in detached mode with IP port exposed (we use port `8888` which is default for Jupyter Notebook application):
+`nvidia-docker run -d -p 8888:8888 --name cntk-jupyter-notebooks -t microsoft/cntk`  
+
+Now start Jupyter Notebook server in your Docker container:
+`docker exec -it cntk-jupyter-notebooks bash -c "source /cntk/activate-cntk && jupyter-notebook --no-browser --port=8888 --ip=0.0.0.0 --notebook-dir=/cntk/Tutorials"`
+
+In your terminal you will see the console output of Jupyter Notebooks server. This output would contain a line like this:
+`http://0.0.0.0:8888/?token=082684fbe2b43eebd72583c301c05072084173d0ac06a4d7`
+
+Copy the token displayed (in our example `082684fbe2b43eebd72583c301c05072084173d0ac06a4d7`).
+
+Now you may access CNTK Jupyter Notebooks using the IP address of the machine where you are running the Docker container. I.e. if your machine address is `192.168.1.1` then to access CNTK Notebooks open a browser window and go to
+`http://192.168.1.1:8888`
+
+Note, that during the first run Jupyter Notebook application will ask for a password or token. Use the token you have saved above.
+
+To stop the Jupyter Notebook server send `Ctrl-C` sequence in the terminal where you have Jupiter Notebook server console output and confirm shutting down the server. Note that it will **not** stop the Docker container itself. To stop the container use the command:
+`docker stop cntk-jupyter-notebooks'
+
+**WARNING!** The commands above will expose Jupyter Notebooks application to **everybody** who can access the IP address of the machine where you are running the Docker container. 
 
 ### Building CNTK Docker Images
 
