@@ -48,7 +48,7 @@ Now you may access CNTK Jupyter Notebooks using the IP address of the machine wh
 Note, that during the first run Jupyter Notebook application will ask for a password or token. Use the token you have saved above.
 
 To stop the Jupyter Notebook server send `Ctrl-C` sequence in the terminal where you have Jupiter Notebook server console output and confirm shutting down the server. Note that it will **not** stop the Docker container itself. To stop the container use the command:  
-`docker stop cntk-jupyter-notebooks'
+`docker stop cntk-jupyter-notebooks`
 
 **WARNING!** The commands above will expose Jupyter Notebooks application to **everybody** who can access the IP address of the machine where you are running the Docker container. 
 
