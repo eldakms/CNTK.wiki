@@ -31,10 +31,10 @@ You can use CNTK Docker containers to run CNTK Jupyter Notebooks in your local e
 
 We assume that you have already pulled the required images from Docker Hub. In the example below we will use GPU configuration. If you are using CPU configuration, then in the commands below replace all occurrences of `nvidia-docker` with `docker`.
 
-First create and start a CNTK container in detached mode with IP port exposed (we use port `8888` which is default for Jupyter Notebook application):
+First create and start a CNTK container in detached mode with IP port exposed (we use port `8888` which is default for Jupyter Notebook application):  
 `nvidia-docker run -d -p 8888:8888 --name cntk-jupyter-notebooks -t microsoft/cntk`  
 
-Now start Jupyter Notebook server in your Docker container:
+Now start Jupyter Notebook server in your Docker container:  
 `docker exec -it cntk-jupyter-notebooks bash -c "source /cntk/activate-cntk && jupyter-notebook --no-browser --port=8888 --ip=0.0.0.0 --notebook-dir=/cntk/Tutorials"`
 
 In your terminal you will see the console output of Jupyter Notebooks server. This output would contain a line like this:
@@ -47,7 +47,7 @@ Now you may access CNTK Jupyter Notebooks using the IP address of the machine wh
 
 Note, that during the first run Jupyter Notebook application will ask for a password or token. Use the token you have saved above.
 
-To stop the Jupyter Notebook server send `Ctrl-C` sequence in the terminal where you have Jupiter Notebook server console output and confirm shutting down the server. Note that it will **not** stop the Docker container itself. To stop the container use the command:
+To stop the Jupyter Notebook server send `Ctrl-C` sequence in the terminal where you have Jupiter Notebook server console output and confirm shutting down the server. Note that it will **not** stop the Docker container itself. To stop the container use the command:  
 `docker stop cntk-jupyter-notebooks'
 
 **WARNING!** The commands above will expose Jupyter Notebooks application to **everybody** who can access the IP address of the machine where you are running the Docker container. 
