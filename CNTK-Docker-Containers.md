@@ -31,11 +31,15 @@ You can use CNTK Docker containers to run CNTK Jupyter Notebooks in your local e
 
 We assume that you have already pulled the required images from Docker Hub. In the example below we will use GPU configuration. If you are using CPU configuration, then in the commands below replace all occurrences of `nvidia-docker` with `docker`.
 
-First create and start a CNTK container in detached mode with IP port exposed (we use port `8888` which is default for Jupyter Notebook application):  
-`nvidia-docker run -d -p 8888:8888 --name cntk-jupyter-notebooks -t microsoft/cntk`  
+First create and start a CNTK container in detached mode with IP port exposed (we use port `8888` which is default for Jupyter Notebook application):
+```
+nvidia-docker run -d -p 8888:8888 --name cntk-jupyter-notebooks -t microsoft/cntk
+```
 
-Now start Jupyter Notebook server in your Docker container:  
-`docker exec -it cntk-jupyter-notebooks bash -c "source /cntk/activate-cntk && jupyter-notebook --no-browser --port=8888 --ip=0.0.0.0 --notebook-dir=/cntk/Tutorials"`
+Now start Jupyter Notebook server in your Docker container:
+```
+docker exec -it cntk-jupyter-notebooks bash -c "source /cntk/activate-cntk && jupyter-notebook --no-browser --port=8888 --ip=0.0.0.0 --notebook-dir=/cntk/Tutorials"
+```
 
 In your terminal you will see the console output of Jupyter Notebooks server. This output would contain a line like this:  
 `http://0.0.0.0:8888/?token=082684fbe2b43eebd72583c301c05072084173d0ac06a4d7`
