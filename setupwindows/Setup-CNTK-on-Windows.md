@@ -48,7 +48,7 @@ Git is required to work with the CNTK code base. You may use the following tools
 
 Here we assume you installed [Git for Windows](https://git-scm.com/download/win). We assume you installed Git using the default options in the Git installer (Especially 'Use Git from the Windows Command Prompt' and with the option "Checkout Windows-style, commit UNIX-style line endings" at the "Configuring line endings" prompt enabled.
 
-We will create a clone of the CNTK source code in `c:\repos\CNTK` directory. If you prefer a different location you will need to adjust the commands accordingly. 
+We will create a clone of the CNTK source code in `c:\repos\cntk` directory. If you prefer a different location you will need to adjust the commands accordingly. 
 
 Open a standard windows command shell, and execute these command
 ```
