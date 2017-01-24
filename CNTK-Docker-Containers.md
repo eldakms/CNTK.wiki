@@ -43,7 +43,7 @@ In your terminal you will see the console output of Jupyter Notebooks server. Th
 Copy the token displayed (in our example `082684fbe2b43eebd72583c301c05072084173d0ac06a4d7`).
 
 Now you may access CNTK Jupyter Notebooks using the IP address of the machine where you are running the Docker container. I.e. if your machine address is `192.168.1.1` then to access CNTK Notebooks open a browser window and go to
-`http://192.168.1.1:8888`
+`http://192.168.1.1:8888`.
 
 Note, that during the first run Jupyter Notebook application will ask for a password or token. Use the token you have saved above.
 
