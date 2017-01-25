@@ -4,7 +4,7 @@ This is a summary of new features delivered with the Beta 9 release of CNTK V.2.
 
 ### Breaking changes
 
-The is a **breaking change** in this release. Please, read this section carefully:
+There is a **breaking change** in this release. Please, read this section carefully:
 
 * Image Reader is updated with random area option (useful for Inception-style networks), and color transform option.
 
