@@ -14,9 +14,12 @@ In the instructions below we assume that the local copy of CNTK Repository is lo
 To update the Submodule information for 1bit-SGD do the following:
 
 * Go to the root of your local Repository:
-`cd ~/Repos/cntk` (Linux)
+
+```cd ~/Repos/cntk``` (Linux)
+
 or
-`cd c:\repos\cntk` (Windows)
+
+```cd c:\repos\cntk``` (Windows)
 
 * Checkout master branch and ensure it's up-to-date
 ```
@@ -29,10 +32,3 @@ git pull
 `git submodule sync`
 
 Your code now should be in sync with the new 1bit-SGD location at GitHub.
-
-Finally, you may check the content of the file `.gitmodules` located in the root of your local Repository. It should contain the following record:
-```
-[submodule "Source/1BitSGD"]
-	path = Source/1BitSGD
-	url = https://github.com/CNTK-components/CNTK1bitSGD
-```
