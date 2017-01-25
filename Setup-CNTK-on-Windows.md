@@ -48,7 +48,7 @@ Git is required to work with the CNTK code base. You may use the following tools
 
 Here we assume you installed [Git for Windows](https://git-scm.com/download/win). We assume you installed Git using the default options in the Git installer (Especially 'Use Git from the Windows Command Prompt' and with the option "Checkout Windows-style, commit UNIX-style line endings" at the "Configuring line endings" prompt enabled.
 
-We will create a clone of the CNTK source code in `c:\repos\CNTK` directory. If you prefer a different location you will need to adjust the commands accordingly. 
+We will create a clone of the CNTK source code in `c:\repos\cntk` directory. If you prefer a different location you will need to adjust the commands accordingly. 
 
 Open a standard windows command shell, and execute these command
 ```
@@ -60,7 +60,7 @@ git submodule update --init Source/Multiverso
 
 This puts all the required source code for a standard build onto your system. If you plan on making modifications to the CNTK code you should read the information on [[Developing and Testing]] in this Wiki.
 
-The submodule Multiverso is used to enable [DataParallelASGD](./Multiple-GPUs-and-machines#24-data-darallel-training-with-parameter-server) for training. If you don't need DataParallelASGD support, then add the environment variable CNTK_ENABLE_ASGD and set its value to false. E.g. run this in an  CMD prompt, and then reopen your CMD shell(s) and Visual Studio to pick up the change:
+The submodule Multiverso is used to enable [DataParallelASGD](./Multiple-GPUs-and-machines#24-data-darallel-training-with-parameter-server) for training. If you don't need DataParallelASGD support, then add the environment variable CNTK_ENABLE_ASGD and set its value to false. E.g. run this in an CMD prompt, and then reopen your CMD shell(s) and Visual Studio to pick up the change:
 ```
 setx CNTK_ENABLE_ASGD false
 ```
