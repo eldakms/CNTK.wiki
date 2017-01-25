@@ -1,4 +1,8 @@
 ## January 2017
+***2017-01-25.* V 2.0 Beta 9 Release available at Docker Hub**  
+CNTK V 2.0 Beta 9 Runtime packages are now available as [Public Images at Docker Hub](https://hub.docker.com/r/microsoft/cntk/).  
+See more on CNTK as Docker Images in this [Wiki article](https://github.com/Microsoft/CNTK/wiki/CNTK-Docker-Containers).
+
 ***2017-01-25.* 1bit-SGD Code is relocated to GitHub. Submodule configuration update is required for affected users**  
 This news is related to users who are working with CNTK code base. If you use Binary or Docker Runtime Images installation you may ignore it.
 
