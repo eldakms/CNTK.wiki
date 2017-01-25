@@ -1,6 +1,6 @@
 ***On January 25, 2017 1bit-SGD code is moved to a new Repository in GitHub.***
 
-***If you cloned CNTK Repository with 1bit-SGD enabled prior to January 25, 2017 you need to update git submodule configuration as described in [this article](./Update-1bit-SGD-Sumdule-Location).***
+***If you cloned CNTK Repository with 1bit-SGD enabled prior to January 25, 2017 you need to update git submodule configuration as described in [this article](./Update-1bit-SGD-Submodule-Location).***
 
 # Enabling 1-bit Stochastic Gradient Descent for the Microsoft Cognitive Toolkit (1bit-SGD)
 
@@ -48,10 +48,20 @@ You will find 1bit-SGD code in ```Source/1BitSGD``` directory of the CNTK reposi
 
 If you already have a working clone of CNTK repository and would like to expand it with 1bit-SGD perform the following set of commands:
 
-* Change directory to the root of CNTK repository on your machine, e.g. ```cd /usr/cntk-user/git/repos/cntk``` or ```cd c:\code\git\repos\cntk```
-* Execute ```git submodule update --init -- Source/1BitSGD```
+* Change directory to the root of CNTK repository on your machine, e.g.
+```
+cd /usr/cntk-user/git/repos/cntk
+```
+or
+```
+cd c:\code\git\repos\cntk
+```
+* Execute
+```
+git submodule update --init -- Source/1BitSGD
+```
 
-You will find 1bit-SGD code in ```Source/1BitSGD``` directory of the CNTK repository.
+You will find 1bit-SGD code in `Source/1BitSGD` directory of the CNTK repository.
 
 ### Building CNTK binaries with 1bit-SGD functionality
 
