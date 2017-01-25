@@ -29,8 +29,7 @@ git pull
 ```
 
 * Update Submodule information:
-```
-git submodule sync
-```
+
+```git submodule sync```
 
 Your code now should be in sync with the new 1bit-SGD location at GitHub.
