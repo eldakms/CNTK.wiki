@@ -70,7 +70,13 @@ git submodule update --init Source/Multiverso
 
 ### Running the developer installation script
 
-The developer installation script is a Powershell script which will install all additional required and optional tools to build CNTK on your system. It will also create the required environment setting on your system. Once the script is started no additional user input is necessary, although you will require to acknowledge the installation of programs or creation of environment variables, depending on your 'User Account Control' setting.
+The developer installation script (devInstall.ps1) is a Powershell script located in the `tools` subdirectory inside the root of the CNTK repository. It will install all required and optional tools to build CNTK on your system. It will also create the required user-local environment settings. Once the script is started no additional user input is necessary, although you will require to acknowledge the installation of programs or creation of environment variables, depending on your 'User Account Control' setting.
+
+#### Configuration options
+
+By default no additional options are required to run the installation script (we describe the `-Execute` option later on this page). There are various additional options to adapt the script functions to your requirements. More details are here. 
+
+#### Running the installation script
 
 By default Powershell doesn't allow the execution of any scripts. To allow execution of the installation script from a standard Windows command shell start Powershell by:
 ```
