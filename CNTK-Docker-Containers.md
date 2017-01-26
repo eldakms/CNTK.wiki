@@ -2,7 +2,7 @@ You can set up CNTK as a [Docker Container](https://en.wikipedia.org/wiki/Docker
 
 There are two ways of using CNTK Docker Containers:
 
-* Using CNTK Images published at Docker Hub
+* [Using CNTK Images published at Docker Hub](#using-cntk-images-published-at-docker-hub)
 * [Building your own Images](#building-cntk-docker-images)
 
 ### Using CNTK Images published at Docker Hub
@@ -13,13 +13,13 @@ Note, that you need [NVIDIA Docker](https://github.com/nvidia/nvidia-docker) to 
 
 Standard Docker commands are used to get the image:
 ```
-docker pull docker pull microsoft/cntk
+docker pull microsoft/cntk
 ```
 This will get the latest image, which today means latest available GPU runtime configuration.
 
 To get a specific configuration you need to add a tag. E.g.
 ```
-docker pull docker pull microsoft/cntk:2.0.beta7.0-runtime-cpu-python3.4
+docker pull microsoft/cntk:2.0.beta7.0-runtime-cpu-python3.4
 ```
 will get you CNTK 2.0 Beta 7 CPU runtime configuration.
 
