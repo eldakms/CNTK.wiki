@@ -3,7 +3,7 @@ You can set up CNTK as a [Docker Container](https://en.wikipedia.org/wiki/Docker
 There are two ways of using CNTK Docker Containers:
 
 * Using CNTK Images published at Docker Hub
-* Building your own Images
+* [Building your own Images](#building-cntk-docker-images)
 
 ### Using CNTK Images published at Docker Hub
 
