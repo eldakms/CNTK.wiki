@@ -289,9 +289,9 @@ Download the ZIP file containing the precompiled version of libzip/zlib compress
 ```
 * Quick installation check: If you followed the instruction above and used the same paths, the command `dir C:\local\zlib-vs15\bin` will succeed and show a couple of DLLs.
 
-### OPTIONAL. CNTK C# Library for Evaluation 
+### OPTIONAL. CNTK C#/.NET Library for Evaluation 
 
-If you want to build CNTK C# Eval V2Library, you need to install [SWIG 3.0.10]
+If you want to build CNTK C#/.NET Library for Evaluation, you need to install [SWIG 3.0.10]
 (https://sourceforge.net/projects/swig/files/swigwin/), and set SWIG_PATH to the installation path, e.g. `set SWIG_PATH=c:\local\swigwin-3.0.10`. 
 
 ### Building CNTK
