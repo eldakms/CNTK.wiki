@@ -21,8 +21,8 @@ If you want to take a look at the CNTK source code, compile CNTK yourself, make 
 
 |Windows                  | Linux                   |
 |:------------------------|:------------------------|
-|[Manual development Environment Setup](./Setup-CNTK-on-Windows) | [Manual Development Environment Setup](./Setup-CNTK-on-Linux) 
-|[Script-driven development setup](./Setup-CNTK-with-script-on-Windows) |
+|[Script-driven development setup](./Setup-CNTK-with-script-on-Windows) | [Manual Development Environment Setup](./Setup-CNTK-on-Linux) 
+|[Manual development Environment Setup](./Setup-CNTK-on-Windows) |
 |[Migration from VS13 to VS15](./Setup-Migrate-VS13-to-VS15) | 
  
 
