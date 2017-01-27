@@ -25,7 +25,7 @@ Please note, if you specify `NoPythonEnvironment`, you can't specify the `PyVers
 
 You need to supply this optional parameter to have the install script perform any changes to your machine. Without this parameter *NO CHANGES* will be done to your machine, this is useful to get a quick overview about the operations the script intends to perform.
 
-### Parameter `AnacondaBasePath`
+#### Parameter `AnacondaBasePath`
 
 This optional parameter allows you to specify the location of an Anaconda installation to be used or created on your machine. 
 
