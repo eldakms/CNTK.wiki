@@ -3,7 +3,7 @@
 This page will walk you through the process of installing the Microsoft Cognitive Toolkit (CNTK)
 based on a binary distribution we have prepared and you can download from our website. 
 
-> These instructions apply to release 2.0.beta8.0.
+> These instructions apply to release 2.0.beta9.0.
 
 >Note: You can find an overview about all the available installation options for CNTK on [this page]
 (./Setup-CNTK-on-your-machine).
@@ -64,11 +64,11 @@ Python
 - Run *one* of the following commands, depending on your Python version:
 ```
 # For a Python 3.5 based version:
-pip install --upgrade ./cntk/python/cntk-2.0.beta8.0-cp35-cp35m-linux_x86_64.whl
+pip install --upgrade ./cntk/python/cntk-2.0.beta9.0-cp35-cp35m-linux_x86_64.whl
 # For a Python 3.4 based version:
-pip install --upgrade ./cntk/python/cntk-2.0.beta8.0-cp34-cp34m-linux_x86_64.whl
+pip install --upgrade ./cntk/python/cntk-2.0.beta9.0-cp34-cp34m-linux_x86_64.whl
 # For a Python 2.7 based version:
-pip install --upgrade ./cntk/python/cntk-2.0.beta8.0-cp27-cp27mu-linux_x86_64.whl
+pip install --upgrade ./cntk/python/cntk-2.0.beta9.0-cp27-cp27mu-linux_x86_64.whl
 ```
 
 Brainscript

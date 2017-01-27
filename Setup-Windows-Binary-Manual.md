@@ -5,7 +5,7 @@ based on a binary distribution we have prepared and you can download from our we
 This is intended for those users who want to have a customized installation. We have tested the Microsoft
 Cognitive Toolkit on Windows 8.1, Windows 10 and Windows Server 2012 R2.
 
-> Note: This instructions apply to release 2.0.beta8.0.
+> Note: These instructions apply to release 2.0.beta9.0.
 
 >Note: You can find an overview about all the available installation options for CNTK on [this page]
 (./Setup-CNTK-on-your-machine). 
@@ -56,7 +56,7 @@ below accordingly. Likewise, if you have been using or want to use a Python 2.7 
  
 - From your activated conda Python 3.5 environment (see step 3) run the following command, matching your Python version:
 ```
-pip install c:\local\cntk\cntk\python\cntk-2.0.beta8.0-cp35-cp35m-win_amd64.whl
+pip install c:\local\cntk\cntk\python\cntk-2.0.beta9.0-cp35-cp35m-win_amd64.whl
 ```
 
 Brainscript (optional)
