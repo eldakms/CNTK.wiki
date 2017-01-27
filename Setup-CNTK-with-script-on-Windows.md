@@ -1,4 +1,4 @@
-If you want to build CNTK from source code and want to use the Developer Install script, this page is for you. 
+If you want to build CNTK from source code and want to use the *Developer Install script*, this page is for you. 
 
 If you are looking for any other kind of support in setting up a CNTK build environment or installing CNTK on your system, you should go [here](./Setup-CNTK-on-your-machine) instead. 
 
@@ -19,9 +19,11 @@ There are steps required to create a CNTK development environment on your machin
     - Git 
     - Clone the CNTK Source code
   - Running the developer installation script
+    - Setting command line options to configure script operation
+    - Executing the script    
   - Build and test
 
-This page will walk you through all these steps. The script driven installation will create a development environment with all optional components, including NVIDIA tools, the Python environment, OpenCV and compression libraries.
+This page will walk you through all these steps. The script driven installation will create a development environment with all optional components, including NVIDIA tools, the Python environment, OpenCV and compression libraries. The script supports optional parameters to fine-tune the installation to your system (like the Anaconda installation directory etc.), details are available [here](./Setup-Windows-Devinstall-Script-Option)
 
 ### Installation of required tools
 
@@ -80,7 +82,7 @@ The developer installation script (devInstall.ps1) is a Powershell script locate
 
 #### Configuration options
 
-By default no additional options are required to run the installation script (we describe the `-Execute` option later on this page). There are various additional options to adapt the script functions to your requirements. More details are here. 
+By default no additional options are required to run the installation script (we describe the `-Execute` option later on this page). There are various additional options to adapt the script functions to your requirements. More details are [here](./Setup-Windows-Devinstall-Script-Option). 
 
 #### Running the installation script
 
@@ -88,14 +90,14 @@ By default Powershell doesn't allow the execution of any scripts. To allow execu
 ```
 start powershell -executionpolicy remotesigned
 ```
-Assuming that you cloned the CNTK source code into the ```c:\repos\cntk``` directory, change inside the Powershell session into the directory with the install script inside the cloned CNTK repository and start the installer in that directory:
+Assuming that you cloned the CNTK source code into the `c:\repos\cntk` directory, change inside the Powershell session into the directory with the install script inside the cloned CNTK repository and start the installer in that directory:
 ```
 cd C:\repos\cntk\Tools\devInstall\Windows
 .\DevInstall.ps1
 ```
 The script will inspect your system and determine the pre-requisites which are missing. You will be notified about the proposed installation steps. At this point you are running in a demo mode - NO changes to your system are being performed. 
 
-If you are satisfied with the proposed changes, you can proceed to the actual installation. The installation script supports several command line options. ```get-help .\install.ps1``` will give you a list over the available option. At this point it is recommended to start the installation by adding the ```-Execute```  parameter:
+If you are satisfied with the proposed changes, you can proceed to the actual installation. For more information about command line options see [here](./Setup-Windows-Devinstall-Script-Option). At this point it is recommended to start the installation by adding the `-Execute`  parameter:
 ```
 .\devInstall.ps1 -execute
 ```
