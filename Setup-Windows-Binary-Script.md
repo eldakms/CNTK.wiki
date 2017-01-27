@@ -6,7 +6,7 @@ to get you up-and-running quickly.
 
 If you are looking for any other kind of support in setting up a CNTK build environment or installing CNTK on your system, you should go [here](./Setup-CNTK-on-your-machine) instead. 
 
-> These instructions apply to release 2.0.beta8.0.
+> These instructions apply to release 2.0.beta9.0.
 
 We will install the CNTK binaries, the CNTK prerequisites, and by default create a new Python 3.5 environment on your computer. The here described script also supports options to create a Python 2.7 or Python 3.4 environment as well as various other additional options. A detailed overview of the supported options is [here](./Setup-Windows-Binary-Script-Options).
 
