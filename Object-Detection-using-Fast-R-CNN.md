@@ -15,6 +15,8 @@
 <a target="_blank" href="./Tutorial_FastRCNN/bus_01.jpg"><img src="./Tutorial_FastRCNN/bus_01.jpg" alt="image" height="250"/></a>
 </p>
 
+**Fast R-CNN is now also supported in the CNTK Python API (see [A2_RunCntk_py3.py](https://github.com/Microsoft/CNTK/blob/master/Examples/Image/Detection/FastRCNN/A2_RunCntk.py) and the description below).**
+
 The above are examples images and object annotations for the grocery data set (left) and the Pascal VOC data set (right) used in this tutorial.
 
 `Fast R-CNN` is an object detection algorithm proposed by `Ross Girshick` in 2015. 
@@ -26,7 +28,7 @@ The following are the main resources for CNTK Fast R-CNN:
 
 |||
 |:-----------------|:---
-|Recipe            |[Brain Script config file](https://github.com/Microsoft/CNTK/blob/master/Examples/Image/Detection/FastRCNN) (see fastrcnn.cntk).
+|Recipe            |[CNTK Python API](https://github.com/Microsoft/CNTK/blob/master/Examples/Image/Detection/FastRCNN) or [Brain Script config file](https://github.com/Microsoft/CNTK/blob/master/Examples/Image/Detection/FastRCNN) (see fastrcnn.cntk).
 |pre-trained models |Download pre-trained Fast R-CNN models for the [grocery](https://www.cntk.ai/Models/FRCN_Grocery/Fast-RCNN.model) data or the [Pascal VOC](https://www.cntk.ai/Models/FRCN_Pascal/Fast-RCNN.model) data set. 
 |Data              |[Example data](#example-data-and-baseline-model) (food items in a fridge) and [Pascal VOC data](#run-pascal-voc).
 |How to run        |Follow the description below.
@@ -36,17 +38,11 @@ Additional material: a detailed tutorial for object detection using CNTK Fast R-
 
 # Setup
 
-Currently, CNTK only supports `Python 3.4`. We recommend to install anaconda python ([http://continuum.io/downloads](http://continuum.io/downloads)) and create a python 3.4 environment using
-```
-conda create --name cntk python=3.4.3 numpy scipy
-activate cntk
-``` 
-
-To run the code in this example, you need to install a few additional packages. Under Python 3.4 (64bit version assumed), go to the FastRCNN folder and run:
+To run the code in this example, you need a CNTK python environment (see [here](https://github.com/Microsoft/CNTK/wiki/Setup-CNTK-on-your-machine) for setup help). Further you need to install a few additional packages. Under Python 3.4 (64bit version assumed, Python 3.5 analogously), go to the FastRCNN folder and run:
 
 `pip install -r requirements.txt`
 
-Known issue: to install scikit-learn you might have to run `conda install scikit-learn`. 
+Known issue: to install scikit-learn you might have to run `conda install scikit-learn` if you use Anaconda Python. 
 You will further need Scikit-Image and OpenCV to run these examples (and possibly numpy and scipy if your Python 3.4 package does not come with them). 
 You need to download the corresponding wheel packages and install them manually. For Windows users, visit http://www.lfd.uci.edu/~gohlke/pythonlibs/, and download:
 
@@ -58,10 +54,11 @@ Once you download the respective wheel binaries, install them with:
 `pip install your_download_folder/scikit_image-0.12.3-cp34-cp34m-win_amd64.whl`  
 `pip install your_download_folder/opencv_python-3.1.0-cp34-cp34m-win_amd64.whl`
 
-Remark: if you see the message _No module named 'past'_ when running the scripts please execute `pip install future`.
+Remark 1: if you see the message _No module named 'past'_ when running the scripts please execute `pip install future`.
+<br>Remark 2: If you have a Python 3.5 environment you need the corresponding _cp35_ wheels.
 
 This tutorial code assumes you are using 64bit version of Python 3.4, as the Fast R-CNN DLL files under [utils_win64](https://github.com/Microsoft/CNTK/tree/master/Examples/Image/Detection/FastRCNN/fastRCNN/utils3_win64) 
-are prebuilt for this version. If your task requires the use of a different Python version, please recompile these DLL files yourself in the correct environment. 
+are prebuilt for this version. If your task requires the use of a different Python version, please recompile these DLL files yourself in the correct environment (see [here](https://github.com/rbgirshick/fast-rcnn)). 
 
 The tutorial further assumes that **the folder where cntk.exe resides is in your PATH environment variable**. (To add the folder to your PATH you can run the following command from a command line (assuming the folder where cntk.exe is on your machine is C:\src\CNTK\x64\Release): `set PATH=C:\src\CNTK\x64\Release;%PATH%`.)
 
@@ -82,31 +79,32 @@ All required scripts are in `<cntkroot>/Examples/Image/Detection/FastRCNN`.
 To run the toy example, make sure that in `PARAMETERS.py` the `datasetName` is set to `"grocery"`.
 
 * Run `A1_GenerateInputROIs.py` to generate the input ROIs for training and testing.
-* Run `A2_RunCntk.py` to train a Fast R-CNN model and compute test results.
+* Run `A2_RunCntk_py3.py` to train a Fast R-CNN model using the CNTK Python API and compute test results.
+  * Alternatively run `A2_RunCntk.py` to train and test using cntk.exe and BrainScript.
   * Alternatively you can download the pre-trained CNTK Fast R-CNN model for the grocery example [here](https://www.cntk.ai/Models/FRCN_Grocery/Fast-RCNN.model). ([Details](#using-a-pre-trained-model))
 * Run `A3_ParseAndEvaluateOutput.py` to compute the mAP ([mean average precision](#map-mean-average-precision)) of the trained model.
 
-The ouput from script A3 should contain the following:
+The output from script A3 should contain the following:
 
 ```
 Evaluating detections
 AP for         avocado = 1.0000
-AP for          orange = 0.2500
+AP for          orange = 1.0000
 AP for          butter = 1.0000
 AP for       champagne = 1.0000
 AP for          eggBox = 0.7500
 AP for          gerkin = 1.0000
 AP for         joghurt = 1.0000
-AP for         ketchup = 1.0000
+AP for         ketchup = 0.6667
 AP for     orangeJuice = 1.0000
 AP for           onion = 1.0000
-AP for          pepper = 0.7600
-AP for          tomato = 0.6400
+AP for          pepper = 1.0000
+AP for          tomato = 0.7600
 AP for           water = 0.5000
 AP for            milk = 1.0000
 AP for         tabasco = 1.0000
 AP for         mustard = 1.0000
-Mean AP = 0.8688
+Mean AP = 0.9173
 DONE.
 ```
 
