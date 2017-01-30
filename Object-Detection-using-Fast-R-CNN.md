@@ -15,7 +15,7 @@
 <a target="_blank" href="./Tutorial_FastRCNN/bus_01.jpg"><img src="./Tutorial_FastRCNN/bus_01.jpg" alt="image" height="250"/></a>
 </p>
 
-**Fast R-CNN is now also supported in the CNTK Python API (see [A2_RunCntk_py3.py](https://github.com/Microsoft/CNTK/blob/master/Examples/Image/Detection/FastRCNN/A2_RunCntk.py) and the description below).**
+**Fast R-CNN is now also supported in the CNTK Python API (see [A2_RunCntk_py3.py](https://github.com/Microsoft/CNTK/blob/master/Examples/Image/Detection/FastRCNN/A2_RunCntk_py3.py) and the description below).**
 
 The above are examples images and object annotations for the grocery data set (left) and the Pascal VOC data set (right) used in this tutorial.
 
