@@ -22,6 +22,7 @@ Train models
 * [[Get started in sequence to sequence modelling]]? 
 * [[Train a DSSM (or a convolutional-DSSM) model]]? 
 * Train an [[Image auto encoder using Deconvolution and Unpooling]]?
+* [[Object Detection using Fast R-CNN]]
 
 Evaluate models 
 
