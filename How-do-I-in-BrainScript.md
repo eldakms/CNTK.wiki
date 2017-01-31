@@ -47,6 +47,7 @@ Read things
 
 * [[Specify multiple label streams with the HTKMLFReader]]? 
 * [Use the built-in readers to train a network model using multiple input files](Use-built-in-readers-with-multiple-inputs)? 
+* [[Put labels and features in separate files with CNTKTextFormatReader]]?
 
 Deal with errors 
 
