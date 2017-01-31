@@ -72,7 +72,7 @@ First you need to **activate** the CNTK environment by opening a standard Window
 (not a Powershell prompt) and running 
 ```
 cd C:\local\Anaconda3-4.1.1-Windows-x86_64\scripts
-activate C:\local\Anaconda3-4.1.1-Windows-x86_64\envs\cntk-py34
+activate C:\local\Anaconda3-4.1.1-Windows-x86_64\envs\cntk-py35
 ```
 > Note: you will need to do this every time you plan to run CNTK in Python.
 
