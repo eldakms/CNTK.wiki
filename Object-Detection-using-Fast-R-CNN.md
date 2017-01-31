@@ -38,7 +38,7 @@ Additional material: a detailed tutorial for object detection using CNTK Fast R-
 
 # Setup
 
-To run the code in this example, you need a CNTK python environment (see [here](https://github.com/Microsoft/CNTK/wiki/Setup-CNTK-on-your-machine) for setup help). Further you need to install a few additional packages. Under Python 3.4 (64bit version assumed, Python 3.5 analogously), go to the FastRCNN folder and run:
+To run the code in this example, you need a CNTK python environment (see [here](https://github.com/Microsoft/CNTK/wiki/Setup-CNTK-on-your-machine) for setup help). You need to work from your Python 3.4 environment (if you are using Anaconda Python type `activate cntk-py34` (from a standard command line, not PowerShell), assuming `cntk-py34` is your environment name). Further you need to install a few additional packages. From your Python 3.4 environment (64bit version assumed, Python 3.5 analogously), go to the FastRCNN folder and run:
 
 `pip install -r requirements.txt`
 
