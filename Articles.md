@@ -3,3 +3,5 @@
 * [[Deep Crossing on CNTK]]
 * [[Sequence to Sequence – Deep Recurrent Neural Networks in CNTK – Part 1]]
 * [[Sequence to Sequence – Deep Recurrent Neural Networks in CNTK – Part 2 – Machine Translation]]
+* [Announcing CNTK 2.0 Beta](https://blogs.microsoft.com/next/2016/10/25/microsoft-releases-beta-microsoft-cognitive-toolkit-deep-learning-advances/#sm.000004x6ch0g27el9uqyncbkkl6ct)
+* [Exploring Machine Learning with CNTK](https://msdn.microsoft.com/en-us/magazine/mt791798.aspx)
