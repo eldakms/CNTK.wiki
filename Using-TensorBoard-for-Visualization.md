@@ -13,9 +13,9 @@ CNTK [ProgressPrinter](https://www.cntk.ai/pythondocs/cntk.utils.html#cntk.utils
 
 First, you need to instantiate a ProgressPrinter class. The following constructor arguments are relevant for TensorBoard output:
 
-* **tensorboard_log_dir** (required) - a directory where the output files will be created.
-* **freq** (optional) – how frequently to log to output files. E.g. the value of 2 will cause every second call to update method to write to disk.
-* **model** (optional) – a CNTK model to visualize.
+* **tensorboard_log_dir** - a directory where the output files will be created.
+* **freq** – how frequently to log to output files. E.g. the value of 2 will cause every second call to update method to write to disk.
+* **model** – a CNTK model to visualize.
 
 For example, the below line instantiates a ProgressPrinter that will create files in the ‘log’ directory and write to disk on every 10th call. This ProgressPrinter will also persist the my_model's graph, so that it can be later visualized.
 
