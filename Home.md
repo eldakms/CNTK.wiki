@@ -31,6 +31,20 @@ It is updated less frequently and shouldn't be used the most up-to-date source o
 
 # What's New
 
+## February 2017
+***2017-02-01.* V 2.0 Beta 10 Release**
+Highlights of this Release:
+* New and updated core and Python API features.
+* New Tutorials and Examples:
+  * A Python version of the deconvolution layer and image auto encoder example was added ([Example **07_Deconvolution** in *Image - Getting Started*](https://github.com/Microsoft/CNTK/tree/v2.0.beta10.0/Examples/Image/GettingStarted)).
+  * A Python distributed training example for image classification using AlexNet was added, cf. [here](https://github.com/Microsoft/CNTK/tree/v2.0.beta10.0/Examples/Image/Classification/AlexNet/Python)
+  * [Basic implementation of Generative Adversarial Networks (GAN) networks](https://github.com/Microsoft/CNTK/blob/v2.0.beta10.0/Tutorials/CNTK_206_Basic_GAN.ipynb)
+  * [Training with Sampled Softmax](https://github.com/Microsoft/CNTK/blob/v2.0.beta10.0/Tutorials/Tutorials/CNTK_207_Training_with_Sampled_Softmax.ipynb)
+* New [CNTK NuGet Packages](https://github.com/Microsoft/CNTK/wiki/NuGet-Package).
+
+See more in the [Release Notes](https://github.com/Microsoft/CNTK/wiki/CNTK_2_0_beta_10_Release_Notes).
+Get the Release from the [CNTK Releases page](https://github.com/Microsoft/CNTK/releases).
+
 ## January 2017
 ***2017-01-20.* V 2.0 Beta 9 Release**  
 Highlights of this Release:
