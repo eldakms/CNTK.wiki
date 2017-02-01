@@ -257,7 +257,7 @@ Minibatch: 60, Train Loss: 0.6558118438720704, Train Evaluation Criterion: 0.56
 * Next Setup your environment with `%MYVSPATH%\vc\vcvarsall.bat amd64`.  
 * Next update your PATH environment with `set PATH=%MYCNTKPATH%\cntk\cntk;%PATH%`.  
 * Then open Visual Studio with `%MYVSPATH%\Common7\IDE\devenv.exe` 
-* In VS, go to Tools -> Python Tools -> Python Environments and create a new environment. 
+* In VS, go to Tools -> Python Tools -> Python Environments and create a new environment (by clicking on the "+Custom" button). 
 * Select Configure from the dropdown menu and set the prefix path to 
 `C:\local\Anaconda3-4.1.1-Windows-x86_64\envs\cntk-py35\`. 
 * Afterwards, click Auto Detect and the rest of the entries will be filled out automatically. 
