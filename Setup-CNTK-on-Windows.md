@@ -219,7 +219,13 @@ Set up build environment variables for your Python environment (choose at least 
 
 For example, run `conda ..activate cmd.exe cntk-py35`, if you have set up the Python environment as suggested above.
 
-  **(b)** Build the binaries
+  **(b)** Set python code/ build paths
+```
+    setx PYTHONPATH [CNTK repo root]\bindings\python\;%PYTHONPATH%
+    setx PATH "[CNTK repo root][build output directory];%PATH%"
+```
+
+  **(c)** Build the binaries
 
 - Make sure that Visual Studio sees the updated environment variables by starting the solution file after setting the aforementioned environment variables.
 
@@ -227,12 +233,6 @@ For example, run `conda ..activate cmd.exe cntk-py35`, if you have set up the Py
 
 - Make sure your path includes the build output folder (e.g., `x64\Release`), and that `PYTHONPATH` includes the `bindings\python` directory:
 
-
-**(c)** Set python code/ build paths
-```
-    setx PYTHONPATH [CNTK repo root]\bindings\python\;%PYTHONPATH%
-    setx PATH "[CNTK repo root][build output directory];%PATH%"
-```
 
 > Note: in contrast to the setup shown for the Pip package installation, here we will load the CNTK module from the CNTK repository clone, not as an installed package in your Python environment.
 > (Hence also the difference in setting up `PYTHONPATH`)
