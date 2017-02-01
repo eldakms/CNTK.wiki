@@ -253,7 +253,7 @@ Minibatch: 60, Train Loss: 0.6558118438720704, Train Evaluation Criterion: 0.56
 
  - If you want to use Python Tools for Visual Studio (PTVS):
 * First determine your path to Visual studio (like: "c:\Program Files (x86)\Microsoft Visual Studio 14.0").  Take that path and create an environment variable named MYVSPATH.  `set MYVSPATH=thePathToVSDescribedAbove`. 
-* Next get the path to your CNTK installation (take a look in c:\local). For example if you installed CNTK2.0Beta5, you would have a path like: c:\local\CNTK-2-0-beta5-0-Windows-64bit-GPU.  Take that path and create an environment variable named MYCNTKPATH.  `set MYCNTKPATH=thePathToCNTKDescribedAbove`.  
+* Next get the path to your CNTK installation (take a look in c:\local). For example if you installed CNTK2.0Beta10, you would have a path like: c:\local\CNTK-2-0-beta10-0-Windows-64bit-GPU.  Take that path and create an environment variable named MYCNTKPATH.  `set MYCNTKPATH=thePathToCNTKDescribedAbove`.  
 * Next Setup your environment with `%MYVSPATH%\vc\vcvarsall.bat amd64`.  
 * Next update your PATH environment with `set PATH=%MYCNTKPATH%\cntk\cntk;%PATH%`.  
 * Then open Visual Studio with `%MYVSPATH%\Common7\IDE\devenv.exe` 

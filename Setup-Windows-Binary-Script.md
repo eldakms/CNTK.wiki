@@ -150,7 +150,7 @@ This script will also add your CNTK installation to your current PATH environmen
  
   The Toolkit contains several tutorials based on Jupyter notebooks. To use them, execute the following commands:
   ```
-  cd c:\local\CNTK-2-0-beta5-0-Windows-64bit-GPU\cntk\Tutorials
+  cd c:\local\CNTK-2-0-beta10-0-Windows-64bit-GPU\cntk\Tutorials
   jupyter notebook
   ```
   This will start a browser with the available notebooks. 
