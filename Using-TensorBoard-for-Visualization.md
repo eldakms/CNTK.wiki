@@ -5,6 +5,10 @@ CNTK [ProgressPrinter](https://www.cntk.ai/pythondocs/cntk.utils.html#cntk.utils
 * Record arbitrary scalar values during training.
 * Automatically record the values of a loss function and error rate during training.
 
+![CNTK model graph as displayed in TensorBoard.](./pictures/TensorBoard/tensorboard_graph.png)
+
+![Loss and error rate logged from CNTK and displayed in TensorBoard.](./pictures/TensorBoard/tensorboard_scalar.png)
+
 [Examples/TensorBoard/SimpleMNIST.py] (https://github.com/Microsoft/CNTK/blob/master/Examples/Tensorboard/SimpleMNIST.py) script provides an example of how to generate output in TensorBoard format. 
 
 First, you need to instantiate a ProgressPrinter class. The following constructor arguments are relevant for TensorBoard output:
