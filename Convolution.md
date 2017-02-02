@@ -7,7 +7,6 @@
                  autoPadding = {padding flags (boolean)},
                  lowerPad = {lower padding (int)},
                  upperPad = {upper padding (int)},
-                 transpose = false,
                  maxTempMemSizeInSamples = 0)
 
 `Convolution()` computes the convolution of a weight matrix with an image or tensor. This operation is used in image-processing applications and language processing. It supports any dimensions, stride, sharing or padding.
@@ -27,7 +26,6 @@ For example, an RGB image would have dimensions `[W x H x 3]`, i.e. a `[W x H]`-
 * `autoPadding` - [named, optional, default is true] flags for each input dimension whether it should be padded automatically (that is, symmetrically) or not padded at all. Padding means that the convolution kernel is applied to all pixel positions, where all pixels outside the area are assumed zero ("padded with zeroes"). Without padding, the kernels are only shifted over positions where all inputs to the kernel still fall inside the area. In this case, the output dimension will be less than the input dimension. The last value that lines up with the number of input channels must be `false`.
 * `lowerPad` - [named, optional, default is 0] precise lower padding for each input dimension.
 * `upperPad` - [named, optional, default is 0] precise upper padding for each input dimension.
-* `transpose` - [named, optional, default is false] set to true for deconvolution.
 * `maxTempMemSizeInSamples` - [named optional] maximum amount of auxiliary memory (in samples) that should be reserved to perform convolution operations. Some convolution engines (e.g. cuDNN and GEMM-based engines) can benefit from using workspace as it may improve performance. However, sometimes this may lead to higher memory utilization. Default is 0 which means the same as the input samples.
 
 All values of the form `{...}` must actually be given as a colon-separated sequence of values, e.g. `(5:5)` for the kernel dimensions. (If you use the deprecated `NDLNetworkBuilder`, these must be comma-separated and enclosed in `{ }` instead.)
