@@ -8,7 +8,9 @@ If you are looking for any other kind of support in setting up a CNTK build envi
 
 > These instructions apply to release 2.0.beta10.0.
 
-We will install the CNTK binaries, the CNTK prerequisites, and by default create a new Python 3.5 environment on your computer. The here described script also supports options to create a Python 2.7 or Python 3.4 environment as well as various other additional options. A detailed overview of the supported options is [here](./Setup-Windows-Binary-Script-Options).
+We will install the CNTK binaries, the CNTK prerequisites, and by default create a new Python 3.5 environment on your computer. The here described script also supports options to create a Python 2.7 or Python 3.4 environment as well as various other additional options. 
+
+**A detailed overview of the supported options by the installation script is [here](./Setup-Windows-Binary-Script-Options).**
 
 The changes are as much localized as possible to not impact any other installed software. We have tested the Microsoft Cognitive Toolkit on Windows 8.1, Windows 10 and Windows Server 2012 R2 (and later).
 
