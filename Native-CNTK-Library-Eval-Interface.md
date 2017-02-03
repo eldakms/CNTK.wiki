@@ -18,4 +18,4 @@ This method clones 'this' Function. For evaluation, this method is called to cre
 Please refer to [CNTKLibrary.h](https://github.com/Microsoft/CNTK/blob/master/Source/CNTKv2LibraryDll/API/CNTKLibrary.h) for details of data types used by the functions above. We are currently also working on convenience methods to simply usage of CNTK Library for evaluation. 
 
 ## Examples
-The [CPPEvalV2Client](https://github.com/Microsoft/CNTK/tree/master/Examples/Evaluation/CPPEvalV2Client) program demonstrates the usage of CNTK Library for evaluation. This sample also shows how to do multiple evaluations in parallel using multiple threads and share model parameters among threads. 
+The [CNTKLibraryCPPEvalExamples](https://github.com/Microsoft/CNTK/tree/master/Examples/Evaluation/CNTKLibraryCPPEvalExamples) program demonstrates the usage of CNTK Library for evaluation. This sample also shows how to do multiple evaluations in parallel using multiple threads and share model parameters among threads. 
