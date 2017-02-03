@@ -16,6 +16,7 @@ Train models
 * [[Train with a weighted loss]]?
 * [[Train a multilabel classifier in Python]]? 
 * Train an [[Image auto encoder using Deconvolution and Unpooling]]?
+* [[Object Detection using Fast R-CNN]]
 
 Evaluate models
 

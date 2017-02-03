@@ -25,16 +25,11 @@ Please note, if you specify `NoPythonEnvironment`, you can't specify the `PyVers
 
 You need to supply this optional parameter to have the install script perform any changes to your machine. Without this parameter *NO CHANGES* will be done to your machine, this is useful to get a quick overview about the operations the script intends to perform.
 
-Example:
-```
-./devInstall.ps1 -Execute
-```
-
-### Parameter `AnacondaBasePath`
+#### Parameter `AnacondaBasePath`
 
 This optional parameter allows you to specify the location of an Anaconda installation to be used or created on your machine. 
 
-If you don't specify a directory through this paramaeter, Anaconda will be installed in `C:\local\Anaconda3-4.1.1-Windows-x86_64`. If the directory exists on your machine, the script will continue under the assumption that the directory contains a working Anaconda 3 (4.1.1) (or compatible) installation. The script will create the CNTK Python environment in that location (unless the parameter `NoPythonEnvironment` is specified).
+If you don't specify a directory through this paramaeter, Anaconda will be installed in `C:\local\Anaconda3-4.1.1-Windows-x86_64`. If the (default or by you specified) directory exists, the script will continue under the assumption that the directory contains a working Anaconda 3 (4.1.1) (or compatible) installation. The script will create the CNTK Python environment in that location (unless the parameter `NoPythonEnvironment` is specified).
 
 Example:
 ```

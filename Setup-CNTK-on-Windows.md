@@ -219,7 +219,13 @@ Set up build environment variables for your Python environment (choose at least 
 
 For example, run `conda ..activate cmd.exe cntk-py35`, if you have set up the Python environment as suggested above.
 
-  **(b)** Build the binaries
+  **(b)** Set python code/ build paths
+```
+    setx PYTHONPATH [CNTK repo root]\bindings\python\;%PYTHONPATH%
+    setx PATH "[CNTK repo root][build output directory];%PATH%"
+```
+
+  **(c)** Build the binaries
 
 - Make sure that Visual Studio sees the updated environment variables by starting the solution file after setting the aforementioned environment variables.
 
@@ -227,12 +233,6 @@ For example, run `conda ..activate cmd.exe cntk-py35`, if you have set up the Py
 
 - Make sure your path includes the build output folder (e.g., `x64\Release`), and that `PYTHONPATH` includes the `bindings\python` directory:
 
-
-**(c)** Set python code/ build paths
-```
-    setx PYTHONPATH [CNTK repo root]\bindings\python\;%PYTHONPATH%
-    setx PATH "[CNTK repo root][build output directory];%PATH%"
-```
 
 > Note: in contrast to the setup shown for the Pip package installation, here we will load the CNTK module from the CNTK repository clone, not as an installed package in your Python environment.
 > (Hence also the difference in setting up `PYTHONPATH`)
@@ -253,11 +253,11 @@ Minibatch: 60, Train Loss: 0.6558118438720704, Train Evaluation Criterion: 0.56
 
  - If you want to use Python Tools for Visual Studio (PTVS):
 * First determine your path to Visual studio (like: "c:\Program Files (x86)\Microsoft Visual Studio 14.0").  Take that path and create an environment variable named MYVSPATH.  `set MYVSPATH=thePathToVSDescribedAbove`. 
-* Next get the path to your CNTK installation (take a look in c:\local). For example if you installed CNTK2.0Beta5, you would have a path like: c:\local\CNTK-2-0-beta5-0-Windows-64bit-GPU.  Take that path and create an environment variable named MYCNTKPATH.  `set MYCNTKPATH=thePathToCNTKDescribedAbove`.  
-* Next Setup your environment with `%MYVSPATH%\vc\vcvarsall.bat" amd64`.  
+* Next get the path to your CNTK installation (take a look in c:\local). For example if you installed CNTK2.0Beta10, you would have a path like: c:\local\CNTK-2-0-beta10-0-Windows-64bit-GPU.  Take that path and create an environment variable named MYCNTKPATH.  `set MYCNTKPATH=thePathToCNTKDescribedAbove`.  
+* Next Setup your environment with `%MYVSPATH%\vc\vcvarsall.bat amd64`.  
 * Next update your PATH environment with `set PATH=%MYCNTKPATH%\cntk\cntk;%PATH%`.  
 * Then open Visual Studio with `%MYVSPATH%\Common7\IDE\devenv.exe` 
-* In VS, go to Tools -> Python Tools -> Python Environments and create a new environment. 
+* In VS, go to Tools -> Python Tools -> Python Environments and create a new environment (by clicking on the "+Custom" button). 
 * Select Configure from the dropdown menu and set the prefix path to 
 `C:\local\Anaconda3-4.1.1-Windows-x86_64\envs\cntk-py35\`. 
 * Afterwards, click Auto Detect and the rest of the entries will be filled out automatically. 

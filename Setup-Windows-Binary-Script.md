@@ -6,9 +6,11 @@ to get you up-and-running quickly.
 
 If you are looking for any other kind of support in setting up a CNTK build environment or installing CNTK on your system, you should go [here](./Setup-CNTK-on-your-machine) instead. 
 
-> These instructions apply to release 2.0.beta8.0.
+> These instructions apply to release 2.0.beta10.0.
 
-We will install the CNTK binaries, the CNTK prerequisites, and by default create a new Python 3.5 environment on your computer. The here described script also supports options to create a Python 2.7 or Python 3.4 environment as well as various other additional options. A detailed overview of the supported options is [here](./Setup-Windows-Binary-Script-Options).
+We will install the CNTK binaries, the CNTK prerequisites, and by default create a new Python 3.5 environment on your computer. The here described script also supports options to create a Python 2.7 or Python 3.4 environment as well as various other additional options. 
+
+**A detailed overview of the supported options by the installation script is [here](./Setup-Windows-Binary-Script-Options).**
 
 The changes are as much localized as possible to not impact any other installed software. We have tested the Microsoft Cognitive Toolkit on Windows 8.1, Windows 10 and Windows Server 2012 R2 (and later).
 
@@ -36,9 +38,9 @@ package as secure:
 
  ![im1](./pictures/setup/UnblockZip70.jpg)
 
-After you followed the step above, you can now unpack the zip file into a local folder of your choice.  We recommend you name the folder according to the version.  For example, if you are installing version 2.0Beta8 GPU version, then create a folder, say in c:\local, called c:\local\CNTK-2-0-beta8-0-Windows-64bit-GPU and then unpack into that folder. If you are upgrading, create a new folder with the new name (based on the new version) right along side the folder you created for the older version.
+After you followed the step above, you can now unpack the zip file into a local folder of your choice.  We recommend you name the folder according to the version.  For example, if you are installing version 2.0Beta10 GPU version, then create a folder, say in c:\local, called c:\local\CNTK-2-0-beta10-0-Windows-64bit-GPU and then unpack into that folder. If you are upgrading, create a new folder with the new name (based on the new version) right along side the folder you created for the older version.
 
-Get the path to your CNTK installation (for example: `c:\local\CNTK-2-0-beta8-0-Windows-64bit-GPU`) and create an environment variable named `MYCNTKPATH`.
+Get the path to your CNTK installation (for example: `c:\local\CNTK-2-0-beta10-0-Windows-64bit-GPU`) and create an environment variable named `MYCNTKPATH`.
 ```
 setx MYCNTKPATH <thePathToCNTKDescribedAbove>
 ```  
@@ -82,14 +84,16 @@ notified about the proposed installation steps. At this point you are running in
 
 **If you are satisfied with the proposed changes, you can proceed to the actual installation.** 
 The installation script supports several command line options. `get-help .\install.ps1` will 
-give you a list over the available option. At this point it is recommended to start the installation 
+give you a list over the available option, a detailed overview of all the supported options is also available [here](./Setup-Windows-Binary-Script-Options).
+
+At this point it is recommended to start the installation 
 by adding the `-Execute` parameter (and any additional parameters you might require):
 ```
 .\install.ps1 -execute
 ```
-The script will download needed components from the web, therefore a connection to the Internet is required.
+The script will download needed components from the web, a connection to the Internet is required.
 It will execute these components, and according to the setting of UAC (User Account Control) on your 
-system, you will be asked to acknowledge the execution and installtion of these components.
+system, you will be asked to acknowledge the execution and installation of these components.
 
 Depending on the speed of your system, your Internet connection and the required components to install, the whole process 
 can take up to 20 minutes. Especially the Anaconda3 install is very time consuming without any 
@@ -150,7 +154,7 @@ This script will also add your CNTK installation to your current PATH environmen
  
   The Toolkit contains several tutorials based on Jupyter notebooks. To use them, execute the following commands:
   ```
-  cd c:\local\CNTK-2-0-beta5-0-Windows-64bit-GPU\cntk\Tutorials
+  cd c:\local\CNTK-2-0-beta10-0-Windows-64bit-GPU\cntk\Tutorials
   jupyter notebook
   ```
   This will start a browser with the available notebooks. 
@@ -199,5 +203,5 @@ Model has 9 nodes. Using GPU 0.
 
 Next:
 - [CNTK binary installation scripts options](./Setup-Windows-Binary-Script-Options)
-- [Setup CNTK on your machine](.Setup-CNTK-on-your-machine)
+- [Setup CNTK on your machine](./Setup-CNTK-on-your-machine)
 - [[Home]]
