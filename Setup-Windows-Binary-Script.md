@@ -84,14 +84,16 @@ notified about the proposed installation steps. At this point you are running in
 
 **If you are satisfied with the proposed changes, you can proceed to the actual installation.** 
 The installation script supports several command line options. `get-help .\install.ps1` will 
-give you a list over the available option. At this point it is recommended to start the installation 
+give you a list over the available option, a detailed overview of all the supported options is also available [here](./Setup-Windows-Binary-Script-Options).
+
+At this point it is recommended to start the installation 
 by adding the `-Execute` parameter (and any additional parameters you might require):
 ```
 .\install.ps1 -execute
 ```
-The script will download needed components from the web, therefore a connection to the Internet is required.
+The script will download needed components from the web, a connection to the Internet is required.
 It will execute these components, and according to the setting of UAC (User Account Control) on your 
-system, you will be asked to acknowledge the execution and installtion of these components.
+system, you will be asked to acknowledge the execution and installation of these components.
 
 Depending on the speed of your system, your Internet connection and the required components to install, the whole process 
 can take up to 20 minutes. Especially the Anaconda3 install is very time consuming without any 
