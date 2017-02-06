@@ -36,14 +36,14 @@ There are several additional environment variables which can be used to define t
 |:------------|:------------|:-------------|
 |CNTK_ENABLE_ASGD  | true | [Data Parallel ASGD](./Setup-CNTK-on-Windows#dataparallelasgd)
 |CNTK_ENABLE_1BITSGD | false | [1bit SGD](./Enabling-1bit-SGD)
-|CNTK_PY27_PATH |  | [Path to the CNTK Python 2.7 environment](./Setup-CNTK-on-Windows#CNTK-Python-environments)
-|CNTK_PY34_PATH |  | [Path to the CNTK Python 3.4 environment](./Setup-CNTK-on-Windows#CNTK-Python-environments)
-|CNTK_PY35_PATH |  | [Path to the CNTK Python 3.5 environment](./Setup-CNTK-on-Windows#CNTK-Python-environments)
+|CNTK_PY27_PATH |  | [Path to the CNTK Python 2.7 environment](./Setup-CNTK-on-Windows#cntk-python-environments)
+|CNTK_PY34_PATH |  | [Path to the CNTK Python 3.4 environment](./Setup-CNTK-on-Windows#cntk-python-environments)
+|CNTK_PY35_PATH |  | [Path to the CNTK Python 3.5 environment](./Setup-CNTK-on-Windows#cntk-python-environments)
 
 Assuming the defaul values:
  * DataParallel ASGD *is* being built
  * 1bit SGD *is not* being built
- * With undefined `CNTK_PY.._PATH`, Python libraries are *not* bein built
+ * With undefined `CNTK_PY.._PATH`, Python libraries are *not* being built
  
   
 **More information**
