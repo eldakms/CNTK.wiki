@@ -1,8 +1,7 @@
 ## CNTK binary installation with scripts on Windows
 
 This page will walk you through the process of installing the Microsoft Cognitive Toolkit (CNTK)
-based on a binary distribution we have prepared and you can download from our website. It is an easy way
-to get you up-and-running quickly.
+based on a binary distribution we have prepared and you can download from our website. It is an easy way to get you up-and-running quickly.
 
 If you are looking for any other kind of support in setting up a CNTK build environment or installing CNTK on your system, you should go [here](./Setup-CNTK-on-your-machine) instead. 
 

@@ -13,7 +13,7 @@ This page lists the environment variables which are used by the CNTK build proce
 |CUDA_PATH_V8_0 | C:\Program Files\NVIDIA GPU Computing Toolkit\CUDA\v8.0 |[NVIDIA CUDA]( ./Setup-CNTK-on-Windows#nvidia-cuda) (required for GPU build)
 |OPENCV_PATH_V31 | c:\local\Opencv3.1.0\build | [OpenCV](./Setup-CNTK-on-Windows#optional-opencv) (required for ImagerReader build)
 |PROTOBUF_PATH | c:\local\protobuf-3.1.0-vs15 | [Protobuf Library](./Setup-CNTK-on-Windows#protobuf) (required)
-|SWIG_PATH | c:\local\protobuf-3.1.0-vs15 | [SWIG](./Setup-CNTK-on-Windows#swig) (required)
+|SWIG_PATH | C:\local\swigwin-3.0.10 | [SWIG](./Setup-CNTK-on-Windows#swig) (required)
 |ZLIB_PATH | c:\local\zlib-vs15 | [Compression Library](./Setup-CNTK-on-Windows#optional-zlib-and-libzip) (required for ImagerReader build)
 
 In a command shell you could use these commands to set the environment variables on your machine:
@@ -30,12 +30,21 @@ setx  ZLIB_PATH c:\local\zlib-vs15
 ```
 The `CUDA_PATH` and `CUDA_PATH_V8_0` environment variables shouldn't be changed by you directly. The NVIDIA CUDA installer is defining these variables directly. 
 
-There are two additional environment variables which can be used to define the CNTK features you build on your system. If you don't have these environment variables set on your system, the default value is assumed. With the default values DataParallel ASGD *is* being built on your machine, while 1bit SGD *is not* being built.
+There are several additional environment variables which can be used to define the CNTK features you build on your system. If you don't have these environment variables set on your system, the default value is assumed. 
 
 |Environment Variable | Default value | |
 |:------------|:------------|:-------------|
 |CNTK_ENABLE_ASGD  | true | [Data Parallel ASGD](./Setup-CNTK-on-Windows#dataparallelasgd)
 |CNTK_ENABLE_1BITSGD | false | [1bit SGD](./Enabling-1bit-SGD)
+|CNTK_PY27_PATH |  | [Path to the CNTK Python 2.7 environment](./Setup-CNTK-on-Windows#CNTK-Python-environments)
+|CNTK_PY34_PATH |  | [Path to the CNTK Python 3.4 environment](./Setup-CNTK-on-Windows#CNTK-Python-environments)
+|CNTK_PY35_PATH |  | [Path to the CNTK Python 3.5 environment](./Setup-CNTK-on-Windows#CNTK-Python-environments)
 
+Assuming the defaul values:
+ * DataParallel ASGD *is* being built
+ * 1bit SGD *is not* being built
+ * With undefined `CNTK_PY.._PATH`, Python libraries are *not* bein built
+ 
+  
 **More information**
 * [Setup CNTK on your machine](./Setup-CNTK-on-your-machine)
