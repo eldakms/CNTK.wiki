@@ -295,8 +295,10 @@ For example, if you had 72-dimensional features (24-dimensional filterbank featu
 | ----------         | ---------                         | ----------------- | --------------- | -------------                                                                                                        |
 | `mlfFile`          | If `mlfFileList` is not specified | Path              |                 | Path to an HTK-style ```mlf``` file that contains the labels for all utterances specified in the ```scp``` file(s).  |
 | `mlfFileList`      | If `mlfFile` is not specified     | Array of paths    |                 | Paths to HTK-style ```mlf``` file(s) that contains the labels for all utterances specified in the ```scp``` file(s). |
-| `dim`              | If `labelDim` is not specified    | Positive integer  |                 | Total cardinality of the label set                                                                                   |
+| `dim`              | Yes                               | Positive integer  |                 | Total cardinality of the label set                                                                                   |
 | `labelMappingFile` | Yes                               | Path              |                 | Path to a file which lists all the labels seen in the ```mlf``` file, one per line.                                  |
+
+labelDim can be used as a synonym for dim.
 
 ### CNTKTextFormatDeserializer options
 
