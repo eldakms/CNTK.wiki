@@ -43,7 +43,6 @@ If you own application uses CNTK Library C++ API you need to distribute these DL
 * Math.dll
 * libiomp5md.dll
 * mkl_cntk_p.dll
-* PerformanceProfilerDll.dll
 
 If you use the Managed Library, beside the dlls mentioned above, you need to additionally include the following DLLs:
 * CNTKLibraryManaged-2.0.dll
