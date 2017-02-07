@@ -2,6 +2,13 @@ Here you can find CNTK and Deep Learning related presentations:
 
 * Sayan Pathak **Cognitive Toolkit (CNTK) Deep Dive and Hands-on Tutorial - Nov 2016** This [YouTube video](https://www.youtube.com/watch?v=pl-kbFJ1KzU) goes from a high level view, to an intermediate level of detail and then to hands-on tutorials. The first half is a talk and slideware. The later half is hands-on tutorials
 
+# Upcoming Events
+
+* [WWW 2017](http://www.www2017.com.au/program/tutorials.php) - April 3-7, 2017: Half-day tutorial titled "Scalable deep document (sequence) reasoning with Cognitive Toolkit. Details of the tutorial can be found [here](./WWW-2017-Tutorial)
+
+
+# Past Presentations
+
 * Frank Seide and Amit Agarwal. **CNTK: Microsoft's Open-Source Deep-Learning Toolkit**. [KDD 2016](http://www.kdd.org/kdd2016/). August 16, 2016. Tutorial description [here](http://www.kdd.org/kdd2016/tutorials/view/cntk), Prerequisites page [here](./KDD-2016-Tutorial); slides [here](https://cntk.ai/kdd/CNTK Hands-On KDD2016, Frank Seide and Amit Agarwal.zip); video [here, note: 3 parts](http://videolectures.net/kdd2016_tutorial_deep_learning_toolkit/).
 This 3-hour hands-on tutorial covers the following topics:
     * *what*: ...is CNTK? Including an introduction into the core concept of CNTK, the "computational network."
