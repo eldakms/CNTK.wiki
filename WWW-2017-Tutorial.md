@@ -4,5 +4,5 @@ Deep Neural Networks (DNNs) have revolutionized the way machines understand lang
 
 # Installation instructions
 
-* Install Cognitive Toolkit (CNTK) from the [Github location](https://github.com/Microsoft/CNTK/wiki/Setup-CNTK-on-your-machine)
+Install Cognitive Toolkit (CNTK) from the [Github location](https://github.com/Microsoft/CNTK/wiki/Setup-CNTK-on-your-machine)
 
