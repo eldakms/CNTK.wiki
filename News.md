@@ -1,5 +1,9 @@
 ## February 2017
-***2017-02-01.* V 2.0 Beta 10 Release**
+***2017-01-25.* V 2.0 Beta 9 Release available at Docker Hub**  
+CNTK V 2.0 Beta 10 Runtime packages are now available as [Public Images at Docker Hub](https://hub.docker.com/r/microsoft/cntk/).  
+See more on CNTK as Docker Images in this [Wiki article](https://github.com/Microsoft/CNTK/wiki/CNTK-Docker-Containers).
+
+***2017-02-01.* V 2.0 Beta 10 Release**  
 Highlights of this Release:
 * New and updated core and Python API features ([Operators with UserFunctions](https://www.cntk.ai/pythondocs/extend.html), [Tensorboard support](https://github.com/Microsoft/CNTK/wiki/Using-TensorBoard-for-Visualization), [Python API Fast R CNN](https://github.com/Microsoft/CNTK/wiki/Object-Detection-using-Fast-R-CNN)).
 * Improved speed of CrossEntropyWithSoftmax and ClassificationError for sparse labels.
