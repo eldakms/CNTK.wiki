@@ -9,7 +9,7 @@ If you want to use Python Tools for Visual Studio (PTVS):
  * If you have a source install, and built Release, do  `set PATH=%MYCNTKPATH%\cntk\x64\Release;%PATH%`. If you built something different than Release, specify that instead.   
 * Then open Visual Studio with `%MYVSPATH%\Common7\IDE\devenv.exe` 
 * In VS, go to Tools -> Python Tools -> Python Environments and create a new environment (by clicking on the "+Custom" button). 
-* Select Configure from the dropdown menu and set the prefix path to 
+* Select Configure from the dropdown menu and set the prefix path to the environment dir inside Anaconda.  If you did a binary install, this path is likely to be:
 `C:\local\Anaconda3-4.1.1-Windows-x86_64\envs\cntk-py35\`. 
 * Afterwards, click Auto Detect and the rest of the entries will be filled out automatically. 
 
