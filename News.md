@@ -1,5 +1,5 @@
 ## February 2017
-***2017-01-25.* V 2.0 Beta 9 Release available at Docker Hub**  
+***2017-02-08.* V 2.0 Beta 10 Release available at Docker Hub**  
 CNTK V 2.0 Beta 10 Runtime packages are now available as [Public Images at Docker Hub](https://hub.docker.com/r/microsoft/cntk/).  
 See more on CNTK as Docker Images in this [Wiki article](https://github.com/Microsoft/CNTK/wiki/CNTK-Docker-Containers).
 
