@@ -31,7 +31,7 @@ CNTK V2 on Linux requires the following prerequisites to be installed from the l
 Download the required binary package from [CNTK Releases page](../releases) and extract it to your machine.
 
 **Step 2**: Python setup
-- If you *do not* have Anaconda environment: install Anaconda Python 3.5 for [Linux](https://repo.continuum.io/archive/Anaconda3-4.1.1-Linux-x86_64.sh)
+- If you *do not* have Anaconda environment: install Anaconda Python for [Linux](https://repo.continuum.io/archive/Anaconda3-4.1.1-Linux-x86_64.sh)
 
 - If you already have a CNTK Python environment (called `cntk-py35`, `cntk-py34`, or `cntk-py27`) you can update it with the latest required packages with the following commands:
 ```
