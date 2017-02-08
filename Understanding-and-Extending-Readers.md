@@ -250,53 +250,50 @@ Transform configuration identifies the transform type and any transform-specific
 
 ### General Reader Configuration
 
-| Parameter                      | Mandatory             | Accepted values  | Default value       | Description                                                                                                                                                             |
-| ---------                      | ---------             | ---------------  | -------------       | -----------                                                                                                                                                             |
-| `verbosity`                    | No                    | Integer          | `0`, `1`, `2`       | Verbosity level, controls the diagnostic output of different components (Randomizer, Deserializer, Bundler, etc.)                                                       |
-| `randomize`                    | No                    | `true`, `false`  | `true`              | Specifies whether the input should be randomized. Randomization method is identical to blockRandomize of the HTKMLFReader.                                              |
-| `randomizationWindow`          | No                    | Integer          | Size of the dataset | Specifies the randomization range (in number of samples)<sup>[1](#footnote1)</sup>                                                                                      |
-| `truncationLength`             | If `truncated` is set | Positive integer |                     | Specifies the truncation length in samples for BPTT. Ignored if `truncated` is `false`.                                                                                 |
-| `multiThreadedDeserialization` | No                    | Boolean          | `false`             | Whether to use multiple-threads when getting the sequence for each minibatch from the deserializers.                                                                    |
-| `frameMode`                    | No                    | Boolean          | `false`             | Whether data should be randomized and returned at the frame or sequence level. When set, input sequence are split into frames. If set, `truncated` needs to be `false`. |
-| `truncated`                    | No                    | Boolean          | `false`             | This enables truncated back-propagation through time (BPTT). If set, `frameMode` needs to be `false`.                                                                   |
-
-<a name = "footnote1"><sup>1</sup></a> If no `randomizationWindow` is specified, the randomization range is set to be equal to the size of the dataset
-(i.e., the input is randomized across the whole dataset).
-`randomizationWindow` is ignored when `randomize` is set to `false`.
+| Parameter                             |             Description             |
+|:--------------------------------------|-------------------------------------|
+| `verbosity`                           | Verbosity level (`0`, `1`, `2`), controls the diagnostic output of different components (Randomizer, Deserializer, Bundler, etc.) *Optional*, defaults to  `0`. |
+| `randomize`                           | Specifies whether the input should be randomized ( `true`, `false`). Randomization method is identical to blockRandomize of the HTKMLFReader. *Optional*, defaults to  `true`. |
+| `randomizationWindow`                 | Specifies the size (positive integer) of the randomization window (i.e., randomization range). This parameter affects how much of the dataset needs to reside in memory at once. *Optional*, defaults to the size of the **whole dataset** (in samples or in chunks, depending on the `sampleBasedRandomizationWindow` value). However, if one of the deserializers is `CNTKTextFormatDeserializer` and `sampleBasedRandomizationWindow` was **not** explicitly set to `true`, `randomizationWindow` will default to `128` (which is approximately 4GB of disk space worth of chunks). This parameter is ignored when `randomize` is `false`. |
+| `sampleBasedRandomizationWindow`      | If `true`, the size of the randomization window is interpreted as a certain number of samples, and as a number of chunks otherwise. *Optional*, defaults to `true` if `CNTKTextFormatDeserializer` is not present in the list of deserializers, and to `false` otherwise.  Similarly to `randomizationWindow`, this parameter is ignored, when `randomize` is `false`. |
+| `truncationLength`                    | Specifies the truncation length in samples for BPTT (positive integer). **Required** only if `truncated` is `true`, ignored otherwise. |
+| `multiThreadedDeserialization`        | Specifies if multiple threads should be used when collecting sequences for a minibatch from the deserializers (`true`, `false`). *Optional*. |
+| `frameMode`                           | Specifies if data should be randomized and returned at the frame or sequence level. When ``true``, input sequence are split into frames. *Optional*. Both `frameMode` and `truncated` can not be set to `true` at the same time. |
+| `truncated`                           | When ``true``, enables truncated back-propagation through time (BPTT). *Optional*. Both `frameMode` and `truncated` can not be set to `true` at the same time. |
 
 ### General Deserializer Configuration
 
-| Parameter | Mandatory | Accepted values    | Default value | Description                                                               |
-| --------- | --------- | ---------------    | ------------- | -----------                                                               |
-| `module`  | Yes       | Reader module name |               | Specifies the reader module (DLL / SO) implementing the data deserializer |
-| `type`    | Yes       | Deserializer name  |               | Specifies a data deserializer exposed by the given reader module          |
+| Parameter                             |             Description             |
+|:--------------------------------------|-------------------------------------|
+| `module`                              | Specifies the reader module name that implements the data deserializer. **Required**. |
+| `type`                                | Specifies a data deserializer name exposed by the given reader module. **Required**.        |
 
 ### General Transform Configuration
 
-| Parameter | Mandatory | Accepted values   | Default value   | Description                                                                                |
-| --------- | --------- | ----------------- | --------------- | -------------                                                                              |
-| `type`    | Yes       | Transform name    |                 | Specifies a transform name exposed by the reader module implementing the data deserializer |
+| Parameter                             |             Description             |
+|:--------------------------------------|-------------------------------------|
+| `type`                                | Specifies a transform name exposed by the reader module implementing the data deserializer. **Required**.  |
 
 ### HTKFeatureDeserializer options
 
-| Parameter         | Mandatory | Accepted values                               | Default value | Description                                                                                                                                                                                               |
-| ---------         | --------- | ---------------                               | ------------- | -------------                                                                                                                                                                                             |
-| `scpFile`         | Yes       | Array of paths                                |               | A list of paths to SCP files to be processed. The files should be HTK compatible files and must be specified in the “archive” format. The details of using an archive are described in [[HTKMLF Reader]]. |
-| `dim`             | Yes       | Positive integer                              |               | An integer that specifies the full feature vector dimension with the desired context window.<sup>[1](#footnote1)</sup>                                                                                    |
-| `contextWindow`   | No        | positive integer or pair of positive integers | 1             | A single integer is interpreted as a pair of the same integer. Specifies left and right size (first and second integer of the pair) of the context window in samples.                                     |
-| `prefixPathInSCP` | No        | A path prefix                                 | empty string  | A prefix to apply to the paths specified within the SCP files.                                                                                                                                            |
+| Parameter                             |             Description             |
+|:--------------------------------------|-------------------------------------|
+| `scpFile`                             | A list of paths to SCP files to be processed. The files should be HTK compatible files and must be specified in the “archive” format.  The details of using an archive are described in [[HTKMLF Reader]].  **Required**. |
+| `dim`                                 | An integer that specifies the full feature vector dimension with the desired context window.<sup>[1](#footnote1)</sup> **Required** |
+| `contextWindow`                       | Can either be specified as a pair of positive integers or as a single positive integer (in which case it's interpreted as a pair with the same number repeated twice). Specifies left and right size (first and second integer of the pair) of the context window in samples. *Optional*, defaults to `1`. |
+| `prefixPathInSCP`                     | A prefix string to apply to the paths specified within the SCP files. *Optional*. |
 
 <a name = "footnote1"><sup>1</sup></a>
 For example, if you had 72-dimensional features (24-dimensional filterbank features plus delta and delta-delta coefficients) and the network is designed to process a context window of 11 frames, the specified dimension should be 792.
 
 ### HTKMLFDeserializer options
 
-| Parameter          | Mandatory                         | Accepted values   | Default value   | Description                                                                                                          |
-| ----------         | ---------                         | ----------------- | --------------- | -------------                                                                                                        |
-| `mlfFile`          | If `mlfFileList` is not specified | Path              |                 | Path to an HTK-style ```mlf``` file that contains the labels for all utterances specified in the ```scp``` file(s).  |
-| `mlfFileList`      | If `mlfFile` is not specified     | Array of paths    |                 | Paths to HTK-style ```mlf``` file(s) that contains the labels for all utterances specified in the ```scp``` file(s). |
-| `dim`              | Yes                               | Positive integer  |                 | Total cardinality of the label set                                                                                   |
-| `labelMappingFile` | Yes                               | Path              |                 | Path to a file which lists all the labels seen in the ```mlf``` file, one per line.                                  |
+| Parameter                             |             Description             |
+|:--------------------------------------|-------------------------------------|
+| `mlfFile`                             | Path to an HTK-style ```mlf``` file that contains the labels for all utterances specified in the ```scp``` file(s). **Required** if `mlfFileList` is not specified. |
+| `mlfFileList`                         | Array of paths to HTK-style ```mlf``` file(s) that contains the labels for all utterances specified in the ```scp``` file(s).  **Required** if `mlfFile` is not specified. |
+| `dim`                                 | Total cardinality of the label set (positive integer). **Required**. |
+| `labelMappingFile`                    | Path to a file which lists all the labels seen in the ```mlf``` file, one per line. **Required**. |
 
 labelDim can be used as a synonym for dim.
 

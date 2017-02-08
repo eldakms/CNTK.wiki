@@ -52,13 +52,13 @@ reader = [
 ]
 # the rest of the cntk config ...
 ```
-(This fragment as well as other NDL examples in this document present only ```reader``` section, omitting the rest of the CNTK configuration; see the end of this page for pointers to a set of complete example Networks and the corresponding datasets)
+(This fragment as well as other NDL examples in this document present only `reader` section, omitting the rest of the CNTK configuration; see the end of this page for pointers to a set of complete example Networks and the corresponding datasets)
 
 The Text Reader requires the following set of parameters:
-* ```file``` - path to the file with the dataset.
-* ```input``` - sub-section defining *inputs* identified by *input names* (```Apples```, ```Oranges```and ```Bananas``` in the example above). Within each input the following required parameters must be specified:
-	* ```format``` - specifies the input type. Must either be ```dense``` or ```sparse```
-	* ```dim``` - specifies the dimension of the input value vector (for *dense* input this directly corresponds to the number of values in each sample, for *sparse* this represents the upper bound on the range of possible index values).
+* `file` - path to the file with the dataset.
+* `input` - sub-section defining *inputs* identified by *input names* (`Apples`, `Oranges` and `Bananas` in the example above). Within each input the following required parameters must be specified:
+	* `format` - specifies the input type. Must either be `dense` or `sparse`
+	* `dim` - specifies the dimension of the input value vector (for *dense* input this directly corresponds to the number of values in each sample, for *sparse* this represents the upper bound on the range of possible index values).
 
 The input data corresponding to the reader configuration above should look something like this:
 
@@ -74,7 +74,7 @@ Note the following about the input format:
 * Each separate line constitutes a "*sequence*" of length 1 ("Real" variable-length sequences are explained in the extended example below).
 * Each input identifier can only appear once on a single line (which translates into *one sample per input per line* requirement).
 * The order of input samples within a line is NOT important (conceptually, each line is an unordered collection of key-value pairs)
-* Each well-formed line must end with either a "Line Feed" ```\n``` or "Carriage Return, Line Feed" ```\r\n``` symbols (**including the last line of the file**).
+* Each well-formed line must end with either a "Line Feed" `\n` or "Carriage Return, Line Feed" `\r\n` symbols.
 
 ### Extended Example
 
@@ -160,7 +160,7 @@ Input names can be arbitrary long and thus repeating them throughout the input f
 
  
 #### Sequence IDs
-As already mentioned, each line in the input file terminated by ```\n``` or ```\r\n``` symbols represents a *sequence* containing a single sample for each input. If a line is prefixed with a number, the number is used as the corresponding *sequence id*. All subsequent lines that share the same sequence id, become a part of the same sequence. Therefore, repeating the same numerical prefix for N lines allows to build up a multi-sample sequence, with each input containing between 1 and N samples. Omitting the sequence prefix on the second and following lines has the same effect. Thus, the example dataset above defines *five* sequences with ids ```100```,  ```200```, ```333```, ```400``` and ```500```. 
+As already mentioned, each separate line in the input file represents a *sequence* containing a single sample for each input. However, if a line is prefixed with a non-negative number, the number is used as the corresponding *sequence id*. All subsequent lines that share the same sequence id are merged together to become a part of the same sequence. Therefore, repeating the same numerical prefix for N lines allows to build up a multi-sample sequence, with each input containing between 1 and N samples. Omitting the sequence prefix on the second and following lines has the same effect. Thus, the example dataset above defines *five* sequences with ids `100`,  `200`, `333`, `400` and `500`. 
 
 Setting `skipSequenceIds` parameter in the reader section to `true`, forces the reader to ignore all explicit sequence ids in the dataset and treat separate lines as individual sequences. Also, omitting the sequence id on the first line in the dataset has the same effect -- all subsequent sequence ids are ignored, lines treated as individual sequences, as in this example:
 
@@ -243,39 +243,36 @@ NOTE: At the moment the number of lines must not exceed the length of the longes
 
 ### Configuration Parameters
 
-| Parameter | Mandatory | Accepted values | Default value | Description |
-|:----------|:---------:|-----------------|---------------|-------------|
-| ```precision``` | No | ```double```, ```float``` | ```float``` | Specifies the floating point precision of the input values |
+| Parameter                             |             Description             |
+|:--------------------------------------|-------------------------------------|
+| `precision`                           | Specifies the floating point precision (`double` or `float`) of the input values. *Optional*, defaults to  `float`. |
 
 
-#### ```reader``` section
+#### `reader` section
 
-| Parameter | Mandatory | Accepted values | Default value | Description |
-|:----------|:---------:|-----------------|---------------|-------------|
-| ```readerType``` | Yes | one of the supported CNTK readers | | Specifies the reader flavor to load (e.g., ```CNTKTextFormatReader```) |
-| ```file``` | Yes | File path | | Path to the file containing the input dataset (Windows or Linux style) |
-| ```randomize``` | No | ```true```, ```false``` | ```true``` | Specifies whether the input should be randomized |
-| ```randomizationWindow``` | No | Positive integer | | Specifies the randomization range (in number of samples)<sup>[1](#footnote1)</sup>. This controls how much of the dataset resides in memory.   |
-| ```skipSequenceIds``` | No | ```true```, ```false``` | ```false``` | If `true`, the reader will ignore sequence IDs in the input file ([see section on input format below](./CNTKTextFormat-Reader#advancedinputformat)) |
-| ```maxErrors``` | No | Positive integer | ```0``` | Number of input errors after which an exception should be raised. By default, the first malformed value will trigger an exception |
-| ```traceLevel``` | No | ```0```, ```1```, ```2``` | ```1``` | Output verbosity level. ```0``` - show only errors; ```1``` - show errors and warnings; ```2``` - show all output<sup>[2](#footnote2)</sup> |
-| ```chunkSizeInBytes``` | No | Positive integer | ```33554432``` | Number of consecutive bytes to read from disk in a single read operation (default is 32MB) |
-| ```keepDataInMemory``` | No | ```true```, ```false``` | ```false``` | If ```true```, the whole dataset will be cached in memory |
-| ```frameMode``` | No | ```true```, ```false``` | ```false``` | ```true``` signals the reader to use a packing method optimized for frames (single sample sequences) |
+| Parameter                             |             Description             |
+|:--------------------------------------|-------------------------------------|
+| `readerType`                          | Specifies one of the supported CNTK readers to load (e.g., `CNTKTextFormatReader`). **Required**. |
+| `file`                                | Path to the file containing the input dataset (Windows or Linux style). **Required**. |
+| `randomize`                           | Specifies whether the input should be randomized (`true`, `false`). *Optional*, defaults to  `true`. |
+| `randomizationWindow`                 | Specifies the size (positive integer) of the randomization window (i.e., randomization range). This parameter affects how much of the dataset needs to reside in memory at once. *Optional*, depending on the `sampleBasedRandomizationWindow` value, defaults either to the size of the whole dataset in samples (i.e., the input is randomized across the whole dataset), or 4GB of disk space worth of chunks (i.e., `128` when the chunk size equals 32MB). This parameter is ignored when `randomize` is `false`. |
+| `sampleBasedRandomizationWindow`      | If `true`, the size of the randomization window is interpreted as a certain number of samples, otherwise -- as a number of chunks. *Optional*, defaults to `false`.  Similarly to `randomizationWindow`, this parameter is ignored, when `randomize` is `false`. |
+| `skipSequenceIds`                     | If `true`, the reader will ignore sequence IDs in the input file, interpreting each separate line as an independent sequence of size 1 ([see the section on the sequence ids](./CNTKTextFormat-Reader#sequence-ids)). *Optional*, defaults to `false`. |
+| `maxErrors`                           | Number of input errors after which an exception should be raised. *Optional*, defaults to `0`, which means that the first malformed value will trigger an exception. |
+| `traceLevel`                          | Output verbosity level. `0` - show only errors; `1` - show errors and warnings; `2` - show all output. *Optional*, defaults to `1`. |
+| `chunkSizeInBytes`                    | Number of consecutive bytes to read from disk in a single read operation. *Optional*, defaults to  `33554432` (32MB). |
+| `keepDataInMemory`                    | If `true`, the whole dataset will be cached in memory. *Optional*, defaults to `false`. |
+| `frameMode`                           | `true` signals the reader to use a packing method optimized for frames (sequences that contain only a single sample). *Optional*, defaults to `false`. |
 
-<a name = "footnote1"><sup>1</sup></a> If no `randomizationWindow` is specified, the randomization range is set to be equal to the size of the dataset (i.e., the input is randomized across the whole dataset). `randomizationWindow` is ignored when `randomize` is set to ```false```.
+#### `input` sub-section
 
-<a name = "footnote2"><sup>2</sup></a> In order to force the reader to show a warning for each input error it ignores (in the sense of not raising an exception), non-default `maxErrors` value should be used in combination with the  `traceLevel` set to `1` or above.
+`input` combines a number of individual inputs, each with an appropriately labeled configuration sub-section. All parameters described below are specific to an *Input name* sub-section associated with a particular input.
 
-#### ```input``` sub-section
-
-```input``` combines a number of individual inputs, each with an appropriately labeled configuration sub-section. All parameters described below are specific to an *Input name* sub-section associated with a particular input.
-
-| Parameter | Mandatory | Accepted values | Description |
-|:----------|:---------:|-----------------|-------------|
-| ```alias``` | No | String |An alternative shorthand name used in the input file |
-| ```format``` | Yes | ```dense```, ```sparse``` | Specifies input type |
-| ```dim``` | Yes | Positive integer | Dimension of the input value (i.e., number of input values in a sample for *dense* input, upper bound on the index range for *sparse* input) |
+| Parameter                             |             Description             |
+|:--------------------------------------|-------------------------------------|
+| `alias`                               | An alternative shorthand name (string) used to identify the input in the dataset. *Optional* |
+| `format`                              | Specifies input type (`dense`, `sparse`). **Required**. |
+| `dim`                                 | Dimension (positive integer) of the input value (i.e., the number of input values in a sample for *dense* input, the upper bound on the index range for *sparse* input). **Required**. |
 
 
-You will find [complete network definitions](https://github.com/Microsoft/CNTK/tree/master/Tests/UnitTests/ReaderTests/Config) and [the corresponding data set examples](https://github.com/Microsoft/CNTK/tree/master/Tests/UnitTests/ReaderTests/Data) in the CNTK Repository. There you will also find an [End-to-End Test](https://github.com/Microsoft/CNTK/tree/master/Tests/EndToEndTests/CNTKTextFormatReader/ParallelTraining) that uses the CNTKTextFormat reader.
+You will find [complete network definitions](https://github.com/Microsoft/CNTK/tree/master/Tests/UnitTests/ReaderTests/Config/CNTKTextFormatReader) and [the corresponding data set examples](https://github.com/Microsoft/CNTK/tree/master/Tests/UnitTests/ReaderTests/Data/CNTKTextFormatReader) in the CNTK Repository. There, you will also find an [End-to-End test](https://github.com/Microsoft/CNTK/tree/master/Tests/EndToEndTests/ParallelTraining) that uses the CNTKTextFormat reader.
