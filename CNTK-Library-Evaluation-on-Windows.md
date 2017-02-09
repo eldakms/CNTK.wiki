@@ -27,7 +27,7 @@ If you do not want to use NuGet Package, you can add CNTKLibraryManaged-2.0.dll 
 The following steps describe how to use the C++ CNTK Library for model evaluation.   
        
 1. Link the CNTKLibrary-2.0.lib import library into the application.
-2. Include the evaluation header file "CNTKLibrary.h"    
+2. Include the evaluation header file "CNTKLibrary.h". The header file is available under Include in the binary release pacakge.    
 3. Load the model by calling CNTK::Function::LoadModel(). 
 4. Clone the model by calling CNTK::Function::Clone(), if sharing model parameters among threads is desired.   
 5. Prepare input data and call CNTK::Forward() for evaluation.    
