@@ -2,6 +2,8 @@ CNTK has a performance profiler that can help debug performance issues. It gener
 
 ## Config file parameters
 
+### For BrainScript
+
 The behavior of the profiler is controlled through the following top-level parameters:
 * `profilerEnabled`: Enables/disables the profiler (`true` or `false`). Default is `false`.
 * `profilerBufferSize`: Size of the memory buffer used to store the event info, in bytes. Default is `33554432` (32 MB).
@@ -10,6 +12,28 @@ The behavior of the profiler is controlled through the following top-level param
 In most cases it is sufficient to add a single line to the config file:
 
     profilerEnabled="true"
+    
+### For Python
+
+There are profiler APIs that control the profiler's behavior. A typical usage with training_session is like:
+
+    from cntk.utils import start_profiler, stop_profiler
+    start_profiler()
+    training_session.train()
+    stop_profiler()
+
+Note that profiler is not enabled after start_profiler, and in training_session enable_profiler() is called after the first checkpoint. This is to skip the first epoch that may have more latency due to prefetching. When not using training_session, user need to do it like:
+
+    from cntk.utils import start_profiler, stop_profiler, enable_profiler
+    start_profiler()        
+    for epoch in range(max_epochs):       # loop over epochs
+        sample_count = 0
+        while sample_count < epoch_size:  # loop over minibatches in the epoch
+            data = reader_train.next_minibatch(min(minibatch_size, epoch_size-sample_count), input_map=input_map) # fetch minibatch.
+            trainer.train_minibatch(data)                                   # update model with it
+            sample_count += trainer.previous_minibatch_sample_count         # count samples processed so far
+        enable_profiler() # begin to collect profiler data after first epoch
+    stop_profiler()
 
 ## Output location
 
