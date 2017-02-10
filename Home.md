@@ -31,7 +31,7 @@ It is updated less frequently and shouldn't be used the most up-to-date source o
 
 
 ### What's New
-***2017-01-20.* V 2.0 Beta 11 Release**  
+***2017-02-10.* V 2.0 Beta 11 Release**  
 Highlights of this Release:
 * New and updated core and Python API features.
 * New Tutorials and Examples:
