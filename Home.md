@@ -29,6 +29,12 @@ algorithms in CNTK, or to cite the work, please refer to the Microsoft Technical
 [folder](https://github.com/Microsoft/CNTK/tree/master/Documentation/CNTK-TechReport/lyx).  
 It is updated less frequently and shouldn't be used the most up-to-date source of information.
 
+
+#What's New
+
+## February 2017
+***2017-02-10.* V 2.0 Beta 11 Release**
+
 # What's New
 
 ## February 2017

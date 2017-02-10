@@ -19,9 +19,9 @@ This will get the latest image, which today means latest available GPU runtime c
 
 To get a specific configuration you need to add a tag. E.g.
 ```
-docker pull microsoft/cntk:2.0.beta7.0-runtime-cpu-python3.4
+docker pull microsoft/cntk:2.0.beta11.0-runtime-cpu-python3.4
 ```
-will get you CNTK 2.0 Beta 7 CPU runtime configuration.
+will get you CNTK 2.0 Beta 11 CPU runtime configuration.
 
 If you are unfamiliar with Docker, read [sections below](https://github.com/Microsoft/CNTk/wiki/CNTK-Docker-Containers#building-cntk-docker-images) at this page.
 
