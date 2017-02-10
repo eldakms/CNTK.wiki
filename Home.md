@@ -33,7 +33,7 @@ It is updated less frequently and shouldn't be used the most up-to-date source o
 ### What's New
 ***2017-02-10.* V 2.0 Beta 11 Release**  
 Highlights of this Release:
-* New and updated core and Python API features.
+* New and updated features: reduce_prod, reductions across all axes, denominator sharing, memory improvement, & more...
 * New Tutorials and Examples:
   * [Transfer learning example to train custom image classifiers](https://github.com/Microsoft/CNTK/tree/v2.0.beta11.0/Examples/Image/TransferLearning).
 * New [CNTK NuGet Packages](https://github.com/Microsoft/CNTK/wiki/NuGet-Package).
