@@ -42,7 +42,7 @@ For example, to sum up all elements of a sequence `x`, you can say:
 
 and for max pooling, you can use
 
-    max = Max(x, FutureValue (0, max, defaultHiddenActivation=0))
+    max = Max(x, PastValue (0, max, defaultHiddenActivation=0))
 
 ### Examples
 
