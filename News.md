@@ -1,5 +1,5 @@
 ## February 2017
-***2017-01-20.* V 2.0 Beta 11 Release**  
+***2017-02-10.* V 2.0 Beta 11 Release**  
 Highlights of this Release:
 * New and updated features: reduce_prod, reductions across all axes, denominator sharing, memory improvement, & more...
 * New Tutorials and Examples:
