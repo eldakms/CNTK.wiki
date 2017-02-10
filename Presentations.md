@@ -4,7 +4,7 @@ Here you can find CNTK and Deep Learning related presentations:
 
 # Recent 
 
-*NVidia [Inception Webinar](http://cc.readytalk.com/play?id=8kpkke)* on Feb 9, 2017 where Sayan Pathak presented an overview of CNTK V2 with latest performance benchmarks as well as a introduction to deep learning with Cognitive Toolkit (formerly CNTK).
+* NVidia [Inception Webinar](http://cc.readytalk.com/play?id=8kpkke)* on Feb 9, 2017 where Sayan Pathak presented an overview of CNTK V2 with latest performance benchmarks as well as a introduction to deep learning with Cognitive Toolkit (formerly CNTK).
 
 # Upcoming
 
