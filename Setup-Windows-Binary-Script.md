@@ -5,7 +5,7 @@ based on a binary distribution we have prepared and you can download from our we
 
 If you are looking for any other kind of support in setting up a CNTK build environment or installing CNTK on your system, you should go [here](./Setup-CNTK-on-your-machine) instead. 
 
-> These instructions apply to release 2.0.beta10.0.
+> These instructions apply to release 2.0.beta11.0.
 
 We will install the CNTK binaries, the CNTK prerequisites, and by default create a new Python 3.5 environment on your computer. The here described script also supports options to create a Python 2.7 or Python 3.4 environment as well as various other additional options. 
 
@@ -37,9 +37,9 @@ package as secure:
 
  ![im1](./pictures/setup/UnblockZip70.jpg)
 
-After you followed the step above, you can now unpack the zip file into a local folder of your choice.  We recommend you name the folder according to the version.  For example, if you are installing version 2.0Beta10 GPU version, then create a folder, say in c:\local, called c:\local\CNTK-2-0-beta10-0-Windows-64bit-GPU and then unpack into that folder. If you are upgrading, create a new folder with the new name (based on the new version) right along side the folder you created for the older version.
+After you followed the step above, you can now unpack the zip file into a local folder of your choice.  We recommend you name the folder according to the version.  For example, if you are installing version 2.0Beta11 GPU version, then create a folder, say in c:\local, called c:\local\CNTK-2-0-beta11-0-Windows-64bit-GPU and then unpack into that folder. If you are upgrading, create a new folder with the new name (based on the new version) right along side the folder you created for the older version.
 
-Get the path to your CNTK installation (for example: `c:\local\CNTK-2-0-beta10-0-Windows-64bit-GPU`) and create an environment variable named `MYCNTKPATH`.
+Get the path to your CNTK installation (for example: `c:\local\CNTK-2-0-beta11-0-Windows-64bit-GPU`) and create an environment variable named `MYCNTKPATH`.
 ```
 setx MYCNTKPATH <thePathToCNTKDescribedAbove>
 ```  
@@ -153,7 +153,7 @@ This script will also add your CNTK installation to your current PATH environmen
  
   The Toolkit contains several tutorials based on Jupyter notebooks. To use them, execute the following commands:
   ```
-  cd c:\local\CNTK-2-0-beta10-0-Windows-64bit-GPU\cntk\Tutorials
+  cd c:\local\CNTK-2-0-beta11-0-Windows-64bit-GPU\cntk\Tutorials
   jupyter notebook
   ```
   This will start a browser with the available notebooks. 
