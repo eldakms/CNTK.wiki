@@ -40,6 +40,10 @@ For example, to sum up all elements of a sequence `x`, you can say:
 
     sum = x + PastValue (0, sum, defaultHiddenActivation=0)
 
+and for max pooling, you can use
+
+    max = Max(x, PastValue (0, max, defaultHiddenActivation=0))
+
 ### Examples
 
 Normalize a value by subtracting the mean of its elements (e.g. as part of [layer normalization](./Layers-Reference#batchnormalizationlayer-layernormalizationlayer-stabilizerlayer)):
