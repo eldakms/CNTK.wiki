@@ -4,7 +4,7 @@
 - [Setup](#setup)
 - [Run the example - train a flower classifier](#run-the-example)
 - [Build your own custom image classifier](#build-your-own-custom-image-classifier)
-- [Technical details](#technical-details)
+- [Using a different baseline model](#using-a-different-baseline-model)
 
 # Summary
 
@@ -100,7 +100,40 @@ The model is tested on five images of sheep and wolf each and predicts all label
 [{"class": "unknown", "predictions": {"Wolf":0.980, "Sheep":0.020}, "image": "..."}]
 ``` 
 
-Note that the last three images do not have a ground truth class assigned, which is of course a valid scenario, e.g. for scoring unseen images in a webservice. The ground truth class shown in the json output is set to `unknown` in this case. Note that the predictions for the concepts that the classifier was trained on are pretty good despite the few training images. This is in large parts due to the pretrained baseline model. The predictions for _unseen concepts_, e.g. images of birds, are of course not very meaningful, since the classifier knows only sheep and wolf.
+Note that the last three images do not have a ground truth class assigned, which is of course a valid scenario, e.g. for scoring unseen images in a webservice. The ground truth class shown in the json output is set to `unknown` in this case. Note that the predictions for the concepts that the classifier was trained on are pretty good despite the few training images. This is in large parts due to the pretrained baseline model. The predictions for _unseen concepts_, e.g. images of birds, are of course not very meaningful, since the classifier knows only sheep and wolf. More on this [later](#a-few-grains-of-salt).
+
+## Folder structure for custom image sets
+
+You can use the `TransferLearning_Extended.py` script with your own images. Here is what you need: 
+
+1. `class_mapping` - An array containing the names of your categories, e.g. `['wolf', 'sheep']`
+2. `train_map_file` - A text file that contains per line first an image url and tab separated the corresponding category index, e.g. `0` for wolf or `1` for sheep:
+3. `test_map_file` - A text file the maps test images to their corresponding category. For unkown categories in test images use `-1` as categroy index.
+
+The script can generate all three items above for you if you structure your images in the following way:
+
+```
+<image root folder>
+    Train
+        Sheep
+        Wolf
+    Test
+        Sheep
+        Wolf
+        <optional: image files with unknown label directly here>
+```
+
+See `<cntk root>/Examples/Image/DataSets/Animals/` as an example. Each folder in the `Train` folder will be considered as one category (single level only, no recursion). For training image individual files in the `Train` root folder are ignored since they do not have an assigned category. Additional folder in the `Test` folder that do not occur in the `Train` folder are ignored. For testing individual _uncategorized_ images are used for scoring as well, i.e. images that are stored directly in the `Test` folder.
+
+To use your custom image folders you need to set `train_image_folder` and `test_image_folder` at the top of the  `TransferLearning_Extended.py` script:
+
+```
+# define data location and characteristics
+train_image_folder = "<your_image_root_folder>/Train"
+test_image_folder = "<your_image_root_folder>/Test"
+```
+
+Then simply run `python TransferLearning_Extended.py`. How to use a different baseline model is described [below](#using-a-different-baseline-model).
 
 ## A few grains of salt
 
@@ -114,5 +147,24 @@ Adding a _catch-all_ category can be a good idea, but only if the training data 
 
 Another aspect to keep in mind is that a particular baseline model might work very well for some transfer learning tasks and not as good for others. For example, the above `ResNet_18` model was pretrained on the ImageNet corpus, which contains many images of animals, people, cars and many other _every day objects_. Using this baseline model in transfer learning to build a clssifier for similar _every day objects_ can work out well. Using the same model as a baseline to classifier images of microorganisms or pencil drawings may yield  only mediocre results.  
 
+# Using a different baseline model
 
+To use a different model as base model you need to adapt the following parameters in `TransferLearning.py` (same for `TransferLearning_Extended.py`): 
 
+```
+# define base model location and characteristics
+_base_model_file = os.path.join(base_folder, "..", "PretrainedModels", "ResNet_18.model")
+_feature_node_name = "features"
+_last_hidden_node_name = "z.x"
+_image_height = 224
+_image_width = 224
+_num_channels = 3
+```
+
+To investigate what the node names are in your model and which one to pick as `last_hidden_node` you can print all node names and node shapes using the following lines (see `__main__` method in `TransferLearning.py`): 
+
+```
+    # You can use the following to inspect the base model and determine the desired node names
+    node_outputs = get_node_outputs(load_model(_base_model_file))
+    for out in node_outputs: print("{0} {1}".format(out.name, out.shape))
+```
