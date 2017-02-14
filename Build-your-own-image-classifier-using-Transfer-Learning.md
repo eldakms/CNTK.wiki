@@ -4,7 +4,7 @@
 - [Setup](#setup)
 - [Run the example - train a flower classifier](#run-the-example)
 - [Build your own custom image classifier](#build-your-own-custom-image-classifier)
-- [Using a different baseline model](#using-a-different-baseline-model)
+- [Using a different base model](#using-a-different-base-model)
 
 # Summary
 
@@ -100,7 +100,14 @@ The model is tested on five images of sheep and wolf each and predicts all label
 [{"class": "unknown", "predictions": {"Wolf":0.980, "Sheep":0.020}, "image": "..."}]
 ``` 
 
-Note that the last three images do not have a ground truth class assigned, which is of course a valid scenario, e.g. for scoring unseen images in a webservice. The ground truth class shown in the json output is set to `unknown` in this case. Note that the predictions for the concepts that the classifier was trained on are pretty good despite the few training images. This is in large parts due to the pretrained baseline model. The predictions for _unseen concepts_, e.g. images of birds, are of course not very meaningful, since the classifier knows only sheep and wolf. More on this [later](#a-few-grains-of-salt).
+Note that the last three images do not have a ground truth class assigned, which is of course a valid scenario, e.g. for scoring unseen images in a webservice. The actual images are the three bird images shown below. The ground truth class for these in the json output is set to `unknown`. Note that the predictions for the concepts that the classifier was trained on are pretty good despite the few training images. This is in large parts due to the pretrained base model. The predictions for _unseen concepts_, e.g. images of birds, are of course not very meaningful, since the classifier knows only sheep and wolf. More on this [later](#a-few-grains-of-salt).
+
+<p align="center">
+<a target="_blank" href="./Tutorial_TL/Weaver_bird.jpg"><img src="./Tutorial_TL/Weaver_bird.jpg" alt="image" height="170"/></a>
+<a target="_blank" href="./Tutorial_TL/quetzal-bird.jpg"><img src="./Tutorial_TL/quetzal-bird.jpg" alt="image" height="170"/></a>
+<a target="_blank" href="./Tutorial_TL/Bird_in_flight_wings_spread.jpg"><img src="./Tutorial_TL/Bird_in_flight_wings_spread.jpg" alt="image" height="170"/></a>
+</p>
+
 
 ## Folder structure for custom image sets
 
@@ -123,7 +130,7 @@ The script can generate all three items above for you if you structure your imag
         <optional: image files with unknown label directly here>
 ```
 
-See `<cntk root>/Examples/Image/DataSets/Animals/` as an example. Each folder in the `Train` folder will be considered as one category (single level only, no recursion). For training image individual files in the `Train` root folder are ignored since they do not have an assigned category. Additional folder in the `Test` folder that do not occur in the `Train` folder are ignored. For testing individual _uncategorized_ images are used for scoring as well, i.e. images that are stored directly in the `Test` folder.
+See `<cntk root>/Examples/Image/DataSets/Animals/` as an example. Each subfolder in the `Train` folder will be considered as one category (single level only, no recursion). For training individual images in the `Train` root folder are ignored since they do not have an assigned category. Additional subfolders in the `Test` folder that do not occur in the `Train` folder are ignored. For testing individual _uncategorized_ images are used for scoring as well, i.e. images that are stored directly in the `Test` folder like the three bird images in our example.
 
 To use your custom image folders you need to set `train_image_folder` and `test_image_folder` at the top of the  `TransferLearning_Extended.py` script:
 
@@ -133,21 +140,33 @@ train_image_folder = "<your_image_root_folder>/Train"
 test_image_folder = "<your_image_root_folder>/Test"
 ```
 
-Then simply run `python TransferLearning_Extended.py`. How to use a different baseline model is described [below](#using-a-different-baseline-model).
+Then simply run `python TransferLearning_Extended.py`. How to use a different base model is described [below](#using-a-different-base-model). 
+
+For scoring you do not have to use a `test_map_file`, e.g. if you want to score single images one by one. Simply load the trained transfer learning model once and then call `eval_single_image` whenever you want to get predictions for a new image:
+
+```
+    # once:
+    # load the trained transfer learning model
+    trained_model = load_model(new_model_file)
+
+    # for every new image:
+    # get predictions for a single image
+    probs = eval_single_image(trained_model, img_file, image_width, image_height)
+```
 
 ## A few grains of salt
 
 Your training images should cover sufficiently the scenarios that you want to score later on. If the classifier sees fully new concepts or contexts it is likely to perform badly. Just a few examples:
  * You train only on images from a constraint environment (say, indoor) and try to score images from a different environment (outdoor).
  * You train only on images of a certain make and try to score others.
- * Your test images have largely different characteristics, e.g. with respect to illumination, backgroung, color, size, position, etc.
+ * Your test images have largely different characteristics, e.g. with respect to illumination, background, color, size, position, etc.
  * Your test images contain entirely new concepts.
 
-Adding a _catch-all_ category can be a good idea, but only if the training data for that category contains images that are again sufficiently similar to the images you expect at scoring time. As in the above example, if we train a classifier with images of sheep and wolf and use it to score an image of a bird, the classifier can still only assign a sheep or wolf label, since it doesn't know any other categories. If we were to add a catch-all category and add training images of birds to it then the classifier might predict the class correctly for the bird image. However, if we present it, e.g., an image of a car, it faces the same problem as before as it knows only sheep, wolf and bird (which we just happened to call called catch-all). Hence, your training data, also for catch-all, needs to cover sufficiently those concepts and images that you expect later on a scoring time. 
+Adding a _catch-all_ category can be a good idea, but only if the training data for that category contains images that are again sufficiently similar to the images you expect at scoring time. As in the above example, if we train a classifier with images of sheep and wolf and use it to score an image of a bird, the classifier can still only assign a sheep or wolf label, since it doesn't know any other categories. If we were to add a catch-all category and add training images of birds to it then the classifier might predict the class correctly for the bird image. However, if we present it, e.g., an image of a car, it faces the same problem as before as it knows only sheep, wolf and bird (which we just happened to call called catch-all). Hence, your training data, also for catch-all, needs to cover sufficiently those concepts and images that you expect later on at scoring time. 
 
-Another aspect to keep in mind is that a particular baseline model might work very well for some transfer learning tasks and not as good for others. For example, the above `ResNet_18` model was pretrained on the ImageNet corpus, which contains many images of animals, people, cars and many other _every day objects_. Using this baseline model in transfer learning to build a clssifier for similar _every day objects_ can work out well. Using the same model as a baseline to classifier images of microorganisms or pencil drawings may yield  only mediocre results.  
+Another aspect to keep in mind is that a particular base model might work very well for some transfer learning tasks and not as good for others. For example, the above `ResNet_18` model was pretrained on the ImageNet corpus, which contains many images of animals, people, cars and many other _every day objects_. Using this base model in transfer learning to build a clssifier for similar _every day objects_ can work out well. Using the same model as a base model to build a classifier for images of microorganisms or pencil drawings may yield only mediocre results.  
 
-# Using a different baseline model
+# Using a different base model
 
 To use a different model as base model you need to adapt the following parameters in `TransferLearning.py` (same for `TransferLearning_Extended.py`): 
 
