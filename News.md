@@ -1,4 +1,8 @@
 ## February 2017
+***2017-02-13.* V 2.0 Beta 11 Release available at Docker Hub**  
+CNTK V 2.0 Beta 11 Runtime packages are now available as [Public Images at Docker Hub](https://hub.docker.com/r/microsoft/cntk/).  
+See more on CNTK as Docker Images in this [Wiki article](https://github.com/Microsoft/CNTK/wiki/CNTK-Docker-Containers).
+
 ***2017-02-10.* V 2.0 Beta 11 Release**  
 Highlights of this Release:
 * New and updated features: reduce_prod, reductions across all axes, denominator sharing, memory improvement, & more...

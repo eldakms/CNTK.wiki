@@ -17,6 +17,7 @@ Train models
 * [[Train a multilabel classifier in Python]]? 
 * Train an [[Image auto encoder using Deconvolution and Unpooling]]?
 * [[Object Detection using Fast R-CNN]]
+* [[Build your own image classifier using Transfer Learning]]
 
 Evaluate models
 
