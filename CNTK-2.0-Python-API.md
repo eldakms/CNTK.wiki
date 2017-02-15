@@ -1,1 +1,1 @@
-See [here](./Setup-CNTK-on-your-machine).
+See [here](https://github.com/Microsoft/CNTK/wiki/CNTK-Library-API).
