@@ -44,12 +44,17 @@ To run the code in this example, you need a CNTK python environment (see [here](
 
 Known issue: to install scikit-learn you might have to run `conda install scikit-learn` if you use Anaconda Python. 
 You will further need Scikit-Image and OpenCV to run these examples (and possibly numpy and scipy if your Python 3.4 package does not come with them). 
-You need to download the corresponding wheel packages and install them manually. For Windows users, visit http://www.lfd.uci.edu/~gohlke/pythonlibs/, and download:
+You need to download the corresponding wheel packages and install them manually. On Linux you can `conda install scikit-image opencv`. 
+For Windows users, visit http://www.lfd.uci.edu/~gohlke/pythonlibs/, and download:
 
-* scikit_image-0.12.3-cp34-cp34m-win_amd64.whl  
-* opencv_python-3.1.0-cp34-cp34m-win_amd64.whl
+* Python 3.4
+  * scikit_image-0.12.3-cp34-cp34m-win_amd64.whl 
+  * opencv_python-3.1.0-cp34-cp34m-win_amd64.whl
+* Python 3.5
+  * scikit_image-0.12.3-cp35-cp35m-win_amd64.whl  
+  * opencv_python-3.2.0-cp35-cp35m-win_amd64.whl
 
-Once you download the respective wheel binaries, install them with:
+Once you download the respective wheel binaries, install them with (Python 3.5 analogously):
 
 `pip install your_download_folder/scikit_image-0.12.3-cp34-cp34m-win_amd64.whl`  
 `pip install your_download_folder/opencv_python-3.1.0-cp34-cp34m-win_amd64.whl`
@@ -61,6 +66,32 @@ This tutorial code assumes you are using 64bit version of Python 3.4, as the Fas
 are prebuilt for this version. If your task requires the use of a different Python version, please recompile these DLL files yourself in the correct environment (see [here](https://github.com/rbgirshick/fast-rcnn)). 
 
 The tutorial further assumes that **the folder where cntk.exe resides is in your PATH environment variable**. (To add the folder to your PATH you can run the following command from a command line (assuming the folder where cntk.exe is on your machine is C:\src\CNTK\x64\Release): `set PATH=C:\src\CNTK\x64\Release;%PATH%`.)
+
+## Pre-compiled binaries for bounding box regression and non maximum suppression
+
+The folder `Examples\Image\Detection\FastRCNN\fastRCNN\utils` contains pre-comiled binaries that are required for running Fast R-CNN. They versions that are currently contained in the repo are Python 3.4 and 3.5 for Windows and Python 3.5 for Linux, all 64 bit. If you need a different version you can compile it following these steps:
+
+* `git clone --recursive https://github.com/rbgirshick/fast-rcnn.git`
+* `cd $FRCN_ROOT/lib`
+* `make`
+  * Alternatively you can run `python setup.py build_ext --inplace`. On Windows you might have to comment out the extra compile args in lib/setup.py:
+  ```
+  ext_modules = [
+    Extension(
+        "utils.cython_bbox",
+        ["utils/bbox.pyx"],
+        #extra_compile_args=["-Wno-cpp", "-Wno-unused-function"],
+    ),
+    Extension(
+        "utils.cython_nms",
+        ["utils/nms.pyx"],
+        #extra_compile_args=["-Wno-cpp", "-Wno-unused-function"],
+    )
+  ]
+  ```
+* copy the generated `cython_bbox` and `cython_nms` binaries from `$FRCN_ROOT/lib/utils` to `$CTNK_ROOT/Examples/Image/Detection/FastRCNN/fastRCNN/utils`.
+
+
 
 ## Example data and baseline model
 
