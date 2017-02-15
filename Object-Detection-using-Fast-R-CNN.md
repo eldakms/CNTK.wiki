@@ -62,8 +62,8 @@ Once you download the respective wheel binaries, install them with (Python 3.5 a
 Remark 1: if you see the message _No module named past_ when running the scripts please execute `pip install future`.
 <br>Remark 2: If you have a Python 3.5 environment you need the corresponding _cp35_ wheels.
 
-This tutorial code assumes you are using 64bit version of Python 3.4, as the Fast R-CNN DLL files under [utils_win64](https://github.com/Microsoft/CNTK/tree/master/Examples/Image/Detection/FastRCNN/fastRCNN/utils3_win64) 
-are prebuilt for this version. If your task requires the use of a different Python version, please recompile these DLL files yourself in the correct environment (see [here](https://github.com/rbgirshick/fast-rcnn)). 
+This tutorial code assumes you are using 64bit version of Python, either 3.4 or 3.5 on Windows or 3.4 on Linux, since the required Fast R-CNN DLL files under [utils](https://github.com/Microsoft/CNTK/tree/master/Examples/Image/Detection/FastRCNN/fastRCNN/utils) 
+are prebuilt for those versions. If your task requires the use of a different Python version, please recompile these DLL files yourself in the correct environment (see [below](#pre-compiled-binaries-for-bounding-box-regression-and-non-maximum-suppression)). 
 
 The tutorial further assumes that **the folder where cntk.exe resides is in your PATH environment variable**. (To add the folder to your PATH you can run the following command from a command line (assuming the folder where cntk.exe is on your machine is C:\src\CNTK\x64\Release): `set PATH=C:\src\CNTK\x64\Release;%PATH%`.)
 
