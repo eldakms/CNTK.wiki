@@ -59,7 +59,7 @@ Once you download the respective wheel binaries, install them with (Python 3.5 a
 `pip install your_download_folder/scikit_image-0.12.3-cp34-cp34m-win_amd64.whl`  
 `pip install your_download_folder/opencv_python-3.1.0-cp34-cp34m-win_amd64.whl`
 
-Remark 1: if you see the message _No module named 'past'_ when running the scripts please execute `pip install future`.
+Remark 1: if you see the message _No module named past_ when running the scripts please execute `pip install future`.
 <br>Remark 2: If you have a Python 3.5 environment you need the corresponding _cp35_ wheels.
 
 This tutorial code assumes you are using 64bit version of Python 3.4, as the Fast R-CNN DLL files under [utils_win64](https://github.com/Microsoft/CNTK/tree/master/Examples/Image/Detection/FastRCNN/fastRCNN/utils3_win64) 
