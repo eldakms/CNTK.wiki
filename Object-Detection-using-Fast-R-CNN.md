@@ -69,7 +69,7 @@ The tutorial further assumes that **the folder where cntk.exe resides is in your
 
 ## Pre-compiled binaries for bounding box regression and non maximum suppression
 
-The folder `Examples\Image\Detection\FastRCNN\fastRCNN\utils` contains pre-comiled binaries that are required for running Fast R-CNN. They versions that are currently contained in the repo are Python 3.4 and 3.5 for Windows and Python 3.5 for Linux, all 64 bit. If you need a different version you can compile it following these steps:
+The folder `Examples\Image\Detection\FastRCNN\fastRCNN\utils` contains pre-comiled binaries that are required for running Fast R-CNN. They versions that are currently contained in the repo are Python 3.4 and 3.5 for Windows and Python 3.4 for Linux, all 64 bit. If you need a different version you can compile it following these steps:
 
 * `git clone --recursive https://github.com/rbgirshick/fast-rcnn.git`
 * `cd $FRCN_ROOT/lib`
