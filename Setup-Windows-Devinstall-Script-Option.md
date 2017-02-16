@@ -17,13 +17,10 @@ Overview:
   ]
   [-localCache <DIRECTORY>]
   [-InstallLocation <DIRECTORY>]
+  [-NoConfirm]
 ```
 
 Please note, if you specify `NoPythonEnvironment`, you can't specify the `PyVersion` or the `PyEnvironmentName` parameter.
-
-#### Parameter `Execute`
-
-You need to supply this optional parameter to have the install script perform any changes to your machine. Without this parameter *NO CHANGES* will be done to your machine, this is useful to get a quick overview about the operations the script intends to perform.
 
 #### Parameter `AnacondaBasePath`
 
@@ -33,11 +30,11 @@ If you don't specify a directory through this paramaeter, Anaconda will be insta
 
 Example:
 ```
-./install.ps1 -AnacondaBasePath c:\Python\Anaconda3 -Execute
+./devInstall.ps1 -AnacondaBasePath c:\Python\Anaconda3
 
-./install.ps1 -AnacondaBasePath c:\Python\Anaconda3 -NoPythonEnvironment -Execute
+./devInstall.ps1 -AnacondaBasePath c:\Python\Anaconda3 -NoPythonEnvironment
 
-./install.ps1 -Execute -AnacondaBasePath c:\Python\Anaconda3 -PyVersion 27 -PyEnvironmentName MyCntkEnv
+./devInstall.ps1 -Execute -AnacondaBasePath c:\Python\Anaconda3 -PyVersion 27 -PyEnvironmentName MyCntkEnv
 ```
 
 #### Parameter `NoPythonEnvironment`
@@ -46,7 +43,7 @@ This is an optional parameter. If you specify this parameter, no CNTK Python env
 
 Example:
 ```
-./install.ps1 -NoPythonEnvironment -Execute
+./devInstall.ps1 -NoPythonEnvironment
 ```
 
 #### Parameter `PyVersion`
@@ -60,7 +57,7 @@ This is an optional parameter and can be used to specify the Python version used
 
 Example:
 ```
-./install.ps1 -PyVersion 34 -Execute
+./devInstall.ps1 -PyVersion 34
 ```
 
 #### Parameter `PyEnvironmentName`
@@ -69,8 +66,17 @@ This optional parameter allows to specify the name of the CNTK Anaconda environm
 
 Example:
 ```
-./install.ps1 -PyEnvironmentName CntkEnvironment -Execute
+./devInstall.ps1 -PyEnvironmentName CntkEnvironment
 ```
+
+#### Parameter `Execute`
+
+If you just want to see what components would be installed, you can just set the parameter `-Execute:$false`. The installation script will execute, but no changes to your system will be performed.
+
+#### Parameter `NoConfirm`
+
+By default the script will ask you to confirm before the installation process starts. If you supply this parameter, the script will start the installation without any confirmation questions.
+
 #### Parameter `localCache`
 
 The installer will download required files from the internet. These files are reused by the installer if possible. By default the downloaded files will be stored in the directory `c:\installCacheCntk`. You can specify another directory to store these files with this optional parameter.
