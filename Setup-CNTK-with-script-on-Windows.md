@@ -82,7 +82,7 @@ The developer installation script (devInstall.ps1) is a Powershell script locate
 
 #### Configuration options
 
-By default no additional options are required to run the installation script (we describe the `-Execute` option later on this page). There are various additional options to adapt the script functions to your requirements. More details are [here](./Setup-Windows-Devinstall-Script-Option). 
+By default no additional options are required to run the installation script. There are various additional options to adapt the script functions to your requirements. More details are [here](./Setup-Windows-Devinstall-Script-Option). 
 
 #### Running the installation script
 
