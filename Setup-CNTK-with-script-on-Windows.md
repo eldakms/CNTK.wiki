@@ -95,12 +95,7 @@ Assuming that you cloned the CNTK source code into the `c:\repos\cntk` directory
 cd C:\repos\cntk\Tools\devInstall\Windows
 .\DevInstall.ps1
 ```
-The script will inspect your system and determine the pre-requisites which are missing. You will be notified about the proposed installation steps. At this point you are running in a demo mode - NO changes to your system are being performed. 
-
-If you are satisfied with the proposed changes, you can proceed to the actual installation. For more information about command line options see [here](./Setup-Windows-Devinstall-Script-Option). At this point it is recommended to start the installation by adding the `-Execute`  parameter:
-```
-.\devInstall.ps1 -execute
-```
+The script will inspect your system and determine the pre-requisites which are missing. You will be notified about the proposed installation steps. If you are satisfied with the proposed changes, you can proceed to the actual installation. For more information about command line options see [here](./Setup-Windows-Devinstall-Script-Option).
 
 The script will download needed components from the web, therefore a connection to the Internet is required. It will execute these components, and according to the setting of UAC (User Account Control) on your system, you will be asked to acknowledge the execution and installation of these components.
 
