@@ -101,7 +101,7 @@ Powershell supports several standard parameters for script files. In case of pro
 
 Example:
 ```
-./install.ps1 -Execute -Verbose
+./devInstall.ps1 -Execute -Verbose
 ```
 
 Links:
