@@ -374,8 +374,16 @@ label_source = CTFDeserializer(label_file)
 label_source.map_input('roiLabels', dim=label_dim, format="dense")
 
 # define a composite reader
-rc = ReaderConfig([image_source, roi_source, label_source])
-reader = rc.minibatch_source()
+reader = MinibatchSource([image_source, roi_source, label_source])
+
+...
+
+# define mapping from reader streams to network inputs
+input_map = {
+    image_input: reader.streams.features,
+    roi_input: reader.streams.rois,
+    label_input: reader.streams.roiLabels
+}
 ```
 
 
