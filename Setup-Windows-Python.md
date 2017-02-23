@@ -71,6 +71,6 @@ We provide various samples and tutorials with CNTK. After you installed CNTK you
 ```
 c:\> python -m cntk.sample_installer
 ```
-This will download the samples/tutorials, install the required Python packages, and copy the samples into a directory named 'CNTK-Samples-<version>` (`<version>` is replaced with the actual CNTK version) beneath your current working directory.
+This will download the samples/tutorials, install the required Python packages, and copy the samples into a directory named 'CNTK-Samples-VERSION` (`VERSION` is replaced with the actual CNTK version) beneath your current working directory.
 
 You can now follow the [standard description](./Setup-Test-Python) to test your installation from Python and run the tutorials or Jupyter notebooks.
