@@ -12,22 +12,11 @@ By default the script will:
 Overview:
 ```
 ./install.ps1 
-  [-Execute]
   [-AnacondaBasePath <LOCAL_DIRECTORY>]
   [-PyVersion (27|34|35)]
+  [-NoConfirm]
+  [-Execute]
 ```
-
-#### Parameter `Execute`
-
-`./install.ps1 -Execute`
-
-You need to supply this optional parameter to have the install script perform any changes to your machine. Without this parameter NO CHANGES will be done to your machine.
-
-Example:
-```
-./install.ps1 -Execute
-```
-
 #### Parameter `AnacondaBasePath`
 
 `./install.ps1 -AnacondaBasePath <LOCAL_DIRECTORY>`
@@ -36,7 +25,7 @@ This optional parameter allows you to specify the location of an Anaconda instal
 
 Example:
 ```
-./install.ps1 -AnacondaBasePath c:\Python\Anaconda3 -Execute
+./install.ps1 -AnacondaBasePath c:\Python\Anaconda3
 ```
 
 #### Parameter `PyVersion`
@@ -50,8 +39,16 @@ This is an optional parameter and can be used to specify the Python version used
 
 Example:
 ```
-./install.ps1 -PyVersion 34 -Execute
+./install.ps1 -PyVersion 34
 ```
+
+#### Parameter `Execute`
+
+If you just want to see what components would be installed, you can just set the parameter `-Execute:$false`. The installation script will execute, but no changes to your system will be performed.
+
+#### Parameter `NoConfirm`
+
+By default the script will ask you to confirm before the installation process starts. If you supply this parameter, the script will start the installation without any confirmation questions.
 
 #### Powershell standard parameters
 
@@ -59,7 +56,7 @@ Powershell supports several standard parameters for script files. In case of pro
 
 Example:
 ```
-./install.ps1 -Execute -Verbose
+./install.ps1 -Verbose
 ```
 
 Links:

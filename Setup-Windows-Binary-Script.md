@@ -5,7 +5,7 @@ based on a binary distribution we have prepared and you can download from our we
 
 If you are looking for any other kind of support in setting up a CNTK build environment or installing CNTK on your system, you should go [here](./Setup-CNTK-on-your-machine) instead. 
 
-> These instructions apply to release 2.0.beta11.0.
+> These instructions apply to release 2.0.beta12.0.
 
 We will install the CNTK binaries, the CNTK prerequisites, and by default create a new Python 3.5 environment on your computer. The here described script also supports options to create a Python 2.7 or Python 3.4 environment as well as various other additional options. 
 
@@ -37,9 +37,9 @@ package as secure:
 
  ![im1](./pictures/setup/UnblockZip70.jpg)
 
-After you followed the step above, you can now unpack the zip file into a local folder of your choice.  We recommend you name the folder according to the version.  For example, if you are installing version 2.0Beta11 GPU version, then create a folder, say in c:\local, called c:\local\CNTK-2-0-beta11-0-Windows-64bit-GPU and then unpack into that folder. If you are upgrading, create a new folder with the new name (based on the new version) right along side the folder you created for the older version.
+After you followed the step above, you can now unpack the zip file into a local folder of your choice.  We recommend you name the folder according to the version.  For example, if you are installing version 2.0beta12 GPU version, then create a folder, say in c:\local, called c:\local\CNTK-2-0-beta12-0-Windows-64bit-GPU and then unpack into that folder. If you are upgrading, create a new folder with the new name (based on the new version) right along side the folder you created for the older version.
 
-Get the path to your CNTK installation (for example: `c:\local\CNTK-2-0-beta11-0-Windows-64bit-GPU`) and create an environment variable named `MYCNTKPATH`.
+Get the path to your CNTK installation (for example: `c:\local\CNTK-2-0-beta12-0-Windows-64bit-GPU`) and create an environment variable named `MYCNTKPATH`.
 ```
 setx MYCNTKPATH <thePathToCNTKDescribedAbove>
 ```  
@@ -70,7 +70,6 @@ inside the above opened **Powershell environment**:
 ```
 # $env:MYCNTKPATH is your install location
 cd $env:MYCNTKPATH\cntk\Scripts\install\windows
-# This will launch the install script in test/demo mode:
 .\install.ps1
 ```
 >Note: If you now receive an errormessage stating that running scripts is disabled on your system, 
@@ -78,18 +77,12 @@ please make sure you followed Step 1 and Step 2 correctly. These two steps are e
 script execution in your created Powershell environment.
 
 The script will inspect your system and determine the pre-requisites which are missing. You will be 
-notified about the proposed installation steps. At this point you are running in a **demo** mode -
-`NO changes to your system are being performed`. 
+notified about the proposed installation steps. 
 
 **If you are satisfied with the proposed changes, you can proceed to the actual installation.** 
 The installation script supports several command line options. `get-help .\install.ps1` will 
 give you a list over the available option, a detailed overview of all the supported options is also available [here](./Setup-Windows-Binary-Script-Options).
 
-At this point it is recommended to start the installation 
-by adding the `-Execute` parameter (and any additional parameters you might require):
-```
-.\install.ps1 -execute
-```
 The script will download needed components from the web, a connection to the Internet is required.
 It will execute these components, and according to the setting of UAC (User Account Control) on your 
 system, you will be asked to acknowledge the execution and installation of these components.
@@ -128,35 +121,8 @@ In the default case:
 
 This script will also add your CNTK installation to your current PATH environment
 
- - Run an example
- 
-   Change into the `Tutorials\NumpyInterop` directory and run the FeedForward example:
-  ```
-  cd %MYCNTKPATH%\cntk\Tutorials\NumpyInterop
-  python FeedForwardNet.py
-  ```
-  You will see the following output on the console:
-  ```
-  Minibatch[   1- 128]: loss = 0.564038 * 3200
-  Minibatch[ 129- 256]: loss = 0.308571 * 3200
-  Minibatch[ 257- 384]: loss = 0.295577 * 3200
-  Minibatch[ 385- 512]: loss = 0.270765 * 3200
-  Minibatch[ 513- 640]: loss = 0.252143 * 3200
-  Minibatch[ 641- 768]: loss = 0.234520 * 3200
-  Minibatch[ 769- 896]: loss = 0.231275 * 3200
-  Minibatch[ 897-1024]: loss = 0.215522 * 3200
-  Finished Epoch [1]: loss = 0.296552 * 25600
-  error rate on an unseen minibatch 0.040000
-  ```
+You can now follow the [standard describtion](./Setup-Test-Python) to test your installation from Python and run the tutorials or Jupyter notebooks.
 
- - Run Jupyter notebooks
- 
-  The Toolkit contains several tutorials based on Jupyter notebooks. To use them, execute the following commands:
-  ```
-  cd c:\local\CNTK-2-0-beta11-0-Windows-64bit-GPU\cntk\Tutorials
-  jupyter notebook
-  ```
-  This will start a browser with the available notebooks. 
   
  - If you want to use Python Tools, CNTK, and Visual Studio Code, see this [blog](http://dacrook.com/cntk-vs-code-awesome/). 
  - If you want to use Python Tools, CNTK, and Visual Studio, see [here](https://github.com/Microsoft/CNTK/wiki/Setup-CNTK-Python-Tools-For-Windows)   
