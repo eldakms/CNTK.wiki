@@ -41,7 +41,8 @@ A quick test that the installation succeeded can be done by querying the CNTK ve
 ```
 c:\> python -c "import cntk; print(cntk.__version__)"
 ```
-You can also install the CNTK samples/turorials ([see below](./Setup-Windows-Python#Installing-Samples-and-Tutorials)) and run some of the samples to verify your installation.
+You can also install the CNTK samples/tutorials ([see below](./Setup-Windows-Python#installing-samples-and-tutorials
+)) and run some of the samples to verify your installation.
 
 You now have successfully installed CNTK, you can start developing / training / evaluating with CNTK in Python!
 
@@ -59,7 +60,8 @@ A quick test that the installation succeeded can be done by querying the CNTK ve
 ```
 c:\> python -c "import cntk; print(cntk.__version__)"
 ```
-You can also install the CNTK samples/turorials ([see below](./Setup-Windows-Python#Installing-Samples-and-Tutorials)) and run some of the samples to verify your installation.
+You can also install the CNTK samples/tutorials ([see below](./Setup-Windows-Python#installing-samples-and-tutorials
+)) and run some of the samples to verify your installation.
 
 You now have successfully installed CNTK, you can start developing / training / evaluating with CNTK in Python!
 
