@@ -26,6 +26,7 @@ This release contains the following **breaking changes**:
 * Improved `graph.plot()`:
   * Improved visual quality and compactness.
   * New output formats: PDF and SVG.
+* Introducing `stop_gradient` operator that acts as an identity in the forward pass but stops gradients from flowing back to its inputs in the backward pass.
 * New features in CNTK NuGet Package. See section on NuGet Package below.
 
 ### CNTK Python API
