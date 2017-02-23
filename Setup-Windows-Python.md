@@ -27,7 +27,7 @@ In the following we assume you installed Python Anaconda3 4.1.1 into `C:\local\A
 
 PIP is used to install CNTK into the Anaconda root environment and not into a separate environment. An installation in the root environment might impact other Python-based installations. This is the easiest installation option and you will only need a couple of commands. 
 
-* If you already have a version of CNTK installed in the Anaconda root environment root you need to uninstall it by entering `pip uninstall cntk` on a standard command prompt. As an alternative you can also upgrade your existing installation by `pip install --upgrade --no-deps <url>` (`<url>` is the corresponding WHL-file URL in the table on the top of this page).
+* If you already have a version of CNTK installed in the Anaconda root environment root you need to uninstall it by entering `pip uninstall cntk` from your command prompt. As an alternative you can also upgrade your existing installation by `pip install --upgrade --no-deps <url>` (`<url>` is the corresponding WHL-file URL in the table on the top of this page).
 
 We will install a CPU-only CNTK in the Anaconda Python 3.5 root environment. Start a standard command prompt. We assume Anaconda3 is in your path. 
 
