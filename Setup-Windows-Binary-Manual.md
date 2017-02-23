@@ -5,7 +5,7 @@ based on a binary distribution we have prepared and you can download from our we
 This is intended for those users who want to have a customized installation. We have tested the Microsoft
 Cognitive Toolkit on Windows 8.1, Windows 10 and Windows Server 2012 R2.
 
-> Note: These instructions apply to release 2.0.beta11.0.
+> Note: These instructions apply to release 2.0.beta12.0.
 
 >Note: You can find an overview about all the available installation options for CNTK on [this page]
 (./Setup-CNTK-on-your-machine). 
@@ -56,7 +56,7 @@ below accordingly. Likewise, if you have been using or want to use a Python 2.7 
  
 - From your activated conda Python 3.5 environment (see step 3) run the following command, matching your Python version:
 ```
-pip install c:\local\cntk\cntk\python\cntk-2.0.beta11.0-cp35-cp35m-win_amd64.whl
+pip install c:\local\cntk\cntk\python\cntk-2.0.beta12.0-cp35-cp35m-win_amd64.whl
 ```
 
 Brainscript (optional)
@@ -65,7 +65,7 @@ Brainscript (optional)
 
 **Step 4**: Verify the setup (Python)
 
-During this step we describe the basic steps to verify a succesful installation by using the Cognitive 
+During this step we describe the basic steps to verify a successful installation by using the Cognitive 
 Toolkit Python API.
 
 First you need to **activate** the CNTK environment by opening a standard Windows command prompt 
@@ -76,38 +76,8 @@ activate C:\local\Anaconda3-4.1.1-Windows-x86_64\envs\cntk-py35
 ```
 > Note: you will need to do this every time you plan to run CNTK in Python.
 
-This script will also add your CNTK installation to your current PATH environment
+You can now follow the [standard description](./Setup-Test-Python) to test your installation from Python and run the tutorials or Jupyter notebooks.
 
- - Run the examples
- 
-   Change into the `Tutorials\NumpyInterop` directory and run the FeedForward example:
-  ```
-  cd c:\local\cntk\Tutorials\NumpyInterop
-  python FeedForwardNet.py
-  ```
-  You will see the following output on the console:
-  ```
-  Minibatch[   1- 128]: loss = 0.564038 * 3200
-  Minibatch[ 129- 256]: loss = 0.308571 * 3200
-  Minibatch[ 257- 384]: loss = 0.295577 * 3200
-  Minibatch[ 385- 512]: loss = 0.270765 * 3200
-  Minibatch[ 513- 640]: loss = 0.252143 * 3200
-  Minibatch[ 641- 768]: loss = 0.234520 * 3200
-  Minibatch[ 769- 896]: loss = 0.231275 * 3200
-  Minibatch[ 897-1024]: loss = 0.215522 * 3200
-  Finished Epoch [1]: loss = 0.296552 * 25600
-  error rate on an unseen minibatch 0.040000
-  ```
-
- - Run Jupyter notebooks
- 
-  The Toolkit contains several tutorials based on Jupyter notebooks. To use them, execute the following commands:
-  ```
-  cd c:\local\cntk\Tutorials
-  jupyter notebook
-  ```
-  This will start a browser with the available notebooks. 
-  
 **Step 5**: Verify the setup (BrainScript)
 
 Start a normal Windows command shell, and make sure the CNTK binaries are included in your PATH

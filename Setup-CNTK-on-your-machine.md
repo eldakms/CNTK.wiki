@@ -12,17 +12,18 @@ If you just want to download and install the latest precompiled binaries to your
 
 |Windows                  | Linux                   |
 |:------------------------|:------------------------|
+|[Python-only installation](./Setup-Windows-Python) |
 |[Script-driven installation](./Setup-Windows-Binary-Script) | [Script-driven installation](./Setup-Linux-Binary-Script) 
-|[Manual Installation](./Setup-Windows-Binary-Manual) | [Manual Installation](./Setup-Linux-Binary-Manual)
-|                                                     | [Docker Installation](./CNTK-Docker-Containers)
+|[Manual installation](./Setup-Windows-Binary-Manual) | [Manual installation](./Setup-Linux-Binary-Manual)
+|                                                     | [Docker installation](./CNTK-Docker-Containers)
 #### Installation and building of the CNTK codebase
 
 If you want to take a look at the CNTK source code, compile CNTK yourself, make changes to the CNTK codebase, and contribute these changes back to the community, these are the pages for you:
 
 |Windows                  | Linux                   |
 |:------------------------|:------------------------|
-|[Script-driven development setup](./Setup-CNTK-with-script-on-Windows) | [Manual Development Environment Setup](./Setup-CNTK-on-Linux) 
-|[Manual development Environment Setup](./Setup-CNTK-on-Windows) |
+|[Script-driven development setup](./Setup-CNTK-with-script-on-Windows) |
+|[Manual development Setup](./Setup-CNTK-on-Windows) | [Manual Development Environment Setup](./Setup-CNTK-on-Linux) 
 |[Migration from VS13 to VS15](./Setup-Migrate-VS13-to-VS15) | 
  
 
