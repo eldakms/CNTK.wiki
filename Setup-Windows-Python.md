@@ -6,13 +6,13 @@ This site describes the PIP install of CPU-only version CNTK on Windows. If you 
 
 Depending on the Python and CNTK version (CPU, GPU, 1bit-SGD) we supply different WHL-files to install CNTK. Please select the correct installation from the table below, and substitute the name and/or link during the installation.
 
-|Python | WHL file / CNTK Version | URL
+|Python | CNTK Version | WHL file / URL
 |:--------|:---------|:--------|
-| 2.7 | `cntk-2.0.beta12.0-cp27-cp27m-win_amd64.whl` | 
+| 2.7 |  | `cntk-2.0.beta12.0-cp27-cp27m-win_amd64.whl`
 |  | CPU | `https://cntk.ai/PythonWheel/CPU-Only/cntk-2.0.beta12.0-cp27-cp27m-win_amd64.whl`
-| 3.4| `cntk-2.0.beta12.0-cp34-cp34m-win_amd64.whl` 
+| 3.4 |  | `cntk-2.0.beta12.0-cp34-cp34m-win_amd64.whl` 
 |  | CPU | `https://cntk.ai/PythonWheel/CPU-Only/cntk-2.0.beta12.0-cp34-cp34m-win_amd64.whl`
-| 3.5| `cntk-2.0.beta12.0-cp35-cp35m-win_amd64.whl` | 
+| 3.5 |  | `cntk-2.0.beta12.0-cp35-cp35m-win_amd64.whl` | 
 |  | CPU | `https://cntk.ai/PythonWheel/CPU-Only/cntk-2.0.beta12.0-cp35-cp35m-win_amd64.whl`
 
 ### Anaconda 
