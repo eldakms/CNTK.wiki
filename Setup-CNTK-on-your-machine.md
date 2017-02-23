@@ -1,4 +1,15 @@
 ## CNTK Setup 
+
+## Installing on Windows
+
+CNTK is easy to install on Windows. To install into an existing Anaconda3 Python type in a command shell 
+```
+pip install https://cntk.ai/PythonWheels/CPU/Ctnk-2.0beta12.0-cp35-ct35m-win_amd64.whl
+```
+You can easily fine tune your PIP installation, including information about configuring information and the easy installation of tutorials, sample and Jupyter notebooks. The details are [here](./Setup-Windows-Python)
+
+For all the other ways to install CNTK or setup the CNTK development environment, see the links to the install options below.
+
 ### Install CNTK for the first time or update to a new version
 -------------------------------
 The Microsoft Cognitive Toolkit (CNTK) supports both 64-bit Windows and 64-bit Linux platforms.
