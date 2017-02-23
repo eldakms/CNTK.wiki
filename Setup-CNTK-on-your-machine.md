@@ -1,8 +1,8 @@
 ## CNTK Setup 
 
-## Simple Installation
+## Simple CNTK Installation
 
-CNTK is easy to install on Windows (for Linux, please read the other sections on this page). To install into an existing Anaconda3 Python type in a command shell 
+CNTK is easy to install on Windows (for Linux, keep reading the rest of this page). To install into an existing Anaconda3 Python type in a command shell 
 ```
 pip install https://cntk.ai/PythonWheels/CPU/Ctnk-2.0beta12.0-cp35-ct35m-win_amd64.whl
 ```
