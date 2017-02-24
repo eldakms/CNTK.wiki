@@ -2,7 +2,7 @@
 
 CNTK is easy to install on Windows (for Linux, keep reading the rest of this page). 
 
-If you have a previously installed Anaconda3 Python 3.5, that is listed before any other pythons in your PATH, then to install CNTK (for CPU only) all you need to simply type the following in your command shell: 
+If you have a previously installed Anaconda3 Python 3.5 that is listed before any other pythons in your PATH, then to install CNTK (for CPU only) all you need to simply type the following in your command shell: 
 ```
 pip install https://cntk.ai/PythonWheel/CPU-Only/cntk-2.0.beta12.0-cp35-cp35m-win_amd64.whl
 ```
