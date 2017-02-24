@@ -8,12 +8,9 @@ Depending on the Python and CNTK version (CPU, GPU, 1bit-SGD) we supply differen
 
 |Python | CNTK Version | WHL file / URL
 |:--------|:---------|:--------|
-| 2.7 |  | `cntk-2.0.beta12.0-cp27-cp27m-win_amd64.whl`
-|  | CPU | `https://cntk.ai/PythonWheel/CPU-Only/cntk-2.0.beta12.0-cp27-cp27m-win_amd64.whl`
-| 3.4 |  | `cntk-2.0.beta12.0-cp34-cp34m-win_amd64.whl` 
-|  | CPU | `https://cntk.ai/PythonWheel/CPU-Only/cntk-2.0.beta12.0-cp34-cp34m-win_amd64.whl`
-| 3.5 |  | `cntk-2.0.beta12.0-cp35-cp35m-win_amd64.whl` | 
-|  | CPU | `https://cntk.ai/PythonWheel/CPU-Only/cntk-2.0.beta12.0-cp35-cp35m-win_amd64.whl`
+| 2.7 | CPU | `https://cntk.ai/PythonWheel/CPU-Only/cntk-2.0.beta12.0-cp27-cp27m-win_amd64.whl`
+| 3.4 | CPU | `https://cntk.ai/PythonWheel/CPU-Only/cntk-2.0.beta12.0-cp34-cp34m-win_amd64.whl`
+| 3.5 | CPU | `https://cntk.ai/PythonWheel/CPU-Only/cntk-2.0.beta12.0-cp35-cp35m-win_amd64.whl`
 
 ### Anaconda 
 
