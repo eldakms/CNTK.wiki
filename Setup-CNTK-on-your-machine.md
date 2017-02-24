@@ -1,5 +1,3 @@
-## CNTK Setup 
-
 ## Simple CNTK Installation
 
 CNTK is easy to install on Windows (for Linux, keep reading the rest of this page). 
