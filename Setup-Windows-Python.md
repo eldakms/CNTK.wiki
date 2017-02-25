@@ -20,7 +20,7 @@ Depending on the Python and CNTK version (CPU, GPU, 1bit-SGD) we supply differen
 
 We have tested CNTK with Anaconda3 4.1.1 and Python versions 2.7, 3.4 and 3.5. 
 
-If you do not have an Anaconda installation, install [Anaconda3 4.1.1 Python for Windows](https://repo.continuum.io/archive/Anaconda3-4.1.1-Windows-x86_64.exe). Newer versions of Anaconda will default to Python 3.6 and are not yet supported.
+If you do not have a Python installation, install [Anaconda3 4.1.1 Python for Windows](https://repo.continuum.io/archive/Anaconda3-4.1.1-Windows-x86_64.exe). Newer versions of Anaconda will default to Python 3.6 and are not yet supported.
 
 In the following, we assume Anaconda3 is now installed and that it is listed before any other pythons in your PATH
 
