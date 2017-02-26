@@ -1,13 +1,10 @@
 ## Installing CNTK for Python on Windows
 
-These instruction apply to CNTK 2.0 Beta 12
-
-This site describes the PIP install of CPU-only version CNTK on Windows. If you want to install the GPU or 1bit-SGD CNTK version for Python or any form of distributed training with CNTK, you will have to use the [script based installation](./Setup-Windows-Binary-Script.md) (PIP install for the other versions will follow shortly).  If you are looking for any other kind of support in setting up CNTK you should go [here instead](./Setup-CNTK-on-your-machine).
-
-Depending on the Python and CNTK version (CPU, GPU, 1bit-SGD) we supply different WHL-files to install CNTK. Please select the correct installation from the table below, and substitute the name and/or link during the installation.
+Depending on the Python and CNTK version (CPU, GPU, 1bit-SGD) we supply different wheel files to install CNTK. Please select the correct installation from the list below, and substitute the name and/or link during the installation.
 
 * [Windows CPU](#windows-cpu)
 * Windows GPU (TBA)
+* Windows GPU-1bit (TBA)
 
 ### Windows CPU
 |Python | URL
@@ -18,25 +15,34 @@ Depending on the Python and CNTK version (CPU, GPU, 1bit-SGD) we supply differen
 
 ### Anaconda 
 
-We have tested CNTK with Anaconda3 4.1.1 and Python versions 2.7, 3.4 and 3.5. 
+We have been testing CNTK with Anaconda3 4.1.1 and Python versions 2.7, 3.4 and 3.5. We have evidence that CNTK works with other Python distributions (for the same versions of Python). Please give us feedback if you encounter any issues.
 
 If you do not have a Python installation, install [Anaconda3 4.1.1 Python for Windows](https://repo.continuum.io/archive/Anaconda3-4.1.1-Windows-x86_64.exe). Newer versions of Anaconda will default to Python 3.6 and are not yet supported.
 
-In the following, we assume Anaconda3 is now installed and that it is listed before any other pythons in your PATH
+In the following, we assume Anaconda is now installed and that it is listed before any other Python installations in your PATH
 
-#### PIP install into Anaconda root environment
+#### `pip install` without an environment
 
-PIP is used to install CNTK into the Anaconda root environment and not into a separate environment. An installation in the root environment might impact other Python-based installations. This is the easiest installation option and you will only need a couple of commands. 
+This is the easiest option and the only reason to avoid it is if you require specific versions of certain packages. For example, CNTK is known not to work with numpy <= 1.10. If you have other packages that require an old version of numpy skip to [this section](#pip-install-in-an-environment). 
 
-* If you already have a version of CNTK installed in the Anaconda root environment root you need to uninstall it by entering `pip uninstall cntk` from your command prompt. As an alternative you can also upgrade your existing installation by `pip install --upgrade --no-deps <url>` (`<url>` is the corresponding WHL-file URL in the table on the top of this page).
+If you already have a previous version of CNTK installed, you need to uninstall it 
+```
+c:\> pip uninstall cntk
+```
+or upgrade via
+```
+c:\> pip install --upgrade --no-deps <url>
+``` 
+where `<url>` is the corresponding wheel file URL in the table on the top of this page.
 
-We will install a CPU-only CNTK in the Anaconda Python 3.5 root environment. Start a standard command prompt. We assume Anaconda3 is in your path. 
-
-To install the CPU version:
+If this is the first time you install CNTK then
+```
+c:\> pip install <url>
+```
+where `<url>` is the corresponding wheel file URL in the table on the top of this page. E.g. if you have Python 3.5
 ```
 c:\> pip install https://cntk.ai/PythonWheel/CPU-Only/cntk-2.0.beta12.0-cp35-cp35m-win_amd64.whl
 ```
-At the end of the installation you will receive a message like `Successfully installed cntk-2.0.beta12.0`
 
 A quick test that the installation succeeded can be done by querying the CNTK version:
 ```
@@ -47,9 +53,9 @@ You can also install the CNTK samples/tutorials ([see below](./Setup-Windows-Pyt
 
 You now have successfully installed CNTK, you can start developing / training / evaluating with CNTK in Python!
 
-#### PIP install in an Anaconda environment
+#### `pip install` in an environment
 
-In the following we will create a new Python 3.4 environment inside Anaconda called `cntk_py34` and will pip-install Anaconda into this environment. If you want a different Python version or environment name, please adjust the parameters accordingly.
+In the following we will create a new Python 3.4 environment inside Anaconda called `cntk_py34` and will pip-install CNTK into this environment. If you want a different Python version or environment name, please adjust the parameters accordingly.
 
 Open a standard command shell, create the environment, make it active, and pip-install CNTK:
 ```
