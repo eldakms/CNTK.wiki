@@ -2,18 +2,17 @@
 
 Depending on the Python and CNTK version (CPU, GPU, 1bit-SGD) we supply different wheel files to install CNTK. Please select the correct installation from the list below, and substitute the name and/or link during the installation.
 
-* [Windows CPU](#windows-cpu)
+* Windows CPU - [Anaconda3 4.1.1](#Anaconda3)
 * Windows GPU (TBA)
 * Windows GPU-1bit (TBA)
 
-### Windows CPU
 |Python | URL
 |:------|:--------|
 | 2.7 | `https://cntk.ai/PythonWheel/CPU-Only/cntk-2.0.beta12.0-cp27-cp27m-win_amd64.whl`
 | 3.4 | `https://cntk.ai/PythonWheel/CPU-Only/cntk-2.0.beta12.0-cp34-cp34m-win_amd64.whl`
 | 3.5 | `https://cntk.ai/PythonWheel/CPU-Only/cntk-2.0.beta12.0-cp35-cp35m-win_amd64.whl`
 
-### Anaconda 
+### Anaconda3 
 
 We have been testing CNTK with Anaconda3 4.1.1 and Python versions 2.7, 3.4 and 3.5.
 
