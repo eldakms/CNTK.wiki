@@ -2,7 +2,7 @@
 
 Depending on the Python and CNTK version (CPU, GPU, 1bit-SGD) we supply different wheel files to install CNTK. Please select the correct installation from the list below, and substitute the name and/or link during the installation.
 
-* Windows CPU - [Anaconda3 4.1.1](#Anaconda3)
+* Windows CPU - [Anaconda3 4.1.1](./Setup-Windows-Python#Anaconda3)
 * Windows GPU (TBA)
 * Windows GPU-1bit (TBA)
 
