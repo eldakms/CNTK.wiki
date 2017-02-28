@@ -18,7 +18,7 @@ rgb_image = np.asarray(Image.open("foo.jpg"), dtype=np.float32) - 128
 bgr_image = rgb_image[..., [2, 1, 0]]
 pic = np.ascontiguousarray(np.rollaxis(bgr_image, 2))
 
-predictions = np.squeeze(z.eval({z.arguments[0]:pic}))
+predictions = np.squeeze(z.eval({z.arguments[0]:[pic]}))
 top_class = np.argmax(predictions)
 ```
 
@@ -36,7 +36,7 @@ We care only about 'z_output' which has index 2. So in order to get the real mod
 import cntk as ct
 
 z_out = ct.combine([z.outputs[2].owner])
-predictions = np.squeeze(z_out.eval({z_out.arguments[0]:pic}))
+predictions = np.squeeze(z_out.eval({z_out.arguments[0]:[pic]}))
 top_class = np.argmax(predictions)
 ```
 The reason for the above, is that in old model we save the training information in addition to the actual model parameters.
