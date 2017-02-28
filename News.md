@@ -1,4 +1,8 @@
 ## February 2017
+***2017-02-28.* V 2.0 Beta 12 Release available at Docker Hub**  
+CNTK V 2.0 Beta 12 Runtime packages are now available as [Public Images at Docker Hub](https://hub.docker.com/r/microsoft/cntk/).  
+See more on CNTK as Docker Images in this [Wiki article](https://github.com/Microsoft/CNTK/wiki/CNTK-Docker-Containers).
+
 ***2017-02-23.* V 2.0 Beta 12 Release**  
 Highlights of this Release:
 * New and updated features: new activation functions, support of `Argmax` and `Argmin`, improved performance of `numpy` interop, new functionality of existing operators, and more.
