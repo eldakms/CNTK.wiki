@@ -1,56 +1,65 @@
 ## Installing CNTK for Python on Windows
 
-Depending on the Python and CNTK version (CPU, GPU, 1bit-SGD) we supply different wheel files to install CNTK. Please select the correct installation from the list below, and substitute the name and/or link during the installation.
+Depending on the Python and CNTK version (CPU, GPU, 1bit-SGD) we supply different wheel (.whl) files to install CNTK. Please select the correct installation from the list below, and substitute the name and/or link during the installation.
 
-* Windows CPU - [Anaconda3 4.1.1](./Setup-Windows-Python#Anaconda3)
-* Windows GPU (TBA)
-* Windows GPU-1bit (TBA)
+* CNTK CPU-only, CNTK GPU - [Anaconda3 4.1.1](#Anaconda3), [Anaconda2 4.3.0.1](#Anaconda2)
+* CNTK GPU-1bit-SGD - install through [Setup-Windows-Binary-Script](./Setup-Windows-Binary-Script)
 
 |Python | URL
 |:------|:--------|
 | 2.7 | `https://cntk.ai/PythonWheel/CPU-Only/cntk-2.0.beta12.0-cp27-cp27m-win_amd64.whl`
+|  | `https://cntk.ai/PythonWheel/GPU/cntk-2.0.beta12.0-cp27-cp27m-win_amd64.whl`
 | 3.4 | `https://cntk.ai/PythonWheel/CPU-Only/cntk-2.0.beta12.0-cp34-cp34m-win_amd64.whl`
+|  | `https://cntk.ai/PythonWheel/GPU/cntk-2.0.beta12.0-cp34-cp34m-win_amd64.whl`
 | 3.5 | `https://cntk.ai/PythonWheel/CPU-Only/cntk-2.0.beta12.0-cp35-cp35m-win_amd64.whl`
+|  | `https://cntk.ai/PythonWheel/GPU/cntk-2.0.beta12.0-cp35-cp35m-win_amd64.whl`
 
 ### Anaconda3 
 
-We have been testing CNTK with Anaconda3 4.1.1 and Python versions 2.7, 3.4 and 3.5.
+We have been testing CNTK with Anaconda3 4.1.1 and Python versions 2.7, 3.4 and 3.5. We will support Python 3.6 on Anaconda in the near future.
+If you do not have a Anaconda3 Python installation, install [Anaconda3 4.1.1 Python for Windows](https://repo.continuum.io/archive/Anaconda3-4.1.1-Windows-x86_64.exe).
 
-If you do not have a Python installation, install [Anaconda3 4.1.1 Python for Windows](https://repo.continuum.io/archive/Anaconda3-4.1.1-Windows-x86_64.exe). Newer versions of Anaconda will default to Python 3.6 and are not yet supported.
-
-In the following, we assume Anaconda is now installed and that it is listed before any other Python installations in your PATH
+In the following, we assume Anaconda is installed and that it is listed before any other Python installations in your PATH. If you plan on using a GPU enabled version of CNTK, you will need a CUDA 8 compliant graphics card and up-to-date graphics drivers installed on your system.
 
 #### `pip install` without an environment
 
-This is the easiest option and the only reason to avoid it is if you require specific versions of certain packages. For example, CNTK is known not to work with numpy <= 1.10. If you have other packages that require an old version of numpy skip to [this section](#pip-install-in-an-environment). 
+This is the easiest option and the only reason to avoid it is if you require specific versions of certain packages. If you have other packages that require an old version of numpy skip to [this section](#pip-install-in-an-environment). 
+
+##### First time CNTK installation
+
+If this is the first time you install CNTK then run
+```
+c:\> pip install <url>
+```
+where `<url>` is the corresponding wheel file URL in the table on the top of this page. E.g. if you have Python 3.5 run
+```
+c:\> pip install https://cntk.ai/PythonWheel/CPU-Only/cntk-2.0.beta12.0-cp35-cp35m-win_amd64.whl
+```
+
+Continue with a [quick installation test](#quick-installation-test)
+
+##### Upgrade an existing CNTK installation
 
 If you already have a previous version of CNTK installed, you need to uninstall it 
 ```
 c:\> pip uninstall cntk
 ```
-or upgrade via
+As an alternative way you can install a new version of CNTK over your existing installation. It is important to supply the `--upgrade` and `--no-deps` options.
 ```
 c:\> pip install --upgrade --no-deps <url>
 ``` 
-where `<url>` is the corresponding wheel file URL in the table on the top of this page.
+where `<url>` is the corresponding wheel file URL in the table on the top of this page. Once you have completed this upgrade step, you can start working with CNTK in Python or [install samples and tutorials](#installing-samples-and-tutorials).
 
-If this is the first time you install CNTK then
-```
-c:\> pip install <url>
-```
-where `<url>` is the corresponding wheel file URL in the table on the top of this page. E.g. if you have Python 3.5
-```
-c:\> pip install https://cntk.ai/PythonWheel/CPU-Only/cntk-2.0.beta12.0-cp35-cp35m-win_amd64.whl
-```
+##### Quick installation test
 
 A quick test that the installation succeeded can be done by querying the CNTK version:
 ```
 c:\> python -c "import cntk; print(cntk.__version__)"
 ```
-You can also install the CNTK samples/tutorials ([see below](./Setup-Windows-Python#installing-samples-and-tutorials
-)) and run some of the samples to verify your installation.
 
 You now have successfully installed CNTK, you can start developing / training / evaluating with CNTK in Python!
+
+Continue with [installing samples and tutorials](#installing-samples-and-tutorials)
 
 #### `pip install` in an environment
 
@@ -66,10 +75,29 @@ A quick test that the installation succeeded can be done by querying the CNTK ve
 ```
 c:\> python -c "import cntk; print(cntk.__version__)"
 ```
-You can also install the CNTK samples/tutorials ([see below](./Setup-Windows-Python#installing-samples-and-tutorials
-)) and run some of the samples to verify your installation.
 
 You now have successfully installed CNTK, you can start developing / training / evaluating with CNTK in Python!
+
+Continue with a [installing samples and tutorials](#installing-samples-and-tutorials)
+
+### Anaconda2 
+
+If you require a Python 2.7 root environment, we recommend you install [Anaconda2 4.3.0.1](https://repo.continuum.io/archive/Anaconda2-4.3.0.1-Windows-x86_64.exe).
+
+In the following, we assume Anaconda2 is installed and that it is listed before any other Python installations in your PATH. If you plan on using a GPU enabled version of CNTK, you will need a CUDA 8 compliant graphics card and up-to-date graphics drivers installed on your system.
+
+#### Anaconda2: CNTK prerequisites
+
+CNTK requires the `Visual C++ Redistributable for Visual Studio 2015` installed on your system. In many cases this will be the case, the latest VS2015 (vc_redist.x64.exe) can be [downloaded from this page](https://www.microsoft.com/en-us/download/details.aspx?id=48145).
+
+#### Anaconda2: `pip install` 
+
+The installation steps for CNTK on Anaconda2 are identical to 
+
+- [Anaconda3 First time CNTK installation](#first-time-CNTK-installation)
+- [Anaconda3: Upgrade an existing CNTK installation](#upgrade-an-existing-CNTK-installation)
+
+Just make sure you select Python 2.7 compatible wheel files from the URL table at the top of this page.
 
 #### Installing Samples and Tutorials
 

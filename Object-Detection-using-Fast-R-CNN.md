@@ -89,7 +89,7 @@ The folder `Examples\Image\Detection\FastRCNN\fastRCNN\utils` contains pre-comil
     )
   ]
   ```
-* copy the generated `cython_bbox` and `cython_nms` binaries from `$FRCN_ROOT/lib/utils` to `$CTNK_ROOT/Examples/Image/Detection/FastRCNN/fastRCNN/utils`.
+* copy the generated `cython_bbox` and `cython_nms` binaries from `$FRCN_ROOT/lib/utils` to `$CNTK_ROOT/Examples/Image/Detection/FastRCNN/fastRCNN/utils`.
 
 
 
@@ -223,7 +223,7 @@ VOCdevkit2007/VOC2007/JPEGImages
 
 To run on the Pascal VOC data make sure that in `PARAMETERS.py` the `datasetName` is set to `"pascal"`.
 
-* Run `A1_GenerateInputROIs.py` to generate the CTNK formatted input files for training and testing from the downloaded ROI data.
+* Run `A1_GenerateInputROIs.py` to generate the CNTK formatted input files for training and testing from the downloaded ROI data.
 * Run `A2_RunCntk.py` to train a Fast R-CNN model and compute test results.
   * If you downloaded the [pre-trained model](#using-a-pre-trained-model) you still need to run step A2 to compute the predicted labels. 
   To decrease the required time you can skip computing the predictions for the training data by setting `command = Train:WriteTest` (i.e. reomving `WriteTrain`) in the `fastrcnn.cntk` file.
