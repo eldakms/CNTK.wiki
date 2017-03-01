@@ -94,8 +94,8 @@ CNTK requires the `Visual C++ Redistributable for Visual Studio 2015` installed 
 
 The installation steps for CNTK on Anaconda2 are identical to 
 
-- [Anaconda3 First time CNTK installation](#first-time-CNTK-installation)
-- [Anaconda3: Upgrade an existing CNTK installation](#upgrade-an-existing-CNTK-installation)
+- [Anaconda3 First time CNTK installation](#first-time-cntk-installation)
+- [Anaconda3: Upgrade an existing CNTK installation](#upgrade-an-existing-cntk-installation)
 
 Just make sure you select Python 2.7 compatible wheel files from the URL table at the top of this page.
 
