@@ -1,4 +1,6 @@
-If you want to build CNTK from source code on Windows using Visual Studio 2015, this page is for you. 
+If you want to build manually CNTK from source code on Windows using Visual Studio 2015, this page is for you. 
+
+If you do not want to do a manual install, we also have a script to install CNTK for source build / dev.  For use of that, go [here](https://github.com/Microsoft/CNTK/wiki/Setup-CNTK-with-script-on-Windows).
 
 If you are looking for any other kind of support in setting up a CNTK build environment or installing CNTK on your system, you should go [here](./Setup-CNTK-on-your-machine) instead. 
 
