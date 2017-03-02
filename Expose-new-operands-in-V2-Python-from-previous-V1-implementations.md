@@ -1,9 +1,11 @@
 There are several steps to expose a function that is available in the V1 library
 to V2 in Python:
 
-1. Step 1: Define the Python interface
-2. Step 2: Define the C++ interface and plumb the interface to V1 CPP
-3. Step 3: Establish the glue layers on the Python and C++ API in SWIG layers
+> Step 1: Define the Python interface
+
+> Step 2: Define the C++ interface and plumb the interface to V1 CPP
+
+> Step 3: Establish the glue layers on the Python and C++ API in SWIG layers
 
 ## Step 1: Python interface
 
