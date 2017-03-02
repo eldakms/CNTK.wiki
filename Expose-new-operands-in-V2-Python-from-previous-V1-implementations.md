@@ -21,7 +21,8 @@ non-learnable parameters and the structure of the returned output.
 
 *Note2*: If you are expecting blank lines in your output see the code below
 as to how one should specify blanklines. Make sure the spacing is exactly the same.
-You can run `doctest` by running: `pytest __init__.py`
+You can run `doctest` by running: `pytest __init__.py`. In `C.func_name`, C is an alias
+for `import cntk as C` (refer to the `.py` file). 
 
 > In `//bindings/python/cntk/ops` update the `__init__.py`
 
