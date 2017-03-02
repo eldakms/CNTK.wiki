@@ -6,6 +6,7 @@ Express things
 * [[Port LSTM NDL primitives to Python]]?
 * [[Restrict a prediction to a bounded interval]]?
 * [[Set the verbosity or traceLevel from Python]]?
+* [[Expose new operands in V2 Python from previous V1 implementations]]?
 
 
 Train models
