@@ -1,5 +1,3 @@
-# Steps to expose functions from V1 to V2
-
 There are several steps to expose a function that is available in the V1 library
 to V2 in Python:
 
