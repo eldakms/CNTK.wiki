@@ -88,7 +88,7 @@ In the following, we assume Anaconda2 is installed and that it is listed before 
 
 #### Anaconda2: CNTK prerequisites
 
-CNTK requires the `Visual C++ Redistributable for Visual Studio 2015` installed on your system. In many cases this will be the case, the VS2015.3 Runtime (vc_redist.x64.exe) can be [downloaded from this page](https://download.microsoft.com/download/6/A/A/6AA4EDFF-645B-48C5-81CC-ED5963AEAD48/vc_redist.x64.exe).
+CNTK requires the `Visual C++ Redistributable for Visual Studio 2015` installed on your system (in many cases this will already be the case). The VS2015.3 Runtime (vc_redist.x64.exe) can be [downloaded from this page](https://download.microsoft.com/download/6/A/A/6AA4EDFF-645B-48C5-81CC-ED5963AEAD48/vc_redist.x64.exe).
 
 #### Anaconda2: `pip install` 
 
