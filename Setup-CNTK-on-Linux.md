@@ -364,7 +364,7 @@ This section describes how to build CNTK v2 with Python support.
 **Step 1**: Build Python APIs
 - Install SWIG by running the script: `[CNTK clone root]/bindings/python/swig_install.sh`. This creates the installed version in a `$HOME/swig-3.0.10/root` folder
 
-- Install [Anaconda Python 3.5](https://repo.continuum.io/archive/Anaconda3-4.2.0-Linux-x86_64.sh)
+- Install [Anaconda3 4.1.1 (64-bit)](https://repo.continuum.io/archive/Anaconda3-4.1.1-Linux-x86_64.sh)
 
 - If you already have a CNTK Python 3.5 environment (called `cntk-py35`) you can update it with the latest required packages with the following commands:
 ```

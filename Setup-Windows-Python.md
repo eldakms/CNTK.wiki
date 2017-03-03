@@ -16,8 +16,8 @@ Depending on the Python and CNTK version (CPU, GPU, 1bit-SGD) we supply differen
 
 ### Anaconda3 
 
-We have been testing CNTK with Anaconda3 4.1.1 and Python versions 2.7, 3.4 and 3.5. We will support Python 3.6 on Anaconda in the near future.
-If you do not have a Anaconda3 Python installation, install [Anaconda3 4.1.1 Python for Windows](https://repo.continuum.io/archive/Anaconda3-4.1.1-Windows-x86_64.exe).
+We have been testing CNTK with Anaconda3 4.1.1 (64-bit) and Python versions 2.7, 3.4 and 3.5. We will support Python 3.6 on Anaconda in the near future.
+If you do not have a Anaconda3 Python installation, install [Anaconda3 4.1.1 Python for Windows (64-bit)](https://repo.continuum.io/archive/Anaconda3-4.1.1-Windows-x86_64.exe).
 
 In the following, we assume Anaconda is installed and that it is listed before any other Python installations in your PATH. If you plan on using a GPU enabled version of CNTK, you will need a CUDA 8 compliant graphics card and up-to-date graphics drivers installed on your system.
 
@@ -63,12 +63,12 @@ Continue with [installing samples and tutorials](#installing-samples-and-tutoria
 
 #### `pip install` in an environment
 
-In the following we will create a new Python 3.4 environment inside Anaconda called `cntk_py34` and will pip-install CNTK into this environment. If you want a different Python version or environment name, please adjust the parameters accordingly.
+In the following we will create a new Python 3.4 environment inside Anaconda called `cntk-py34` and will pip-install CNTK into this environment. If you want a different Python version or environment name, please adjust the parameters accordingly.
 
 Open a standard command shell, create the environment, make it active, and pip-install CNTK:
 ```
-c:\> conda create --name cntk_py34 python=3.4 numpy scipy h5py jupyter
-c:\> activate cntk_py34
+c:\> conda create --name cntk-py34 python=3.4 numpy scipy h5py jupyter
+c:\> activate cntk-py34
 c:\> pip install https://cntk.ai/PythonWheel/CPU-Only/cntk-2.0.beta12.0-cp34-cp34m-win_amd64.whl
 ```
 A quick test that the installation succeeded can be done by querying the CNTK version:
@@ -82,13 +82,14 @@ Continue with a [installing samples and tutorials](#installing-samples-and-tutor
 
 ### Anaconda2 
 
-If you require a Python 2.7 root environment, we recommend you install [Anaconda2 4.3.0.1](https://repo.continuum.io/archive/Anaconda2-4.3.0.1-Windows-x86_64.exe).
+If you require a Python 2.7 root environment, we recommend you install [Anaconda2 4.3.0.1 (64-bit)](https://repo.continuum.io/archive/Anaconda2-4.3.0.1-Windows-x86_64.exe).
 
 In the following, we assume Anaconda2 is installed and that it is listed before any other Python installations in your PATH. If you plan on using a GPU enabled version of CNTK, you will need a CUDA 8 compliant graphics card and up-to-date graphics drivers installed on your system.
 
 #### Anaconda2: CNTK prerequisites
 
-CNTK requires the `Visual C++ Redistributable for Visual Studio 2015` installed on your system (in many cases this will already be the case). The VS2015.3 Runtime (vc_redist.x64.exe) can be [downloaded from this page](https://download.microsoft.com/download/6/A/A/6AA4EDFF-645B-48C5-81CC-ED5963AEAD48/vc_redist.x64.exe).
+CNTK requires the `Visual C++ Redistributable for Visual Studio 2015` installed on your system (in many cases this will already be the case).
+The installer for the VS2015.3 Runtime (`vc_redist.x64.exe`) can be downloaded [here](https://download.microsoft.com/download/6/A/A/6AA4EDFF-645B-48C5-81CC-ED5963AEAD48/vc_redist.x64.exe).
 
 #### Anaconda2: `pip install` 
 
@@ -105,6 +106,6 @@ We provide various samples and tutorials with CNTK. After you installed CNTK you
 ```
 c:\> python -m cntk.sample_installer
 ```
-This will download the samples/tutorials, install the required Python packages, and copy the samples into a directory named 'CNTK-Samples-VERSION` (`VERSION` is replaced with the actual CNTK version) beneath your current working directory.
+This will download the samples/tutorials, install the required Python packages, and copy the samples into a directory named `CNTK-Samples-VERSION` (`VERSION` is replaced with the actual CNTK version) beneath your current working directory.
 
 You can now follow the [standard description](./Setup-Test-Python) to test your installation from Python and run the tutorials or Jupyter notebooks.

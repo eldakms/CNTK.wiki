@@ -10,8 +10,9 @@ We assume you have Python and CNTK installed on your machine, as well as the CNT
 
 Change into the `Tutorials/NumpyInterop` directory and run the FeedForward example:
 ```
-c:\> cd Tutorials/NumpyInterop
-c:\> python FeedForwardNet.py
+cd Tutorials
+cd NumpyInterop
+python FeedForwardNet.py
 ```
 You will see the following output on the console:
 ```
@@ -31,8 +32,8 @@ error rate on an unseen minibatch 0.040000
 
 CNTK contains several tutorials based on Jupyter notebooks. To use them, execute the following commands:
 ```
-c:\> cd Tutorials
-c:\> jupyter notebook
+cd Tutorials
+jupyter notebook
 ```
 This will start a browser with the available notebooks. 
 
