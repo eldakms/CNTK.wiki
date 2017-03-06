@@ -92,6 +92,9 @@ reader = [
                     dim = 132
                     mlfFile = "$DataDir$/glob_0000.mlf"
                     labelMappingFile = "$DataDir$/state.list"
+                    # whether phone boundary information should be encoded
+                    # set to true in CTC-type training
+                    phoneBoundaries=false
                 ]
             ]
         ]
