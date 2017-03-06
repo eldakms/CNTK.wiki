@@ -26,7 +26,8 @@ Make sure that it's libraries can be found, e.g., by setting up `LD_LIBRARY_PATH
 We have been testing CNTK with Anaconda3 4.1.1 and Python versions 2.7, 3.4, and 3.5. We will support Python 3.6 on Anaconda in the near future.
 If you do not have an Anaconda3 Python installation, install [Anaconda3 4.1.1 Python for Linux (64-bit)](https://repo.continuum.io/archive/Anaconda3-4.1.1-Linux-x86_64.sh).
 
-In the following, we assume Anaconda is installed and that it is listed before any other Python installations in your PATH.
+In the following, we assume that the [prerequisites above](#prerequisites) are satisfied.
+Also, we assume Anaconda is installed and that it is listed before any other Python installations in your PATH.
 
 #### `pip install` without an environment
 
@@ -90,7 +91,8 @@ Continue with a [installing samples and tutorials](#installing-samples-and-tutor
 ### Anaconda2
 
 If you require a Python 2.7 root environment, we recommend you install [Anaconda2 4.3.0 Python for Linux (64-bit)](https://repo.continuum.io/archive/Anaconda2-4.3.0-Linux-x86_64.sh).
-In the following, we assume Anaconda2 is installed and that it is listed before any other Python installations in your PATH.
+In the following, we assume that the [prerequisites above](#prerequisites) are satisfied.
+Also, we assume Anaconda2 is installed and that it is listed before any other Python installations in your PATH.
 
 #### Anaconda2: `pip install`
 
