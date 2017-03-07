@@ -1,6 +1,8 @@
 [TensorBoard](https://github.com/tensorflow/tensorflow/blob/master/tensorflow/tensorboard/README.md) is a suite of visualization tools that makes it easier to understand and debug deep learning programs. For example, it allows viewing the model graph, plotting various scalar values as the training progresses, and visualizing the embeddings. 
 
-CNTK [TensorBoardProgressWriter](https://www.cntk.ai/pythondocs/cntk.utils.html#cntk.utils.progress_print.TensorBoardProgressWriter) class in Python now supports output in the native TensorBoard format, thus enabling rich visualization capabilities for CNTK jobs. At present, TensorBoardProgressWriter can be used to:
+### Python
+
+[TensorBoardProgressWriter](https://www.cntk.ai/pythondocs/cntk.utils.html#cntk.utils.progress_print.TensorBoardProgressWriter) class in Python now supports output in the native TensorBoard format, thus enabling rich visualization capabilities for CNTK jobs. At present, TensorBoardProgressWriter can be used to:
 * Record model graph.
 * Record arbitrary scalar values during training.
 * Automatically record the values of a loss function and error rate during training.
@@ -8,8 +10,6 @@ CNTK [TensorBoardProgressWriter](https://www.cntk.ai/pythondocs/cntk.utils.html#
 ![CNTK model graph as displayed in TensorBoard.](./pictures/TensorBoard/tensorboard_graph.png)
 
 ![Loss and error rate logged from CNTK and displayed in TensorBoard.](./pictures/TensorBoard/tensorboard_scalars.png)
-
-[Examples/TensorBoard/SimpleMNIST.py] (https://github.com/Microsoft/CNTK/blob/master/Examples/Tensorboard/SimpleMNIST.py) script provides an example of how to generate output in TensorBoard format. 
 
 First, you need to instantiate a TensorBoardProgressWriter class by providing some of the following arguments:
 
@@ -47,3 +47,23 @@ TensorBoard is not part of CNTK package and should be installed separately. Afte
 ```
 
 (assuming the command is run from the script’s working directory) and navigate to <http://localhost:6006/> in your favorite web-browser.
+
+The following scripts contain examples on how to use TensorBoardProgressWriter:
+
+[Examples/Image/Classification/MLP/Python/SimpleMNIST.py](https://github.com/Microsoft/CNTK/blob/master/Examples/Image/Classification/MLP/Python/SimpleMNIST.py)<br/>
+[Examples/Image/Classification/ResNet/Python/TrainResNet_CIFAR10.py](https://github.com/Microsoft/CNTK/blob/master/Examples/Image/Classification//ResNet/Python/TrainResNet_CIFAR10.py)<br/>
+[Examples/Image/Classification/ConvNet/Python/ConvNet_CIFAR10_DataAug_Distributed.py](https://github.com/Microsoft/CNTK/blob/master/Examples/Image/Classification/ConvNet/Python/ConvNet_CIFAR10_DataAug_Distributed.py)<br/>
+[Examples/LanguageUnderstanding/ATIS/Python/LanguageUnderstanding.py](https://github.com/Microsoft/CNTK/blob/master/Examples/LanguageUnderstanding/ATIS/Python/LanguageUnderstanding.py)
+
+### BrainScript
+
+You can also instruct CNTK to log the training progress and the model graph from BrainScript. The following two settings in SGD block control TensorBoard output:
+
+* **tensorBoardLogDir** - directory where the TensorBoard event files should be created. By default, this value is empty, meaning no TensorBoard output.
+* **tensorBoardNumMBsToLogResult** - the frequency at which intermediate (per-minibatch) loss/evaluation metric are logged to TensorBoard. This setting is only used when **tensorBoardLogDir** was non-empty. By default, it uses the same value as **numMBsToShowResult**. Setting it to 0 results in no intermediate output, only per-epoch stats. Setting it to any positive integer N results in the TensorBoard progress output for every N minibatches.
+
+You will typically pass these settings when launching CNTK from command-line:
+
+```shell
+    CNTK.exe configFile=myConfig tensorBoardLogDir=log tensorBoardNumMBsToLogResult=10
+```
