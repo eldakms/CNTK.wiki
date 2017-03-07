@@ -158,6 +158,9 @@ export LD_LIBRARY_PATH=/usr/local/lib:$LD_LIBRARY_PATH
 
 The [Boost Library](http://www.boost.org/) is a prerequisite for building the Microsoft Cognitive Toolkit. Follow these steps to install the Boost Library on your system:
 ```
+sudo apt-get install libbz2-dev
+sudo apt-get install python-dev
+
 wget -q -O - https://sourceforge.net/projects/boost/files/boost/1.60.0/boost_1_60_0.tar.gz/download | tar -xzf - 
 cd boost_1_60_0 
 ./bootstrap.sh --prefix=/usr/local/boost-1.60.0
