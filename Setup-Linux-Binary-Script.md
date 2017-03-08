@@ -50,7 +50,8 @@ Please use the following commands, depending on your preferred CNTK Python versi
   ./install-cntk.sh --anaconda-basepath /usr/local/anaconda3
   ```
  
-The script will download some installation packages from remote locations. Expect that running it will take some time (expect at least 20 minutes on Ubuntu 16.04 and even more on Ubuntu 14.04 if none of the required pre-requisites are detected on your system).
+The script will download several installation packages from remote locations.
+Execution will take some time (expect at least 20 minutes on Ubuntu 16.04 and even more on Ubuntu 14.04, depending on the packages required on your system).
 
 By the end of the successful setup the script will inform you about the location of the CNTK Python environment script and of the location of CNTK Tutorials and Examples.
 
