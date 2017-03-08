@@ -41,6 +41,14 @@ Please use the following commands, depending on your preferred CNTK Python versi
   cd /home/username/cntk/Scripts/install/linux
   ./install-cntk.sh --py-version 34
   ```
+- The script also allows to customize the location of the Anaconda installation, or use an existing
+  Anaconda installation. Use the option `--anaconda-basepath <path>` to specify an Anaconda installation
+  path. If the user-provided path doesn't exist, the script will create it and install Anaconda into it.
+  For example:
+  ```
+  cd /home/username/cntk/Scripts/install/linux
+  ./install-cntk.sh --anaconda-basepath /usr/local/anaconda3
+  ```
  
 The script will download some installation packages from remote locations. Expect that running it will take some time (expect at least 20 minutes on Ubuntu 16.04 and even more on Ubuntu 14.04 if none of the required pre-requisites are detected on your system).
 
