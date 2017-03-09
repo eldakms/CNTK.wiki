@@ -9,7 +9,7 @@
 ## Network Definition with BrainScript
 
   * [BrainScriptNetworkBuilder](./BrainScript-Network-Builder)
-  * [BrainScript Walkthrough](./BS-Basic-Concepts)
+  * [BrainScript Walkthrough](./BrainScript-Basic-Concepts)
   * [Expressions](./BrainScript-Expressions)
   * [Defining Functions](./BS-Functions)
   * [Model Editing](./BrainScript-Model-Editing)
