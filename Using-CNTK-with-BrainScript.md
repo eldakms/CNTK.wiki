@@ -20,7 +20,7 @@
 ## Specifying Readers in BrainScript
 
   * [Reader Configuration](./Reader-Block)
-  * [CNTK Text Format Reader](./CNTKTextFormat-Reader)
+  * [CNTK Text Format Reader](./BrainScript-CNTKTextFormat-Reader)
   * [[HTKMLF Reader]]
   * [[LM Sequence Reader]]
   * [[LU Sequence Reader]]
