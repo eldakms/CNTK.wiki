@@ -11,7 +11,7 @@
   * [BrainScriptNetworkBuilder](./BrainScript-Network-Builder)
   * [BrainScript Walkthrough](./BrainScript-Basic-Concepts)
   * [Expressions](./BrainScript-Expressions)
-  * [Defining Functions](./BS-Functions)
+  * [Defining Functions](./BrainScript-Functions)
   * [Model Editing](./BrainScript-Model-Editing)
   * [Full Function Reference](./BrainScript-Full-Function-Reference)
   * [Layers Reference](./BrainScript-Layers-Reference)
