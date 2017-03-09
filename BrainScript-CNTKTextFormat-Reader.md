@@ -1,3 +1,5 @@
+This page documents the CNTKTextFormatReader from the point of view of BrainScript, but Python users may learn by reading this document as well -- the concepts, parameters and patterns are all the same.
+
 CNTKTextFormatReader (later simply *Text Reader*) is designed to consume input text data formatted according to the specification below. It supports the following main features:
 * Multiple input streams (inputs) per file
 * Both sparse and dense inputs
