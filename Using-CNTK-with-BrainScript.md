@@ -10,7 +10,7 @@
 
   * [BrainScriptNetworkBuilder](./BrainScript-Network-Builder)
   * [BrainScript Walkthrough](./BS-Basic-Concepts)
-  * [Expressions](./BS-Expressions)
+  * [Expressions](./BrainScript-Expressions)
   * [Defining Functions](./BS-Functions)
   * [Model Editing](./BS-Model-Editing)
   * [[Full Function Reference]]
