@@ -1,7 +1,7 @@
 ## BrainScript Basics
 
   * [Overview](./BrainScript-Config-File-Overview)
-  * [[BrainScript Train, Test, Eval]]
+  * [Train, Test, Eval](https://github.com/Microsoft/CNTK/wiki/BrainScript-Train%2C-Test%2C-Eval)
   * [[Top-level Configurations]]
   * [SimpleNetworkBuilder](./Simple-Network-Builder)
   * [Performance Profiler](https://github.com/Microsoft/CNTK/wiki/Performance-Profiler)
