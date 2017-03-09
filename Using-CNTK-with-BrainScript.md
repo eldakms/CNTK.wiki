@@ -13,7 +13,7 @@
   * [Expressions](./BrainScript-Expressions)
   * [Defining Functions](./BS-Functions)
   * [Model Editing](./BrainScript-Model-Editing)
-  * [[Full Function Reference]]
+  * [Full Function Reference](./BrainScript-Full-Function-Reference)
   * [Layers Reference](./BrainScript-Layers-Reference)
   * [Activation Functions](./BrainScript-Activation-Functions)
 
