@@ -1,6 +1,6 @@
 ## BrainScript Basics
 
-  * [Overview](./Config-File-Overview)
+  * [Overview](./BrainScript-Config-File-Overview)
   * [[Train, Test, Eval]]
   * [[Top-level Configurations]]
   * [SimpleNetworkBuilder](./Simple-Network-Builder)
