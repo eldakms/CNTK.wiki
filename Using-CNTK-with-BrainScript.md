@@ -14,7 +14,7 @@
   * [Defining Functions](./BS-Functions)
   * [Model Editing](./BrainScript-Model-Editing)
   * [[Full Function Reference]]
-  * [[Layers Reference]]
+  * [Layers Reference](./BrainScript-Layers-Reference)
   * [Activation Functions](./BrainScript-Activation-Functions)
 
 ## Specifying Readers in BrainScript
