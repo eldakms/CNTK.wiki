@@ -12,7 +12,7 @@
   * [BrainScript Walkthrough](./BS-Basic-Concepts)
   * [Expressions](./BrainScript-Expressions)
   * [Defining Functions](./BS-Functions)
-  * [Model Editing](./BS-Model-Editing)
+  * [Model Editing](./BrainScript-Model-Editing)
   * [[Full Function Reference]]
   * [[Layers Reference]]
   * [[Activation Functions]]
