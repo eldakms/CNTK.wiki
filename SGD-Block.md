@@ -1,6 +1,6 @@
 The SGD configuration block controls the behavior of the SGD (Stochastic Gradient Descent) algorithm in CNTK.
 If you are familiar with other toolkits, be sure to check out
-* [How is the minibatch size defined in CNTK?](#what-is-the-minibatch-size-in-cntk)  
+* [How is the minibatch size defined in CNTK](https://github.com/Microsoft/CNTK/wiki/BrainScript-(minibatchSize,-epochSize)-and-Python-(minibatch_size,--epoch_size)-in-CNTK)
 * [How to convert learning rate and momentum parameters from other toolkits?](#converting-learning-rate-and-momentum-parameters-from-other-toolkits)
 
 The SGD configuration block has the following structure and default values:
@@ -146,13 +146,7 @@ The SGD configuration block has the following structure and default values:
 
 * `maxEpochs`: maximum number of epochs to run.
 
-* `minibatchSize`: the minibatch size for each epoch, given in *samples* (tensors along a dynamic axis). The default value is `256`. You can use different values for different epochs, e.g., `128*2:1024` means using minibatch size of 128 for the first two epochs and then 1024 for the rest.
-Note that 'Minibatch size' in CNTK means the number of samples processed between model updates. This definition also holds when parallelizing across workers (e.g. for `K` workers, the number of samples each worker would process is `minibatchSize/K`).
-In case of variable-length inputs, `minibatchSize` refers to the number of items in these sequences,
-*not* the number of sequences.
-SGD will try to fit up to as many sequences as possible into the minibatch that does not exceed `minibatchSize` total samples.
-If several inputs are given, tensors are added to the current minibatch until one of the inputs exceeds the minibatchSize.
-
+* `minibatchSize`: [click here to learn about minibatchSize](https://github.com/Microsoft/CNTK/wiki/BrainScript-(minibatchSize,-epochSize)-and-Python-(minibatch_size,--epoch_size)-in-CNTK)
 * `dropoutRate`: dropout rate during the training procedure. Default is `0.0`. Can use syntax such as 0.5*10:0.2 which means using dropout rate 0.5 for 10 epochs and then 0.2 for the rest.
 
 * `maxTempMemSizeInSamplesForCNN`: maximum temporary memory used (in number of samples) when packaging and unpackaging input features. Default is 0, which means using any value as needed. Useful to control the memory foot print esp. when run under GPU.
