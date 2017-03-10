@@ -4,7 +4,7 @@ CNTK has a very specific definition of `minibatchSize` parameter: It denotes **t
 A *sample* here is defined as one vector or tensor flowing through the system.
 For example, in an image recognition task, one image is one sample.
 
-The minibatch size for each epoch, given in *samples* (tensors along a dynamic axis). The default value is `256`. You can use different values for different epochs, e.g., `128*2:1024` means using minibatch size of 128 for the first two epochs and then 1024 for the rest.
+The minibatch size for each epoch, given in *samples* (tensors along a dynamic axis). The default value is `256`. You can use different values for different epochs, e.g., `128*2:1024` (in BrainScript) or `128*2 + 1024` (in Python) means using minibatch size of 128 for the first two epochs and then 1024 for the rest.
 Note that 'Minibatch size' in CNTK means the number of samples processed between model updates. This definition also holds when parallelizing across workers (e.g. for `K` workers, the number of samples each worker would process is `minibatchSize/K`).
 In case of variable-length inputs, `minibatchSize` refers to the number of items in these sequences,
 *not* the number of sequences.
