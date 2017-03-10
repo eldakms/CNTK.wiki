@@ -1,6 +1,7 @@
 The SGD configuration block controls the behavior of the SGD (Stochastic Gradient Descent) algorithm in CNTK.
 If you are familiar with other toolkits, be sure to check out
 * [How is the minibatch size defined in CNTK](./BrainScript-minibatchSize-and-Python-minibatch_size-in-CNTK)
+* [How is the epoch size defined in CNTK](./BrainScript-epochSize-and-Python-epoch_size-in-CNTK)
 * [How to convert learning rate and momentum parameters from other toolkits?](#converting-learning-rate-and-momentum-parameters-from-other-toolkits)
 
 The SGD configuration block has the following structure and default values:
@@ -122,23 +123,7 @@ The SGD configuration block has the following structure and default values:
 
 * `evalCriterionNodeName`: the name of the evaluation criterion node. If not provided the default evaluation criterion node in the network will be used.
 
-* `epochSize`: the number of samples (tensors along a dynamic axis) in each epoch.
-  The epoch size in CNTK is the number of samples after which specific additional actions are taken, including
-  - saving a checkpoint model (training can be restarted from here)
-  - cross-validation
-  - learning-rate control
-  - minibatch-scaling
-
-  For smaller data-set sizes, `epochSize` is often set equal to the dataset size.
-  You can specify `0` to denote that.
-  For large data sets, you may want to guide your choice for `epochSize` by checkpointing.
-  For example, if you want to lose at most 30 minutes of computation in case of a power outage or network glitch,
-  you would want a checkpoint to be created about every 30 minutes (from which the training can be resumed).
-  Choose `epochSize` to be the number of samples that takes about 30 minutes to compute.
-
-  Note: Like for `minibatchSize,
-  if your input data consists of sequences, such as sentences of text, `epochSize` is measured
-  in individual items, *not* by the number sequences.
+* `epochSize`: [click here to learn about epochSize](./BrainScript-epochSize-and-Python-epoch_size-in-CNTK)
 
 * `keepCheckPointFiles`: whether you want to keep the check point file after a new epoch starts. Valid values are `true` and `false` (default).
 
@@ -147,6 +132,7 @@ The SGD configuration block has the following structure and default values:
 * `maxEpochs`: maximum number of epochs to run.
 
 * `minibatchSize`: [click here to learn about minibatchSize](./BrainScript-minibatchSize-and-Python-minibatch_size-in-CNTK)
+
 * `dropoutRate`: dropout rate during the training procedure. Default is `0.0`. Can use syntax such as 0.5*10:0.2 which means using dropout rate 0.5 for 10 epochs and then 0.2 for the rest.
 
 * `maxTempMemSizeInSamplesForCNN`: maximum temporary memory used (in number of samples) when packaging and unpackaging input features. Default is 0, which means using any value as needed. Useful to control the memory foot print esp. when run under GPU.
@@ -242,7 +228,9 @@ The behavior of the SGD algorithm (Stochastic Gradient Descent Learner) is contr
 
 Parameters that are not explicitly specified are left to the default values.
 
-#### What is the minibatch size in CNTK?  [Click here](./BrainScript-minibatchSize-and-Python-minibatch_size-in-CNTK)
+#### Specifying data sizes
+* [What is the minibatch size in CNTK?](./BrainScript-minibatchSize-and-Python-minibatch_size-in-CNTK)
+* [What is the epoch size in CNTK?](./BrainScript-epochSize-and-Python-epoch_size-in-CNTK)
 
 #### Converting Learning-rate and Momentum Parameters From Other Toolkits
 
