@@ -40,5 +40,5 @@ length of the minibatch size, the minibatch size will consist of this sequence).
 * data parallelism: Here, the minibatch size is approximate, as our chunk-based randomization algorithm cannot guarantee
 that each worker receives precisely the same number of samples.
 
-All of the above considerations also apply to `epochSize`.
+All of the above considerations also apply to `epochSize`, but `epochSize` has some differences, see [here](./BrainScript-epochSize-and-Python-epoch_size-in-CNTK).
 
