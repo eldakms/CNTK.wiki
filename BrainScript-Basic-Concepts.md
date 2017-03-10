@@ -73,12 +73,12 @@ An `include "PATH"` directive may be used at any place to insert the content of 
 
 #### Expressions
 Next, you need to know about BrainScript expressions--the formulas that describe your network.
-[BrainScript expressions](./BS-Expressions) 
+[BrainScript expressions](./BrainScript-Expressions) 
 are written math-like in a syntax similar to popular programming languages. The simplest expressions are literals, e.g. numbers and strings. A math-like example is `W1 * r + b`, where `*` refers to a scalar, matrix, or tensor product depending on the type of the variables. Another common kind of expression is the function invocation, e.g. `RectifiedLinear (.)`.
 
 BrainScript is a dynamically-typed language. An important expression type is the *record*, defined using the `{...}` syntax, and accessed through the dot syntax. For example, `r = { x = 13 ; y = 42 }` assigns a record with two members to `r`, where the first member can be accessed as `r.x`.
 
-In addition to the usual math operators, BrainScript has a conditional expression (`if c then t else f`), an array expression, and simple lambdas. Lastly, to interface with the CNTK C++ code, BrainScript can directly instantiate a limited set of predefined C++ objects, predominantly the `ComputationNode` that computational networks are composed of. For more details, see [Expressions](./BS-Expressions).
+In addition to the usual math operators, BrainScript has a conditional expression (`if c then t else f`), an array expression, and simple lambdas. Lastly, to interface with the CNTK C++ code, BrainScript can directly instantiate a limited set of predefined C++ objects, predominantly the `ComputationNode` that computational networks are composed of. For more details, see [Expressions](./BrainScript-Expressions).
 
 BrainScript expressions are evaluated upon first use. The primary purpose of BrainScript is to describe the network, so the value of an expression is often not a final value, but rather a node in a computation graph for deferred computation (as in `W1 * r + b`). Only BrainScript expressions of scalars (e.g. `28*28`) are 'computed' at the time the BrainScript is parsed. Expressions that are never used (e.g. due to a condition) are never evaluated.
 
