@@ -1,6 +1,6 @@
 The SGD configuration block controls the behavior of the SGD (Stochastic Gradient Descent) algorithm in CNTK.
 If you are familiar with other toolkits, be sure to check out
-* [How is the minibatch size defined in CNTK](https://github.com/Microsoft/CNTK/wiki/BrainScript-(minibatchSize,-epochSize)-and-Python-(minibatch_size,--epoch_size)-in-CNTK)
+* [How is the minibatch size defined in CNTK](./BrainScript-minibatchSize-and-Python-minibatch_size-in-CNTK)
 * [How to convert learning rate and momentum parameters from other toolkits?](#converting-learning-rate-and-momentum-parameters-from-other-toolkits)
 
 The SGD configuration block has the following structure and default values:
@@ -146,7 +146,7 @@ The SGD configuration block has the following structure and default values:
 
 * `maxEpochs`: maximum number of epochs to run.
 
-* `minibatchSize`: [click here to learn about minibatchSize](https://github.com/Microsoft/CNTK/wiki/BrainScript-(minibatchSize,-epochSize)-and-Python-(minibatch_size,--epoch_size)-in-CNTK)
+* `minibatchSize`: [click here to learn about minibatchSize](./BrainScript-minibatchSize-and-Python-minibatch_size-in-CNTK)
 * `dropoutRate`: dropout rate during the training procedure. Default is `0.0`. Can use syntax such as 0.5*10:0.2 which means using dropout rate 0.5 for 10 epochs and then 0.2 for the rest.
 
 * `maxTempMemSizeInSamplesForCNN`: maximum temporary memory used (in number of samples) when packaging and unpackaging input features. Default is 0, which means using any value as needed. Useful to control the memory foot print esp. when run under GPU.
@@ -242,7 +242,7 @@ The behavior of the SGD algorithm (Stochastic Gradient Descent Learner) is contr
 
 Parameters that are not explicitly specified are left to the default values.
 
-#### What is the minibatch size in CNTK?  [Click here](https://github.com/Microsoft/CNTK/wiki/BrainScript-(minibatchSize,-epochSize)-and-Python-(minibatch_size,--epoch_size)-in-CNTK)
+#### What is the minibatch size in CNTK?  [Click here](./BrainScript-minibatchSize-and-Python-minibatch_size-in-CNTK)
 
 #### Converting Learning-rate and Momentum Parameters From Other Toolkits
 
