@@ -31,5 +31,5 @@
 
 ## Setting up Learners with BrainScript
 
-* [SGD Configuration](./SGD-Block)
+* [SGD Configuration](./BrainScript-SGD-Block)
 
