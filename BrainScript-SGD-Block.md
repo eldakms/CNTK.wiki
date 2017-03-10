@@ -1,6 +1,6 @@
 The SGD configuration block controls the behavior of the SGD (Stochastic Gradient Descent) algorithm in CNTK.
 If you are familiar with other toolkits, be sure to check out
-* [How is the minibatch size defined in CNTK](./BrainScript-minibatchSize-and-Python-minibatch_size-in-CNTK)
+* [How is the minibatch size defined in CNTK](./BrainScript-minibatchSize-and-Python-minibatch_size_in_samples-in-CNTK)
 * [How is the epoch size defined in CNTK](./BrainScript-epochSize-and-Python-epoch_size-in-CNTK)
 * [How to convert learning rate and momentum parameters from other toolkits?](#converting-learning-rate-and-momentum-parameters-from-other-toolkits)
 
@@ -131,7 +131,7 @@ The SGD configuration block has the following structure and default values:
 
 * `maxEpochs`: maximum number of epochs to run.
 
-* `minibatchSize`: [click here to learn about minibatchSize](./BrainScript-minibatchSize-and-Python-minibatch_size-in-CNTK)
+* `minibatchSize`: [click here to learn about minibatchSize](./BrainScript-minibatchSize-and-Python-minibatch_size_in_samples-in-CNTK)
 
 * `dropoutRate`: dropout rate during the training procedure. Default is `0.0`. Can use syntax such as 0.5*10:0.2 which means using dropout rate 0.5 for 10 epochs and then 0.2 for the rest.
 
@@ -229,7 +229,7 @@ The behavior of the SGD algorithm (Stochastic Gradient Descent Learner) is contr
 Parameters that are not explicitly specified are left to the default values.
 
 #### Specifying data sizes
-* [What is the minibatch size in CNTK?](./BrainScript-minibatchSize-and-Python-minibatch_size-in-CNTK)
+* [What is the minibatch size in CNTK?](./BrainScript-minibatchSize-and-Python-minibatch_size_in_samples-in-CNTK)
 * [What is the epoch size in CNTK?](./BrainScript-epochSize-and-Python-epoch_size-in-CNTK)
 
 #### Converting Learning-rate and Momentum Parameters From Other Toolkits
