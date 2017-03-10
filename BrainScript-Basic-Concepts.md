@@ -113,7 +113,7 @@ The *model function* contains the actual network formulas and the respective mod
 
 In this case, `W0` is the weight matrix and `b0` is the bias vector. [`ParameterTensor{}`](./Parameters-And-Constants#parametertensor) denotes a special CNTK primitive, which instantiates a vector, matrix, or arbitrary-rank tensor, and takes the dimension parameters as a BrainScript
 array (numbers concatenated by a colon `:`). A vector's dimension is a single number, while
-a matrix dimension should be specified as `(numRows:numCols)`. By default, Parameters are initialized with uniform random numbers when instantiated directly, and `heNormal` when used through [layers](./Layers-Reference),
+a matrix dimension should be specified as `(numRows:numCols)`. By default, Parameters are initialized with uniform random numbers when instantiated directly, and `heNormal` when used through [layers](./BrainScript-Layers-Reference),
 but other options exist ([see here](./Parameters-And-Constants#random-initialization)) for the full list.
 Unlike regular functions, `ParameterTensor{}` takes its arguments
 in curly braces instead of parentheses. Curly braces are the BrainScript convention
