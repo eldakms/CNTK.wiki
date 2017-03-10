@@ -1,4 +1,4 @@
-Note: For BrainScipt users, the parameter for minibatch size is minibatchSize, for python users, it is minibath_size.  The below description uses the name minibatchSize, but the description is fully applicable to python users of minibatch_size.  
+Note: For BrainScipt users, the parameter for minibatch size is minibatchSize, for python users, it is minibatch_size_in_samples.  The below description uses the name minibatchSize, but the description is fully applicable to python users of minibatch_size_in_samples.  
 
 CNTK has a very specific definition of `minibatchSize` parameter: It denotes **the number of samples between model updates**.
 A *sample* here is defined as one vector or tensor flowing through the system.
