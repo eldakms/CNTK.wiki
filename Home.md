@@ -11,7 +11,7 @@ binary packages, or compile the Toolkit from the source provided in Github.
 Here are a few pages to get started:
 * [Setting up CNTK on your machine](./Setup-CNTK-on-your-machine)
 * [[Tutorials, Examples, etc..]]
-  * Try the [tutorials on Azure Notebooks](http://notebooks.azure.com/library/cntkbeta2) with **pre-installed** CNTK 
+  * Try the [tutorials on Azure Notebooks](https://notebooks.azure.com/CNTK/libraries/tutorials) with **pre-installed** CNTK 
 * [The CNTK Library APIs](./CNTK-Library-API)
   * [Using CNTK from Python](https://www.cntk.ai/pythondocs)
   * [Using CNTK from C++](https://github.com/Microsoft/CNTK/wiki/CNTK-Library-API#c-api)
