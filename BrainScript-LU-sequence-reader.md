@@ -1,4 +1,4 @@
-Note: if you are a newcomer, please consider using [CNTKTextFormatReader](CNTKTextFormat-Reader). In the future LUSequenceReader will be deprecated and eventually not supported.
+Note: if you are a newcomer, please consider using [CNTK Text Format Reader](./BrainScript-CNTKTextFormat-Reader). In the future LUSequenceReader will be deprecated and eventually not supported.
 
 LUSequenceReader is similar to LMSequenceReader. It however is used for language understanding tasks which have input and output strings that are different. An example of setting up LUSequenceReader is as follows
 
