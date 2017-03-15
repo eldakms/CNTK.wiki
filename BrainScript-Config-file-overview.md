@@ -55,10 +55,10 @@ by the [SGD block](./BrainScript-SGD-block) is used to train the model, and the 
 
 The most frequently used configuration blocks are:
 * Network Builders
-  * [SimpleNetworkBuilder](Simple Network Builder) - creates one of the predefined networks with limited customization.
-  * [BrainScriptNetworkBuilder](BrainScript Network Builder) - creates a network defined using CNTK's network description language ([BrainScript](BS Basic concepts)). It provides full flexibility in designing your own network operations and structure.
+  * [[SimpleNetworkBuilder]] - creates one of the predefined networks with limited customization.
+  * [[BrainScriptNetworkBuilder]] - creates a network defined using CNTK's network description language ([BrainScript](./BrainScript-Basic-concepts)). It provides full flexibility in designing your own network operations and structure.
 * Learners
-  * [SGD](SGD block) - uses the stochastic gradient descent algorithm to train the model. It is the desired trainer for most applications.
+  * [SGD](./BrainScript-SGD-block) - uses the stochastic gradient descent algorithm to train the model. It is the desired trainer for most applications.
 * Data Readers
   * [CNTKTextFormatReader](Reader block) - reads the text-based CNTK format, which supports multiple inputs combined in the same file.
   * [UCIFastReader (deprecated)](Reader block) - reads the text-based UCI format, which contains labels and features combined in one file.
