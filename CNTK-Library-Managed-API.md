@@ -63,7 +63,7 @@ The `Function` class contains the following peroperties and methods that are rel
 ***
 `public static Function LoadModel(byte[] modelBuffer, DeviceDescriptor computeDevice)`
 
- Load a Function from a memory buffer represeting a model.
+ Load a Function from a memory buffer representing a model.
 
  Parameters:   
 *  _modelBuffer_: the byte array contains the serialized model content.
@@ -170,7 +170,7 @@ Properties:
  Parameters:
 *  _sampleShape_: the tensor shape of the Value.
 *  _batchOfSequences_: the data to be stored in the Value. The outer `List` represents a collection of sequences with variable length, and the inner `List` represents each individual sequence.
-*  _sequenceStartFlags_: A collection of boolean value. Each element represent whether the correspoinding sequence in _batchOfSequences_ is a new sequence (in case of `true`) or a continuation of a previous sequence (in case of `false`).
+*  _sequenceStartFlags_: A collection of boolean values. Each element represent whether the correspoinding sequence in _batchOfSequences_ is a new sequence (in case of `true`) or a continuation of a previous sequence (in case of `false`).
 *  _device_: on which device the Value should be created.
 *  _readOnly_: the Value is read-only if this flag is `true`.
 
@@ -232,7 +232,7 @@ Parameters:
 *  _T_: data type of the created Value object. Currently, `float` and `double` are supported.
 *  _dimension_: the size of dimension of the one-hot vector.
 *  _batchOfSequences_: the collection of indexes representing sequences of samples. The outer `List` represents a collection of sequences with variable length, and the inner `List` represents each individual sequence.
-*  _sequenceStartFlags_: A collection of boolean value. Each element represent whether the correspoinding sequence in _batchOfSequences_ is a new sequence (in case of `true`) or a continuation of a previous sequence (in case of `false`).
+*  _sequenceStartFlags_: A collection of boolean values. Each element represent whether the correspoinding sequence in _batchOfSequences_ is a new sequence (in case of `true`) or a continuation of a previous sequence (in case of `false`).
 *  _device_: on which device the Value object should be created.
 *  _readOnly_: the Value is read-only if this flag is `true`.
 
