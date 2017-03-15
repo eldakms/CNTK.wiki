@@ -23,7 +23,7 @@ The CNTK Library Managed API is described in the [CNTK Library Managed API](./CN
 
 The  [CNTKLibraryEvalExamples](https://github.com/Microsoft/CNTK/blob/master/Examples/Evaluation/CNTKLibraryEvalExamples.sln) shows how to evaluate a model in C# using CNTK Libarary Nuget packages. Please see the [Eval Examples](./CNTK-Eval-Examples) page for building and running examples.
 
-If you do not want to use NuGet Package, you can add CNTKLibraryManaged-2.0.dll as reference to your project. The CNTKLibraryManaged-2.0.dll and all dependent dlls can be found in the CNTK binary release package on the [CNTK Releases page](./releases). Please make sure in this case that the path to CNTKLibraryManaged-2.0.dll and its [dependencies](./CNTK-Library-Evaluation-on-Windows#shipping-CNTK-library-with-your-windows-application) are included in the search path of dlls for your application. 
+If you do not want to use NuGet Package, you can add CNTKLibraryManaged-2.0.dll as reference to your project. The CNTKLibraryManaged-2.0.dll and all dependent dlls can be found in the CNTK binary release package on the [CNTK Releases page](https://github.com/Microsoft/CNTK/releases). Please make sure in this case that the path to CNTKLibraryManaged-2.0.dll and its [dependencies](./CNTK-Library-Evaluation-on-Windows#shipping-CNTK-library-with-your-windows-application) are included in the search path of dlls for your application. 
 
 ## Using the C++ CNTK Library API for evaluation
 
