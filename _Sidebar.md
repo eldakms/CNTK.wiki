@@ -1,6 +1,6 @@
 * [[Home]]
 * [What's new](./News)
-* [CNTK Installation](./Setup-CNTK-on-your-machine)
+* [CNTK installation](./Setup-CNTK-on-your-machine)
 * Python [API](https://github.com/Microsoft/CNTK/wiki/CNTK-Library-API) / [Docs](https://www.cntk.ai/pythondocs)
 * [FAQ](./CNTK-FAQ)
 * [How do I...](https://github.com/Microsoft/CNTK/wiki/How-do-I)
@@ -27,9 +27,9 @@
 * [CNTK evaluation overview](./CNTK-Evaluation-Overview)
 
 **Advanced topics**
-* [BrainScript via Command Line](./BrainScript-Command-Line-Parsing-Rules)
-* [[Top-level Commands]]
-* [Working with Sequences](https://github.com/Microsoft/CNTK/blob/master/bindings/python/doc/sequence.rst)
+* [BrainScript via command line](./BrainScript-Command-Line-Parsing-Rules)
+* [Top-level commands](./Top-level-Commands)
+* [Working with sequences](https://github.com/Microsoft/CNTK/blob/master/bindings/python/doc/sequence.rst)
 * [[Plot Command]]
 * [[ConvertDBN Command]]
 * [[Baseline Metrics]]
