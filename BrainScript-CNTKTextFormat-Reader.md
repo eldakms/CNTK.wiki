@@ -80,7 +80,7 @@ Note the following about the input format:
 
 ### Extended Example
 
-This example features all possible configuration parameters and shows various input format options. Please refer to the tables [below](./CNTKTextFormat-Reader#configuration-parameters) for the full description of the configuration parameters used in this example.
+This example features all possible configuration parameters and shows various input format options. Please refer to the tables [below](./BrainScript-CNTKTextFormat-Reader#configuration-parameters) for the full description of the configuration parameters used in this example.
 
 ```
 ...
