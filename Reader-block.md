@@ -17,9 +17,8 @@ The reader block is used for all types of readers and the `readerType`  paramete
 
 You can explore different reader settings in the configurations of the [[Examples]]. For details regarding specific readers see the corresponding wiki pages:
 
-* [[CNTK Text Format Reader|CNTKTextFormat-Reader]]
-* [[UCI Fast Reader (deprecated)|UCI Fast Reader]]
-* [[HTKMLF Reader]]
-* [[LM sequence reader]]
-* [[LU sequence reader]]
-
+* [CNTK Text Format Reader](./BrainScript-CNTKTextFormat-Reader)
+* [UCI Fast Reader (deprecated)](./BrainScript-UCI-Fast-Reader)
+* [HTKMLF Reader](./BrainScript-HTKMLF-Reader)
+* [LM Sequence Reader](./BrainScript-LM-Sequence-Reader)
+* [LU Sequence Reader](./BrainScript-LU-Sequence-Reader)
