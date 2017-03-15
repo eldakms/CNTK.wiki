@@ -13,12 +13,12 @@ This method loads a model from a memory buffer and returns the pointer to the Fu
 ***
 `void CNTK::Function::Evaluate(const std::unordered_map<Variable, ValuePtr>& arguments, std::unordered_map<Variable, ValuePtr>& outputs, const DeviceDescriptor& computeDevice = DeviceDescriptor::UseDefaultDevice())`
 
-This method starts evaluaiton of the 'this' Function representing the model with specificed parameters. The `arguments` contains values of all input variables required for evaluation, and the `outputs` store the values of output variables. The storage of output values can either be pre-allocated by the caller, or by the system if the ValuePtr mapping is passed as null by the caller. The `computeDevice` specifies the device to run evaluation.
+This method starts evaluation of the `this` Function representing the model with specificed parameters. The `arguments` contains values of all input variables required for evaluation, and the `outputs` store the values of output variables. The storage of output values can either be pre-allocated by the caller, or by the system if the ValuePtr mapping is passed as null by the caller. The `computeDevice` specifies the device to run evaluation.
 
 ***
 `FunctionPtr CNTK::Function::Clone(ParameterCloningMethod parameterCloneMethod, const std::unordered_map<Variable, Variable>& replacements) const`
 
-This method clones 'this' Function. For evaluation, this method is called to create a cloned Function which can then be used by another thread to evaluate the same model. For this purpose, the `parameterCloneMethod` is set to its default value `cloned`. The parameter `replacements` specifies any variable replacements that are applied in the cloned Function instance, and is usually not needed for evaluation. 
+This method clones `this` Function. For evaluation, this method is called to create a cloned Function which can then be used by another thread to evaluate the same model. For this purpose, the `parameterCloneMethod` is set to its default value `cloned`. The parameter `replacements` specifies any variable replacements that are applied in the cloned Function instance, and is usually not needed for evaluation. 
 
 ***
 `template <typename ElementType> static ValuePtr CNTK::Value::CreateBatch(const NDShape& sampleShape, const std::vector<ElementType>& batchData, const DeviceDescriptor& device, bool readOnly = false)`
@@ -45,7 +45,7 @@ This method clones 'this' Function. For evaluation, this method is called to cre
 ***
 `template <typename ElementType> static ValuePtr CNTK::Value::CreateSequence(const NDShape& sampleShape, const std::vector<ElementType>& sequenceData, bool sequenceStartFlag, const DeviceDescriptor& device, bool readOnly = false)`
 
- Creates a new Value object containing a sequence of samples. The created Value object contains a copy of the specified data in _sequenceData_. The sequence length is the number of elements in _sequenceData_ divided by the size of _sampleShape_ (A runtime error occurs if the remainder is not zero). The sequenceStartFlag specifies wehther this sequence is a new sequence or continuation of a previous sequence at the same index in the sequences list from a previous call to this method. _ElementType_ is the data type of the created Value object. Currently, `float` and `double` are supported.
+ Creates a new Value object containing a sequence of samples. The created Value object contains a copy of the specified data in _sequenceData_. The sequence length is the number of elements in _sequenceData_ divided by the size of _sampleShape_ (A runtime error occurs if the remainder is not zero). The sequenceStartFlag specifies whether this sequence is a new sequence or continuation of a previous sequence at the same index in the sequences list from a previous call to this method. _ElementType_ is the data type of the created Value object. Currently, `float` and `double` are supported.
  
  Parameters: 
 *  _sampleShape_: the tensor shape of the Value. 
@@ -102,7 +102,7 @@ Parameters:
 ***
 `template <typename ElementType> static ValuePtr CNTK::Value::CreateSequence(size_t dimension, const std::vector<size_t>& sequenceData, bool sequenceStartFlag, const DeviceDescriptor& device, bool readOnly = false);`
 
- Creates a new Value object containing a sequence of samples. Each sample is represented by an index value that points to the non-zero value in the one-hot vector of _dimension_ elements. The seqStartFlag specifies wehther this sequence is a new sequence or continuation of a previous sequence at the same index in the sequences list from a previous call to this method. The sequence length is the number of elements in _sequenceData_. _ElementType_ is the data type of the created Value object. Currently, `float` and `double` are supported.
+ Creates a new Value object containing a sequence of samples. Each sample is represented by an index value that points to the non-zero value in the one-hot vector of _dimension_ elements. The seqStartFlag specifies whether this sequence is a new sequence or continuation of a previous sequence at the same index in the sequences list from a previous call to this method. The sequence length is the number of elements in _sequenceData_. _ElementType_ is the data type of the created Value object. Currently, `float` and `double` are supported.
 
 Parameters:  
 *  _dimension_: the size of dimension of the one-hot vector.
