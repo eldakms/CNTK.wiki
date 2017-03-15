@@ -8,12 +8,12 @@ The CNTK Eval NuGet package is a NuGet package containing the necessary librarie
 ##Installation
 The package may be obtained through the NuGet Package Manager inside Visual Studio by searching for "CNTK", or downloaded directly from NuGet:
 
-* [https://www.nuget.org/packages/CNTK.CPUOnly/2.0.0-beta12](https://www.nuget.org/packages/CNTK.CPUOnly/2.0.0-beta12)   
-* [https://www.nuget.org/packages/CNTK.GPU/2.0.0-beta12](https://www.nuget.org/packages/CNTK.GPU/2.0.0-beta12)
-* [https://www.nuget.org/packages/Microsoft.Research.CNTK.CpuEval-mkl/2.0.0-beta12](https://www.nuget.org/packages/Microsoft.Research.CNTK.CpuEval-mkl/2.0.0-beta12)
+* [https://www.nuget.org/packages/CNTK.CPUOnly/2.0.0-beta15](https://www.nuget.org/packages/CNTK.CPUOnly/2.0.0-beta15)   
+* [https://www.nuget.org/packages/CNTK.GPU/2.0.0-beta15](https://www.nuget.org/packages/CNTK.GPU/2.0.0-beta15)
+* [https://www.nuget.org/packages/Microsoft.Research.CNTK.CpuEval-mkl/2.0.0-beta15](https://www.nuget.org/packages/Microsoft.Research.CNTK.CpuEval-mkl/2.0.0-beta15)
 
-The current version is 2.0-beta12. When installing, please select the option "Include Prerelease" in "Manage Nuget Packages".
-After selecting the appropriate NuGet package to install, use the version selector on the right to explicitly select package version `2.0.0-beta12`.
+The current version is 2.0-beta15. When installing, please select the option "Include Prerelease" in "Manage Nuget Packages".
+After selecting the appropriate NuGet package to install, use the version selector on the right to explicitly select package version `2.0.0-beta15`.
 
 The CNTK Eval NuGet package may be installed on a Visual C++ or .Net project (C#, VB.Net, F#, ...). Once installed the project will contain a reference to the managed dll and the required dependent binary libraries will be copied to the output directory.
 

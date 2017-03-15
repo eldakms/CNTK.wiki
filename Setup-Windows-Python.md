@@ -7,12 +7,12 @@ Depending on the Python and CNTK version (CPU, GPU, 1bit-SGD) we supply differen
 
 |Python | URL
 |:------|:--------|
-| 2.7 | `https://cntk.ai/PythonWheel/CPU-Only/cntk-2.0.beta12.0-cp27-cp27m-win_amd64.whl`
-|  | `https://cntk.ai/PythonWheel/GPU/cntk-2.0.beta12.0-cp27-cp27m-win_amd64.whl`
-| 3.4 | `https://cntk.ai/PythonWheel/CPU-Only/cntk-2.0.beta12.0-cp34-cp34m-win_amd64.whl`
-|  | `https://cntk.ai/PythonWheel/GPU/cntk-2.0.beta12.0-cp34-cp34m-win_amd64.whl`
-| 3.5 | `https://cntk.ai/PythonWheel/CPU-Only/cntk-2.0.beta12.0-cp35-cp35m-win_amd64.whl`
-|  | `https://cntk.ai/PythonWheel/GPU/cntk-2.0.beta12.0-cp35-cp35m-win_amd64.whl`
+| 2.7 | `https://cntk.ai/PythonWheel/CPU-Only/cntk-2.0.beta15.0-cp27-cp27m-win_amd64.whl`
+|  | `https://cntk.ai/PythonWheel/GPU/cntk-2.0.beta15.0-cp27-cp27m-win_amd64.whl`
+| 3.4 | `https://cntk.ai/PythonWheel/CPU-Only/cntk-2.0.beta15.0-cp34-cp34m-win_amd64.whl`
+|  | `https://cntk.ai/PythonWheel/GPU/cntk-2.0.beta15.0-cp34-cp34m-win_amd64.whl`
+| 3.5 | `https://cntk.ai/PythonWheel/CPU-Only/cntk-2.0.beta15.0-cp35-cp35m-win_amd64.whl`
+|  | `https://cntk.ai/PythonWheel/GPU/cntk-2.0.beta15.0-cp35-cp35m-win_amd64.whl`
 
 ### Anaconda3 
 
@@ -33,7 +33,7 @@ c:\> pip install <url>
 ```
 where `<url>` is the corresponding wheel file URL in the table on the top of this page. E.g. if you have Python 3.5 run
 ```
-c:\> pip install https://cntk.ai/PythonWheel/CPU-Only/cntk-2.0.beta12.0-cp35-cp35m-win_amd64.whl
+c:\> pip install https://cntk.ai/PythonWheel/CPU-Only/cntk-2.0.beta15.0-cp35-cp35m-win_amd64.whl
 ```
 
 Continue with a [quick installation test](#quick-installation-test)
@@ -69,7 +69,7 @@ Open a standard command shell, create the environment, make it active, and pip-i
 ```
 c:\> conda create --name cntk-py34 python=3.4 numpy scipy h5py jupyter
 c:\> activate cntk-py34
-c:\> pip install https://cntk.ai/PythonWheel/CPU-Only/cntk-2.0.beta12.0-cp34-cp34m-win_amd64.whl
+c:\> pip install https://cntk.ai/PythonWheel/CPU-Only/cntk-2.0.beta15.0-cp34-cp34m-win_amd64.whl
 ```
 A quick test that the installation succeeded can be done by querying the CNTK version:
 ```

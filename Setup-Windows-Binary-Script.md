@@ -1,15 +1,14 @@
 ## CNTK binary installation with scripts on Windows
 
-This page will walk you through the process of installing the Microsoft Cognitive Toolkit (CNTK)
-based on a binary distribution we have prepared and you can download from our website. It is an easy way to get you up-and-running quickly.
+This page will walk you through the process of installing the Microsoft Cognitive Toolkit (CNTK) for Windows based on a binary distribution.
 
 If you are looking for any other kind of support in setting up a CNTK build environment or installing CNTK on your system, you should go [here](./Setup-CNTK-on-your-machine) instead. 
 
-> These instructions apply to release 2.0.beta12.0.
+> These instructions apply to release 2.0.beta15.0.
 
-We will install the CNTK binaries, the CNTK prerequisites, and by default create a new Python 3.5 environment on your computer. The here described script also supports options to create a Python 2.7 or Python 3.4 environment as well as various other additional options. 
+We will install the CNTK binaries, the CNTK prerequisites, samples, tutorials, and by default create a new Python 3.5 environment on your computer. The here described script also supports options to create a Python 2.7 or Python 3.4 environment as well as various other additional options. 
 
-**A detailed overview of the supported options by the installation script is [here](./Setup-Windows-Binary-Script-Options).**
+**A detailed overview of the supported install options is [here](./Setup-Windows-Binary-Script-Options).**
 
 The changes are as much localized as possible to not impact any other installed software. We have tested the Microsoft Cognitive Toolkit on Windows 8.1, Windows 10 and Windows Server 2012 R2 (and later).
 
@@ -17,122 +16,65 @@ Once you have download and unpacked the precompiled package, you can run an inst
  - If required the VS2015 Runtime will be installed
  - If required MSMPI will be installed
  - Anaconda3 will be installed into the folder `C:\local\Anaconda3-4.1.1-Windows-x86_64`
- - A CNTK-PY34 environment will be created or updated in `C:\local\Anaconda3-4.1.1-Windows-x86_64\envs`
+ - A CNTK-PY35 environment will be created or updated in `C:\local\Anaconda3-4.1.1-Windows-x86_64\envs`
  - The CNTK Python module will be installed or updated in the created CNTK-PY35 environment
+ - A batch file will be created to activate the created Python environment and set the required environment variables
 
-In the following we assume you are running the script using the default options. If you changed the options as described [here](./Setup-Windows-Binary-Script-Options), please adjust the following instructions accordingly.
+In the following we assume you are running the script using the default options. If you changed the options as described [here](./Setup-Windows-Binary-Script-Options) or the install location, please adjust the following instructions accordingly.
 
 **Step 1: Download and prepare the Microsoft Cognitive Toolkit**
 
-Download the appropriate binary package from [CNTK Releases page](https://github.com/Microsoft/CNTK/releases). 
-The installation described on this page only works with the binary package. The
-source code package, which is also available from the CNTK Release page, is NOT required.
+Download the appropriate binary package from [CNTK Releases page](https://github.com/Microsoft/CNTK/releases). The installation described on this page only works with the binary package. The source code package, which is also available from the CNTK Release page, is NOT required.
 
-Once you downloaded the package, for security reasons Windows might try to block execution of
-any scripts contained in this package. It is easy to mark all the scripts contained in this 
-package as secure:
- - Right-click on the downloaded .zip file, choose Properties, and, if near the bottom you see the 
- message "This file came from another computer and might be blocked to help protect this computer", click 
- the checkbox "Unblock" and press "OK".
+Unpack the zip file into an empty local folder of your choice. We recommend you name the folder according to the CNTK version, so you don't mix files of a previously downloaded CNTK version with the newly downloaded files. In the following we will assume you unzipped the files into the directory `c:\local\CNTK-2-0-beta15-0`. If you used another directory, adjust the following instructions accordingly.
 
- ![im1](./pictures/setup/UnblockZip70.jpg)
+**Step 2 Run the installation script**
 
-After you followed the step above, you can now unpack the zip file into a local folder of your choice.  We recommend you name the folder according to the version.  For example, if you are installing version 2.0beta12 GPU version, then create a folder, say in c:\local, called c:\local\CNTK-2-0-beta12-0-Windows-64bit-GPU and then unpack into that folder. If you are upgrading, create a new folder with the new name (based on the new version) right along side the folder you created for the older version.
-
-Get the path to your CNTK installation (for example: `c:\local\CNTK-2-0-beta12-0-Windows-64bit-GPU`) and create an environment variable named `MYCNTKPATH`.
+Start a standard windows command prompt, and run the installation script:
 ```
-setx MYCNTKPATH <thePathToCNTKDescribedAbove>
-```  
-
-In the following text we will assume you unpacked the package into `%MYCNTKPATH%`. 
-
-_**Note: If you have a previous version of CNTK installed on your system, please make sure that you unzip the 
-downloaded package into an empty folder on your machine.**_ Between package versions we might have moved 
-files in the package or even removed files from the package. Unzipping in an empty folder will avoid a mix 
-of files from different CNTK versions.
-
-**Step 2 Prepare to run PowerShell scripts**
-
-The prepared installation script is written for the Powershell environment. 
-
-- Start Powershell allowing script execution
-
-  By default Powershell doesn't allow the execution of any scripts. To allow execution of the 
-  installation script start Powershell from a **standard Windows command shell** by:
-  ```
-  start powershell -executionpolicy remotesigned
-  ```
-
-**Step 3 Run the Powershell installation script**
-
-Change your current directory into the location of the install script and **test** the installation script from 
-inside the above opened **Powershell environment**:
+cd c:\local\CNTK-2-0-beta15-0
+cd cntk\Scripts\install\windows
+install.bat
 ```
-# $env:MYCNTKPATH is your install location
-cd $env:MYCNTKPATH\cntk\Scripts\install\windows
-.\install.ps1
-```
->Note: If you now receive an errormessage stating that running scripts is disabled on your system, 
-please make sure you followed Step 1 and Step 2 correctly. These two steps are enabling 
-script execution in your created Powershell environment.
 
-The script will inspect your system and determine the pre-requisites which are missing. You will be 
-notified about the proposed installation steps. 
+The script will inspect your system and determine the pre-requisites which are missing. You will be notified about the proposed installation steps and locations. This can be adjusted by optional parameters to the install script, [see here](./Setup-Windows-Binary-Script-Options).
 
-**If you are satisfied with the proposed changes, you can proceed to the actual installation.** 
-The installation script supports several command line options. `get-help .\install.ps1` will 
-give you a list over the available option, a detailed overview of all the supported options is also available [here](./Setup-Windows-Binary-Script-Options).
+The script will download needed components from the web, a connection to the Internet is required. It will execute these components, and according to the setting of UAC (User Account Control) you will be asked to acknowledge the execution and installation of these components.
 
-The script will download needed components from the web, a connection to the Internet is required.
-It will execute these components, and according to the setting of UAC (User Account Control) on your 
-system, you will be asked to acknowledge the execution and installation of these components.
+Depending on the speed of your system, the Internet connection, and the required components to install, the whole process can take up to 20 minutes. Especially the Anaconda3 install is very time consuming, please be patient.
 
-Depending on the speed of your system, your Internet connection and the required components to install, the whole process 
-can take up to 20 minutes. Especially the Anaconda3 install is very time consuming without any 
-progress indication, please be patient.
+By the end of the successful setup the script will inform you about the location of the CNTK Python environment batch file and of the location of CNTK Python examples. 
 
-By the end of the successful setup the script will inform you about the location of the CNTK Python 
-environment batch file and of the location of CNTK Python examples. 
+**Step 3 Update your GPU Driver**
 
-You can now **close the PowerShell window**. All other installation steps or your work with the Microsoft 
-Cognitive Toolkit should be performed from a standard Windows command prompt.
+If you downloaded/installed the GPU or GPU-1bit-SGD version of CNTK and you are using a NVidia graphics card, ensure that you have the [latest NVIDIA driver](http://www.nvidia.com/drivers) installed.
 
-**Step 4 Update your GPU Driver**
+**Step 4 Verify the setup from Python**
 
-If you have an NVidia graphics card on your system, the card can be used to accelerate the operation
-of the Microsoft Cognitive Toolkit. Please ensure that you have the [latest NVIDIA driver](http://www.nvidia.com/drivers) 
-installed. In addition utilization of an NVidia graphics card requires a binary Cognitive Toolkit 
-package supporting GPU or GPU with 1bit-SGD. 
+To verify the correct installation of CNTK from Python:
 
-**Step 5 Verify the setup from Python**
-
-During this step we describe the basic steps to verify a successful installation by using the Cognitive 
-Toolkit Python API.
-
-First you need to **activate** the CNTK environment by opening a standard Windows command prompt 
-(not a Powershell prompt) and running the batch file created by the installation script (see Step 3).
+You need to **activate** the CNTK environment by opening a standard Windows command prompt and running the batch file created by the installation script (see Step 2). This script will add Python and the CNTK installation to your current PATH environment only for the current Windows command prompt.
 
 > Note: you will need to do this every time you plan to use the CNTK Python environment
 
-In the default case:
 ```
-%MYCNTKPATH%\cntk\scripts\cntkpy35.bat
+cd c:\local\CNTK-2-0-beta15-0
+cd scripts
+cntkpy35.bat
 ```
-
-This script will also add your CNTK installation to your current PATH environment
 
 You can now follow the [standard describtion](./Setup-Test-Python) to test your installation from Python and run the tutorials or Jupyter notebooks.
-
   
  - If you want to use Python Tools, CNTK, and Visual Studio Code, see this [blog](http://dacrook.com/cntk-vs-code-awesome/). 
  - If you want to use Python Tools, CNTK, and Visual Studio, see [here](https://github.com/Microsoft/CNTK/wiki/Setup-CNTK-Python-Tools-For-Windows)   
   
-**Step 6**: Verify the setup for BrainScript
+**Step 5** Verify the setup for BrainScript
 
 Perform the following command in the CNTK environment command prompt (see previous step):
 
 ```
-cd %MYCNTKPATH%\cntk\Tutorials\HelloWorld-LogisticRegression
+cd c:\local\CNTK-2-0-beta15-0
+cd Tutorials\HelloWorld-LogisticRegression
 cntk configFile=lr_bs.cntk makeMode=false command=Train
 ```
 The last lines of the CNTK output on the console should look similar to this:
