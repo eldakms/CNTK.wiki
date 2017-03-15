@@ -155,7 +155,7 @@ The corresponding input file can then look approximately as follows:
 
 ```
 
-All options discussed in the example [above](./CNTKTextFormat-Reader#simple-example), still apply here. On top of that, we introduced two additional features:
+All options discussed in the example [above](./BrainScript-CNTKTextFormat-Reader#simple-example), still apply here. On top of that, we introduced two additional features:
 
 #### Input name aliases
 Input names can be arbitrary long and thus repeating them throughout the input file may not be space-efficient. To mitigate this, the dataset can use "aliases" instead of full input names. Aliases then need to be specified within each input sub-subsection. In our example, the dataset uses aliases `a` and `b`, which are mapped to "Some_very_long_input_name" and "Some_other_also_very_long_input_name" respectively in the reader config section.
@@ -259,7 +259,7 @@ NOTE: At the moment the number of lines must not exceed the length of the longes
 | `randomize`                           | Specifies whether the input should be randomized (`true`, `false`). *Optional*, defaults to  `true`. |
 | `randomizationWindow`                 | Specifies the size (positive integer) of the randomization window (i.e., randomization range). This parameter affects how much of the dataset needs to reside in memory at once. *Optional*, depending on the `sampleBasedRandomizationWindow` value, defaults either to the size of the whole dataset in samples (i.e., the input is randomized across the whole dataset), or 4GB of disk space worth of chunks (i.e., `128` when the chunk size equals 32MB). This parameter is ignored when `randomize` is `false`. |
 | `sampleBasedRandomizationWindow`      | If `true`, the size of the randomization window is interpreted as a certain number of samples, otherwise -- as a number of chunks. *Optional*, defaults to `false`.  Similarly to `randomizationWindow`, this parameter is ignored, when `randomize` is `false`. |
-| `skipSequenceIds`                     | If `true`, the reader will ignore sequence IDs in the input file, interpreting each separate line as an independent sequence of size 1 ([see the section on the sequence ids](./CNTKTextFormat-Reader#sequence-ids)). *Optional*, defaults to `false`. |
+| `skipSequenceIds`                     | If `true`, the reader will ignore sequence IDs in the input file, interpreting each separate line as an independent sequence of size 1 ([see the section on the sequence ids](./BrainScript-CNTKTextFormat-Reader#sequence-ids)). *Optional*, defaults to `false`. |
 | `maxErrors`                           | Number of input errors after which an exception should be raised. *Optional*, defaults to `0`, which means that the first malformed value will trigger an exception. |
 | `traceLevel`                          | Output verbosity level. `0` - show only errors; `1` - show errors and warnings; `2` - show all output. *Optional*, defaults to `1`. |
 | `chunkSizeInBytes`                    | Number of consecutive bytes to read from disk in a single read operation. *Optional*, defaults to  `33554432` (32MB). |
