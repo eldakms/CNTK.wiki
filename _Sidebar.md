@@ -27,7 +27,7 @@
 * [CNTK evaluation overview](./CNTK-Evaluation-Overview)
 
 **Advanced topics**
-* [[Command Line Parsing Rules]]
+* [Command Line Parsing Rules](./BrainScript-Command Line Parsing Rules)
 * [[Top-level Commands]]
 * [Working with Sequences](https://github.com/Microsoft/CNTK/blob/master/bindings/python/doc/sequence.rst)
 * [[Plot Command]]
