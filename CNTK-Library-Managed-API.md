@@ -170,7 +170,7 @@ Properties:
  Parameters:
 *  _sampleShape_: the tensor shape of the Value.
 *  _batchOfSequences_: the data to be stored in the Value. The outer `List` represents a collection of sequences with variable length, and the inner `List` represents each individual sequence.
-*  _sequenceStartFlags_: A collection of boolean values. Each element represent whether the correspoinding sequence in _batchOfSequences_ is a new sequence (in case of `true`) or a continuation of a previous sequence (in case of `false`).
+*  _sequenceStartFlags_: A collection of boolean values. Each element represents whether the corresponding sequence in _batchOfSequences_ is a new sequence (in case of `true`) or a continuation of a previous sequence (in case of `false`).
 *  _device_: on which device the Value should be created.
 *  _readOnly_: the Value is read-only if this flag is `true`.
 
@@ -232,14 +232,14 @@ Parameters:
 *  _T_: data type of the created Value object. Currently, `float` and `double` are supported.
 *  _dimension_: the size of dimension of the one-hot vector.
 *  _batchOfSequences_: the collection of indexes representing sequences of samples. The outer `List` represents a collection of sequences with variable length, and the inner `List` represents each individual sequence.
-*  _sequenceStartFlags_: A collection of boolean values. Each element represent whether the correspoinding sequence in _batchOfSequences_ is a new sequence (in case of `true`) or a continuation of a previous sequence (in case of `false`).
+*  _sequenceStartFlags_: A collection of boolean values. Each element represents whether the corresponding sequence in _batchOfSequences_ is a new sequence (in case of `true`) or a continuation of a previous sequence (in case of `false`).
 *  _device_: on which device the Value object should be created.
 *  _readOnly_: the Value is read-only if this flag is `true`.
 
 ***
 `public void CopyVariableValueTo<T>(Variable outputVariable, List<List<T>> sequences)`
 
- Copies the data stored in the Value into the buffer provided by _sequences_. The _sequences_ is a list of sequences with variable length. The number of items contained in the outer list of _sequences_ is the number of sequences in the Value. Each element of the outer list represents a sequence. Each sequence,represented by `List<T>`, contains a variable number of samples. Each sample consits of a fixed number of elements with type of _T_. The number of elements of a sample is determined by the shape of _outputVariable_. The shape of the variable should match the shape of the Value.
+ Copies the data stored in the Value into the buffer provided by _sequences_. The _sequences_ is a list of sequences with variable length. The number of items contained in the outer list of _sequences_ is the number of sequences in the Value. Each element of the outer list represents a sequence. Each sequence, represented by `List<T>`, contains a variable number of samples. Each sample consits of a fixed number of elements with type of _T_. The number of elements of a sample is determined by the shape of _outputVariable_. The shape of the variable should match the shape of the Value.
 
  Parameters:
 *  _outputVariable_: denotes the shape and dynamic axes when copying data from this Value to the _sequences_. 
