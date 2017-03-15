@@ -61,6 +61,15 @@ The `Function` class contains the following peroperties and methods that are rel
 *  _computeDevice_: the device on which the Function is loaded.
 
 ***
+`public static Function LoadModel(byte[] modelBuffer, DeviceDescriptor computeDevice)`
+
+ Load a Function from a memory buffer represeting a model.
+
+ Parameters:   
+*  _modelBuffer_: the byte array contains the serialized model content.
+*  _computeDevice_: the device on which the Function is loaded.
+
+***
 `public void Evaluate(Dictionary<Variable, Value> arguments, Dictionary<Variable, Value> outputs, DeviceDescriptor computeDevice)`
 
  Evaluates the Function using the specified _arguments_ as input. It uses provided [`Values`](./CNTK-Library-Managed-API#class-value) corresponding to each input variable specified in the _arguments_ dictionary to compute the outputs of the Function. The outputs are stored in the output Values corresponding to the output variables in the _outputs_ dictionary.
@@ -109,59 +118,59 @@ Properties:
 *  _Source_: The source object from which this 'Value' is copied.
 
 ***
-`public static Value CreateBatch<T>(NDShape shape, List<T> batch, DeviceDescriptor device, bool readOnly = false)`
+`public static Value CreateBatch<T>(NDShape sampleShape, List<T> batch, DeviceDescriptor device, bool readOnly = false)`
 
  Creates a new Value object containing a batch of samples. The number of samples in the batch is the number of elements in _batch_ divided by the size of _shape_ (A runtime error occurs if the remainder is not zero). The created Value object contains a copy of the specified data in _batch_.
  
  Parameters:  
-*  _shape_: the tensor shape of the Value object. 
+*  _sampleShape_: the tensor shape of the Value object. 
 *  _batch_: the data to be contained in the Value object. 
 *  _device_: on which device the Value object should be created.
 *  _readOnly_: the Value object is read-only if this flag is `true`. 
 
 ***
-`public static Value CreateSequence<T>(NDShape shape, List<T> sequence, DeviceDescriptor device, bool readOnly = false)`
+`public static Value CreateSequence<T>(NDShape sampleShape, List<T> sequence, DeviceDescriptor device, bool readOnly = false)`
 
  Creates a new Value object containing a sequence of samples. The created Value object contains a copy of the specified data in _sequence_. The sequence length is the number of elements in _sequence_ divided by the size of _shape_ (A runtime error occurs if the remainder is not zero). The created sequence is a new sequence.
  
  Parameters: 
-*  _shape_: the tensor shape of the Value. 
+*  _sampleShape_: the tensor shape of the Value. 
 *  _sequence_: the data to be contained in the Value. 
 *  _device_: on which device the Value object should be created.
 *  _readOnly_: the Value is read-only if this flag is `true`. 
 
 ***
-`public static Value CreateSequence<T>(NDShape shape, List<T> sequence, bool seqStartFlag, DeviceDescriptor device, bool readOnly = false)`
+`public static Value CreateSequence<T>(NDShape sampleShape, List<T> sequence, bool sequenceStartFlag, DeviceDescriptor device, bool readOnly = false)`
 
- Creates a new Value object containing a sequence of samples. The created Value object contains a copy of the specified _sequence_ data. The seqStartFlag specifies wehther this sequence is a new sequence or continuation of a previous sequence at the same index in the sequences list from a previous call to this method. The sequence length is the number of elements in _sequence_ divided by the size of _shape_ (A runtime error occurs if the remainder is not zero).
+ Creates a new Value object containing a sequence of samples. The created Value object contains a copy of the specified _sequence_ data. The sequenceStartFlag specifies wehther this sequence is a new sequence or continuation of a previous sequence at the same index in the sequences list from a previous call to this method. The sequence length is the number of elements in _sequence_ divided by the size of _shape_ (A runtime error occurs if the remainder is not zero).
 
  Parameters:   
-*  _shape_: the tensor shape of the Value. 
+*  _sampleShape_: the tensor shape of the Value. 
 *  _sequence_: the data to be contained in the Value.
-*  _seqStartFlag_: `true` indicates that it is a new sequence. `false` means a continuation of a previous sequence.
+*  _sequenceStartFlag_: `true` indicates that it is a new sequence. `false` means a continuation of a previous sequence.
 *  _device_: on which device the Value object should be created.
 *  _readOnly_: the Value is read-only if this flag is `true`. 
 
 ***
-`public static Value CreateBatchOfSequences<T>(NDShape shape, List<List<T>> batchOfSequences, DeviceDescriptor device, bool readOnly = false)`
+`public static Value CreateBatchOfSequences<T>(NDShape sampleShape, List<List<T>> batchOfSequences, DeviceDescriptor device, bool readOnly = false)`
 
  Creates a new Value object containing a batch of variable length sequences. The created Value object contains a copy of the specified data in _batchOfSequences_. The number of sequences in the batch is the size of _batchOfSequences_. The length of each sequence is the number of elements in the corresponding sequence of _batchOfSequences_ divided by the size of _shape_ (A runtime error occurs if the remainder is not zero). Each sequence in _batchOfSequences_ is a new sequence.
 
  Parameters:
-*  _shape_: the tensor shape of the Value.
+*  _sampleShape_: the tensor shape of the Value.
 *  _batchOfSequences_: the data to be stored in the Value. The outer `List` represents a collection of sequences with variable length, and the inner `List` represents each individual sequence.
 *  _device_: on which device the Value should be created.
 *  _readOnly_: the Value is read-only if this flag is `true`.
 
 ***
-`public static Value CreateBatchOfSequences<T>(NDShape shape, List<List<T>> batchOfSequences, List<bool> seqStartFlags, DeviceDescriptor device, bool readOnly = false)`
+`public static Value CreateBatchOfSequences<T>(NDShape sampleShape, List<List<T>> batchOfSequences, List<bool> sequenceStartFlags, DeviceDescriptor device, bool readOnly = false)`
 
  Creates a new Value object containing a batch of variable length sequences. The created Value object contains a copy of the specified data in _batchOfSequences_. The number of sequences in the batch is the size of _batchOfSequences_. The length of each sequence is the number of elements in the corresponding sequence of _batchOfSequences_ divided by the size of _shape_ (A runtime error occurs if the remainder is not zero).
 
  Parameters:
-*  _shape_: the tensor shape of the Value.
+*  _sampleShape_: the tensor shape of the Value.
 *  _batchOfSequences_: the data to be stored in the Value. The outer `List` represents a collection of sequences with variable length, and the inner `List` represents each individual sequence.
-*  _seqStartFlags_: A collection of boolean value. Each element represent whether the correspoinding sequence in _batchOfSequences_ is a new sequence (in case of `true`) or a continuation of a previous sequence (in case of `false`).
+*  _sequenceStartFlags_: A collection of boolean value. Each element represent whether the correspoinding sequence in _batchOfSequences_ is a new sequence (in case of `true`) or a continuation of a previous sequence (in case of `false`).
 *  _device_: on which device the Value should be created.
 *  _readOnly_: the Value is read-only if this flag is `true`.
 
@@ -190,15 +199,15 @@ Parameters:
 *  _readOnly_: the Value is read-only if this flag is `true`.
 
 ***
-`public static Value CreateSequence<T>(uint dimension, List<uint> sequence, bool seqStartFlag, DeviceDescriptor device, bool readOnly = false)`
+`public static Value CreateSequence<T>(uint dimension, List<uint> sequence, bool sequenceStartFlag, DeviceDescriptor device, bool readOnly = false)`
 
- Creates a new Value object containing a sequence of samples. Each sample is represented by an index value that points to the non-zero value in the one-hot vector of _dimension_ elements. The seqStartFlag specifies wehther this sequence is a new sequence or continuation of a previous sequence at the same index in the sequences list from a previous call to this method. The sequence length is the number of elements in _sequence_.
+ Creates a new Value object containing a sequence of samples. Each sample is represented by an index value that points to the non-zero value in the one-hot vector of _dimension_ elements. The sequenceStartFlag specifies wehther this sequence is a new sequence or continuation of a previous sequence at the same index in the sequences list from a previous call to this method. The sequence length is the number of elements in _sequence_.
 
 Parameters:  
 *  _T_: data type of the created Value object. Currently, `float` and `double` are supported.
 *  _dimension_: the size of dimension of the one-hot vector. 
 *  _sequence_: the collection of indexes representing the sequence of samples. 
-*  _seqStartFlag_: `true` indicates that it is a new sequence. `false` means a continuation of a previous sequence.
+*  _sequenceStartFlag_: `true` indicates that it is a new sequence. `false` means a continuation of a previous sequence.
 *  _device_: on which device the Value object should be created.
 *  _readOnly_: the Value is read-only if this flag is `true`.
 
@@ -215,7 +224,7 @@ Parameters:
 *  _readOnly_: the Value is read-only if this flag is `true`.
 
 ***
-`public static Value CreateBatchOfSequences<T>(uint dimension, List<List<uint>> batchOfSequences, List<bool> seqStartFlags, DeviceDescriptor device, bool readOnly = false)`
+`public static Value CreateBatchOfSequences<T>(uint dimension, List<List<uint>> batchOfSequences, List<bool> sequenceStartFlags, DeviceDescriptor device, bool readOnly = false)`
 
  Creates a new Value object containing a batch of variable length sequences. Each sample is represented by an index value that points to the non-zero value in the one-hot vector of _dimension_ elements. The number of sequences is the number of elements in the outer list of _batchOfSequences_. The length of each sequence is the number of elements of the corresponding sequence in the inner list of _batchOfSequences_.
 
@@ -223,26 +232,26 @@ Parameters:
 *  _T_: data type of the created Value object. Currently, `float` and `double` are supported.
 *  _dimension_: the size of dimension of the one-hot vector.
 *  _batchOfSequences_: the collection of indexes representing sequences of samples. The outer `List` represents a collection of sequences with variable length, and the inner `List` represents each individual sequence.
-*  _seqStartFlags_: A collection of boolean value. Each element represent whether the correspoinding sequence in _batchOfSequences_ is a new sequence (in case of `true`) or a continuation of a previous sequence (in case of `false`).
+*  _sequenceStartFlags_: A collection of boolean value. Each element represent whether the correspoinding sequence in _batchOfSequences_ is a new sequence (in case of `true`) or a continuation of a previous sequence (in case of `false`).
 *  _device_: on which device the Value object should be created.
 *  _readOnly_: the Value is read-only if this flag is `true`.
 
 ***
-`public void CopyVariableValueTo<T>(Variable sampleVariable, List<List<T>> sequences)`
+`public void CopyVariableValueTo<T>(Variable outputVariable, List<List<T>> sequences)`
 
- Copies the data stored in the Value into the buffer provided by _sequences_. The _sequences_ is a list of sequences with variable length. The number of items contained in the outer list of _sequences_ is the number of sequences in the Value. Each element of the outer list represents a sequence. Each sequence,represented by `List<T>`, contains a variable number of samples. Each sample consits of a fixed number of elements with type of _T_. The number of elements of a sample is determined by the shape of _sampleVariable_. The shape of the variable should match the shape of the Value.
+ Copies the data stored in the Value into the buffer provided by _sequences_. The _sequences_ is a list of sequences with variable length. The number of items contained in the outer list of _sequences_ is the number of sequences in the Value. Each element of the outer list represents a sequence. Each sequence,represented by `List<T>`, contains a variable number of samples. Each sample consits of a fixed number of elements with type of _T_. The number of elements of a sample is determined by the shape of _outputVariable_. The shape of the variable should match the shape of the Value.
 
  Parameters:
-*  _sampleVariable_: denotes the shape and dynamic axes when copying data from this Value to the _sequences_. 
+*  _outputVariable_: denotes the shape and dynamic axes when copying data from this Value to the _sequences_. 
 *  _sequences_: the output buffer used to store the data copied from the Value.
 
 ***
-`public static void CopyVariableValueTo(this Value value, Variable sampleVariable, List<List<uint>> sequences`
+`public void CopyVariableValueTo(Variable outputVariable, List<List<uint>> sequences`
 
- Copies the data stored in the Value object into the buffer provided by _sequences_. The _sequences_ is a list of sequences with variable length. The number of items contained in the outer list of _sequences_ is the number of sequences in the Value. Each element of the outer list represents a sequence. Each sequence, represented by List<uint>, contains a variable number of samples. Each sample is represented by an index pointing to the non-zero value in the one-hot vector. The dimension size of the one-hot vector should match that defined in the _sampleVariable_. 
+ Copies the data stored in the Value object into the buffer provided by _sequences_. The _sequences_ is a list of sequences with variable length. The number of items contained in the outer list of _sequences_ is the number of sequences in the Value. Each element of the outer list represents a sequence. Each sequence, represented by `List<uint>`, contains a variable number of samples. Each sample is represented by an index pointing to the non-zero value in the one-hot vector. The dimension size of the one-hot vector should match that defined in the _outputVariable_. 
 
  Parameters:
-* _sampleVariable_: denotes the shape and dynamic axes when copying data from this Value to the _sequences_. 
+* _outputVariable_: denotes the shape and dynamic axes when copying data from this Value to the _sequences_. 
 * _sequences_: the output buffer used to store the data copied from the Value.
 
 ## `class Variable`
