@@ -22,7 +22,7 @@
   * [Reader Configuration](./Reader-Block)
   * [CNTK Text Format Reader](./BrainScript-CNTKTextFormat-Reader)
   * [HTKMLF Reader](./BrainScript-HTKMLF-Reader)
-  * [[LM Sequence Reader]]
+  * [LM Sequence Reader](./BrainScript-LM-Sequence-Reader)
   * [[LU Sequence Reader]]
   * [[Image Reader]]
   * [CNTK Binary Reader](./CNTKBinary-Reader)
