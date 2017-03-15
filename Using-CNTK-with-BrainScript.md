@@ -25,7 +25,7 @@
   * [LM Sequence Reader](./BrainScript-LM-Sequence-Reader)
   * [LU Sequence Reader](./BrainScript-LU-Sequence-Reader)
   * [Image Reader](./BrainScript-Image-Reader)
-  * [CNTK Binary Reader](./CNTKBinary-Reader)
+  * [CNTK Binary Reader](./BrainScript-CNTKBinary-Reader)
   * [Understanding and Extending Readers](./Understanding-and-Extending-Readers)
   * [UCI Fast Reader (deprecated)](./BrainScript-UCI-Fast-Reader)
 
