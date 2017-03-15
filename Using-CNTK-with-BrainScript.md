@@ -27,7 +27,7 @@
   * [[Image Reader]]
   * [CNTK Binary Reader](./CNTKBinary-Reader)
   * [Understanding and Extending Readers](./Understanding-and-Extending-Readers)
-  * [UCI Fast Reader (deprecated)](./UCI-Fast-Reader)
+  * [UCI Fast Reader (deprecated)](./BrainScript-UCI-Fast-Reader)
 
 ## Setting up Learners with BrainScript
 
