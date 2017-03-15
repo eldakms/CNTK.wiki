@@ -1,4 +1,4 @@
-**IMPORTANT!** UCIFastReader is **deprecated** and is being replaced by [[CNTKTextFormat Reader]]. Please use [[CNTKTextFormat Reader]] for your networks.
+**IMPORTANT!** UCIFastReader is **deprecated** and is being replaced by [CNTK Text Format Reader](./BrainScript-CNTKTextFormat-Reader). Please use [CNTK Text Format Reader](./BrainScript-CNTKTextFormat-Reader) for your networks.
 
 ----------
 
