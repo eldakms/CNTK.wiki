@@ -14,47 +14,47 @@ Name of this Function.
 ***
 `public List<Variable> Arguments { get; }`
 
- List of all input Variables of this Function that are not of type Parameter or Constant. These Variables are required inputs in order to to compute the outputs of the Function. 
+List of all input Variables of this Function that are not of type Parameter or Constant. These Variables are required inputs in order to to compute the outputs of the Function. 
 
 ***
 `public Variable Output { get; }`
 
- The single output Variable of this Function, if there is only one. Otherwise a runtime exception is raised on access. 
+The single output Variable of this Function, if there is only one. Otherwise a runtime exception is raised on access. 
 
 ***
  `public List<Variable> Outputs { get; }`
 
- List of all output Variables of this Function.
+List of all output Variables of this Function.
 
 ***
 `public Function RootFunction { get; }`
 
- Returns the primitive Function at the root of the graph of Functions underlying this Function. If this Function itself is a primitive Function, then (this->RootFunction() == this).
+Returns the primitive Function at the root of the graph of Functions underlying this Function. If this Function itself is a primitive Function, then (this->RootFunction() == this).
 
 ***
 `public string OpName { get; }`
 
- The name of the operation that this Function denotes.
+The name of the operation that this Function denotes.
 
 ***
 `pulic bool IsComposite { get; }`
 
- A boolean value indicating whether this Function is a composite Function.
+A boolean value indicating whether this Function is a composite Function.
 
 ***
 `public bool IsPrimitive { get; }`
 
- A boolean value indicating whether this Function is a primitive Function.
+A boolean value indicating whether this Function is a primitive Function.
 
 ***
 `public bool IsBlock { get; }`
 
- A boolean value indicating whether this Function is a block Function.
+A boolean value indicating whether this Function is a block Function.
 
 ***
 `public static Function LoadModel(string modelFile, DeviceDescriptor computeDevice)`
 
- Load a Function from a model file.
+Load a Function from a model file.
 
  Parameters:   
 *  _modelFile_: the path to the model file.
