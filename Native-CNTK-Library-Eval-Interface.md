@@ -20,8 +20,6 @@ This method starts evaluaiton of the 'this' Function representing the model with
 
 This method clones 'this' Function. For evaluation, this method is called to create a cloned Function which can then be used by another thread to evaluate the same model. For this purpose, the `parameterCloneMethod` is set to its default value `cloned`. The parameter `replacements` specifies any variable replacements that are applied in the cloned Function instance, and is usually not needed for evaluation. 
 
-Please refer to [CNTKLibrary.h](https://github.com/Microsoft/CNTK/blob/master/Source/CNTKv2LibraryDll/API/CNTKLibrary.h) for details of data types used by the functions above. We are currently also working on convenience methods to simply usage of CNTK Library for evaluation. 
-
 ***
 `template <typename ElementType> static ValuePtr CNTK::Value::CreateBatch(const NDShape& sampleShape, const std::vector<ElementType>& batchData, const DeviceDescriptor& device, bool readOnly = false)`
 
@@ -153,6 +151,8 @@ Parameters:
  Parameters:
 * _outputVariable_: denotes the shape and dynamic axes when copying data from this Value to the _sequences_. 
 * _sequences_: the output buffer used to store the data copied from the Value.
+
+Please refer to [CNTKLibrary.h](https://github.com/Microsoft/CNTK/blob/master/Source/CNTKv2LibraryDll/API/CNTKLibrary.h) for details of data types used by the functions above. 
 
 ## Examples
 The C++ examples [`CNTKLibraryCPPEvalCPUOnlyExamples` and `CNTKLibraryCPPEvalGPUExamples`](https://github.com/Microsoft/CNTK/blob/master/Examples/Evaluation/CNTKLibraryEvalExamples.sln) program demonstrates the usage of CNTK Library for evaluation. This sample also shows how to do multiple evaluations in parallel using multiple threads and share model parameters among threads. 
