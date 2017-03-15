@@ -9,7 +9,7 @@ The `Function` class contains the following peroperties and methods that are rel
 ***
 `public string Name { get; }`
 
- Name of this Function.
+Name of this Function.
 
 ***
 `public List<Variable> Arguments { get; }`
