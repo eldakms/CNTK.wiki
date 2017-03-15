@@ -155,4 +155,4 @@ Parameters:
 Please refer to [CNTKLibrary.h](https://github.com/Microsoft/CNTK/blob/master/Source/CNTKv2LibraryDll/API/CNTKLibrary.h) for details of data types used by the functions above. 
 
 ## Examples
-The C++ examples [`CNTKLibraryCPPEvalCPUOnlyExamples` and `CNTKLibraryCPPEvalGPUExamples`](https://github.com/Microsoft/CNTK/blob/master/Examples/Evaluation/CNTKLibraryEvalExamples.sln) program demonstrates the usage of CNTK Library for evaluation. This sample also shows how to do multiple evaluations in parallel using multiple threads and share model parameters among threads. 
+The C++ examples [`CNTKLibraryCPPEvalCPUOnlyExamples`](https://github.com/Microsoft/CNTK/tree/master/Examples/Evaluation/CNTKLibraryCPPEvalCPUOnlyExamples) and [`CNTKLibraryCPPEvalGPUExamples`](https://github.com/Microsoft/CNTK/tree/master/Examples/Evaluation/CNTKLibraryCPPEvalGPUExamples) demonstrate the usage of CNTK Library for evaluation. The samples also show how to do multiple evaluations in parallel using multiple threads and share model parameters among threads. 
