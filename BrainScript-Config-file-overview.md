@@ -62,9 +62,9 @@ The most frequently used configuration blocks are:
 * Data Readers
   * [CNTK Text Format Reader](./BrainScript-CNTKTextFormat-Reader) - reads the text-based CNTK format, which supports multiple inputs combined in the same file.
   * [UCI Fast Reader (deprecated)](./BrainScript-UCI-Fast-Reader) - reads the text-based UCI format, which contains labels and features combined in one file.
-  * [HTKMLFReader](Reader block) - reads the HTK/MLF format files, often used in speech recognition applications.
-  * [LMSequenceReader](Reader block) - reads text-based files that contain word sequences, for predicting word sequences. This is often used in language modeling.
-  * [LUSequenceReader](Reader block) - reads text-based files that contain word sequences and their labels. This is often used for language understanding.
+  * [HTKMLF Reader](./BrainScript-HTKMLF-Reader) - reads the HTK/MLF format files, often used in speech recognition applications.
+  * [LM Sequence Reader](./BrainScript-LM-Sequence-Reader) - reads text-based files that contain word sequences, for predicting word sequences. This is often used in language modeling.
+  * [LU Sequence Reader](./BrainScript-LU-Sequence-Reader) - reads text-based files that contain word sequences and their labels. This is often used for language understanding.
 
 In the following subsections, we will describe CNTK configuration and the above blocks in detail. You can also jump to the individual blocks using the links in the text above.
 
