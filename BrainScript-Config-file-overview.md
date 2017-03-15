@@ -55,13 +55,13 @@ by the [SGD block](./BrainScript-SGD-block) is used to train the model, and the 
 
 The most frequently used configuration blocks are:
 * Network Builders
-  * [[SimpleNetworkBuilder]] - creates one of the predefined networks with limited customization.
-  * [[BrainScriptNetworkBuilder]] - creates a network defined using CNTK's network description language ([BrainScript](./BrainScript-Basic-concepts)). It provides full flexibility in designing your own network operations and structure.
+  * [SimpleNetworkBuilder](./Simple-Network-Builder) - creates one of the predefined networks with limited customization.
+  * [BrainScriptNetworkBuilder](./BrainScript-Network-Builder) - creates a network defined using CNTK's network description language ([BrainScript](./BrainScript-Basic-concepts)). It provides full flexibility in designing your own network operations and structure.
 * Learners
   * [SGD](./BrainScript-SGD-block) - uses the stochastic gradient descent algorithm to train the model. It is the desired trainer for most applications.
 * Data Readers
-  * [CNTKTextFormatReader](Reader block) - reads the text-based CNTK format, which supports multiple inputs combined in the same file.
-  * [UCIFastReader (deprecated)](Reader block) - reads the text-based UCI format, which contains labels and features combined in one file.
+  * [CNTK Text Format Reader](./BrainScript-CNTKTextFormat-Reader) - reads the text-based CNTK format, which supports multiple inputs combined in the same file.
+  * [UCI Fast Reader (deprecated)](./BrainScript-UCI-Fast-Reader) - reads the text-based UCI format, which contains labels and features combined in one file.
   * [HTKMLFReader](Reader block) - reads the HTK/MLF format files, often used in speech recognition applications.
   * [LMSequenceReader](Reader block) - reads text-based files that contain word sequences, for predicting word sequences. This is often used in language modeling.
   * [LUSequenceReader](Reader block) - reads text-based files that contain word sequences and their labels. This is often used for language understanding.
