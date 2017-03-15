@@ -1,5 +1,5 @@
 
-## CNTK v.2.0 Beta 12 Release Notes
+## CNTK v.2.0 Beta 15 Release Notes
 
 This is a summary of new features delivered with the Beta 15 release of CNTK V.2.0.
 
