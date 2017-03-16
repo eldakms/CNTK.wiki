@@ -1,4 +1,8 @@
 ## March 2017
+***2017-03-16.* V 2.0 Beta 15 Release available at Docker Hub**  
+CNTK V 2.0 Beta 15 Runtime packages are now available as [Public Images at Docker Hub](https://hub.docker.com/r/microsoft/cntk/).  
+See more on CNTK as Docker Images in this [Wiki article](https://github.com/Microsoft/CNTK/wiki/CNTK-Docker-Containers).
+
 ***2017-03-15.* V 2.0 Beta 15 Release**  
 Highlights of this Release:
 *  In addition to pre-existing python support, added support for TensorBoard output in BrainScript. [Read more here](https://github.com/Microsoft/CNTK/wiki/Using-TensorBoard-for-Visualization).
