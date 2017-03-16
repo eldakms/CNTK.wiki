@@ -6,20 +6,6 @@ If you are looking for any other kind of support in setting up a CNTK build envi
 
 > These instructions apply to release 2.0.beta15.0.
 
-We will install the CNTK binaries, the CNTK prerequisites, samples, tutorials, and by default create a new Python 3.5 environment on your computer. The here described script also supports options to create a Python 2.7 or Python 3.4 environment as well as various other additional options. A detailed overview of the supported install options is [here](./Setup-Windows-Binary-Script-Options).
-
-The changes are as much localized as possible to not impact any other installed software. We have tested the Microsoft Cognitive Toolkit on Windows 8.1, Windows 10 and Windows Server 2012 R2 (and later).
-
-Once you have download and unpacked the precompiled package, you can run an install script that will perform the following steps:
- - If required the VS2015 Runtime will be installed
- - If required MSMPI will be installed
- - Anaconda3 will be installed into the folder `C:\local\Anaconda3-4.1.1-Windows-x86_64`
- - A CNTK-PY35 environment will be created or updated in `C:\local\Anaconda3-4.1.1-Windows-x86_64\envs`
- - The CNTK Python module will be installed or updated in the created CNTK-PY35 environment
- - A batch file will be created to activate the created Python environment and set the required environment variables
-
-In the following we assume you are running the script using the default options. If you changed the options as described [here](./Setup-Windows-Binary-Script-Options) or the install location, please adjust the following instructions accordingly.
-
 **Step 1: Download and prepare the Microsoft Cognitive Toolkit**
 
 Download the appropriate binary package from [CNTK Releases page](https://github.com/Microsoft/CNTK/releases). The installation described on this page only works with the binary package. The source code package, which is also available from the CNTK Release page, is NOT required.
@@ -41,7 +27,13 @@ The script will download needed components from the web, a connection to the Int
 
 Depending on the speed of your system, the Internet connection, and the required components to install, the whole process can take up to 20 minutes. Especially the Anaconda3 install is very time consuming, please be patient.
 
-By the end of the successful setup the script will inform you about the location of the CNTK Python environment batch file and of the location of CNTK Python examples. 
+By the end of the successful execution of the installation script:
+ - VS2015 Runtime will be installed
+ - MSMPI will be installed
+ - Anaconda3 will be installed into the folder `C:\local\Anaconda3-4.1.1-Windows-x86_64`
+ - A CNTK-PY35 environment will be created or updated in `C:\local\Anaconda3-4.1.1-Windows-x86_64\envs`
+ - The CNTK Python module will be installed or updated in the created CNTK-PY35 environment
+ - A batch file will be created to activate the created Python environment and set the required environment variables
 
 **Step 3 Update your GPU Driver**
 
