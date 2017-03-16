@@ -1,5 +1,7 @@
 ## Installing CNTK for Python on Windows
 
+This page will walk you through the process of installing the Microsoft Cognitive Toolkit (CNTK) to use from Python in Windows. If you are looking for any other kind of support to setup a CNTK build environment or installing CNTK on your system, you should go [here](./Setup-CNTK-on-your-machine) instead. 
+
 Depending on the Python and CNTK version (CPU, GPU, 1bit-SGD) we supply different wheel (.whl) files to install CNTK. Please select the correct installation from the list below, and substitute the name and/or link during the installation.
 
 * CNTK GPU **or** CNTK CPU-only  - Easy pip install for [Anaconda3 4.1.1](#anaconda3), [Anaconda2 4.3.0.1](#anaconda2)
