@@ -31,6 +31,12 @@ It is updated less frequently and shouldn't be used the most up-to-date source o
 
 
 ### What's New
+To update to the latest CNTK release, use: 
+```
+pip install --upgrade https://cntk.ai/PythonWheel/CPU-Only/cntk-2.0.beta15.0-cp35-cp35m-linux_x86_64.whl
+```
+or follow more detailed installation instruction [here](https://github.com/Microsoft/CNTK/wiki/Home/Setup-CNTK-on-your-machine). 
+
 ***2017-03-15.* V 2.0 Beta 15 Release**  
 Highlights of this Release:
 * In addition to pre-existing python support, added support for TensorBoard output in BrainScript. [Read more here](https://github.com/Microsoft/CNTK/wiki/Using-TensorBoard-for-Visualization).
