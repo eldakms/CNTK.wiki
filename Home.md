@@ -15,7 +15,7 @@ Here are a few pages to get started:
 * [The CNTK Library APIs](./CNTK-Library-API)
   * [Using CNTK from Python](https://www.cntk.ai/pythondocs)
   * [Using CNTK from C++](https://github.com/Microsoft/CNTK/wiki/CNTK-Library-API#c-api)
-* CNTK as a machine learning tool through [BrainScript](./Using CNTK with BrainScript)
+* CNTK as a machine learning tool through [BrainScript](./Using-CNTK-with-BrainScript)
 * [How to contribute to CNTK](./Contributing-to-CNTK)
 * Give us feedback through these [channels](https://github.com/Microsoft/CNTK/wiki/Feedback-Channels).
 
