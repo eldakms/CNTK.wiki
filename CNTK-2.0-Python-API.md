@@ -1,1 +1,1 @@
-See [here](https://github.com/Microsoft/CNTK/wiki/CNTK-Library-API).
+See [here](https://www.cntk.ai/pythondocs/).
