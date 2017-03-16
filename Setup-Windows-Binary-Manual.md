@@ -5,9 +5,6 @@ based on a binary distribution. It is intended for those users who want to have 
 
 > Note: These instructions apply to release 2.0.beta15.0.
 
->Note: You can find an overview about all the available installation options for CNTK on [this page]
-(./Setup-CNTK-on-your-machine). 
-
 If you previously installed an earlier version of the CNTK Python package, you can jump to step 3 to update existing CNTK package installation from your Python environment
 
 **Step 1**: Install pre-requisites
