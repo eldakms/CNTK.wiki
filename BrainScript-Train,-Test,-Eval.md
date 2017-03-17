@@ -2,7 +2,7 @@ Here we describe the main top-level commands `train` and `test`/`eval` and their
 
 ## Train Command
 This command asks CNTK to train a model. An example for a `train` command section is provided on the [[Config file overview]] page. The related parameters are:
-* `reader` – the reader configuration block used to determine how to load input data. For details see [[Reader block]].
+* `reader` – the reader configuration block used to determine how to load input data. For details see [[Reader block|Brainscript Reader block]].
 
 * `SGD` – the SGD training setup. For details see [[SGD block|Brainscript SGD block]].
 
@@ -20,7 +20,7 @@ This command asks CNTK to train a model. An example for a `train` command sectio
 
 ## Test or Eval Command
 These commands evaluate/test a model for accuracy, usually with a test dataset. The related parameters are:
-* `reader` – the reader configuration block to read the test data. For details see [[Reader block]].
+* `reader` – the reader configuration block to read the test data. For details see [[Reader block|Brainscript Reader block]].
 
 * `modelPath` – the path to the model to be evaluated.
 
