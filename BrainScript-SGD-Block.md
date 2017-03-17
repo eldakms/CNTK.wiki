@@ -174,7 +174,7 @@ Internally, this will be converted into `momentumAsTimeConstant = -minibatchSize
     * `learnRateDecreaseFactor`: the learning rate decrease factor. Default value is `0.618`.
     * `increaseLearnRateIfImproveMoreThan`: increase the learning rate if the improvement is larger than this value. Default value is `1#INF` (infinity) which means never increase.
     * `learnRateIncreaseFactor`: the learning rate increase factor. Default value is `1.382`.
-    * `loadBestModel`: weather to load the best model if the current model decreases the performance. Valid values are `true` (default) and `false`.
+    * `loadBestModel`: whether to load the best model if the current model decreases the performance. Valid values are `true` (default) and `false`.
     * `learnRateAdjustInterval`: determine the frequency of applying the learning rate adjustment check. Default is `1` epoch. If this value is set to a value larger than 1 the learning rate adjustment will be based on the average criterion computed from the last `learnRateAdjustInterval` epochs.
     * `useEvalCriterionControlLR`: use evaluation criterion instead of the training criterion to control the learning rate. By default it's false.
 
