@@ -41,7 +41,7 @@ The SGD configuration block has the following structure and default values:
             # for autoAdjustLR = "adjustAfterEpoch":
             reduceLearnRateIfImproveLessThan = 0
             learnRateDecreaseFactor = 0.618
-            increaseLearnRateIfImproveMoreThan = (infinity)
+            increaseLearnRateIfImproveMoreThan = infinity
             learnRateIncreaseFactor = 1.382
             loadBestModel = true
             learnRateAdjustInterval = 1
