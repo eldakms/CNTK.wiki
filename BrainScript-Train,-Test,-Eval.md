@@ -1,10 +1,10 @@
-Here we describe the main top-level commands `train` and `test`/`eval` and their corresponding parameters. For additional top-level commands see the [corresponding wiki page](Top-level commands). 
+Here we describe the main top-level commands `train` and `test`/`eval` and their corresponding parameters. For additional top-level commands see the [[corresponding wiki page|Top-level commands]]. 
 
 ## Train Command
 This command asks CNTK to train a model. An example for a `train` command section is provided on the [[Config file overview]] page. The related parameters are:
 * `reader` – the reader configuration block used to determine how to load input data. For details see [[Reader block]].
 
-* `SGD` – the SGD training setup. For details see [[SGD block]].
+* `SGD` – the SGD training setup. For details see [[SGD block|Brainscript SGD block]].
 
 * `BrainScriptNetworkBuilder` – the BrainScript configuration block. For details see [[BrainScript Network Builder]].
 
