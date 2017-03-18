@@ -27,7 +27,7 @@ If you do not want to use NuGet Package, you can add CNTKLibraryManaged-2.0.dll 
 
 ## Using the C++ CNTK Library API for evaluation
 
-The CNTK Nuget packages CNTK.CPUOnly and CNTK.GPU also contain C++ CNTK Library. Please refer to the [NuGet Package](./NuGet-Package) page for details on how to get CNTK NuGet Packages. Please note that it requires Visual Studio 2015 Update 3 and needs the platform setting in the project property should be X64.
+The CNTK Nuget packages CNTK.CPUOnly and CNTK.GPU also contain C++ CNTK Library. Please refer to the [NuGet Package](./NuGet-Package) page for details on how to get CNTK NuGet Packages. Please note that C++ CNTK Library requires Visual Studio 2015 Update 3 and the target platform in the project property should be X64.
 
 To use C++ CNTK Library in your project, you just need to install the appropriate Nuget package to your project. No addtional configuration of include and library directories is needed, as it is automatically added to your project property by the Nuget package. The Nuget package supports both Debug and Release build. 
 
