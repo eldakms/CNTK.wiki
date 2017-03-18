@@ -1,7 +1,7 @@
 The CNTK library on Windows is currently available in C++, C#/.NET and Python. 
 
 ## Using the CNTK Library Managed API 
-The CNTK Library Managed Eval API provides a managed (.NET) library for evaluation of CNTK models on CPU and GPU using C# and other .NET languages. The Nuget package CNTK.CPUOnly is for evaluation on CPU, and the CNTK.GPU is for evalution on devices with NVIDIA GPU.  These Nuget packages are available at Nuget.org (search for CNTK). Please refer to the [NuGet Package](./NuGet-Package) page for details on how to get started with CNTK Library NuGet Packages.
+The CNTK Library Managed Eval API provides a managed (.NET) library for evaluation of CNTK models on CPU and GPU using C# and other .NET languages. The Nuget package CNTK.CPUOnly is for evaluation on CPU, and the CNTK.GPU is for evalution on devices with NVIDIA GPU.  These Nuget packages are available at Nuget.org (search for CNTK). Please refer to the [NuGet Package](./NuGet-Package) page for details on how to get started with CNTK Library NuGet Packages. 
 
 The CNTK Library Managed Eval API allows you to load pre-trained models onto the specified device (CPU or GPU), retrieve model inputs and outputs information, prepare your input data for evaluation. It supports both dense and one-hot vector format data. The input data can be a single sample, batch of multiple samples, a sequence of samples, or a batch of sequences with variable lengeth. A detailed description about batch and sequence format can be found at the page [CNTK Concepts](https://www.cntk.ai/pythondocs/sequence.html#cntk-concepts). After evaluation, the API provides convenient methods to get results, either in the dense or the one-hot vector format (The support for spase format will be avaialble soon).
 
@@ -27,7 +27,7 @@ If you do not want to use NuGet Package, you can add CNTKLibraryManaged-2.0.dll 
 
 ## Using the C++ CNTK Library API for evaluation
 
-The CNTK Nuget packages CNTK.CPUOnly and CNTK.GPU also contain C++ CNTK Library. Please refer to the [NuGet Package](./NuGet-Package) page for details on how to get CNTK NuGet Packages.
+The CNTK Nuget packages CNTK.CPUOnly and CNTK.GPU also contain C++ CNTK Library. Please refer to the [NuGet Package](./NuGet-Package) page for details on how to get CNTK NuGet Packages. Please note that it requires Visual Studio 2015 Update 3 and needs the platform setting in the project property should be X64.
 
 To use C++ CNTK Library in your project, you just need to install the appropriate Nuget package to your project. No addtional configuration of include and library directories is needed, as it is automatically added to your project property by the Nuget package. The Nuget package supports both Debug and Release build. 
 
