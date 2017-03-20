@@ -1,32 +1,35 @@
 This page documents the CNTKTextFormatReader from the point of view of BrainScript, but Python users may learn by reading this document as well -- the concepts, parameters and patterns are all the same.
 
-CNTKTextFormatReader (later simply *Text Reader*) is designed to consume input text data formatted according to the specification below. It supports the following main features:
+CNTKTextFormatReader (later simply *CTF Reader*) is designed to consume input text data formatted according to the specification below. It supports the following main features:
 * Multiple input streams (inputs) per file
 * Both sparse and dense inputs
 * Variable length sequences
 
-### Input Schema
+### CNTK Text Format (CTF)
 
-Each line in the input file contains one sample for one or more inputs. Since (explicitly or implicitly) every line is also attached to a sequence, it defines one or more <sequence, input, sample> relations. Each input line must be formatted as follows:
+Each line in the input file contains one sample for one or more inputs. Since (explicitly or implicitly) every line is also attached to a sequence, it defines one or more **<sequence, input, sample>** relations. Each input line must be formatted as follows:
 
-`[Sequence_Id](Sample)+`
+`[Sequence_Id](Sample or Comment)+`
 
 where
 
 `Sample=|Input_Name (Value )*`
 
+`Comment=|# some content`
+
 * Each line starts with a sequence id and contains one or more samples (in other words, each line is an unordered collection of samples).
 * Sequence id is a number. It can be omitted, in which case the line number will be used as the sequence id.
 * Each sample is effectively a key-value pair consisting of an input name and the corresponding value vector (mapping to higher dimensions is done as part of the network itself).
-* Each sample begins with a pipe symbol followed by the input name (no spaces), followed by a whitespace delimiter and then a list of values.
+* Each sample begins with a pipe symbol (`|`) followed by the input name (no spaces), followed by a whitespace delimiter and then a list of values.
 * Each value is either a number or an index-prefixed number for sparse inputs.
 * Both tabs and spaces can be used interchangeably as delimiters.
-
+* A comment starts with a pipe immediately followed by a hash symbol: `|#`, then followed by the actually content (body) of the comment. The body can contain any characters, however a pipe symbol inside the body needs to be escaped by appending the hash symbol to it (see the example below). The body of a comment continues until the end of line or the next un-escaped pipe, whichever comes first.
+ 
 ### Simple Example
 
 This example is based on a minimal set of parameters and format options.
 
-To use the Text Reader set the `readerType` to `CNTKTextFormatReader` in the reader section of your CNTK configuration:
+To use the CTF Reader set the `readerType` to `CNTKTextFormatReader` in the reader section of your CNTK configuration:
 ```
 ...
 reader = [
@@ -36,17 +39,15 @@ reader = [
     # IMPORTANT!
     # All inputs are grouped within "input" sub-section.
     input = [
-        Apples = [
-            dim = 10 
+        A = [
+            dim = 5 
             format = "dense"
         ]
-            
-        Oranges = [
+        B = [
             dim = 1000000
             format = "sparse"
         ]
-        
-         Bananas = [
+        C = [
             dim = 1
             format = "dense"
         ]
@@ -56,18 +57,18 @@ reader = [
 ```
 (This fragment as well as other NDL examples in this document present only `reader` section, omitting the rest of the CNTK configuration; see the end of this page for pointers to a set of complete example Networks and the corresponding datasets)
 
-The Text Reader requires the following set of parameters:
+The CTF Reader requires the following set of parameters:
 * `file` - path to the file with the dataset.
-* `input` - sub-section defining *inputs* identified by *input names* (`Apples`, `Oranges` and `Bananas` in the example above). Within each input the following required parameters must be specified:
+* `input` - sub-section defining *inputs* identified by *input names* (`A`, `B` and `C` in the example above). Within each input the following required parameters must be specified:
 	* `format` - specifies the input type. Must either be `dense` or `sparse`
 	* `dim` - specifies the dimension of the input value vector (for *dense* input this directly corresponds to the number of values in each sample, for *sparse* this represents the upper bound on the range of possible index values).
 
 The input data corresponding to the reader configuration above should look something like this:
 
 ```
-|Oranges 100:3 123:4 |Bananas 8 |Apples 0 1 2 3 4 5 6 7 8 9
-|Apples 0 1.1 22 0.3 14 54 0.06 0.7 1.8 9.9 |Bananas 123917 |Oranges 1134:1.911 13331:0.014
-|Bananas -0.001 |Apples 3.9 1.11 121.2 99.13 0.04 2.95 1.6 7.19 10.8 -9.9 |Oranges 999:0.001 918918:-9.19
+|B 100:3 123:4 |C 8 |A 0 1 2 3 4 |# a CTF comment
+|# another comment |A 0 1.1 22 0.3 54 |C 123917 |B 1134:1.911 13331:0.014
+|C -0.001 |# a comment with an escaped pipe: '|#' |A 3.9 1.11 121.2 99.13 0.04 |B 999:0.001 918918:-9.19
 ```
 Note the following about the input format:
 * `|Input_Name` identifies the beginning of each input sample. This element is mandatory and is followed by the correspondent value vector.
