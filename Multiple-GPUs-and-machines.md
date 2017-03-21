@@ -12,13 +12,14 @@ CNTK currently supports four parallel SGD algorithms:
 As explained in the [corresponding Wiki section](./Enabling-1bit-SGD) the complete CNTK has two licenses, that applicable to different components of the kit:
 
 * [CNTK License](https://github.com/Microsoft/CNTK/blob/master/LICENSE.md)
-* [CNTK 1bit-SGD License](https://cntk1bitsgd.codeplex.com/license)
+* [CNTK 1bit-SGD License](https://cntk1bitsgd.
+* .com/license)
 
 The second license is specific for the 1-bit Stochastic Gradient Descent (1bit-SGD) and Block-Momentum components and is more restrictive than the main CNTK license.
 
-*Data-Parallel SGD* may be used **with or without** 1bit-SGD. When *Data-Parallel SGD* is used **without** 1bit-SGD, it is licensed under the [main CNTK License](https://github.com/Microsoft/CNTK/blob/master/LICENSE.md). When it is used **with** 1bit-SGD, it is licensed under the [CNTK 1bit-SGD License](https://cntk1bitsgd.codeplex.com/license).
+*Data-Parallel SGD* may be used **with or without** 1bit-SGD. When *Data-Parallel SGD* is used **without** 1bit-SGD, it is licensed under the [main CNTK License](https://github.com/Microsoft/CNTK/blob/master/LICENSE.md). When it is used **with** 1bit-SGD, it is licensed under the [CNTK 1bit-SGD License](https://github.com/microsoft/cntk/wiki/CNTK-1bit-SGD-License).
 
-*Block-Momentum SGD* is **always** licensed under the [CNTK 1bit-SGD License](https://cntk1bitsgd.codeplex.com/license) irrespective of the usage scenario. Note, that to obtain the source code implementation for this algorithm, you need to follow the [instructions for enabling 1bit-SGD](./Enabling-1bit-SGD) even if you do not plan to use 1bit-SGD itself.
+*Block-Momentum SGD* is **always** licensed under the [CNTK 1bit-SGD License](https://github.com/microsoft/cntk/wiki/CNTK-1bit-SGD-License) irrespective of the usage scenario. Note, that to obtain the source code implementation for this algorithm, you need to follow the [instructions for enabling 1bit-SGD](./Enabling-1bit-SGD) even if you do not plan to use 1bit-SGD itself.
 
 *Model-Averaging SGD*'s implementation is stored with the main CNTK code and is licensed under the [main CNTK License](https://github.com/Microsoft/CNTK/blob/master/LICENSE.md).
 
