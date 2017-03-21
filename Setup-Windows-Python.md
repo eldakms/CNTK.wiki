@@ -39,7 +39,7 @@ If this is the first time you install CNTK then run
 ```
 C:\> pip install <url>
 ```
-where `<url>` is the corresponding wheel file URL in the table on the top of this page. E.g. if you have Python 3.5 run
+where `<url>` is the corresponding wheel file URL in the table on the top of this page. E.g. if you have Python 3.5 and want to install the CPU-only version, run
 ```
 C:\> pip install https://cntk.ai/PythonWheel/CPU-Only/cntk-2.0.beta15.0-cp35-cp35m-win_amd64.whl
 ```
