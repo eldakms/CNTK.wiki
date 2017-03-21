@@ -7,9 +7,15 @@ CNTK currently supports four parallel SGD algorithms:
 3.  [ModelAveragingSGD](#23-model-averaging-sgd)
 4.  [DataParallelASGD](#24-data-parallel-training-with-parameter-server)
 
-##### Notes on SGD Algorithm implementations location and licensing.
+##### Prerequisites
 
-As explained in the [corresponding Wiki section](./Enabling-1bit-SGD) the complete CNTK has two licenses, that applicable to different components of the kit:
+To run parallel training, make sure that an implementation of the Message Passing Interface (MPI) is installed:
+
+* On Windows, install version 7 (7.0.12437.6) of Microsoft MPI (MS-MPI), a Microsoft implementation of the Message Passing Interface standard, from [this download page](https://www.microsoft.com/en-us/download/details.aspx?id=49926), marked simply as "Version 7" in the page title. Click on the Download button, and then select the run-time (`MSMpiSetup.exe`).
+
+* On Linux, install OpenMPI version 1.10.x. Please follow the instructions [here](./Setup-CNTK-on-Linux#open-mpi) to build it yourself.
+
+##### Notes on SGD Algorithm implementations location and licensing.
 
 * [CNTK License](https://github.com/Microsoft/CNTK/blob/master/LICENSE.md)
 * [CNTK 1bit-SGD License](https://cntk1bitsgd.

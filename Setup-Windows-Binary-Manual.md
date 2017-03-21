@@ -28,60 +28,15 @@ version of MSMPI (7.0.12437.6), as this is the version which is currently tested
 
 - For GPU systems ensure that you have the [latest NVIDIA driver](http://www.nvidia.com/drivers)
 
-**Step 2**: Python setup
+**Step 2**: CNTK setup for Python
 
-- If you *do not* have an Anaconda installation: install Anaconda Python for [Windows](https://repo.continuum.io/archive/Anaconda3-4.1.1-Windows-x86_64.exe). 
-You can follow the standard configuration given in the install program (InstallationType=JustMe; AddToPath=No; RegisterPython=No). In the following we assume 
-you installed Python into `C:\local\Anaconda3-4.1.1-Windows-x86_64`. If you installed Python in a different directory, please adjust the commands given 
-below accordingly. Likewise, if you have been using or want to use a Python 2.7 or 3.4 based environment (called `cntk-py34` or `cntk-py27`), also adjust accordingly.
+Please follow [these instructions](./Setup-Windows-Python) to set up CNTK for Python on your machine.
 
-- If you already have a CNTK Python environment (called `cntk-py35`) you can update it with the latest required packages with the following commands:
-```
-    cd C:\local\Anaconda3-4.1.1-Windows-x86_64\scripts
-    conda env update --file [CNTK repo root]\scripts\install\windows\conda-windows-cntk-py35-environment.yml --name cntk-py35
-    activate C:\local\Anaconda3-4.1.1-Windows-x86_64\envs\cntk-py35
-```
+**Step 3**: CNTK setup for BrainScript
 
-- If you do not have a CNTK Python environment, create a conda environment (called `cntk-py35` here) and activate it by running the following commands from the Windows command shell:
-```
-    cd C:\local\Anaconda3-4.1.1-Windows-x86_64\scripts
-    conda env create --file [CNTK repo root]\scripts\install\windows\conda-windows-cntk-py35-environment.yml
-    activate C:\local\Anaconda3-4.1.1-Windows-x86_64\envs\cntk-py35
-```
+Please add the CNTK binary directory (e.g., `c:\local\CNTK\cntk`) to your path.
 
-**Step 3**: Install CNTK Python Environment 
- 
-- From your activated conda Python 3.5 environment (see step 3) run the following command, matching your Python version:
-```
-pip install c:\local\cntk\cntk\python\cntk-2.0.beta15.0-cp35-cp35m-win_amd64.whl
-```
-
-Brainscript (optional)
-
-- From Windows cmd prompt run: `setx PATH=c:\local\cntk\cntk;%PATH%`
-
-**Step 4**: Verify the setup (Python)
-
-During this step we describe the basic steps to verify a successful installation by using the Cognitive 
-Toolkit Python API.
-
-First you need to **activate** the CNTK environment by opening a standard Windows command prompt 
-(not a Powershell prompt) and running 
-```
-cd C:\local\Anaconda3-4.1.1-Windows-x86_64\scripts
-activate C:\local\Anaconda3-4.1.1-Windows-x86_64\envs\cntk-py35
-```
-> Note: you will need to do this every time you plan to run CNTK in Python.
-
-You can now follow the [standard description](./Setup-Test-Python) to test your installation from Python and run the tutorials or Jupyter notebooks.
-
-**Step 5**: Verify the setup (BrainScript)
-
-Start a normal Windows command shell, and make sure the CNTK binaries are included in your PATH
-```
-set PATH=c:\local\cntk\cntk;%PATH%
-```
-Then you can test your installation by:
+To validate, please perform the following commands:
 ```
 cd c:\local\CNTK\Tutorials\HelloWorld-LogisticRegression
 cntk configFile=lr_bs.cntk makeMode=false command=Train
