@@ -77,9 +77,7 @@ Installing the CNTK custom MKL library:
 
 ### MS-MPI
 
-Install version 7 (7.0) of Microsoft MPI (MS-MPI), a Microsoft implementation of the Message Passing Interface standard, from [this download page](https://www.microsoft.com/en-us/download/details.aspx?id=49926). Click on the Download button, and then select both `msmpisdk.msi` and `MSMpiSetup.exe`.
-
-You need to download and install both Run-time and SDK (files `msmpisdk.msi` and `MSMpiSetup.exe`). CNTK requires **version 7.0.12437.6 (marked simply as "Version 7" in the title of the [correspondent download page](https://www.microsoft.com/en-us/download/details.aspx?id=49926))**.
+Install version 7 (7.0.12437.6) of Microsoft MPI (MS-MPI) from [this download page](https://www.microsoft.com/en-us/download/details.aspx?id=49926), marked simply as "Version 7" in the page title. Click on the Download button, and then select both `msmpisdk.msi` and `MSMpiSetup.exe`.
 
 ### Boost
 
