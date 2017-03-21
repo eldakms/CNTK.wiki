@@ -67,7 +67,7 @@ Continue with [installing samples and tutorials](#installing-samples-and-tutoria
 
 #### `pip install` in an environment
 
-Below we will create a new Python 3.4 environment inside Anaconda called `cntk-py34` and will pip-install CNTK into this environment. If you want a different Python version or environment name, please adjust the parameters accordingly.
+Below we will create a new Python 3.4 environment inside Anaconda called `cntk-py34` and will pip-install CNTK into this environment. If you want a different Python version, a different environment name, or a different CNTK versions, adjust the parameters accordingly.
 
 Open a standard command shell, create the environment, make it active, and pip-install CNTK:
 ```
