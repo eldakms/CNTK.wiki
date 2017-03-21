@@ -29,7 +29,7 @@ Ensure you set up all required software prerequisites for your platform as descr
 
 ### Getting 1bit-SGD source code (together with or in addition to the main CNTK code)
 
-1bit-SGD source code is stored in a separate *Codeplex* repository which is set as a submodule to the main CNTK repository. There are two methods of getting the code depending on your situation.
+1bit-SGD source code is stored in a separate repository which is set as a submodule to the main CNTK repository. There are two methods of getting the code depending on your situation.
 
 #### Making a new CNTK repository clone with 1bit-SGD code
 
