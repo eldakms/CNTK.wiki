@@ -18,8 +18,7 @@ To run parallel training, make sure that an implementation of the Message Passin
 ##### Notes on SGD Algorithm implementations location and licensing.
 
 * [CNTK License](https://github.com/Microsoft/CNTK/blob/master/LICENSE.md)
-* [CNTK 1bit-SGD License](https://cntk1bitsgd.
-* .com/license)
+* [CNTK 1bit-SGD License](https://github.com/microsoft/cntk/wiki/CNTK-1bit-SGD-License)
 
 The second license is specific for the 1-bit Stochastic Gradient Descent (1bit-SGD) and Block-Momentum components and is more restrictive than the main CNTK license.
 
