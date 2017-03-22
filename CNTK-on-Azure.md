@@ -1,12 +1,15 @@
 CNTK is available as [Microsoft Azure](http://azure.microsoft.com/) Virtual Machine offerings.
 
-### Windows
+### Host a CNTK Model through Web APIs in Azure
+[Deploy CNTK Azure Web API](https://github.com/Microsoft/CNTK/wiki/Evaluate-a-model-in-an-Azure-WebApi)
+
+### Training with CNTK on Azure with Windows
 
 * [Data Science Virtual Machine](https://azure.microsoft.com/en-us/marketplace/partners/microsoft-ads/standard-data-science-vm/)
 * [Data Science Virtual Machine Documentation](https://azure.microsoft.com/en-us/documentation/articles/machine-learning-data-science-provision-vm/)
 * If you would like to use Microsoft Azure GPU Capability, be sure to read the correspondent section at the end of this page
 
-### Linux
+### Training with CNTK on Azure with Linux
 
 * [Data Science Virtual Machine](https://azure.microsoft.com/en-us/marketplace/partners/microsoft-ads/linux-data-science-vm/)
 * [Data Science Virtual Machine Documentation](https://azure.microsoft.com/en-us/documentation/articles/machine-learning-data-science-linux-dsvm-intro/)
