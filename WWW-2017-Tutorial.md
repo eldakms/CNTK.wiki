@@ -28,7 +28,7 @@ Advanced
 
 > *	Sequence to Sequence with Attention (30 min) – Hands-on Lab
 
-> *	ReasoNet (45 min) – Hands-on Lab
+> *	ReasoNet (45 min) – code walk through
 
 Optimization & scale-out (30 min)
 
