@@ -18,8 +18,7 @@ Here current breaking changes:
 	- cntk.utils is gone.
 	- cntk.learner is gone.    
 - Evaluating a node that has only the batch axis and no sequence axis, previously always returned the result containing a sequence dimension. This was fixed, i.e., it will now only output the batch axis.
-- We renamed adam_sgd to adam and added fsadagrad, so adam_sgd is now deprecated.
-	- If you used adam_sgd  with low_memory equal True or didn't specify low_memory, then use fsadagrad.
-	- Otherwise, use adam, adam matches ADAM algorithm in all other public frameworks.
+- adam_sgd is deprecated:
+	- If you used adam_sgd with low_memory equal True or didn't specify low_memory, then use fsadagrad.
+	- Otherwise, use adam, which matches the published ADAM method.
 
-	
