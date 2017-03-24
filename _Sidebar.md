@@ -5,6 +5,7 @@
 * [FAQ](./CNTK-FAQ)
 * [How do I...](https://github.com/Microsoft/CNTK/wiki/How-do-I)
 * [[Troubleshoot CNTK]]
+* [Breaking change](https://github.com/Microsoft/CNTK/wiki/Breaking-change-for-CNTK-V2-RC-Release)
 
 **Getting Started**
 * [Setting up CNTK](./Setup-CNTK-on-your-machine)
