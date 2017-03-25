@@ -1,6 +1,6 @@
 * [[Home]]
 * [What's new](./News)
-* [Breaking changes](https://github.com/Microsoft/CNTK/wiki/Breaking-change-for-CNTK-V2-RC-Release)
+* [Breaking changes](https://github.com/Microsoft/CNTK/wiki/Breaking-changes-in-Master-compared-to-beta15)
 * [CNTK installation](./Setup-CNTK-on-your-machine)
 * Python [API](https://github.com/Microsoft/CNTK/wiki/CNTK-Library-API) / [Docs](https://www.cntk.ai/pythondocs)
 * [FAQ](./CNTK-FAQ)
