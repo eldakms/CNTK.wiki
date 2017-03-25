@@ -5,7 +5,7 @@ The Microsoft Cognitive Toolkit - CNTK - is a unified deep-learning toolkit by M
 **Important Note:** there are breaking changes in master compared to beta15, click [here](https://github.com/Microsoft/CNTK/wiki/Breaking-changes-in-Master-compared-to-beta15) for more information.
 
 It can be included as a library in your Python or C++ programs, or used as a standalone machine learning tool 
-through its own model describtion language (BrainScript).
+through its own model description language (BrainScript).
 
 CNTK supports 64-bit Linux or 64-bit Windows operating systems. To install you can either choose pre-compiled 
 binary packages, or compile the Toolkit from the source provided in Github.
