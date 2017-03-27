@@ -95,4 +95,4 @@ To modify inner parts of an existing network, one would actually clone the netwo
 
 TODO: Example.
 
-Next: [[Full Function Reference]]
+Next: [Full Function Reference](./BrainScript-Full-Function-Reference)
