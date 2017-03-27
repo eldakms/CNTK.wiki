@@ -6,19 +6,20 @@ Here current breaking changes:
 
 - NDArrayView's data() method is now a property 
 - Namespaces:
-	- Readers are exposed through cntk.io namespace,  they aren't imported to the root cntk namespace anymore.
-	- Print progress has moved to cntk.logging.
-	- All debugging APIs have moved to cntk.debugging.
-	- Losses and metrics have moved to cntk.losses and cntk.metrics respectively.
-	- All learner are under cntk.learners namespace.
-	- trainer, training_session, and distributed have moved to cntk.train namespace.
+	- Readers are exposed through `cntk.io` namespace,  they aren't imported to the root cntk namespace anymore.
+	- Print progress has moved to `cntk.logging`.
+        - Print graph or finding nodes by names moved from `cntk.graph` to `CNTK.logging.graph`
+	- All debugging APIs have moved to `cntk.debugging`.
+	- Losses and metrics have moved to `cntk.losses` and `cntk.metrics` respectively.
+	- All learner are under `cntk.learners` namespace.
+	- trainer, training_session, and distributed have moved to `cntk.train` namespace.
 	- variables module has moved to cntk root namespace.
 	- one_hot function is now a static method in Value class.
 	- value_to_seq and value_variable_to_seq functions are now a method in Value class and renamed to to_seq.
-	- Move profiler APIs to CNTK.debugging.
-	- Layers APIs aren't loaded by default, so you need "from cntk.layers import *".
-	- cntk.utils is gone.
-	- cntk.learner is gone.    
+	- Move profiler APIs to `cntk.debugging`.
+	- Layers APIs aren't loaded by default, so you need `from cntk.layers import *`.
+	- `cntk.utils` is removed.
+	- `cntk.learner` is gone and replaced by `cntk.learners`   
 - Evaluating a node that has only the batch axis and no sequence axis, previously always returned the result containing a sequence dimension. This was fixed, i.e., it will now only output the batch axis.
 - adam_sgd is deprecated:
 	- If you used adam_sgd with low_memory equal True or didn't specify low_memory, then use fsadagrad.
