@@ -24,4 +24,5 @@ Here current breaking changes:
 - adam_sgd is deprecated:
 	- If you used adam_sgd with low_memory equal True or didn't specify low_memory, then use fsadagrad.
 	- Otherwise, use adam, which matches the published ADAM method.
+- upper_pad and lower_pad are gone.
 
