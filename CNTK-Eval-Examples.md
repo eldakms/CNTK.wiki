@@ -20,11 +20,13 @@ The [CNTKLibraryEvalExamples](https://github.com/Microsoft/CNTK/blob/master/Exam
 - [`EvaluateMultipleImagesInParallel()`](https://github.com/Microsoft/CNTK/blob/master/Examples/Evaluation/CNTKLibraryCSEvalCPUOnlyExamples/CNTKLibraryCSEvalExamples.cs) in C# demonstrates how to evaluate concurrent requests using CNTK C#/.NET Managed API.
 - The [`MultiThreadsEvaluationWithLoadModel()`]( https://github.com/Microsoft/CNTK/blob/master/Examples/Evaluation/CNTKLibraryCPPEvalCPUOnlyExamples/EvalMultithreads.cpp) is the C++ example showing concurrent evaluation using CNTK C++ Library API.
 
-## EvalDll Eval C++/C# Examples
-The [EvalClients.sln](https://github.com/Microsoft/CNTK/blob/master/Examples/Evaluation/EvalClients.sln) contains the following projects demonstrating how to use the CNTK EvalDLL in C++ and C#. 
-- [`CPPEvalClient`](https://github.com/Microsoft/CNTK/tree/master/Examples/Evaluation/CPPEvalClient): this sample uses the C++ EvalDLL.
-- [`CPPEvalExtendedClient`](https://github.com/Microsoft/CNTK/tree/master/Examples/Evaluation/CPPEvalExtendedClient): this sample uses the C++ extended Eval interface in EvalDLL to evalute a RNN model. 
-- [`CSEvalClient`](https://github.com/Microsoft/CNTK/tree/master/Examples/Evaluation/CSEvalClient): this sample uses the C# EvalDLL (only for Windows). It uses the [CNTK EvalDll Nuget Package](https://www.nuget.org/packages/Microsoft.Research.CNTK.CpuEval-mkl/). 
+## Cntk.Eval Eval C++/C# Examples
+**IMPORTANT!** Before reading further you may want to get familiar with [the naming scheme of CNTK Shared Library files](https://github.com/Microsoft/CNTK/wiki/CNTK-Shared-Libraries-Naming-Format). 
+
+The [EvalClients.sln](https://github.com/Microsoft/CNTK/blob/master/Examples/Evaluation/EvalClients.sln) contains the following projects demonstrating how to use the `Cntk.Eval` library in C++ and C#.
+- [`CPPEvalClient`](https://github.com/Microsoft/CNTK/tree/master/Examples/Evaluation/CPPEvalClient): this sample uses the C++ `Cntk.Eval`.
+- [`CPPEvalExtendedClient`](https://github.com/Microsoft/CNTK/tree/master/Examples/Evaluation/CPPEvalExtendedClient): this sample uses the C++ extended Eval interface in `Cntk.Eval` to evalute a RNN model. 
+- [`CSEvalClient`](https://github.com/Microsoft/CNTK/tree/master/Examples/Evaluation/CSEvalClient): this sample uses the C# `Cntk.Eval` (only for Windows). It uses the [Cntk.Eval Nuget Package](https://www.nuget.org/packages/Microsoft.Research.CNTK.CpuEval-mkl/). 
  
 On Windows, The solution file [EvalClients.sln](https://github.com/Microsoft/CNTK/blob/master/Examples/Evaluation/EvalClients.sln) is used to build and run samples. Please note 
 - You need Visual Studio 2015 update 3 for using these samples.

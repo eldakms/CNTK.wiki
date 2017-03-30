@@ -1,8 +1,10 @@
+**IMPORTANT!** Before reading further you may want to get familiar with [the naming scheme of CNTK Shared Library files](https://github.com/Microsoft/CNTK/wiki/CNTK-Shared-Libraries-Naming-Format). 
+
 The EvalDLL library provides methods to evaluate pre-trained CNTK models that are saved in the CNTK [model-v1 format](./CNTK-model-format). It is available in C++ (on Windows and Linux) and C# (on Windows only). 
 
-* [EvalDLL evaluation on Windows](./EvalDLL-Evaluation-on-Windows)
-* [EvalDLL evaluation on Linux](./EvalDLL-Evaluation-on-Linux)
-* [EvalDLL evaluation in Azure](./Evaluate-a-model-in-an-Azure-WebApi)
+* [Cntk.Eval evaluation on Windows](./Cntk.Eval-Evaluation-on-Windows)
+* [Cntk.Eval evaluation on Linux](./Cntk.Eval-Evaluation-on-Linux)
+* [Cntk.Eval evaluation in Azure](./Evaluate-a-model-in-an-Azure-WebApi)
 
 
 ## Evaluating different data types and layers
@@ -15,5 +17,5 @@ Although an already trained model has a specific set of output nodes, it is some
 
 ## Current limitations
 - Single threaded evaluation    
-The CNTK evaluation library, and by extension the managed EvalWrapper library, are single threaded and single re-entrancy. That means that a single model can only be evaluated by a single thread at a time. However, it is possible to load multiple models in the same process and query each model using a single thread.
-- Any program that links the pre-built evaluation libraries (EvalDLL.dll, EvalWrapper.dll in Windows, and libeval.so in Linux) of the CNTK binary package should use the same compiler version as that is used to build the pre-built libraries. 
+The CNTK evaluation library, and by extension the managed `EvalWrapper` library, are single threaded and single re-entrancy. That means that a single model can only be evaluated by a single thread at a time. However, it is possible to load multiple models in the same process and query each model using a single thread.
+- Any program that links the pre-built evaluation libraries (`Cntk.Eval.dll`, `Cntk.Eval.Wrapper.dll` in Windows, and `libCntk.Eval.so` in Linux) of the CNTK binary package should use the same compiler version as that is used to build the pre-built libraries. 

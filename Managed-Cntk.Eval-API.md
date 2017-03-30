@@ -1,4 +1,6 @@
-There is a managed interface available for evaluating models without requiring a data reader or data file(s). This interface is implemented in CLI managed code inside the EvalWrapper.DLL library. This library in turn uses the EvalDLL.dll library to perform the actual network evaluations (in native C++).
+**IMPORTANT!** Before reading further you may want to get familiar with [the naming scheme of CNTK Shared Library files](https://github.com/Microsoft/CNTK/wiki/CNTK-Shared-Libraries-Naming-Format). 
+
+There is a managed interface available for evaluating models without requiring a data reader or data file(s). This interface is implemented in CLI managed code inside the `Cntk.Eval.Wrapper.dll` library. This library in turn uses `Cntk.Eval.dll` library to perform the actual network evaluations (in native C++).
 
 The managed interface name (in C#) is the following:  
     `
