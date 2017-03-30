@@ -22,6 +22,7 @@ Here current breaking changes:
         - `Input` is gone use `input`
  
 - Evaluating a node that has only the batch axis and no sequence axis, previously always returned the result containing a sequence dimension. This was fixed, i.e., it will now only output the batch axis.
+- Evaluating a node that has a sequence axis, previously returned a list of NumPy arrays when the sequences were of different length, but a single NumPy array containing all sequences, when the sequences were of same length (most of the time, because the sequence axis was not used at all, resulting in all sequences having only one element). This was inconsistent is now fixed, such that whenever a sequence axis is present, the output is a Python list. If your program breaks because of this change, it might be a sign that you specified your input with a sequence axis (the default in `input_variable()`), but are not using it.
 - adam_sgd is deprecated:
 	- If you used adam_sgd with low_memory equal True or didn't specify low_memory, then use fsadagrad.
 	- Otherwise, use adam, which matches the published ADAM method.
