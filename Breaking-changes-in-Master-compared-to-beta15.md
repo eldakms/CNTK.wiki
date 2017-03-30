@@ -19,6 +19,7 @@ Here current breaking changes:
 	- `one_hot` function is now a static method in Value class.
 	- `value_to_seq` and `value_variable_to_seq` functions are now a method in Value `class` and renamed to `to_seq`.
 	- Layers APIs aren't loaded by default, so you need `from cntk.layers import *`.
+        - `Input` is gone use `input`
  
 - Evaluating a node that has only the batch axis and no sequence axis, previously always returned the result containing a sequence dimension. This was fixed, i.e., it will now only output the batch axis.
 - adam_sgd is deprecated:
