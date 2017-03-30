@@ -27,4 +27,5 @@ Here current breaking changes:
 	- If you used adam_sgd with low_memory equal True or didn't specify low_memory, then use fsadagrad.
 	- Otherwise, use adam, which matches the published ADAM method.
 - upper_pad and lower_pad are gone.
+- `MinibatchData.value` is deprecated, because it encourages inefficient usage patterns. Instead, `MinibatchData.data` now returns a `Value` instance, which does not need to be converted to NumPy when being passed to `eval()`, `forward()` or `train_minibatch()`.
 
