@@ -28,4 +28,13 @@ Here current breaking changes:
 	- Otherwise, use `adam()`, which matches the published ADAM method.
 - `upper_pad` and `lower_pad` are gone.
 - `MinibatchData.value` is deprecated, because it encourages inefficient usage patterns. Instead, `MinibatchData.data` now returns a `Value` instance, which does not need to be converted to NumPy when being passed to `eval()`, `forward()` or `train_minibatch()`.
+- Automatic conversion to NumPy via `np.asarray(cntk_obj)` is being replaced by `asarray()`/`as_sequences()` member function of those objects
+  - `asarray()` returns dense or sparse (instance of `scipy.csr_matrix`) versions of the underlying data
+    - supported by `Constant`, `Parameter`, `NDArrayView`, `Value`, and `MinibatchData`
+  - `as_sequences(var)` returns a Python list of sequences whose elements are NumPy arrays (according to var's dynamic and static axes)
+    - supported by `Value` and `MinibatchData` 
+  - The reasons for this change are that `np.assarray()`
+    - always returns NumPy arrays, so no sequences could be supported
+    - only supports dense arrays
+    - does not allow to throw exceptions from within the array interface
 
