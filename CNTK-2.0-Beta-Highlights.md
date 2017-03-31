@@ -5,9 +5,9 @@ For the detailed information on all Beta releases, please see the correspondent 
 ## What's new in CNTK v.2
 ### CNTK as a Library. Python, C++, and C# / .NET Managed API
 
-Version 2 enables using CNTK not only by running CNTK executable and programming the Networks with BrainScript, but also as a software library.
+Version 2 enables using CNTK as a software library with multiple APIs in addition to running CNTK executable and programming the Networks with BrainScript.
 
-The following interfaces are supported:
+The following programming languages are supported:
 
 * Python
   * Python versions supported are 2.7, 3.4, and 3.5
@@ -36,7 +36,7 @@ You may also use [CNTK Docker Containers](https://github.com/Microsoft/CNTK/wiki
 
 The CNTK Library API allows to evaluate both CNTK model-v1 and model-V2 format.
 
-In CNTK v.2 the Evaluation Library can be used on Windows and Linux utilizing C++, Python, as well as C# and other .NET languages.
+In CNTK v.2 the Evaluation Library can be used on Windows and Linux, in CPU and GPU configurations, and utilizing C++, Python, as well as C# and other .NET languages.
 
 See more on [CNTK Evaluation Library here](https://github.com/Microsoft/CNTK/wiki/CNTK-Library-Evaluation-Overview).
 
@@ -58,8 +58,9 @@ We have introduced a lot of new features during the v.2.0 Beta period. The list 
 * All deserializers are exposed in C++.
   * HTK deserializers are also exposed in Python.
 * Support for TensorBoard output in both Python and BrainScript. [Read more here](https://github.com/Microsoft/CNTK/wiki/Using-TensorBoard-for-Visualization).
+* Support for Model debugging, that can be done conveniently similarly to gdb/pdb, by wrapping the model with `debug_model()` and training/evaluating it. 
 
-We have also implemented a lot of performance improvements.
+We have also implemented a lot of performance improvements.[Read more here](https://www.cntk.ai/pythondocs/cntk.debugging.html#module-cntk.debugging.debug).
 
 ## CNTK Installation and Usage
 ### New automated installation procedures
@@ -80,7 +81,7 @@ You may also build your own Docker Images using pre-configured Docker files from
  
 ### CNTK as NuGet packages
 
-Windows developers are welcome to use multiple CNTK NuGet packages supporting both v.1 and v.2 model formats.
+Windows developers using C++ and C# / .NET are welcome to use multiple CNTK NuGet packages supporting both v.1 and v.2 model formats.
 
 See more on [CNTK NuGet packages here](https://github.com/Microsoft/CNTK/wiki/NuGet-Package).
 
