@@ -23,7 +23,7 @@ The CNTK Library Managed API is described in the [CNTK Library Managed API](./CN
 
 The  [CNTKLibraryEvalExamples](https://github.com/Microsoft/CNTK/blob/master/Examples/Evaluation/CNTKLibraryEvalExamples.sln) shows how to evaluate a model in C# using CNTK Library NuGet packages. Please see the [Eval Examples](./CNTK-Eval-Examples) page for building and running examples.
 
-If you do not want to use NuGet Package, you can add `Cntk.Core.Managed.dll` as reference to your project. The `Cntk.Core.Managed.dll` and all dependent dlls can be found in the CNTK binary release package on the [CNTK Releases page](https://github.com/Microsoft/CNTK/releases). Ensure you use the correct file names! (See the beginning of this article). Please make sure in this case that the path to `Cntk.Core.Managed.dll` and its [dependencies](./CNTK-Library-Evaluation-on-Windows#shipping-CNTK-library-with-your-windows-application) are included in the search path of dlls for your application. 
+If you do not want to use NuGet Package, you can add `Cntk.Core.Managed-<VERSION>.dll` as reference to your project. The `Cntk.Core.Managed` dll and all dependent dlls can be found in the CNTK binary release package on the [CNTK Releases page](https://github.com/Microsoft/CNTK/releases). (Please refer [here](https://github.com/Microsoft/CNTK/wiki/CNTK-Shared-Libraries-Naming-Format) for CNTK binary naming scheme). Please make sure in this case that the path to `Cntk.Core.Managed` dll and its [dependencies](./CNTK-Library-Evaluation-on-Windows#shipping-CNTK-library-with-your-windows-application) are included in the search path of dlls for your application. 
 
 ## Using the C++ CNTK Library API for evaluation
 
@@ -33,8 +33,8 @@ To use C++ CNTK Library in your project, you just need to install the appropriat
 
 The following steps describe how to use the C++ CNTK Library for model evaluation.   
        
-1. Link the `Cntk.Core.lib` import library into the application. Ensure you use the correct file name - see the beginning of this article. This step can be omitted if you use the Nuget package.
-2. Include the evaluation header file "CNTKLibrary.h". The header file is available under Include in the binary release package.    
+1. Link the `Cntk.Core-<VERSION>.lib` import library into the application. This step can be omitted if you use the Nuget package.
+2. Include the evaluation header file "CNTKLibrary.h".    
 3. Load the model by `CNTK::Function::LoadModel()`. The returned Function object represents the computation graph of the model.
 4. Prepare data for each input variable. You can use `CNTK::Value::CreateBatch()`, `CNTK::Value::CreateSequence()`, or `CNTK::Value::CreateBatchOfSequences()` to create a Value object from your input data representing a batch of samples, a sequence of samples, and a batch of sequences of samples respectively. 
 5. Call `CNTK::Function::Evaluate()` for evaluation. The `Evaluate()` expects as input an unordered_map for input variables and input values, and an unordered_map for output variables and output values. The output value object could be `null` which means that CNTK Library allocates the actual storage for this output value. On return the Value objects associated with the output variables contain the results of evaluation. 
@@ -46,18 +46,18 @@ The C++ examples [`CNTKLibraryCPPEvalCPUOnlyExamples`](https://github.com/Micros
 
 For details on C++ CNTK Library API for evaluation, please refer to the [CNTK Library Evaluation Interface](./Native-CNTK-Library-Eval-Interface) page in this wiki.
 
-Alternatively, you can use C++ CNTK Library without the NuGet Package. You can either get CNTKLibrary-2.0.lib and all dependent dlls from CNTK release packages on the [CNTK Releases page](https://github.com/Microsoft/CNTK/releases) or build them from CNTK source code. In this case, you need to configure include and library path to point to the correct directory, and make sure that the build configuration (Debug or Release) of the CNTK Library is the same as that of your project setting (Otherwise you will get unexpected exceptions). The CNTK release package contains only the release build of binaries. Please also note that CNTK Library requires 64bit platform, and the path to `Cntk.Core.dll` (ensure you use correct file name! See the beginning of this article) and its [dependencies](./CNTK-Library-Evaluation-on-Windows#shipping-CNTK-library-with-your-windows-application) should be in the search path of dlls for your application.
+Alternatively, you can use C++ CNTK Library without the NuGet Package. You can either get Cntk.Core-<VERSION>.lib and all dependent dlls from CNTK release packages on the [CNTK Releases page](https://github.com/Microsoft/CNTK/releases) or build them from CNTK source code. (Please refer [here](https://github.com/Microsoft/CNTK/wiki/CNTK-Shared-Libraries-Naming-Format) for CNTK binary naming scheme.) In this case, you need to configure include and library path to point to the correct directory, and make sure that the build configuration (Debug or Release) of the CNTK Library is the same as that of your project setting (Otherwise you will get unexpected exceptions). The CNTK release package contains only the release build of binaries. Please also note that CNTK Library requires 64bit platform, and the path to `Cntk.Core` and its [dependencies](./CNTK-Library-Evaluation-on-Windows#shipping-CNTK-library-with-your-windows-application) should be in the search path of dlls for your application.
 
 ## Shipping CNTK Library with your Windows application
-If you own application uses CNTK Library C++ API you need to distribute these DLLs with your application (ensure you use the correct file names - see the beginning of this article):
-* `Cntk.Core.dll`
-* `Cntk.Math.dll`
+If you own application uses CNTK Library C++ API you need to distribute these DLLs with your application. (Please refer [here](https://github.com/Microsoft/CNTK/wiki/CNTK-Shared-Libraries-Naming-Format) for CNTK binary naming scheme):
+* `Cntk.Core-<VERSION>.dll`
+* `Cntk.Math-<VERSION>.dll`
 * `libiomp5md.dll`
 * `mkl_cntk_p.dll`
 
 If you use the Managed Library, beside the dlls mentioned above, you need to additionally include the following DLLs:
-* `Cntk.Core.Managed.dll`
-* `Cntk.Core.CSBinding.dll`
+* `Cntk.Core.Managed-<VERSION>.dll`
+* `Cntk.Core.CSBinding-<VERSION>.dll`
 
 For using GPU, you need in addition to include the following NVIDIA CUDA related DLLs:
 * `cublas64_80.dll`

@@ -1,7 +1,5 @@
 The CNTK Library on Linux is provided as C++ and Python library.
 
-**IMPORTANT!** Before reading further you may want to get familiar with [the naming scheme of CNTK Shared Library files](https://github.com/Microsoft/CNTK/wiki/CNTK-Shared-Libraries-Naming-Format).  
-
 ## Using C++
 The usage pattern on Linux is the same as that on Windows.  
    
