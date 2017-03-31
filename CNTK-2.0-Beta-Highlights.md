@@ -58,9 +58,9 @@ We have introduced a lot of new features during the v.2.0 Beta period. The list 
 * All deserializers are exposed in C++.
   * HTK deserializers are also exposed in Python.
 * Support for TensorBoard output in both Python and BrainScript. [Read more here](https://github.com/Microsoft/CNTK/wiki/Using-TensorBoard-for-Visualization).
-* Support for Model debugging, that can be done conveniently similarly to gdb/pdb, by wrapping the model with `debug_model()` and training/evaluating it. 
+* Support for Model debugging in Python, that can be done conveniently similarly to gdb/pdb, by wrapping the model with `debug_model()` and training/evaluating it. [Read more here](https://www.cntk.ai/pythondocs/cntk.debugging.html#module-cntk.debugging.debug).
 
-We have also implemented a lot of performance improvements.[Read more here](https://www.cntk.ai/pythondocs/cntk.debugging.html#module-cntk.debugging.debug).
+We have also implemented a lot of performance improvements.
 
 ## CNTK Installation and Usage
 ### New automated installation procedures
