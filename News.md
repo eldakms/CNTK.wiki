@@ -1,3 +1,23 @@
+## April 2017
+***2017-03-15.* V 2.0 RC 1 Release**  
+With this Release we enter the final set of CNTK Releases before introducing the Production Version of CNTK v.2.0.
+
+Highlights of this Release:
+* It contains [all changes and improvements introduced in CNTK during 2.0 Beta phase](https://github.com/Microsoft/CNTK/wiki/CNTK-2.0-Beta-Highlights).
+* Enabled Caffe-converted pretrained models on image classification including AlexNet, ResNet, VGG and BN-Inception. 
+* Slice now supports multiple-axis slicing.
+* Improved performance and memory footprint
+* New file names of CNTK Shared Libraries. [Read more in this Wiki article](https://github.com/Microsoft/CNTK/wiki/CNTK-Shared-Libraries-Naming-Format).
+* Improvements in device selection API. See [Release Notes](https://github.com/Microsoft/CNTK/wiki/CNTK_2_0_RC_1_Release_Notes) for detailed description.
+* New Python model debugging functions. [Read more here](https://www.cntk.ai/pythondocs/cntk.debugging.html#module-cntk.debugging.debug).
+* Improvements in C# API
+* Multiple changes in Python and C# API. See [Release Notes](https://github.com/Microsoft/CNTK/wiki/CNTK_2_0_RC_1_Release_Notes) for detailed description.
+* Various bug fixes.
+
+See more in the [Release Notes](https://github.com/Microsoft/CNTK/wiki/CNTK_2_0_beta_15_Release_Notes).  
+Get the Release from the [CNTK Releases page](https://github.com/Microsoft/CNTK/releases).
+
+
 ## March 2017
 ***2017-03-24.* Important Note breaking changes**
 There are breaking changes in master compared to beta15, click [here](https://github.com/Microsoft/CNTK/wiki/Breaking-changes-in-Master-compared-to-beta15) for more information.
