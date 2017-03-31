@@ -1,8 +1,6 @@
-**IMPORTANT!** Before reading further you may want to get familiar with [the naming scheme of CNTK Shared Library files](https://github.com/Microsoft/CNTK/wiki/CNTK-Shared-Libraries-Naming-Format). 
+# C++ EvalDll API
 
-# C++ Cntk.Eval API
-
-There is a native interface available for evaluating models without requiring a data reader or data file(s). This interface is implemented in C++ inside the `Cntk.Eval.dll` library in Windows and `libCntk.Eval.so` in Linux respectively. The `Cntk.Eval.dll` in turn is also used by the `EvalWrapper` assembly (which provides a managed layer) in Windows.
+There is a native interface available for evaluating models without requiring a data reader or data file(s). This interface is implemented in C++ inside the `Cntk.Eval` dll in Windows and `libCntk.Eval` in Linux respectively. The `Cntk.Eval` dll in turn is also used by the `EvalWrapper` assembly (which provides a managed layer) in Windows.
 
 The native interface name is the following:    
 

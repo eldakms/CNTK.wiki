@@ -1,7 +1,5 @@
 This page describes some possible implementations for transforming images prior to evaluating them on a CNTK model that was trained with data fed with the ImageReader. A working example is provided as part of the [CSEvalClient](https://github.com/Microsoft/CNTK/blob/master/Examples/Evaluation/CSEvalClient) example program, in particular refer to the `EvaluateImageClassificationModel` method.
 
-**IMPORTANT!** Before reading further you may want to get familiar with [the naming scheme of CNTK Shared Library files](https://github.com/Microsoft/CNTK/wiki/CNTK-Shared-Libraries-Naming-Format). 
-
 # Overview
 The CNTK ImageReader plugin enables feeding image data to the CNTK model for training, testing, and evaluation. The ImageReader has some configurable capabilities that when enabled, perform some on-the-fly transforms to the image data.
 These possible transforms are:
@@ -12,10 +10,10 @@ These possible transforms are:
 * Color
 * Layout (HWC vs CHW)
 
-If evaluating images using CNTK.exe along with the ImageReader, then the transforms may be specified in the configuration file for the model. Instead, if the evaluation is taking place with the Cntk.Eval (Cntk.Eval.Wrapper), then the images may require some transformation(s) prior to evaluation.
+If evaluating images using CNTK.exe along with the ImageReader, then the transforms may be specified in the configuration file for the model. Instead, if the evaluation is taking place with the EvalDll (EvalDllWrapper), then the images may require some transformation(s) prior to evaluation.
 
 # Programmatic Evaluation
-The Cntk.Eval (Cntk.Eval.Wrapper) provides programmatic evaluation of a model. However, this evaluation engine, DOES NOT perform the required image transformations (when evaluating a model trained with images that were transformed).
+The EvalDll (EvalDllWrapper) provides programmatic evaluation of a model. However, this evaluation engine, DOES NOT perform the required image transformations (when evaluating a model trained with images that were transformed).
 This section provides some possible implementations for performing some of these transformations prior to evaluation.
 
 For example a static class named CntkBitmapExtensions could contain the extension methods shown below.

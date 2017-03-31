@@ -18,7 +18,7 @@ Set the minibatchSize property to a low value (e.g. `minibatchSize=2`).
 #### When I compile CNTK using VS2013, I see a compiler error, what is wrong?
 You must upgrade Visual Studio *2015*, update 3. See here: [Setting up CNTK on Windows](./Setup-CNTK-on-Windows)
 
-#### I enabled Image Reader with zip support and get "Plugin not found: 'Cntk.Deserializers.Image.dll' (old name 'ImageReader.dll')" error when running Image Reader unit tests or trying to use the reader. What might be wrong?
+#### I enabled Image Reader with zip support and get "Plugin not found: 'Cntk.Deserializers.Image-<VERSION>.dll' (old name 'ImageReader.dll')" error when running Image Reader unit tests or trying to use the reader. What might be wrong?
 Check that you have correctly installed [zlib and libzip](https://github.com/Microsoft/CNTK/wiki/Setup-CNTK-on-Windows#optional-zlib-and-libzip), especially that you have not forgotten to [rename `zlib.dll` to `zlib1.dll`](https://github.com/Microsoft/CNTK/wiki/Setup-CNTK-on-Windows#preparing-the-environment).
 
 #### Evaluating a model returns the same values, regardless of input
@@ -63,14 +63,14 @@ Then you have to set your Azure web app to use 64-bit VM. In order to allow the 
  
 Please see the "[Evaluate a model in an Azure WebApi](https://github.com/Microsoft/CNTK/wiki/Evaluate-a-model-in-an-Azure-WebApi)" page for detailed steps.  
 
-#### I can build my application using Cntk.Eval.lib/dll (old name EvalDll.lib/dll), but got the exception like below when running
+#### I can build my application using Cntk.Eval-<VERSION>.lib/dll (old name EvalDll.lib/dll), but got the exception like below when running
 
-	An unhandled exception of type 'Microsoft.MSR.CNTK.Extensibility.Managed.CNTKRuntimeException' occurred in Cntk.Wrapper-2.0rc1.dll
+	An unhandled exception of type 'Microsoft.MSR.CNTK.Extensibility.Managed.CNTKRuntimeException' occurred in Cntk.Wrapper-<VERSION>.dll
 	Additional information: configparameters: required parameter missing: unknown:modelPath
 We use [new shared library file names](https://github.com/Microsoft/CNTK/wiki/CNTK-Shared-Libraries-Naming-Format) in the text below.
 
 Possible reasons are:  
-* Different build configuration (release or debug) between your application and the `Cntk.Eval.lib/dll`. If you build your application in release, please link against the release version of `Cntk.Eval.dll`. Same for the debug configuration. This error  happens usually for C++ application.  
+* Different build configuration (release or debug) between your application and the `Cntk.Eval-<VERSION>.lib/dll`. If you build your application in release, please link against the release version of `Cntk.Eval-<VERSION>.dll`. Same for the debug configuration. This error  happens usually for C++ application.  
 * Different GCC compiler versions on Linux: The `Cntk.Eval` library on Linux is built with GCC 4.8. If you use a different GCC version for your application, you might see the above error
 * The modelPath is incorrect.  Currently, the modelPath has to be specified as a full path. In the CSEvalClient example, the relative path is combined with the current working directory to build the full path. And the CreateNetwork() must be passed a string containing the "modelPath=" attribute specifying the model's file path. Currently, mapped drive is not supported for modelpath.
 
