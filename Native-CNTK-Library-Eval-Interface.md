@@ -1,6 +1,9 @@
 The C++ CNTK Library for Evaluation is based on [CNTK Library API](https://github.com/microsoft/cntk/wiki/CNTK-Library-API). The following methods are used to evaluate a model.
 
 ***
+### The following methods load a model into Function.
+
+***
 `static FunctionPtr CNTK::Function::LoadModel(const std::wstring& modelFile, const DeviceDescriptor& computeDevice = DeviceDescriptor::UseDefaultDevice())`
 
 This method loads a model file and returns the pointer to the Function that represents the loaded model. A Function in CNTK denotes a computation graph composed of primitive Functions or composite functions with zero or more input arguments and one or more outputs. The `modelFile` is the model file path. The `computeDevice` specifies the device to run evaluation.
@@ -11,14 +14,48 @@ This method loads a model file and returns the pointer to the Function that repr
 This method loads a model from a memory buffer and returns the pointer to the Function that represents the loaded model. The `modelBuffer` points to the buffer containing the serialized model content, and the `modelBufferLength` is the buffer length. The `computeDevice` specifies the device to run evaluation.
 
 ***
+### The following method evaluates the Function using specified input.
+
+***
 `void CNTK::Function::Evaluate(const std::unordered_map<Variable, ValuePtr>& arguments, std::unordered_map<Variable, ValuePtr>& outputs, const DeviceDescriptor& computeDevice = DeviceDescriptor::UseDefaultDevice())`
 
 This method starts evaluation of the `this` Function representing the model with specificed parameters. The `arguments` contains values of all input variables required for evaluation, and the `outputs` store the values of output variables. The storage of output values can either be pre-allocated by the caller, or by the system if the ValuePtr mapping is passed as null by the caller. The `computeDevice` specifies the device to run evaluation.
 
 ***
-`FunctionPtr CNTK::Function::Clone(ParameterCloningMethod parameterCloneMethod, const std::unordered_map<Variable, Variable>& replacements) const`
+### The following methods are helper funcitons to manipuate the Function to be evaluated.
 
-This method clones `this` Function. For evaluation, this method is called to create a cloned Function which can then be used by another thread to evaluate the same model. For this purpose, the `parameterCloneMethod` is set to its default value `cloned`. The parameter `replacements` specifies any variable replacements that are applied in the cloned Function instance, and is usually not needed for evaluation. 
+***
+`FunctionPtr CNTK::Function::Clone(ParameterCloningMethod parameterCloneMethod = ParameterCloningMethod::Clone, const std::unordered_map<Variable, Variable>& replacements = {}) const;`
+
+This method clones `this` Function. For evaluation, this method is called to create a cloned Function which can then be used by another thread to evaluate the same model. For this purpose, the `parameterCloneMethod` should be set to its default value `ParameterCloningMethod::Share`. The parameter `replacements` specifies any variable replacements that are applied in the cloned Function instance, and is usually not needed for evaluation. 
+
+***
+`FunctionPtr CNTK::Function::FindByName(const std::wstring& name, bool nestedSearchInsideBlockFunction = false)`
+
+Find a function with the given name in the Function graph underlying 'this' Function. If more than one function with the same name, an exception is thrown. The paramter _name_ specifies the name that the returned function should match. If _nestedSearchInsideBlockFunction_ is true, all functions inside block functions are also searched for the given name.
+
+***
+`std::vector<FunctionPtr> CNTK::Function::FindAllWithName(const std::wstring& name, bool nestedSearchInsideBlockFunction = false)`
+
+Find a list of functions with the given name in the Function graph underlying 'this' Function. The paramter _name_ specifies the name that the returned function should match. If _nestedSearchInsideBlockFunction_ is true, all functions inside block functions are also searched for the given name.
+
+***
+`FunctionPtr CNTK::Combine(const std::vector<Variable>& operands, const std::wstring& name = L"")`
+
+ Create a new Function instance which just combines the outputs of the specified list of `_operands_` of Functions such that the 'Outputs' of the new 'Function' are union of the 'Outputs' of each of the specified `operands` Functions. As an example, when creating a classification model, typically the CrossEntropy loss Function and the ClassificationError Function comprise the two roots of the computation graph which can be "Combine"d to create a single Function with 2 outputs; viz. CrossEntropy loss and ClassificationError output.
+
+***
+`FunctionPtr CNTK::AsComposite(const FunctionPtr& rootFunction, const std::wstring& name = L"")`
+
+Creates a composite Function that has the specified `_rootFunction_` as its root. The composite denotes a higher-level Function encapsulating the entire graph of Functions underlying the specified `rootFunction`.
+
+***
+`FunctionPtr CNTK::Alias(const Variable& operand, const std::wstring& name = L"")`
+
+Creates a new Function instance which is just an alias of the specified `_operand_`.
+
+***
+### The following methods create Value object from input data in dense format.
 
 ***
 `template <typename ElementType> static ValuePtr CNTK::Value::CreateBatch(const NDShape& sampleShape, const std::vector<ElementType>& batchData, const DeviceDescriptor& device, bool readOnly = false)`
@@ -78,6 +115,9 @@ Parameters:
 *  _readOnly_: the Value is read-only if this flag is `true`.
 
 ***
+### The following methods create Value object from input data in one-hot vector format.
+
+***
 `template <typename ElementType> static ValuePtr CNTK::Value::CreateBatch(size_t dimension, const std::vector<size_t>& batchData, const DeviceDescriptor& device, bool readOnly = false);`
 
 Creates a new Value object containing a batch of samples. Each sample is represented by an index value that points to the non-zero value in the one-hot vector of _dimension_ elements. The number of samples in the batch is the number of elements in _batchData_. _ElementType_ is the data type of the created Value object. Currently, `float` and `double` are supported.
@@ -133,6 +173,106 @@ Parameters:
 *  _sequenceStartFlags_: A collection of boolean values. Each element represents whether the corresponding sequence in _batchOfSequences_ is a new sequence (in case of `true`) or a continuation of a previous sequence (in case of `false`).
 *  _device_: on which device the Value object should be created.
 *  _readOnly_: the Value is read-only if this flag is `true`.
+
+***
+### The following methods create Value object from input data in sparse CSC format.
+Currently the Compressed Sparse Column Format (CSC) is supported. The CSC format stores the matrix in column-major format, and the array containing the column indices is compressed. A matrix in CSC format is represented by the following parameters:
+* _nonZeroValues_: the data array that holds all nonzero values of the matrix in column-major format.
+* _rowIndices_: the array that contains the row indices of the corresponding elements in array _nonZeroValues_.   
+* _colStarts_: the array that holds indices into the arrays _rowIndices_ and _nonZeroValues_.
+
+A detailed description of the CSC format can be found [here](http://docs.nvidia.com/cuda/cusparse/index.html#compressed-sparse-column-format-csc).
+
+***
+`template <typename ElementType> static ValuePtr  CNTK::Value::CreateSequence(const NDShape& sampleShape, size_t sequenceLength, const SparseIndexType* colStarts, const SparseIndexType* rowIndices, const ElementType* nonZeroValues, size_t numNonZeroValues, const DeviceDescriptor& device, bool readOnly = false)`
+
+Creates a new Value object containing a sequence of samples using CSC sparse input format. The sequence length is the number of rows of the sparse matrix. The created sequence is a new sequence. _ElementType_ is the data type of the created Value object. Currently, `float` and `double` are supported.
+
+Parameters:
+*  _sampleShape_: the tensor shape of the Value. For sparse input, the tensor shape leading dimensionality must be the same as the total size of the tensor shape.
+*  _sequenceLength_: the sequence length, which is also the number of rows in the sparse matrix.
+*  _colStarts_: the array holds indices for each column into the arrays _rowIndices_ and _nonZeroValues_.
+*  _rowIndices_: the array that contains the row indices of the corresponding elements in array _nonZeroValues_.
+*  _nonZeroValues_: the array that holds all nonzero values in the sparse matrix.
+*  _numNonZeroValues_: the number of nonzero values in the sparse matrix.
+*  _device_: on which device the Value object should be created.
+*  _readOnly_: the Value is read-only if this flag is `true`.
+
+***
+`template <typename ElementType> static ValuePtr  CNTK::Value::CreateSequence(const NDShape& sampleShape, size_t sequenceLength, const SparseIndexType* colStarts, const SparseIndexType* rowIndices, const ElementType* nonZeroValues, size_t numNonZeroValues, bool sequenceStartFlag, const DeviceDescriptor& device, bool readOnly = false)`
+
+Creates a new Value object containing a sequence of samples using CSC sparse input format. The sequence length is the number of rows of the sparse matrix. The sequenceStartFlag specifies whether this sequence is a new sequence or continuation of a previous sequence from a previous call to this method. _ElementType_ is the data type of the created Value object. Currently, `float` and `double` are supported.
+
+Parameters:  
+*  _sampleShape_: the tensor shape of the Value. For sparse input, the tensor shape leading dimensionality must be the same as the total size of the tensor shape.
+*  _sequenceLength_: the sequence length, which is also the number of rows in the sparse matrix.
+*  _colStarts_: the array holds indices for each column into the arrays _rowIndices_ and _nonZeroValues_.
+*  _rowIndices_: the array that contains the row indices of the corresponding elements in array _nonZeroValues_.
+*  _nonZeroValues_: the array that holds all nonzero values in the sparse matrix.
+*  _numNonZeroValues_: the number of nonzero values in the sparse matrix.
+*  _sequenceStartFlag_: `true` indicates that it is a new sequence. `false` means a continuation of a previous sequence.
+*  _device_: on which device the Value object should be created.
+*  _readOnly_: the Value is read-only if this flag is `true`.      
+
+***
+`template <typename ElementType> static ValuePtr  CNTK::Value::CreateSequence(size_t dimension, size_t sequenceLength, const SparseIndexType* colStarts, const SparseIndexType* rowIndices, const ElementType* nonZeroValues, size_t numNonZeroValues, const DeviceDescriptor& device, bool readOnly = false)`
+
+Creates a new Value object containing a sequence of samples using CSC sparse input format. The sequence length is the number of rows of the sparse matrix. The created sequence is a new sequence. _ElementType_ is the data type of the created Value object. Currently, `float` and `double` are supported.
+
+Parameters:  
+*  _dimension_: the size of dimension of the one-hot vector. 
+*  _sequenceLength_: the sequence length, which is also the number of rows in the sparse matrix.
+*  _colStarts_: the array holds indices for each column into the arrays _rowIndices_ and _nonZeroValues_.
+*  _rowIndices_: the array that contains the row indices of the corresponding elements in array _nonZeroValues_.
+*  _nonZeroValues_: the array that holds all nonzero values in the sparse matrix.
+*  _numNonZeroValues_: the number of nonzero values in the sparse matrix.
+*  _device_: on which device the Value object should be created.
+*  _readOnly_: the Value is read-only if this flag is `true`.
+
+***
+`template <typename ElementType> static ValuePtr  CNTK::Value::CreateSequence(size_t dimension, size_t sequenceLength, const SparseIndexType* colStarts, const SparseIndexType* rowIndices, const ElementType* nonZeroValues, size_t numNonZeroValues, bool sequenceStartFlag, const DeviceDescriptor& device, bool readOnly = false)`
+
+Creates a new Value object containing a sequence of samples using CSC sparse input format. The sequence length is the number of rows of the sparse matrix. The sequenceStartFlag specifies whether this sequence is a new sequence or continuation of a previous sequence. _ElementType_ is the data type of the created Value object. Currently, `float` and `double` are supported.
+
+Parameters:  
+*  _dimension_: the size of dimension of the one-hot vector.
+*  _sequenceLength_: the sequence length, which is also the number of rows in the sparse matrix.
+*  _colStarts_: the array holds indices for each column into the arrays _rowIndices_ and _nonZeroValues_.
+*  _rowIndices_: the array that contains the row indices of the corresponding elements in array _nonZeroValues_.
+*  _nonZeroValues_: the array that holds all nonzero values in the sparse matrix.
+*  _numNonZeroValues_: the number of nonzero values in the sparse matrix.
+*  _sequenceStartFlag_: `true` indicates that it is a new sequence. `false` means a continuation of a previous sequence.
+*  _device_: on which device the Value object should be created.
+*  _readOnly_: the Value is read-only if this flag is `true`.
+
+***
+### The following methods create a Value object from NDArrayView. 
+
+***
+`static ValuePtr  CNTK::Value::Create(const NDShape& sampleShape, const std::vector<NDArrayViewPtr>& sequences, const DeviceDescriptor& device, bool readOnly = false)`
+     
+Creates a new Value object based on a collection of NDArrayViews. Each sequence in _sequences_ is a new sequence.
+
+Parameters:  
+*  _sampleShape_: the tensor shape of the Value being created.
+*  _sequences_: a collection of sequences represented by NDArrayView. Each NDArrayView represents a sequence.
+*  _device_: on which device the Value object should be created.
+*  _readOnly_: the Value is read-only if this flag is `true`.
+
+***
+`static ValuePtr  CNTK::Value::Create(const NDShape& sampleShape, const std::vector<NDArrayViewPtr>& sequences, const std::vector<bool>& sequenceStartFlags, const DeviceDescriptor& device, bool readOnly, bool createNewCopy)`        
+
+Creates a new Value object based on a collection of NDArrayViews. The sequenceStartFlags specifies whether a sequence is a new sequence or continuation of a previous sequence.
+
+Parameters:  
+*  _sampleShape_: the tensor shape of the Value being created.
+*  _sequences_: a collection of sequences represented by NDArrayView. Each NDArrayView represents a sequence.
+*  _sequenceStartFlags_: A collection of boolean values. Each element represents whether the corresponding sequence in _sequences_ is a new sequence (in case of `true`) or a continuation of a previous sequence (in case of `false`).
+*  _device_: on which device the Value object should be created.
+*  _readOnly_: the Value is read-only if this flag is `true`.
+
+***
+### The following methods copy data stored in a Value object as dense or one-hot vector output. 
 
 ***
 `template <typename ElementType> void CNTK::Value::CopyVariableValueTo(const Variable& outputVariable, std::vector<std::vector<ElementType>>& sequences)`

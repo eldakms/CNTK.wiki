@@ -332,7 +332,7 @@ A detailed description of the CSC format can be found [here](http://docs.nvidia.
 ***
 `public static Value CreateSequence<T>(NDShape sampleShape, int sequenceLength, int[] colStarts, int[] rowIndices, T[] nonZeroValues, DeviceDescriptor device, bool readOnly = false)`
 
-Creates a new Value object containing a sequence of samples using CSC sparse input format. The sequence length is determined by the number of rows of the sparse matrix. The created sequence is a new sequence.
+Creates a new Value object containing a sequence of samples using CSC sparse input format. The sequence length is the number of rows of the sparse matrix. The created sequence is a new sequence.
 
 Parameters:
 *  _T_: data type of the created Value object. Currently, `float` and `double` are supported.
@@ -347,7 +347,7 @@ Parameters:
 ***
 `public static Value CreateSequence<T>(NDShape sampleShape, int sequenceLength, int[] colStarts, int[] rowIndices, T[] nonZeroValues, bool sequenceStartFlag, DeviceDescriptor device, bool readOnly = false)`
 
-Creates a new Value object containing a sequence of samples using CSC sparse input format. The sequence length is determined by the number of rows of the sparse matrix. The sequenceStartFlag specifies whether this sequence is a new sequence or continuation of a previous sequence from a previous call to this method
+Creates a new Value object containing a sequence of samples using CSC sparse input format. The sequence length is the number of rows of the sparse matrix. The sequenceStartFlag specifies whether this sequence is a new sequence or continuation of a previous sequence from a previous call to this method.
 
 Parameters:  
 *  _T_: data type of the created Value object. Currently, `float` and `double` are supported.
@@ -363,7 +363,7 @@ Parameters:
 ***
 `public static Value CreateSequence<T>(int dimension, int sequenceLength, int[] colStarts, int[] rowIndices, T[] nonZeroValues, DeviceDescriptor device, bool readOnly = false)`
 
-Creates a new Value object containing a sequence of samples using CSC sparse input format. The sequence length is determined by the number of rows of the sparse matrix. The created sequence is a new sequence.
+Creates a new Value object containing a sequence of samples using CSC sparse input format. The sequence length is the number of rows of the sparse matrix. The created sequence is a new sequence.
 
 Parameters:
 *  _T_: data type of the created Value object. Currently, `float` and `double` are supported.
@@ -378,7 +378,7 @@ Parameters:
 ***
 `public static Value CreateSequence<T>(int dimension, int sequenceLength, int[] colStarts, int[] rowIndices, T[] nonZeroValues, bool sequenceStartFlag, DeviceDescriptor device, bool readOnly = false)`
 
-Creates a new Value object containing a sequence of samples using CSC sparse input format. The sequence length is determined by the number of rows of the sparse matrix. The sequenceStartFlag specifies whether this sequence is a new sequence or continuation of a previous sequence.
+Creates a new Value object containing a sequence of samples using CSC sparse input format. The sequence length is the number of rows of the sparse matrix. The sequenceStartFlag specifies whether this sequence is a new sequence or continuation of a previous sequence.
 
 Parameters:  
 *  _T_: data type of the created Value object. Currently, `float` and `double` are supported.
@@ -395,14 +395,24 @@ Parameters:
 ### The following methods create a Value object from NDArrayView. 
 
 ***
-`public static Value Create(NDShape sampleShape, IEnumerable<NDArrayView> sequences, IEnumerable<bool> sequenceStartFlags, DeviceDescriptor device, bool readOnly = false)`
+`public static Value Create(NDShape sampleShape, IEnumerable<NDArrayView> sequences, DeviceDescriptor device, bool readOnly = false)`
 
-Creates a new Value object based on a collection of NDArrayViews.
+Creates a new Value object based on a collection of NDArrayViews. Each sequence in _sequences_ is a new sequence.
 
 Parameters:  
 *  _sampleShape_: the tensor shape of the Value being created.
 *  _sequences_: a collection of sequences represented by NDArrayView. Each NDArrayView represents a sequence.
-*  _sequenceStartFlag_: `true` indicates that it is a new sequence. `false` means a continuation of a previous sequence.
+*  _device_: on which device the Value object should be created.
+*  _readOnly_: the Value is read-only if this flag is `true`.
+    
+`public static Value Create(NDShape sampleShape, IEnumerable<NDArrayView> sequences, IEnumerable<bool> sequenceStartFlags, DeviceDescriptor device, bool readOnly = false)`
+
+Creates a new Value object based on a collection of NDArrayViews. The sequenceStartFlags specifies whether a sequence is a new sequence or continuation of a previous sequence.
+
+Parameters:  
+*  _sampleShape_: the tensor shape of the Value being created.
+*  _sequences_: a collection of sequences represented by NDArrayView. Each NDArrayView represents a sequence.
+*  _sequenceStartFlags_: A collection of boolean values. Each element represents whether the corresponding sequence in _sequences_ is a new sequence (in case of `true`) or a continuation of a previous sequence (in case of `false`).
 *  _device_: on which device the Value object should be created.
 *  _readOnly_: the Value is read-only if this flag is `true`.
 
