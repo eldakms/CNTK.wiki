@@ -23,6 +23,7 @@ For instructions on how to install a NuGet package, please refer to the NuGet do
 ## Current Release
 The current release of CNTK Eval Nuget Packages support the following interfaces
 * [CNTK Library Managed Eval Interface](./CNTK-Library-Managed-API)
+* [CNTK Library C++ Eval Interface](./CNTK-Library-Native-Eval-Interface)
 * [EvalDll C# Interface](./Managed-EvalDll-API) 
 * [EvalDll C++ Interface](./Native-EvalDll-API)
 

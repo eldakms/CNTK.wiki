@@ -55,7 +55,7 @@ Creates a composite Function that has the specified `_rootFunction_` as its root
 Creates a new Function instance which is just an alias of the specified `_operand_`.
 
 ***
-### The following methods create Value object from input data in dense format.
+### The following methods create a Value object from input data in dense format.
 
 ***
 `template <typename ElementType> static ValuePtr CNTK::Value::CreateBatch(const NDShape& sampleShape, const std::vector<ElementType>& batchData, const DeviceDescriptor& device, bool readOnly = false)`
@@ -115,7 +115,7 @@ Parameters:
 *  _readOnly_: the Value is read-only if this flag is `true`.
 
 ***
-### The following methods create Value object from input data in one-hot vector format.
+### The following methods create a Value object from input data in one-hot vector format.
 
 ***
 `template <typename ElementType> static ValuePtr CNTK::Value::CreateBatch(size_t dimension, const std::vector<size_t>& batchData, const DeviceDescriptor& device, bool readOnly = false);`
@@ -175,7 +175,7 @@ Parameters:
 *  _readOnly_: the Value is read-only if this flag is `true`.
 
 ***
-### The following methods create Value object from input data in sparse CSC format.
+### The following methods create a Value object from input data in sparse CSC format.
 Currently the Compressed Sparse Column Format (CSC) is supported. The CSC format stores the matrix in column-major format, and the array containing the column indices is compressed. A matrix in CSC format is represented by the following parameters:
 * _nonZeroValues_: the data array that holds all nonzero values of the matrix in column-major format.
 * _rowIndices_: the array that contains the row indices of the corresponding elements in array _nonZeroValues_.   

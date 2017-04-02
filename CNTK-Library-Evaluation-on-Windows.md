@@ -1,6 +1,6 @@
 The CNTK library on Windows is currently available in C++, C#/.NET and Python. 
 
-## Using the CNTK Library Managed API 
+## Using CNTK Library C#/.NET Managed API 
 The CNTK Library Managed Eval API provides a managed (.NET) library for evaluation of CNTK models on CPU and GPU using C# and other .NET languages. The Nuget package CNTK.CPUOnly is for evaluation on CPU, and the CNTK.GPU is for evaluation on devices with NVIDIA GPU.  These Nuget packages are available at Nuget.org (search for CNTK). Please refer to the [NuGet Package](./NuGet-Package) page for details on how to get started with CNTK Library NuGet Packages. 
 
 The CNTK Library Managed Eval API allows you to load pre-trained models onto the specified device (CPU or GPU), retrieve model inputs and outputs information, prepare your input data for evaluation. It supports both dense, one-hot vector and sparse CSC format data. The input data can be a single sample, batch of multiple samples, a sequence of samples, or a batch of sequences with variable lengths. A detailed description about batch and sequence format can be found at the page [CNTK Concepts](https://www.cntk.ai/pythondocs/sequence.html#cntk-concepts). After evaluation, the API provides convenient methods to get results.
@@ -25,7 +25,7 @@ The  [CNTKLibraryEvalExamples](https://github.com/Microsoft/CNTK/blob/master/Exa
 
 If you do not want to use NuGet Package, you can add `Cntk.Core.Managed-<VERSION>.dll` as reference to your project. The `Cntk.Core.Managed` dll and all dependent dlls can be found in the CNTK binary release package on the [CNTK Releases page](https://github.com/Microsoft/CNTK/releases). (Please refer [here](./CNTK-Shared-Libraries-Naming-Format) for CNTK binary naming scheme). Please make sure in this case that the path to `Cntk.Core.Managed` dll and its [dependencies](./CNTK-Library-Evaluation-on-Windows#shipping-CNTK-library-with-your-windows-application) (see list at the end of this page) are included in the search path of dlls for your application. 
 
-## Using the C++ CNTK Library API for evaluation
+## Using CNTK Library C++ API for evaluation
 
 The CNTK Nuget packages CNTK.CPUOnly and CNTK.GPU also contain C++ CNTK Library. Please refer to the [NuGet Package](./NuGet-Package) page for details on how to get CNTK NuGet Packages. Please note that C++ CNTK Library requires Visual Studio 2015 Update 3 and the target platform in the project property should be X64.
 
@@ -44,7 +44,7 @@ For concurrent evaluation of multiple requests, `CNTK::Function::Clone()` should
 
 The C++ examples [`CNTKLibraryCPPEvalCPUOnlyExamples`](https://github.com/Microsoft/CNTK/tree/master/Examples/Evaluation/CNTKLibraryCPPEvalCPUOnlyExamples) and [`CNTKLibraryCPPEvalGPUExamples`](https://github.com/Microsoft/CNTK/tree/master/Examples/Evaluation/CNTKLibraryCPPEvalGPUExamples) illustrate the usage pattern above. The [Eval Examples](./CNTK-Eval-Examples) page provides detailed steps about building and running examples.
 
-For details on C++ CNTK Library API for evaluation, please refer to the [CNTK Library Evaluation Interface](./CNTK-Library-Native-Eval-Interface) page in this wiki.
+For details on C++ CNTK Library API for evaluation, please refer to the [CNTK Library C++ Evaluation Interface](./CNTK-Library-Native-Eval-Interface) page in this wiki.
 
 Alternatively, you can use C++ CNTK Library without the NuGet Package. You can either get `Cntk.Core-<VERSION>.lib` and all dependent dlls from CNTK release packages on the [CNTK Releases page](https://github.com/Microsoft/CNTK/releases) or build them from CNTK source code. (Please refer [here](./CNTK-Shared-Libraries-Naming-Format) for CNTK binary naming scheme.) In this case, you need to configure include and library path to point to the correct directory, and make sure that the build configuration (Debug or Release) of the CNTK Library is the same as that of your project setting (Otherwise you will get unexpected exceptions). The CNTK release package contains only the release build of binaries. Please also note that CNTK Library requires 64bit platform, and the path to `Cntk.Core` and its [dependencies](./CNTK-Library-Evaluation-on-Windows#shipping-CNTK-library-with-your-windows-application) below should be in the search path of dlls for your application.
 
