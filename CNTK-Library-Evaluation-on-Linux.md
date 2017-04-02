@@ -11,7 +11,7 @@ Any program using the evaluation library needs to link `libCntk.Core` and `libCn
 ```
 as well as appropriate search path for both libraries. (Please refer [here](./CNTK-Shared-Libraries-Naming-Format) for CNTK binary naming scheme). Please use [the same compiler version](./Setup-CNTK-on-Linux#c-compiler) as that used to build libraries. The [Examples/Evaluation/CNTKLibraryCPPEvalCPUOnlyExamples](https://github.com/Microsoft/CNTK/blob/master/Examples/Evaluation/CNTKLibraryCPPEvalCPUOnlyExamples) and [Examples/Evaluation/CNTKLibraryCPPEvalGPUExamples](https://github.com/Microsoft/CNTK/blob/master/Examples/Evaluation/CNTKLibraryCPPEvalGPUExamples) in the CNTK source code illustrates the usage pattern in Linux. The [Makefile](https://github.com/Microsoft/CNTK/blob/master/Makefile) contains the target CNTKLIBRARY_CPP_EVAL_EXAMPLES showing how to build the example.
 
-For details on the CNTK Library for evaluation, please refer to the [CNTK Library Evaluation Interface](./Native-CNTK-Library-Eval-Interface) page in this wiki.
+For details on the CNTK Library for evaluation, please refer to the [CNTK Library Evaluation Interface](./CNTK-Library-Native-Eval-Interface) page in this wiki.
 
 ### Using Python
 You can use Python to evaluate a pre-trained model. Examples can be found [here](./Evaluate-a-saved-convolutional-network).

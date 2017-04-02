@@ -2,8 +2,8 @@
 
 The CNTK Eval NuGet package is a NuGet package containing the necessary libraries and assemblies to enable .NET and Windows C++ applications to perform CNTK model evaluation. There are 3 Nuget packages:
 
-* **CNTK.CPUOnly**: provides [CNTK C#/.NET Managed Eval Library](./CNTK-Library-Managed-API) and [C++ Library](./Native-CNTK-Library-Eval-Interface) for CPU only machines.
-* **CNTK.GPU**: provides [CNTK C#/.NET Managed Eval Library](./CNTK-Library-Managed-API) and [C++ Library](./Native-CNTK-Library-Eval-Interface) for GPU enabled machines.
+* **CNTK.CPUOnly**: provides [CNTK C#/.NET Managed Eval Library](./CNTK-Library-Managed-API) and [C++ Library](./CNTK-Library-Native-Eval-Interface) for CPU only machines.
+* **CNTK.GPU**: provides [CNTK C#/.NET Managed Eval Library](./CNTK-Library-Managed-API) and [C++ Library](./CNTK-Library-Native-Eval-Interface) for GPU enabled machines.
 * **Microsoft.Research.CNTK.CpuEval-mkl**: provides [CNTK EvalDll API](./EvalDll-Evaluation-Overview). It supports CPU only.
 
 ## Installation
