@@ -16,23 +16,23 @@ Motivation (15 min)
 
 Basics (45 min + 45 min)
 
-> •	Tensor Operations, Data readers, built-in data augmentation, basic CNTK – hands-on lab
+> •	Tensor Operations, Data readers, built-in data augmentation, Optimizations 
 
 > •	RNN/LSTM modules – Embeddings, sequence tagging / classification
 
-> •	Seq-to-seq basic (45 min) – Hands-on Lab
+> •	[Sequence classification](https://github.com/Microsoft/CNTK/blob/v2.0.beta15.0/Tutorials/CNTK_202_Language_Understanding.ipynb) (45 min) – Hands-on Lab
 
 Break (15 min)
 
 Advanced 
 
-> *	Sequence to Sequence with Attention (30 min) – Hands-on Lab
+> *	[Sequence to Sequence with Attention](https://github.com/Microsoft/CNTK/blob/v2.0.beta15.0/Tutorials/CNTK_204_Sequence_To_Sequence.ipynb) (45 min) – Hands-on Lab
 
-> *	ReasoNet (45 min) – code walk through
+> *	[ReasoNet](https://github.com/Microsoft/CNTK/blob/penhe/reasonet_tutorial/Tutorials/CNTK_302_ReasoNet.ipynb) (45 min) – code walk through
 
-Optimization & scale-out (30 min)
+Scale-out (15min)
 
-> •	Enable parallel training, 1 bit SGD and block momentum
+> •	Enable parallel training
 
 *	Conclusion and QA (15 min)
 
