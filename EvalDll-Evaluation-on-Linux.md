@@ -13,6 +13,6 @@ Any program using the evaluation library needs to link `libCntk.Core` and `libCn
 ```
 -lCntk.Eval-<VERSION> -lCntk.Math-<VERSION>
 ```
-as well as appropriate search path for both libraries. (Please refer [here](https://github.com/Microsoft/CNTK/wiki/CNTK-Shared-Libraries-Naming-Format) for CNTK binary naming scheme.). Please use [the same compiler version](https://github.com/Microsoft/CNTK/wiki/Setup-CNTK-on-Linux#c-compiler) as that used to build libraries. The [Examples/Evaluation/CPPEvalClient](https://github.com/Microsoft/CNTK/blob/master/Examples/Evaluation/CPPEvalClient) in the CNTK source code illustrates the usage pattern in Linux. The [Makefile](https://github.com/Microsoft/CNTK/blob/master/Makefile) contains the target EVAL_SAMPLE_CLIENT showing how to build the example.
+as well as appropriate search path for both libraries. (Please refer [here](./CNTK-Shared-Libraries-Naming-Format) for CNTK binary naming scheme.). Please use [the same compiler version](./Setup-CNTK-on-Linux#c-compiler) as that used to build libraries. The [Examples/Evaluation/CPPEvalClient](https://github.com/Microsoft/CNTK/blob/master/Examples/Evaluation/CPPEvalClient) in the CNTK source code illustrates the usage pattern in Linux. The [Makefile](https://github.com/Microsoft/CNTK/blob/master/Makefile) contains the target EVAL_SAMPLE_CLIENT showing how to build the example.
 
 For details on the C++ API provided by EvalDll, please refer to the [C++ EvalDll API](./Native-EvalDll-API) page in this wiki.
