@@ -15,5 +15,5 @@ Although an already trained model has a specific set of output nodes, it is some
 
 ## Current limitations
 - Single threaded evaluation    
-The CNTK evaluation library, and by extension the managed `EvalWrapper` library, are single threaded and single re-entrancy. That means that a single model can only be evaluated by a single thread at a time. However, it is possible to load multiple models in the same process and query each model using a single thread.
+The CNTK evaluation EvalDll library, and by extension the managed EvalWrapper library, are single threaded and single re-entrancy. That means that a single model can only be evaluated by a single thread at a time. However, it is possible to load multiple models in the same process and query each model using a single thread.
 - Any program that links the pre-built evaluation libraries (`Cntk.Eval` and `Cntk.Eval.Wrapper` dlls in Windows, and `libCntk.Eval` in Linux) of the CNTK binary package should use the same compiler version as that is used to build the pre-built libraries. 
