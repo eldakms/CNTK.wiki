@@ -24,8 +24,8 @@ For instructions on how to install a NuGet package, please refer to the NuGet do
 The current release of CNTK Eval Nuget Packages support the following interfaces
 * [CNTK Library Managed Eval Interface](./CNTK-Library-Managed-API)
 * [CNTK Library C++ Eval Interface](./CNTK-Library-Native-Eval-Interface)
-* [EvalDll C# Interface](./Managed-EvalDll-API) 
-* [EvalDll C++ Interface](./Native-EvalDll-API)
+* [EvalDll C# Interface](./EvalDll-Managed-API) 
+* [EvalDll C++ Interface](./EvalDll-Native-API)
 
 ## Linux
 There is a Linux equivalent set of libraries (albeit not available through NuGet) that enables CNTK model evaluations in Linux using C++. Refer to the [CNTK Evaluation Overview](./CNTK-Evaluation-Overview) page for details.

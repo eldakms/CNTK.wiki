@@ -19,7 +19,7 @@ The usual steps for model evaluation using CNTK Library Managed API include:
 
 In order to evaluate multiple evaluation requests in parallel, `clone()` should be called to create multiple Function instances before Evaluate(). The [`EvaluateMultipleImagesInParallel()`](https://github.com/Microsoft/CNTK/blob/master/Examples/Evaluation/CNTKLibraryCSEvalCPUOnlyExamples/CNTKLibraryCSEvalExamples.cs) demonstrates how to evaluate concurrent requests using CNTK C#/.NET Managed API.
 
-The CNTK Library Managed API is described in the [CNTK Library Managed API](./CNTK-Library-Managed-API) page.
+The CNTK Library Managed API is described in the [CNTK Library C#/.NET Managed API](./CNTK-Library-Managed-API) page.
 
 The  [CNTKLibraryEvalExamples](https://github.com/Microsoft/CNTK/blob/master/Examples/Evaluation/CNTKLibraryEvalExamples.sln) shows how to evaluate a model in C# using CNTK Library NuGet packages. Please see the [Eval Examples](./CNTK-Eval-Examples) page for building and running examples.
 
