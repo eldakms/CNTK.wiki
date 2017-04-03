@@ -63,7 +63,7 @@ This release contains the following **breaking changes in CNTK Python API**:
 * Improved CLS compliance to better support other .NET languages.
 * Performance optimizations.
 * Multiple bug fixes, including memory safety and concurrent evaluations.
-* 
+
 The updated APIs are described in [this Wiki page](https://github.com/Microsoft/CNTK/wiki/CNTK-Library-Managed-API).
 
 #### Breaking changes
