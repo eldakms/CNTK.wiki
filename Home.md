@@ -17,8 +17,8 @@ Here are a few pages to get started:
 * [How to contribute to CNTK](./Contributing-to-CNTK)
 * Give us feedback through these [channels](https://github.com/Microsoft/CNTK/wiki/Feedback-Channels).
 
-***2017-03-31.* V 2.0 Release Candidate 1**  
-With Release Candidate 1 the Microsoft Cognitive Toolkit enters the final set of enhancements before release of the production version of CNTK v.2.0. 
+***2017-03-31.* CNTK 2.0 Release Candidate 1**  
+With Release Candidate 1 the Microsoft Cognitive Toolkit enters the final set of enhancements before release of the production version of CNTK 2.0. 
 
 Highlights:
 * The release candidate contains [all changes and improvements introduced in CNTK 2.0 during beta phase](https://github.com/Microsoft/CNTK/wiki/CNTK-2.0-Beta-Highlights).
