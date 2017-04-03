@@ -54,7 +54,7 @@ This release contains the following **breaking changes in CNTK Python API**:
   * cross validation configuration
   * test configuration
 
-### CNTK Python API
+### CNTK C#/.NET Managed API
 
 #### New and improved features
 
