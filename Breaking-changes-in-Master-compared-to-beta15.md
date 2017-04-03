@@ -37,4 +37,7 @@ These are the current breaking changes:
     - always returns NumPy arrays, so no sequences could be supported
     - only supports dense arrays
     - does not allow to throw exceptions from within the array interface
-
+- Deprecated parameters were removed from `training_session`. The progress printer should be now passed directly to the trainer, not to the training session. To configure different aspects of the training session, please use configuration objects. In the new version CNTK supports:
+    - checkpoint configuration
+    - cross validation configuration
+    - test configuration
