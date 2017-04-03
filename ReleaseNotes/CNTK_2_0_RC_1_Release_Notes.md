@@ -86,12 +86,12 @@ This release contains the following **breaking changes in CNTK C# API**:
 public NDShape(int numAxes, int dimension)
 public NDShape(int numAxes)
 public int Rank { get; }  
-public System.Collections.Generic.IList<int> Dimensions { get; }
+public IList<int> Dimensions { get; }
 public int TotalSize { get; }
 public int this[int key] { get; }  
 public NDShape SubShape(int beginAxisId, int endAxisId)    
 public NDShape SubShape(int beginAxisId)    
-public static NDShape CreateNDShape(System.Collections.Generic.IEnumerable<int> dimensions)
+public static NDShape CreateNDShape(IEnumerable<int> dimensions)
 ```	 
 * Class `DeviceDescriptor`
 ```
@@ -136,14 +136,14 @@ public IList<Axis> DynamicAxes { get; }
 * Class `Value`
 ```
 public static Value CreateBatch<T>(NDShape sampleShape, IEnumerable<T> batch, DeviceDescriptor device, bool readOnly = false)
-public static Value CreateSequence<T>(NDShape sampleShape,  IEnumerable<T> sequence,  DeviceDescriptor device, bool readOnly = false)
-public static Value CreateSequence<T>(NDShape sampleShape, IEnumerable<T> sequence,  bool sequenceStartFlag, DeviceDescriptor device, bool readOnly = false)
-public static Value CreateBatchOfSequences<T>(NDShape sampleShape, IEnumerable<IEnumerable<T>> batchOfSequences,                                                  DeviceDescriptor device,  bool readOnly = false)
-public static Value CreateBatchOfSequences<T>(NDShape sampleShape, IEnumerable<IEnumerable<T>> batchOfSequences,                                                  IEnumerable<bool> sequenceStartFlags,  DeviceDescriptor device,  bool readOnly = false)
-public static Value Create<T>(NDShape sampleShape, IEnumerable<IEnumerable<T>> sequences,                                  IEnumerable<bool> sequenceStartFlags,  DeviceDescriptor device, bool readOnly = false)
-public static Value Create<T>(NDShape sampleShape, IEnumerable<IEnumerable<int>> sequences,                                  IEnumerable<bool> sequenceStartFlags,  DeviceDescriptor device,  bool readOnly = false)
+public static Value CreateSequence<T>(NDShape sampleShape, IEnumerable<T> sequence, DeviceDescriptor device, bool readOnly = false)
+public static Value CreateSequence<T>(NDShape sampleShape, IEnumerable<T> sequence, bool sequenceStartFlag, DeviceDescriptor device, bool readOnly = false)
+public static Value CreateBatchOfSequences<T>(NDShape sampleShape, IEnumerable<IEnumerable<T>> batchOfSequences, DeviceDescriptor device, bool readOnly = false)
+public static Value CreateBatchOfSequences<T>(NDShape sampleShape, IEnumerable<IEnumerable<T>> batchOfSequences, IEnumerable<bool> sequenceStartFlags, DeviceDescriptor device,  bool readOnly = false)
+public static Value Create<T>(NDShape sampleShape, IEnumerable<IEnumerable<T>> sequences, IEnumerable<bool> sequenceStartFlags, DeviceDescriptor device, bool readOnly = false)
+public static Value Create<T>(NDShape sampleShape, IEnumerable<IEnumerable<int>> sequences, IEnumerable<bool> sequenceStartFlags, DeviceDescriptor device, bool readOnly = false)
 public static Value Create(NDShape sampleShape, IEnumerable<NDArrayView> sequences, DeviceDescriptor device, bool readOnly = false)
-public static Value Create(NDShape sampleShape, IEnumerable<NDArrayView> sequences, IEnumerable<bool> sequenceStartFlags, DeviceDescriptor device,  bool readOnly = false)
+public static Value Create(NDShape sampleShape, IEnumerable<NDArrayView> sequences, IEnumerable<bool> sequenceStartFlags, DeviceDescriptor device, bool readOnly = false)
 ```
 
 ### CNTK NuGet package
