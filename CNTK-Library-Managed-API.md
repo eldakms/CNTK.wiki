@@ -64,35 +64,35 @@ Parameters:
 ***
 `public Function Clone(ParameterCloningMethod parameterCloneMethod = ParameterCloningMethod.Share)`
 
-Clones 'this' Function. 
+Clones 'this' Function.
 
-Parameters:   
-*  _parameterCloneMethod_: specify how the parameters of Function are cloned: `ParameterCloningMethod.Share` - Parameters are shared between the Function being cloned and the new clone. This value is used if the cloned Function is used for concurrent evaluation. `ParameterCloningMethod.Clone` - New learnable Parameters are created and initialized with the current values of the corresponding Parameters of the Function being cloned. `ParameterCloningMethod.Freeze` - Parameters are cloned and made immutable; i.e. Constants in the new clone (e.g. for use as a fixed feature extractor). ParameterCloningMethod is defined [here](./CNTK-Library-Managed-API#enum-parametercloningmethod).
+Parameters:
+*  _parameterCloneMethod_: specify how the parameters of Function are cloned: `ParameterCloningMethod.Share` - Parameters are shared between the Function being cloned and the new clone. This value should be used if the cloned Function is used for concurrent evaluation. `ParameterCloningMethod.Clone` - New learnable Parameters are created and initialized with the current values of the corresponding Parameters of the Function being cloned. `ParameterCloningMethod.Freeze` - Parameters are cloned and made immutable; i.e. Constants in the new clone (e.g. for use as a fixed feature extractor). ParameterCloningMethod is defined [here](./CNTK-Library-Managed-API#enum-parametercloningmethod).
 
 ***
 `public Function FindByName(string name, bool nestedSearchInsideBlockFunction)`
 
-Find a function with the given name in the Function graph underlying 'this' Function. If more than one function with the same name, an exception is thrown. If nestedSearchInsideBlockFunction is true, all functions inside block functions are also searched for the given name.
+Find a function with the given name in the Function graph underlying 'this' Function. If more than one function with the same name exists, an exception is thrown. If nestedSearchInsideBlockFunction is true, search all functions inside block functions too.
 
-Parameters:   
-*  _name_: the name that the returned function should match. 
-*  _nestedSearchInsideBlockFunction_: if it is true, all functions inside block functions are also searched for the given name.
+Parameters:
+*  _name_: the name to be searched for.
+*  _nestedSearchInsideBlockFunction_: if it is true, all functions inside block functions are also examined.
 
 ***
 `public IList<Function> FindAllWithName(string name, bool nestedSearchInsideBlockFunction = false)`
 
-Find a list of functions with the given name in the Function graph underlying 'this' Function. If nestedSearchInsideBlockFunction is true, all functions inside block functions are also searched for the given name.
+Find a list of functions with the given name in the Function graph underlying 'this' Function. If nestedSearchInsideBlockFunction is true, search all functions inside block functions too.
 
-Parameters:   
-*  _name_: the name that the returned functions should match. 
-*  _nestedSearchInsideBlockFunction_: if it is true, all functions inside block functions are also searched for the given name.
+Parameters:
+*  _name_: the name to be searched for.
+*  _nestedSearchInsideBlockFunction_: if it is true, all functions inside block functions are also examined.
 
 ***
 `public static Function LoadModel(string modelFile, DeviceDescriptor computeDevice)`
 
 Load a Function from a model file.
 
-Parameters:   
+Parameters:
 *  _modelFile_: the path to the model file.
 *  _computeDevice_: the device on which the Function is loaded.
 
@@ -101,16 +101,16 @@ Parameters:
 
 Load a Function from a memory buffer representing a model.
 
-Parameters:   
+Parameters:
 *  _modelBuffer_: the byte array contains the serialized model content.
 *  _computeDevice_: the device on which the Function is loaded.
 
 ***
 `public static Function Combine(IEnumerable<Variable> operands)`
 
- Create a new Function instance which just combines the outputs of the specified list of 'operands' of Functions such that the 'Outputs' of the new 'Function' are union of the 'Outputs' of each of the specified 'operands' Functions. As an example, when creating a classification model, typically the CrossEntropy loss Function and the ClassificationError Function comprise the two roots of the computation graph which can be "Combine"d to create a single Function with 2 outputs; viz. CrossEntropy loss and ClassificationError output.
+ Create a new Function instance which combines the outputs of the specified list of 'operands' of Functions. The 'Outputs' of the new 'Function' are union of the 'Outputs' of each of the specified 'operands' Functions. As an example, when creating a classification model, typically the CrossEntropy loss Function and the ClassificationError Function comprise the roots of the computation graph which can be "Combine"d to create a single Function with 2 outputs; viz. CrossEntropy loss and ClassificationError output.
 
-Parameters:   
+Parameters:
 *  _operands_: the list of the functions or variables that should be included in the Outputs of the new function.
 
 ***
@@ -127,7 +127,7 @@ Parameters:
 
 Creates a new Function instance which is just an alias of the specified operand.
 
-Parameters:   
+Parameters:
 *  _operand_: the function or variable that the alias function is created for.
 *  _name_: the name of the new function to be created.
 
@@ -203,7 +203,7 @@ Parameter:
 
 Creates a new Value object containing a batch of samples. The number of samples in the batch is the number of elements in _batch_ divided by the size of _shape_ (A runtime error occurs if the remainder is not zero). The created Value object contains a copy of the specified data in _batch_.
  
-Parameters:  
+Parameters:
 *  _sampleShape_: the tensor shape of the Value object. 
 *  _batch_: the data to be contained in the Value object. 
 *  _device_: on which device the Value object should be created.
@@ -214,7 +214,7 @@ Parameters:
 
 Creates a new Value object containing a sequence of samples. The created Value object contains a copy of the specified data in _sequence_. The sequence length is the number of elements in _sequence_ divided by the size of _shape_ (A runtime error occurs if the remainder is not zero). The created sequence is a new sequence.
  
-Parameters: 
+Parameters:
 *  _sampleShape_: the tensor shape of the Value. 
 *  _sequence_: the data to be contained in the Value. 
 *  _device_: on which device the Value object should be created.
@@ -225,7 +225,7 @@ Parameters:
 
 Creates a new Value object containing a sequence of samples. The created Value object contains a copy of the specified _sequence_ data. The sequenceStartFlag specifies whether this sequence is a new sequence or continuation of a previous sequence from a previous call to this method. The sequence length is the number of elements in _sequence_ divided by the size of _shape_ (A runtime error occurs if the remainder is not zero).
 
-Parameters:   
+Parameters:
 *  _sampleShape_: the tensor shape of the Value. 
 *  _sequence_: the data to be contained in the Value.
 *  _sequenceStartFlag_: `true` indicates that it is a new sequence. `false` means a continuation of a previous sequence.
@@ -275,7 +275,7 @@ Parameters:
 
 Creates a new Value object containing a sequence of samples. Each sample is represented by an index value that points to the non-zero value in the one-hot vector of _dimension_ elements. The sequence length is the number of elements in _sequence_. The created sequence is a new sequence.
 
-Parameters:  
+Parameters:
 *  _T_: data type of the created Value object. Currently, `float` and `double` are supported.
 *  _dimension_: the size of dimension of the one-hot vector. 
 *  _sequence_: the collection of indexes representing the sequence of samples. 
@@ -287,7 +287,7 @@ Parameters:
 
 Creates a new Value object containing a sequence of samples. Each sample is represented by an index value that points to the non-zero value in the one-hot vector of _dimension_ elements. The sequenceStartFlag specifies whether this sequence is a new sequence or continuation of a previous sequence from a previous call to this method. The sequence length is the number of elements in _sequence_.
 
-Parameters:  
+Parameters:
 *  _T_: data type of the created Value object. Currently, `float` and `double` are supported.
 *  _dimension_: the size of dimension of the one-hot vector. 
 *  _sequence_: the collection of indexes representing the sequence of samples. 
@@ -349,7 +349,7 @@ Parameters:
 
 Creates a new Value object containing a sequence of samples using CSC sparse input format. The sequence length is the number of rows of the sparse matrix. The sequenceStartFlag specifies whether this sequence is a new sequence or continuation of a previous sequence from a previous call to this method.
 
-Parameters:  
+Parameters:
 *  _T_: data type of the created Value object. Currently, `float` and `double` are supported.
 *  _sampleShape_: the tensor shape of the Value. For sparse input, the tensor shape leading dimensionality must be the same as the total size of the tensor shape.
 *  _sequenceLength_: the sequence length, which is also the number of rows in the sparse matrix.
@@ -380,7 +380,7 @@ Parameters:
 
 Creates a new Value object containing a sequence of samples using CSC sparse input format. The sequence length is the number of rows of the sparse matrix. The sequenceStartFlag specifies whether this sequence is a new sequence or continuation of a previous sequence.
 
-Parameters:  
+Parameters:
 *  _T_: data type of the created Value object. Currently, `float` and `double` are supported.
 *  _dimension_: the number of columns in the sparse matrix.
 *  _sequenceLength_: the sequence length, which is also the number of rows in the sparse matrix.
@@ -399,7 +399,7 @@ Parameters:
 
 Creates a new Value object based on a collection of NDArrayViews. Each sequence in _sequences_ is a new sequence.
 
-Parameters:  
+Parameters:
 *  _sampleShape_: the tensor shape of the Value being created.
 *  _sequences_: a collection of sequences represented by NDArrayView. Each NDArrayView represents a sequence.
 *  _device_: on which device the Value object should be created.
@@ -409,7 +409,7 @@ Parameters:
 
 Creates a new Value object based on a collection of NDArrayViews. The sequenceStartFlags specifies whether a sequence is a new sequence or continuation of a previous sequence.
 
-Parameters:  
+Parameters:
 *  _sampleShape_: the tensor shape of the Value being created.
 *  _sequences_: a collection of sequences represented by NDArrayView. Each NDArrayView represents a sequence.
 *  _sequenceStartFlags_: A collection of boolean values. Each element represents whether the corresponding sequence in _sequences_ is a new sequence (in case of `true`) or a continuation of a previous sequence (in case of `false`).

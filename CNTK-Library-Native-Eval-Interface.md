@@ -14,7 +14,7 @@ This method loads a model file and returns the pointer to the Function that repr
 This method loads a model from a memory buffer and returns the pointer to the Function that represents the loaded model. The `modelBuffer` points to the buffer containing the serialized model content, and the `modelBufferLength` is the buffer length. The `computeDevice` specifies the device to run evaluation.
 
 ***
-### The following method evaluates the Function using specified input.
+### The following method evaluates the Function using the specified input.
 
 ***
 `void CNTK::Function::Evaluate(const std::unordered_map<Variable, ValuePtr>& arguments, std::unordered_map<Variable, ValuePtr>& outputs, const DeviceDescriptor& computeDevice = DeviceDescriptor::UseDefaultDevice())`
@@ -22,27 +22,27 @@ This method loads a model from a memory buffer and returns the pointer to the Fu
 This method starts evaluation of the `this` Function representing the model with specificed parameters. The `arguments` contains values of all input variables required for evaluation, and the `outputs` store the values of output variables. The storage of output values can either be pre-allocated by the caller, or by the system if the ValuePtr mapping is passed as null by the caller. The `computeDevice` specifies the device to run evaluation.
 
 ***
-### The following methods are helper funcitons to manipuate the Function to be evaluated.
+### The following methods are helper functions to manipulate the Function to be evaluated.
 
 ***
 `FunctionPtr CNTK::Function::Clone(ParameterCloningMethod parameterCloneMethod = ParameterCloningMethod::Clone, const std::unordered_map<Variable, Variable>& replacements = {}) const;`
 
-This method clones `this` Function. For evaluation, this method is called to create a cloned Function which can then be used by another thread to evaluate the same model. For this purpose, the `parameterCloneMethod` should be set to its default value `ParameterCloningMethod::Share`. The parameter `replacements` specifies any variable replacements that are applied in the cloned Function instance, and is usually not needed for evaluation. 
+For evaluation, this method is called to create a cloned Function which can then be used by another thread to evaluate the same model. For this purpose, the `parameterCloneMethod` should be set to its default value `ParameterCloningMethod::Share`. The parameter `replacements` specifies any variable replacements that are applied in the cloned Function instance, and is usually not needed for evaluation. 
 
 ***
 `FunctionPtr CNTK::Function::FindByName(const std::wstring& name, bool nestedSearchInsideBlockFunction = false)`
 
-Find a function with the given name in the Function graph underlying 'this' Function. If more than one function with the same name, an exception is thrown. The paramter _name_ specifies the name that the returned function should match. If _nestedSearchInsideBlockFunction_ is true, all functions inside block functions are also searched for the given name.
+Find a function with the given _name_ in the Function graph underlying 'this' Function. If more than one function with the same name exists, an exception is thrown. If _nestedSearchInsideBlockFunction_ is true, all functions inside block functions are also searched.
 
 ***
 `std::vector<FunctionPtr> CNTK::Function::FindAllWithName(const std::wstring& name, bool nestedSearchInsideBlockFunction = false)`
 
-Find a list of functions with the given name in the Function graph underlying 'this' Function. The paramter _name_ specifies the name that the returned function should match. If _nestedSearchInsideBlockFunction_ is true, all functions inside block functions are also searched for the given name.
+Find a list of functions with the given _name_ in the Function graph underlying 'this' Function. If _nestedSearchInsideBlockFunction_ is true, all functions inside block functions are also searched.
 
 ***
 `FunctionPtr CNTK::Combine(const std::vector<Variable>& operands, const std::wstring& name = L"")`
 
- Create a new Function instance which just combines the outputs of the specified list of `_operands_` of Functions such that the 'Outputs' of the new 'Function' are union of the 'Outputs' of each of the specified `operands` Functions. As an example, when creating a classification model, typically the CrossEntropy loss Function and the ClassificationError Function comprise the two roots of the computation graph which can be "Combine"d to create a single Function with 2 outputs; viz. CrossEntropy loss and ClassificationError output.
+ Create a new Function instance which combines the outputs of the specified list of 'operands' of Functions. The 'Outputs' of the new 'Function' are union of the 'Outputs' of each of the specified 'operands' Functions. As an example, when creating a classification model, typically the CrossEntropy loss Function and the ClassificationError Function comprise the roots of the computation graph which can be "Combine"d to create a single Function with 2 outputs; viz. CrossEntropy loss and ClassificationError output.
 
 ***
 `FunctionPtr CNTK::AsComposite(const FunctionPtr& rootFunction, const std::wstring& name = L"")`

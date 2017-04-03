@@ -1,6 +1,6 @@
 ## Evaluating a model using cntk.exe
 
-Evaluating a model using the CNTK executable itself, i.e. cntk.exe, is similar to the training process. But instead of using the "train" command, the "eval" command is placed in the configuration file. 
+Evaluating a model using the CNTK executable itself, i.e. cntk.exe, is similar to the training process. But instead of using the "train" command, the "eval" command is placed in the configuration file.
 
 ### Using the CNTK executable for evaluation has the following advantages:
 #### CPU/GPU capability

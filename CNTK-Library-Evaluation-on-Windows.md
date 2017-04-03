@@ -14,7 +14,7 @@ The usual steps for model evaluation using CNTK Library Managed API include:
      * [`CreateSequence()`](./CNTK-Library-Managed-API#class-value) creates a Value object containing a sequence with multiple samples. It is possible to specify whether this sequence is a new sequence or continuation of a previous sequence at the same index in the sequences list from a previous call to this method.
      * [`CreateBatchOfSequences()`](./CNTK-Library-Managed-API#class-value) creates a Value object containing a batch of sequences. Each sequence consists of variable length samples. 
      All the methods above support both dense, one-hot vector or sparse CSC format as input.
-  5. Call the [`Evaluate()`](./CNTK-Library-Managed-API#class-function) method of the Function instance returned by LoadModel() to start model evaluation. Besides the input Variables and their associated Values, Evaluate() also requires to specify the output Variables and possible Values. The caller may explicitly pass the Value object for a output variable or pass `null` in which case CNTK Library allocates the actual storage for the output value. On return the Value objects associated with the output variables contain the results of evaluation.
+  5. Call the [`Evaluate()`](./CNTK-Library-Managed-API#class-function) method of the Function instance returned by LoadModel() to start model evaluation. The parameter `arguments` defines input Variables and their associated Values, and `outputs` defines output Variables. If the Value object of a output variable is `null`, CNTK Library allocates the actual storage for the output Value. On return, Evaluate() saves the evaluation results into the Value objects associated the output variables.
   6. Call the [`GetDenseData()/GetOneHotData()`](./CNTK-Library-Managed-API#class-value) method of the output Value to get the results in plain data format. It copies the data stored in the Value object into the buffer as a list of sequences with variable length samples, either in dense format or one-hot vector format (support for the sparse format will be added soon). 
 
 In order to evaluate multiple evaluation requests in parallel, `clone()` should be called to create multiple Function instances before Evaluate(). The [`EvaluateMultipleImagesInParallel()`](https://github.com/Microsoft/CNTK/blob/master/Examples/Evaluation/CNTKLibraryCSEvalCPUOnlyExamples/CNTKLibraryCSEvalExamples.cs) demonstrates how to evaluate concurrent requests using CNTK C#/.NET Managed API.
@@ -23,7 +23,7 @@ The CNTK Library Managed API is described in the [CNTK Library C#/.NET Managed A
 
 The  [CNTKLibraryEvalExamples](https://github.com/Microsoft/CNTK/blob/master/Examples/Evaluation/CNTKLibraryEvalExamples.sln) shows how to evaluate a model in C# using CNTK Library NuGet packages. Please see the [Eval Examples](./CNTK-Eval-Examples) page for building and running examples.
 
-If you do not want to use NuGet Package, you can add `Cntk.Core.Managed-<VERSION>.dll` as reference to your project. The `Cntk.Core.Managed` dll and all dependent dlls can be found in the CNTK binary release package on the [CNTK Releases page](https://github.com/Microsoft/CNTK/releases). (Please refer [here](./CNTK-Shared-Libraries-Naming-Format) for CNTK binary naming scheme). Please make sure in this case that the path to `Cntk.Core.Managed` dll and its [dependencies](./CNTK-Library-Evaluation-on-Windows#shipping-CNTK-library-with-your-windows-application) (see list at the end of this page) are included in the search path of dlls for your application. 
+If you do not want to use NuGet Package, you can add `Cntk.Core.Managed-<VERSION>.dll` as reference to your project. The `Cntk.Core.Managed` dll and all dependent dlls can be found in the CNTK binary release package on the [CNTK Releases page](https://github.com/Microsoft/CNTK/releases). Please make sure that the path to `Cntk.Core.Managed` dll and its [dependencies](./CNTK-Library-Evaluation-on-Windows#shipping-CNTK-library-with-your-windows-application) (see list at the end of this page) are included in the search path of dlls for your application. 
 
 ## Using CNTK Library C++ API for evaluation
 
@@ -46,10 +46,12 @@ The C++ examples [`CNTKLibraryCPPEvalCPUOnlyExamples`](https://github.com/Micros
 
 For details on C++ CNTK Library API for evaluation, please refer to the [CNTK Library C++ Evaluation Interface](./CNTK-Library-Native-Eval-Interface) page in this wiki.
 
-Alternatively, you can use C++ CNTK Library without the NuGet Package. You can either get `Cntk.Core-<VERSION>.lib` and all dependent dlls from CNTK release packages on the [CNTK Releases page](https://github.com/Microsoft/CNTK/releases) or build them from CNTK source code. (Please refer [here](./CNTK-Shared-Libraries-Naming-Format) for CNTK binary naming scheme.) In this case, you need to configure include and library path to point to the correct directory, and make sure that the build configuration (Debug or Release) of the CNTK Library is the same as that of your project setting (Otherwise you will get unexpected exceptions). The CNTK release package contains only the release build of binaries. Please also note that CNTK Library requires 64bit platform, and the path to `Cntk.Core` and its [dependencies](./CNTK-Library-Evaluation-on-Windows#shipping-CNTK-library-with-your-windows-application) below should be in the search path of dlls for your application.
+Alternatively, you can use C++ CNTK Library without the NuGet Package. You can either get `Cntk.Core-<VERSION>.lib` and all dependent dlls from the [CNTK Releases page](https://github.com/Microsoft/CNTK/releases) or build them from CNTK source code. You also need to configure include and library path to point to the correct directory, and make sure that the build configuration (Debug or Release) of the CNTK Library is the same as that of your project setting (Otherwise you will get unexpected exceptions). The CNTK release package contains only the release build of binaries.
 
 ## Shipping CNTK Library with your Windows application
-If you own application uses CNTK Library C++ API you need to distribute these DLLs with your application. (Please refer [here](./CNTK-Shared-Libraries-Naming-Format) for CNTK binary naming scheme):
+This [page](./CNTK-Shared-Libraries-Naming-Format) describes how CNTK binary files are named.
+
+If you own application uses CNTK Library C++ API you need to distribute these DLLs with your application. 
 * `Cntk.Core-<VERSION>.dll`
 * `Cntk.Math-<VERSION>.dll`
 * `libiomp5md.dll`
