@@ -1,22 +1,20 @@
 ## April 2017
-***2017-03-15.* V 2.0 RC 1 Release**  
-With this Release we enter the final set of CNTK Releases before introducing the Production Version of CNTK v.2.0.
+***2017-03-31.* V 2.0 RC 1 **  
+With Release Candidate 1 the Microsoft Cognitive Toolkit enters the final set of enhancements before release of the production version of CNTK v.2.0. We expect no breaking changes before the release of the production version, but we are eager to hear your feedback!
 
-Highlights of this Release:
-* It contains [all changes and improvements introduced in CNTK during 2.0 Beta phase](https://github.com/Microsoft/CNTK/wiki/CNTK-2.0-Beta-Highlights).
-* Enabled Caffe-converted pretrained models on image classification including AlexNet, ResNet, VGG and BN-Inception. 
+Highlights:
+* The release candidate contains [all changes and improvements introduced in CNTK 2.0 during beta phase](https://github.com/Microsoft/CNTK/wiki/CNTK-2.0-Beta-Highlights).
+* Enables Caffe-converted pretrained models on image classification including AlexNet, ResNet, VGG and BN-Inception. 
 * Slice now supports multiple-axis slicing.
-* Improved performance and memory footprint
-* New file names of CNTK Shared Libraries. [Read more in this Wiki article](https://github.com/Microsoft/CNTK/wiki/CNTK-Shared-Libraries-Naming-Format).
-* Improvements in device selection API. See [Release Notes](https://github.com/Microsoft/CNTK/wiki/CNTK_2_0_RC_1_Release_Notes) for detailed description.
-* New Python model debugging functions. [Read more here](https://www.cntk.ai/pythondocs/cntk.debugging.html#module-cntk.debugging.debug).
-* Improvements in C# API
-* Multiple changes in Python and C# API. See [Release Notes](https://github.com/Microsoft/CNTK/wiki/CNTK_2_0_RC_1_Release_Notes) for detailed description.
+* Improves performance and memory footprint
+* Improvements in the [device selection API](https://github.com/Microsoft/CNTK/wiki/CNTK_2_0_RC_1_Release_Notes).
+* New Python [model debugging functions](https://www.cntk.ai/pythondocs/cntk.debugging.html#module-cntk.debugging.debug).
+* Improvements in Python and C# API. See the [release notes](https://github.com/Microsoft/CNTK/wiki/CNTK_2_0_RC_1_Release_Notes) for detailed description.
+* New file names for [CNTK libraries and dlls](https://github.com/Microsoft/CNTK/wiki/CNTK-Shared-Libraries-Naming-Format).
 * Various bug fixes.
 
-See more in the [Release Notes](https://github.com/Microsoft/CNTK/wiki/CNTK_2_0_beta_15_Release_Notes).  
-Get the Release from the [CNTK Releases page](https://github.com/Microsoft/CNTK/releases).
-
+The [release notes](https://github.com/Microsoft/CNTK/wiki/CNTK_2_0_beta_15_Release_Notes) contain an overview. 
+Get the release from the [CNTK Releases Page](https://github.com/Microsoft/CNTK/releases).
 
 ## March 2017
 ***2017-03-24.* Important Note breaking changes**

@@ -1,9 +1,7 @@
 
 ## CNTK v.2.0 RC 1 Release Notes
 
-This is a summary of RC 1 release of CNTK V.2.0.
-
-With this Release we enter the final set of CNTK Releases before introducing the Production Version of CNTK v.2.0.
+With Release Candidate 1 the Microsoft Cognitive Toolkit enters the final set of enhancements before release of the production version of CNTK v.2.0. We expect no breaking changes before the release of the production version, but we are eager to hear your feedback!
 
 ### Highlights of CNTK v.2.0 Beta Releases
 
@@ -17,23 +15,22 @@ This release contains the following **breaking changes**:
 
 * New file names of CNTK Shared Libraries. [Read more in this Wiki article](https://github.com/Microsoft/CNTK/wiki/CNTK-Shared-Libraries-Naming-Format).
   * This is important for developers and other users who use explicit CNTK Shared Library file names in their solutions.
-  * If you are using CNTK NuGet packages for C++ or C# no action is required.
+  * If you are using CNTK NuGet packages for C++ or C# no action is required (beside updating to the latest NuGet package)
 * There is a set of breaking changes in Python and C# API. See the correspondent sections below.
 
 ### CNTK Core: new and improved features
 
 * Improved performance and memory footprint in CSC/CSR sparse matrix operations.
-* Enabled Caffe-converted pretrained models on image classification including AlexNet, ResNet, VGG and BN-Inception. 
-* Slice now supports multiple-axis slicing. 
-* A few improvements in the device selection API (allowed specifying excluded devices that should not be used as globally default, added a mechanism to query device properties, provided an option to exclusively lock the device when using it as globally default).
-* Added an ability to limit the number of sweeps for training (it is now possible to specify the maximum number of sweeps over the input dataset when instating a MinibatchSource).
-
+* Caffe-converted pretrained models on image classification including AlexNet, ResNet, VGG and BN-Inception. 
+* Multiple-axis slicing. 
+* Improvements in the device selection API (specifying excluded devices, querying device properties, locking device exclusively).
+* Limit the number of sweeps for training.
 
 ### CNTK Python API
 
 #### New feature
 
-We have enabled support for Model debugging in Python, that can be done conveniently similarly to gdb/pdb, by wrapping the model with `debug_model()` and training/evaluating it. [Read more here](https://www.cntk.ai/pythondocs/cntk.debugging.html#module-cntk.debugging.debug).
+We enabled support for model debugging in Python (similar to gdb/pdb) by wrapping the model with `debug_model()` [Read more here](https://www.cntk.ai/pythondocs/cntk.debugging.html#module-cntk.debugging.debug).
 
 #### Breaking changes
 
@@ -63,8 +60,8 @@ This release contains the following **breaking changes in CNTK Python API**:
 
 #### New and improved features
 
-* Support CSC Sparse input.
-* Use of more flexible interface types in API to provide more freedom for developers to use the API. 
+* Support of CSC Sparse input.
+* More flexible interface types in API to provide more freedom for developers. 
 * Improved CLS compliance to better support other .NET languages.
 * Performance optimizations.
 * Multiple bug fixes, including memory safety and concurrent evaluations.

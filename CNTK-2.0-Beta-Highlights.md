@@ -1,11 +1,11 @@
-In this article we have summarized new features, changes, and improvements that were introduced to CNTK during multiple Beta Releases of CNTK v.2.0 (October 2016 - March 2017).
+In this article we have summarized new features, changes, and improvements that were introduced during Beta releases of CNTK v.2.0 (October 2016 - March 2017).
 
 For the detailed information on all Beta releases, please see the correspondent Release Notes - you will find links at the [CNTK Releases Page](https://github.com/Microsoft/CNTK/releases).
 
-## What's new in CNTK v.2
+## What's new in CNTK 2.0
 ### CNTK as a Library. Python, C++, and C# / .NET Managed API
 
-Version 2 enables using CNTK as a software library with multiple APIs in addition to running CNTK executable and programming the Networks with BrainScript.
+The Microsoft Cognitive Toolkit 2.0 enables CNTK as a software library supporting multiple programming languages in addition to running the CNTK executable and programming the Networks with BrainScript.
 
 The following programming languages are supported:
 
@@ -14,7 +14,7 @@ The following programming languages are supported:
 * C++
 * C#/.NET Managed
 
-We have introduced a lot of features for each of these API and provided many examples illustrating their usage. Use the following resources:
+We have introduced features for each of these API and provided examples illustrating their usage. Use the following resources:
 
 * [CNTK API Summary page](https://github.com/microsoft/cntk/wiki/CNTK-Library-API)
 * [CNTK Python API Documentation](https://cntk.ai/pythondocs/)
@@ -25,24 +25,24 @@ We have introduced a lot of features for each of these API and provided many exa
 
 ### Python Examples and Tutorials (Jupyter Notebooks)
 
-Recognizing the importance of Python in Deep Learning we have prepared a set of Python Examples and Tutorials (the latter are implemented as Jupyter Notebooks). You will find all information at these locations:
+Recognizing the importance of Python in Deep Learning we have published (a constantly growing) set of Python Examples and Tutorials (the latter are implemented as Jupyter Notebooks). You will find all information at these locations:
 
 * [Python Examples](https://cntk.ai/pythondocs/examples.html)
 * [Python Tutorials (Jupyter Notebooks)](https://cntk.ai/pythondocs/tutorials.html)
 
-You may also use [CNTK Docker Containers](https://github.com/Microsoft/CNTK/wiki/CNTK-Docker-Containers#using-docker-container-to-run-cntk-jupyter-notebook-tutorials) to run Jupyter Notebooks tutorials.
+On Linux you easily can use our preconfigured [CNTK Docker Containers](https://github.com/Microsoft/CNTK/wiki/CNTK-Docker-Containers#using-docker-container-to-run-cntk-jupyter-notebook-tutorials) to run CNTK Jupyter Notebooks.
 
 ### CNTK Evaluation library
 
 The CNTK Library API allows to evaluate both CNTK model-v1 and model-V2 format.
 
-In CNTK v.2 the Evaluation Library can be used on Windows and Linux, in CPU and GPU configurations, and utilizing C++, Python, as well as C# and other .NET languages.
+In CNTK 2.0 the Evaluation Library can be used on Windows and Linux, in CPU and GPU configuration. C++, Python, as well as C# and other .NET languages are supported.
 
-See more on [CNTK Evaluation Library here](https://github.com/Microsoft/CNTK/wiki/CNTK-Library-Evaluation-Overview).
+More informationSee more on [CNTK Evaluation Library here](https://github.com/Microsoft/CNTK/wiki/CNTK-Library-Evaluation-Overview).
 
 ### CNTK new features
 
-We have introduced a lot of new features during the v.2.0 Beta period. The list below highlights some of them:
+We have introduced a lot of new features during the Beta period. The list below highlights some of them:
 
 * Support of [object recognition using Fast R-CNN](https://github.com/Microsoft/CNTK/wiki/Object-Detection-using-Fast-R-CNN) algorithm.
 * Integration with [NVIDIA NCCL](https://github.com/NVIDIA/nccl), a stand-alone library of standard collective communication routines, such as all-gather, reduce, broadcast, etc., that have been optimized to achieve high bandwidth over PCIe. See how to enable NCCL in the [CNTK Wiki](https://github.com/Microsoft/CNTK/wiki/Setup-CNTK-on-Linux#optional-nccl).
@@ -60,7 +60,7 @@ We have introduced a lot of new features during the v.2.0 Beta period. The list 
 * Support for TensorBoard output in both Python and BrainScript. [Read more here](https://github.com/Microsoft/CNTK/wiki/Using-TensorBoard-for-Visualization).
 * Support for Model debugging in Python, that can be done conveniently similarly to gdb/pdb, by wrapping the model with `debug_model()` and training/evaluating it. [Read more here](https://www.cntk.ai/pythondocs/cntk.debugging.html#module-cntk.debugging.debug).
 
-We have also implemented a lot of performance improvements.
+We have also implemented significant performance improvements.
 
 ## CNTK Installation and Usage
 ### New automated installation procedures
