@@ -1,13 +1,11 @@
 
 ## CNTK v.2.0 RC 1 Release Notes
 
-With Release Candidate 1 the Microsoft Cognitive Toolkit enters the final set of enhancements before release of the production version of CNTK v.2.0. We expect no breaking changes before the release of the production version, but we are eager to hear your feedback!
+With Release Candidate 1 the Microsoft Cognitive Toolkit enters the final set of enhancements before release of the production version of CNTK 2.0. We expect no breaking changes before the release of the production version, but we are eager to hear your feedback!
 
-### Highlights of CNTK v.2.0 Beta Releases
+### Highlights of CNTK 2.0 Release Candidate 1
 
-This Release contains all new features and improvements we have introduced in the set of v.2.0 Beta Releases.
-
-We have summarized what was done during CNTK v.2.0 Beta period in [this Wiki article](https://github.com/Microsoft/CNTK/wiki/CNTK-2.0-Beta-Highlights).
+The release candidate contains [all changes and improvements introduced in CNTK 2.0 during beta phase](https://github.com/Microsoft/CNTK/wiki/CNTK-2.0-Beta-Highlights).
 
 ### Breaking changes
 
