@@ -74,8 +74,8 @@ This release contains the following **breaking changes in CNTK C# API**:
 
 * The following C# APIs have been moved to new classes:
   * `CNTKLib.Alias()` -> `Function.Alias()`
-  * `CTNKLib.AsComposite()` -> `Function.AsComposite()`
-  * `CNTKLIb.Combine()` -> `Function.Combine()`
+  * `CNTKLib.AsComposite()` -> `Function.AsComposite()`
+  * `CNTKLib.Combine()` -> `Function.Combine()`
   * `CNTKLib.SetMaxNumCPUThreads()` -> `Utils.SetMaxNumCPUThreads()`
   * `CNTKLib.GetMaxNumCPUThreads()` -> `Utils.GetMaxNumCPUThreads()`
 * We have the following two groups of API changes due to signature simplification and certain type changes. These changes may require adaptations in dependent applications.

@@ -49,8 +49,8 @@ These are the current breaking changes:
 
 - The following C# methods have been moved to new classes:
 	- CNTKLib.Alias() => Function.Alias()
-	- CTNKLib.AsComposite() => Function.AsComposite()
-	- CNTKLIb.Combine() => Function.Combine()
+	- CNTKLib.AsComposite() => Function.AsComposite()
+	- CNTKLib.Combine() => Function.Combine()
 	- CNTKLib.SetMaxNumCPUThreads() => Utils.SetMaxNumCPUThreads()
 	- CNTKLib.GetMaxNumCPUThreads() => Utils.GetMaxNumCPUThreads()
 
