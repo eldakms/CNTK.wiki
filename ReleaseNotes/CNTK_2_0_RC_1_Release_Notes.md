@@ -54,6 +54,10 @@ This release contains the following **breaking changes in CNTK Python API**:
   * Now: independent of the sequences, the result will always be a list if the output has a sequence axis. This will impact every usage that has the sequence axis in the output variable (e.g. if you just used `input_variable()` with standard settings and did not get rid of the sequence axes before the final output node).
 * `MinibatchData.value` is deprecated now because of performance issues
   * Replacement: use `MinibatchData.data`, which returns a `Value` instance that does not need to be converted before passing it to the Trainer and thus is much faster.
+* Deprecated parameters were removed from `training_session`. The progress printer should be now passed directly to the trainer, not to the training session. To configure different aspects of the training session, please use configuration objects. In the new version CNTK supports:
+  * checkpoint configuration
+  * cross validation configuration
+  * test configuration
 
 ### CNTK Python API
 
