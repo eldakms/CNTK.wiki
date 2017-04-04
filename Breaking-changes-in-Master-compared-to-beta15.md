@@ -17,11 +17,11 @@ These are the current breaking changes:
         - `one_hot` function is now a static method in Value class.
         - `value_to_seq` and `value_variable_to_seq` functions are now a method in Value `class` and renamed to `to_seq`.
     - Losses and metrics have moved to `cntk.losses` and `cntk.metrics` respectively.
-    - Former `cntk_learner` namespace is replaced by `cntk.learners` with all learners moved under `cntk.learners` namespace. 
+    - Former `cntk.learner` namespace is replaced by `cntk.learners` with all learners moved under `cntk.learners` namespace. 
     - trainer, training_session, and distributed have moved to `cntk.train` namespace.
     - variables module has moved to cntk root namespace.
     - Layers APIs aren't loaded by default, so you need `from cntk.layers import *`.
-    - `Input` is gone use `cntk.input` or `CNTK.sequence.input` for recurrent network.
+    - `Input` is gone use `cntk.input` or `cntk.sequence.input` for recurrent network.
     - `Placeholder` is gone use `cntk.placeholder`
     - `Parameter` and `Constant` moved to CNTK namepace.
  
