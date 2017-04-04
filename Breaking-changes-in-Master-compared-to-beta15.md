@@ -10,7 +10,7 @@ These are the current breaking changes:
 - Namespaces:
     - Readers are exposed through `cntk.io` namespace,  they no longer imported to the root `CNTK` namespace.
     - Several functionalities that were under `cntk.utils` are now refactored (removed) into their suitable namespace. Some of the popular ones are
-	    - Print progress has moved to `cntk.logging`.
+        - Print progress has moved to `cntk.logging`.
         - Print graph or finding nodes by names moved from `cntk.graph` to `CNTK.logging.graph`
 	- All debugging APIs have moved to `cntk.debugging`.
 	- Move profiler APIs to `cntk.debugging`.
@@ -21,7 +21,9 @@ These are the current breaking changes:
 	- `one_hot` function is now a static method in Value class.
 	- `value_to_seq` and `value_variable_to_seq` functions are now a method in Value `class` and renamed to `to_seq`.
 	- Layers APIs aren't loaded by default, so you need `from cntk.layers import *`.
-        - `Input` is gone use `input`
+        - `Input` is gone use `cntk.input` or `CNTK.sequence.input` for recurrent network.
+        - `Placeholder` is gone use `cntk.placeholder`
+        - `Parameter` and `Constant` moved to CNTK namepace.
  
 - Evaluating a node that has only the batch axis and no sequence axis, previously always returned the result containing a sequence dimension. This was fixed, i.e., it will now only output the batch axis.
 - Evaluating a node that has a sequence axis, previously returned a list of NumPy arrays when the sequences were of different length, but a single NumPy array containing all sequences, when the sequences were of same length (most of the time, because the sequence axis was not used at all, resulting in all sequences having only one element). This was inconsistent is now fixed, such that whenever a sequence axis is present, the output is a Python list. If your program breaks because of this change, it might be a sign that you specified your input with a sequence axis (the default in `input_variable()`), but are not using it.
