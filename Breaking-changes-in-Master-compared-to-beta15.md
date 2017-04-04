@@ -8,19 +8,19 @@ These are the current breaking changes:
 
 - NDArrayView's data() method is now a property 
 - Namespaces:
-    - Readers are exposed through `cntk.io` namespace,  they no longer imported to the root `CNTK` namespace.
+    - Readers are exposed through `cntk.io` namespace,  they no longer imported to the root `cntk` namespace.
     - Several functionalities that were under `cntk.utils` are now refactored (removed) into their suitable namespace. Some of the popular ones are
         - Print progress has moved to `cntk.logging`.
         - Print graph or finding nodes by names moved from `cntk.graph` to `CNTK.logging.graph`
-	- All debugging APIs have moved to `cntk.debugging`.
-	- Move profiler APIs to `cntk.debugging`.
-	- Losses and metrics have moved to `cntk.losses` and `cntk.metrics` respectively.
-	- Former `cntk_learner` namespace is replaced by `cntk.learners` with all learners moved under `cntk.learners` namespace. 
-	- trainer, training_session, and distributed have moved to `cntk.train` namespace.
-	- variables module has moved to cntk root namespace.
-	- `one_hot` function is now a static method in Value class.
-	- `value_to_seq` and `value_variable_to_seq` functions are now a method in Value `class` and renamed to `to_seq`.
-	- Layers APIs aren't loaded by default, so you need `from cntk.layers import *`.
+        - All debugging APIs have moved to `cntk.debugging`.
+        - Move profiler APIs to `cntk.debugging`.
+        - Losses and metrics have moved to `cntk.losses` and `cntk.metrics` respectively.
+        - Former `cntk_learner` namespace is replaced by `cntk.learners` with all learners moved under `cntk.learners` namespace. 
+        - trainer, training_session, and distributed have moved to `cntk.train` namespace.
+        - variables module has moved to cntk root namespace.
+        - `one_hot` function is now a static method in Value class.
+        - `value_to_seq` and `value_variable_to_seq` functions are now a method in Value `class` and renamed to `to_seq`.
+        - Layers APIs aren't loaded by default, so you need `from cntk.layers import *`.
         - `Input` is gone use `cntk.input` or `CNTK.sequence.input` for recurrent network.
         - `Placeholder` is gone use `cntk.placeholder`
         - `Parameter` and `Constant` moved to CNTK namepace.
