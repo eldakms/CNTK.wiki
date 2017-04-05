@@ -49,9 +49,9 @@ For details on C++ CNTK Library API for evaluation, please refer to the [CNTK Li
 Alternatively, you can use C++ CNTK Library without the NuGet Package. You can either get `Cntk.Core-<VERSION>.lib` and all dependent dlls from the [CNTK Releases page](https://github.com/Microsoft/CNTK/releases) or build them from CNTK source code. You also need to configure include and library path to point to the correct directory, and make sure that the build configuration (Debug or Release) of the CNTK Library is the same as that of your project setting (Otherwise you will get unexpected exceptions). The CNTK release package contains only the release build of binaries.
 
 ## Shipping CNTK Library with your Windows application
-This [page](./CNTK-Shared-Libraries-Naming-Format) describes how CNTK binary files are named.
+If your own application uses CNTK Library, the Visual C++ Redistributable Package for Visual Studio 2015 needs to be installed on the system where your application is going to run. 
 
-If you own application uses CNTK Library C++ API you need to distribute these DLLs with your application. 
+If your application uses CNTK Library C++ API, the following DLLs need to be distributed with your application. 
 * `Cntk.Core-<VERSION>.dll`
 * `Cntk.Math-<VERSION>.dll`
 * `libiomp5md.dll`
@@ -68,7 +68,7 @@ For using GPU, you need in addition to include the following NVIDIA CUDA related
 * `curand64_80.dll`
 * `cusparse64_80.dll`
 
-All these dlls can be found in the CNTK binary release version, see the [CNTK Releases page](https://github.com/Microsoft/CNTK/releases).
+All these dlls can be found in the CNTK binary release version, see the [CNTK Releases page](https://github.com/Microsoft/CNTK/releases). This [page](./CNTK-Shared-Libraries-Naming-Format) describes how CNTK binary files are named.
 
 ## Using Python
 You can use Python to evaluate a pre-trained model. Examples can be found [here](./Evaluate-a-saved-convolutional-network).
