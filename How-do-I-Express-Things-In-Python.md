@@ -165,7 +165,7 @@ to V2 in Python:
 
 > Step 3: Establish the glue layers on the Python and C++ API in SWIG layers
 
-## Step 1: Python interface
+### Step 1: Python interface
 
 In this step you define the interface to the operand you want to expose. In
 the following example we have and operand that takes 2 inputs that are variables
@@ -230,7 +230,7 @@ def test_cosine_distance_with_negative_samples():
   # Add tests that assert model shape and the returned values
 ```
 
-## Step 2: Expose the operator in V2 C++ API
+### Step 2: Expose the operator in V2 C++ API
 
 > Update `CNTKLibrary.h` (in `//Source/CNTKv2LibraryDll/API`):
 Add the signature you would like to expose. This should mirror the signature
@@ -432,7 +432,7 @@ for the unique ID assertions
 
 ```
 
-## Step 3: Updates to SWIG:
+### Step 3: Updates to SWIG:
 
 Some of the compiler warnings are to be ignored.
 
