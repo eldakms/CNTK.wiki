@@ -3,9 +3,9 @@
 * [Introspect or inspect or list model input variables](./How-do-I-Express-Things-In-Python#introspect-or-inspect-or-list-model-input-variables)?
 * [Port projection of 1D input to 1D output from Python API to C++ API](./How-do-I-Express-Things-In-Python#port-projection-of-1d-input-to-1d-output-from-python-api-to-c-api)?
 * [Port LSTM NDL primitives to Python](./How-do-I-Express-Things-In-Python#port-lstm-ndl-primitives-to-python)?
-* [Restrict a prediction to a bounded interval](./How-do-I-Express-Things-In-Python#Restrict-a-prediction-to-a-bounded-interval)?
-* [Set the verbosity or traceLevel from Python](./How-do-I-Express-Things-In-Python#Set-the-verbosity-or-traceLevel-from-Python)?
-* [Expose new operands in V2 Python from previous V1 implementations](./How-do-I-Express-Things-In-Python#Expose-new-operands-in-V2-Python-from-previous-V1-implementations)?
+* [Restrict a prediction to a bounded interval](./How-do-I-Express-Things-In-Python#restrict-a-prediction-to-a-bounded-interval)?
+* [Set the verbosity or traceLevel from Python](./How-do-I-Express-Things-In-Python#set-the-verbosity-or-traceLevel-from-Python)?
+* [Expose new operands in V2 Python from previous V1 implementations](./How-do-I-Express-Things-In-Python#expose-new-operands-in-v2-Python-from-previous-V1-implementations)?
 
 ## Implement an attention mechanism
 
