@@ -1,3 +1,12 @@
+* [Implement an attention mechanism](./How-do-I-Express-Things-In-Python/_edit#implement-an-attention-mechanism)?
+* [[Interrogate the dimensions of internal layers of a network from within the Python API]]?
+* [[Introspect or inspect or list model input variables]]?
+* [[Port projection of 1D input to 1D output from Python API to C++ API]]?
+* [[Port LSTM NDL primitives to Python]]?
+* [[Restrict a prediction to a bounded interval]]?
+* [[Set the verbosity or traceLevel from Python]]?
+* [[Expose new operands in V2 Python from previous V1 implementations]]?
+
 ## Implement an attention mechanism
 
 Implementing an attention mechanism requires computing a softmax over a dynamic axis. One way to do this is with a recurrence. Symbolic recurrences in Python take a little while to get used to. To make things concrete let's see how one might go about implementing a model that takes a query and a candidate answer and computes the cosine similarity of their representations. First we assume that the query and the answer have been processed by pipelines like this
