@@ -5,7 +5,7 @@
 * [Port LSTM NDL primitives to Python](./How-do-I-Express-Things-In-Python#port-lstm-ndl-primitives-to-python)?
 * [Restrict a prediction to a bounded interval](./How-do-I-Express-Things-In-Python#restrict-a-prediction-to-a-bounded-interval)?
 * [Set the verbosity or traceLevel from Python](./How-do-I-Express-Things-In-Python#set-the-verbosity-or-traceLevel-from-Python)?
-* [Expose new operands in V2 Python from previous V1 implementations](./How-do-I-Express-Things-In-Python#expose-new-operands-in-v2-Python-from-previous-V1-implementations)?
+* [Expose new operands in V2 Python from previous V1 implementations](./How-do-I-Express-Things-In-Python#expose-new-operands-in-v2-Python-from-previous-v1-implementations)?
 
 ## Implement an attention mechanism
 
