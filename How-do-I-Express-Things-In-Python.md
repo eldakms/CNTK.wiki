@@ -449,7 +449,7 @@ Some of the compiler warnings are to be ignored.
 %ignore_function CNTK::Internal::CosineDistanceWithNegativeSamples;
 ```
 
-## Optionaly expose functionality in BrainScript V2
+### Optionaly expose functionality in BrainScript V2
 
 > Update `ComputationNetworkBuilder.h` (in //Source/ComputationNetworkLib):
 
