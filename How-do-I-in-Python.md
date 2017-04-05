@@ -1,6 +1,5 @@
 * [Express things](./How-do-I-Express-Things-In-Python)
-
-Train models
+* [Train models](./How-do-I-train-models-in-Python)
 * [[Interpret the use of MinibatchSource.next_minibatch]]?
 * [[Load pre-trained checkpointed model and continue retraining]]?
 * [[Relate alpha, beta1, beta2 and epsilon to learning rate and momentum in adam_sgd]]?
