@@ -1,4 +1,4 @@
-Express things
+* [Express things](./How-do-I-Express-Things-In-Python)
 * [[Implement an attention mechanism]]?
 * [[Interrogate the dimensions of internal layers of a network from within the Python API]]?
 * [[Introspect or inspect or list model input variables]]?
