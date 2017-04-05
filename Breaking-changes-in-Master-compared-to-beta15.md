@@ -1,6 +1,4 @@
-After we shipped beta15, we have made some breaking changes that are currently in master. These breaking changes will make it to our release candidate 1 soon.
-
-Based on the feedback we got we are changing some APIs, refactor some code, deprecated old APIs and changing namespaces to a more logical hierarchy. The plan is that after the release Candidate there will be very little breaking change.
+After we shipped beta15, we have made some breaking changes based on your feedback. We changed APIs, refactored codes, deprecated old APUs, and made changes to namespaces to create a more logical hierarchy. The changes are part of our Release Candidate 1. Our goal is to have as few as possible breaking changes as we approach now our final Cognitive Toolkit 2.0 release.
 
 These are the current breaking changes:
 
