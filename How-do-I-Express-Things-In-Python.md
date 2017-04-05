@@ -1,4 +1,4 @@
-* [Implement an attention mechanism](./How-do-I-Express-Things-In-Python/_edit#implement-an-attention-mechanism)?
+* [Implement an attention mechanism](./How-do-I-Express-Things-In-Python#implement-an-attention-mechanism)?
 * [[Interrogate the dimensions of internal layers of a network from within the Python API]]?
 * [[Introspect or inspect or list model input variables]]?
 * [[Port projection of 1D input to 1D output from Python API to C++ API]]?
