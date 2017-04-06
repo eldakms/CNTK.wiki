@@ -41,7 +41,7 @@ Adapt models
 * [[Use an already trained network multiple times inside a larger network]]? 
 * [[Adapt a model I trained on one task to another]] 
 * [Save and reload weights from one model to another](Adapt-a-model-I-trained-on-one-task-to-another) 
-* [Continue training from a previously saved (snapshot from auto adjust) model](Continue-training-from-a-previously-saved model)? 
+* [Continue training from a previously saved model](Continue-training-from-a-previously-saved model)? 
 
 Read things 
 
