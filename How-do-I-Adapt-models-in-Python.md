@@ -1,3 +1,5 @@
+[Read and modify the training weights from Python](./How-do-I-Adapt-models-in-Python#read-and-modify-the-training-weights-from-python)
+
 ## Read and modify the training weights from Python
 
 ```python
