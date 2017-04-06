@@ -96,3 +96,11 @@ which you then can call as hammingLoss(labels, prob) and pass as the error metri
 ## Train an Image Auto Encoder Using Deconvolution And Unpooling
 
 There are instructions [here](./Image-Auto-Encoder-Using-Deconvolution-And-Unpooling).
+
+## Train Object Detection using Fast R CNN
+
+There are instructions [here](./Object-Detection-using-Fast-R-CNN).
+
+## Train an image classifier using Transfer Learning
+
+There are instructions [here](./Build-your-own-image-classifier-using-Transfer-Learning)
