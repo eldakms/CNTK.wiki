@@ -1,7 +1,6 @@
 * [Express things](./How-do-I-Express-Things-In-Python)
 * [Train models](./How-do-I-train-models-in-Python)
-
-Evaluate models
+* [Evaluate models](./How-do-I-Evaluate-models-in-Python)
 
 * [[Evaluate a saved convolutional network]]?
 * [Extract features from a specific layer using a trained model](https://github.com/Microsoft/CNTK/tree/master/Examples/Image/FeatureExtraction)?
