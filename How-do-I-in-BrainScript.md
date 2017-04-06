@@ -1,17 +1,6 @@
 # BrainScript 
 
-* [[Get nice syntax highlighting for BrainScript config files]]? 
-
 * [Express things](./How-do-I-Express-Things-in-BrainScript)
-* [[Express the error rate of my binary classifier]]? 
-* [[Express a softmax with a temperature parameter]]? 
-* [[Express a gating mechanism]]? 
-* [[Express a softmax over a dynamic axis]]? 
-* [Zoneout](Implement-Zoneout) (http://arxiv.org/abs/1606.01305)? 
-* [[Build a constant 3D tensor]]? 
-* [Combine or concatenate vectors in BrainScript](Build-a-constant-3D-tensor)? 
-* [[Interpret the training loss]]?
-
 Train models 
 
 * [Perform layer-wise training](Layer-wise-training)? 
