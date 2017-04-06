@@ -1,3 +1,12 @@
+* [Perform layer-wise training](./How-do-I-Train-Models-in-BrainScript#layer-wise-training)? 
+* [Train with a multitask objective](./How-do-I-Train-Models-in-BrainScript#train-with-a-multitask-objective)? 
+* [Train a regression model on images](./How-do-I-Train-Models-in-BrainScript#train-a-regression-model-on-images)? 
+* [Train a multilabel classifier](./How-do-I-Train-Models-in-BrainScript#train-a-multilabel-classifier)?  
+* [Get started in sequence to sequence modelling](./How-do-I-Train-Models-in-BrainScript#get-started-in-sequence-to-sequence-modelling)? 
+* [Train a DSSM (or a convolutional-DSSM) model](./How-do-I-Train-Models-in-BrainScript#train-a-dssm-or-a-convolutional-dssm-model)?  
+* [Train an Image auto encoder using Deconvolution and Unpooling](./Image-Auto-Encoder-Using-Deconvolution-And-Unpooling)?
+* [Object Detection using Fast R-CNN](./Object-Detection-using-Fast-R-CNN)? 
+
 ## Layer wise training
 
 To perform layer-wise training simply use multiple "commands" in your config file, where each command is of type action=train.
@@ -241,10 +250,11 @@ Note:
 * While C-DSSM has been shown to consistently perform better than DSSM, it also trains slower (sometime up to 5-10x slower). So in some cases you may get better performance from DSSM in the same training time by training over more data (or for more epochs).
 * The original DSSM / C-DSSM were trained on query and document title pairs. But you can learn other relationships between short texts by training on other kinds of data such as [session query pairs](https://www.microsoft.com/en-us/research/publication/exploring-session-context-using-distributed-representations-of-queries-and-reformulations/) or [query prefix-suffix pairs](https://www.microsoft.com/en-us/research/publication/query-auto-completion-for-rare-prefixes/).
 
+## Train an Image Auto Encoder Using Deconvolution And Unpooling
+
+There are instructions [here](./Image-Auto-Encoder-Using-Deconvolution-And-Unpooling).
+
 ## Train Object Detection using Fast R CNN
 
 There are instructions [here](./Object-Detection-using-Fast-R-CNN).
 
-## Train an image classifier using Transfer Learning
-
-There are instructions [here](./Build-your-own-image-classifier-using-Transfer-Learning)
