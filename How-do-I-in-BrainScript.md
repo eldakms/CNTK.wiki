@@ -1,8 +1,7 @@
 # BrainScript 
 
 * [Express things](./How-do-I-Express-Things-in-BrainScript)
-
-* Train models 
+* [Train models](./How-do-I-Train-Models-in-BrainScript) 
 * [Perform layer-wise training](Layer-wise-training)? 
 * [[Train with a multitask objective]]? 
 * [[Train a regression model on images]]? 
