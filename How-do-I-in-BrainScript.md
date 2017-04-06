@@ -1,13 +1,5 @@
 * [Express things](./How-do-I-Express-Things-in-BrainScript)
 * [Train models](./How-do-I-Train-Models-in-BrainScript) 
-* [Perform layer-wise training](Layer-wise-training)? 
-* [[Train with a multitask objective]]? 
-* [[Train a regression model on images]]? 
-* [[Train a multilabel classifier]]? 
-* [[Get started in sequence to sequence modelling]]? 
-* [[Train a DSSM (or a convolutional-DSSM) model]]? 
-* Train an [[Image auto encoder using Deconvolution and Unpooling]]?
-* [[Object Detection using Fast R-CNN]]
 
 Evaluate models 
 
