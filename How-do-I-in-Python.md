@@ -2,9 +2,7 @@
 * [Train models](./How-do-I-train-models-in-Python)
 * [Evaluate models](./How-do-I-Evaluate-models-in-Python)
 * [Adapt models](./How-do-I-Adapt-models-in-Python)
-
-Read things
-
+* [Read things](./How-do-I-Read-Things-in-Python)
 * [Load model and access network weights / parameters](https://github.com/Microsoft/CNTK/wiki/Load-model-and-access-network-weights-(parameters))?
 
 Deal with errors
