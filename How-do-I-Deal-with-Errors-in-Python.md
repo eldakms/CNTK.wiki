@@ -1,3 +1,6 @@
+* [Debug a Python notebook](./How-do-I-Deal-with-Errors-in-Python#debug-a-python-notebook)?
+* [Get things to work correctly when I take the last element of a sequence](./How-do-I-Deal-with-Errors-in-Python#get-things-to-work-correctly-when-i-take-the-last-element-of-a-sequence)?
+
 ## Debug a Python notebook
 
 You will need to install ipdb via
