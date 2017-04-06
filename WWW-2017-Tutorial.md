@@ -72,6 +72,7 @@ Email: wdarling@microsoft.com
 William Darling is an Applied Scientist in Microsoft AI and Research. He received an H.B.Sc. in Physics and Computer Science from Trent University in 2004, LL.B. and B.C.L. degrees from McGill University in 2007, and a Ph.D. focusing on Machine Learning and Topic Modeling from the University of Guelph in 2012. He is currently working on the AI Platform Team for Bing with a focus on deep recurrent neural network models and CNTK.  He has published and commercialized technology in the areas of NLP, machine learning, and information retrieval.
 
 **Pengcheng He**
+
 Microsoft Research
 One Microsoft Way, 
 Redmond, WA 98052
