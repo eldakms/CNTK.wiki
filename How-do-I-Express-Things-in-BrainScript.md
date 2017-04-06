@@ -1,3 +1,13 @@
+* [Get nice syntax highlighting for BrainScript config files](./How-do-I-Express-Things-in-BrainScript#get-nice-syntax-highlighting-for-brainscript-config-files) ? 
+* [Express the error rate of my binary classifier](./How-do-I-Express-Things-in-BrainScript#express-the-error-rate-of-my-binary-classifier)? 
+* [Express a softmax with a temperature parameter](./How-do-I-Express-Things-in-BrainScript#express-a-softmax-with-a-temperature-parameter)? 
+* [Express a gating mechanism](./How-do-I-Express-Things-in-BrainScript#express-a-gating-mechanism)? 
+* [Express a softmax over a dynamic axis](./How-do-I-Express-Things-in-BrainScript#express-a-softmax-over-a-dynamic-axis)? 
+* [Zoneout](./How-do-I-Express-Things-in-BrainScript#implement-zoneout)? 
+* [Build a constant 3D tensor](./How-do-I-Express-Things-in-BrainScript#build-a-constant-3d-tensor)? 
+* [Combine or concatenate vectors in BrainScript](./How-do-I-Express-Things-in-BrainScript#build-a-constant-3d-tensor)? 
+* [Interpret the training loss](./How-do-I-Express-Things-in-BrainScript#interpret-the-training-loss)?
+
 ## Get nice syntax highlighting for BrainScript config files
 
 Here's how to do it if you use `vim`; other editors should be similar
