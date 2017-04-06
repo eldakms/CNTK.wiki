@@ -1,3 +1,6 @@
+* [[Evaluate a saved convolutional network]]?
+* [Extract features from a specific layer using a trained model](https://github.com/Microsoft/CNTK/tree/master/Examples/Image/FeatureExtraction)?
+
 ## Evaluate a saved convolutional network
 
 There are a few "gotchas" with models trained on images. At this point the transformations are not part of the model so subtracting the mean has to be done manually. Another issue is that PIL loads images in a different order than what was used during training and a transposition is required. 
