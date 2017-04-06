@@ -4,6 +4,5 @@
 * [Adapt models](./How-do-I-Adapt-models-in-Python)
 * [Read things](./How-do-I-Read-Things-in-Python)
 * [Deal with errors](./How-do-I-Deal-with-Errors-in-Python)
-* [[Debug a Python notebook]]?
-* [[Get things to work correctly when I take the last element of a sequence]]?
+
 
