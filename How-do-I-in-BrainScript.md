@@ -2,7 +2,7 @@
 
 * [[Get nice syntax highlighting for BrainScript config files]]? 
 
-Express things 
+* [Express things](./)
 
 * [[Express the error rate of my binary classifier]]? 
 * [[Express a softmax with a temperature parameter]]? 
