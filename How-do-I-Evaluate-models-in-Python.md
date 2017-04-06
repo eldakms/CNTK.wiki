@@ -1,4 +1,4 @@
-* [[Evaluate a saved convolutional network]]?
+* [Evaluate a saved convolutional network](./How-do-I-Evaluate-models-in-Python#evaluate-a-saved-convolutional-network)?
 * [Extract features from a specific layer using a trained model](https://github.com/Microsoft/CNTK/tree/master/Examples/Image/FeatureExtraction)?
 
 ## Evaluate a saved convolutional network
