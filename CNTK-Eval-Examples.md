@@ -34,4 +34,4 @@ On Windows, The solution file [EvalClients.sln](https://github.com/Microsoft/CNT
 On Linux, please refer to Makefile for building samples. The target name EVAL_CLIENT, and EVAL_EXTENDED_CLIENT are used to build these projects. 
  
 ## Python Eval Examples
-You can also use Python to evaluate a pre-trained model as described [here](./Evaluate-a-saved-convolutional-network).
+You can also use Python to evaluate a pre-trained model as described [here](./How-do-I-Evaluate-models-in-Python).
